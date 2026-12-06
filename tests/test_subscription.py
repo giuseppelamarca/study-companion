@@ -142,9 +142,25 @@ def test_words_on_the_plan_retry_rejected_cards(conn, plan, monkeypatch):
     assert "Save 2 new Polish word cards" in second["prompt"]
     assert "'kot' is already in the learner's word list" in second["prompt"]
     assert "scene: Value error, must not be empty" in second["prompt"]
-    models = {r["model"] for r in conn.execute("SELECT model FROM usage_log")}
-    assert models == {"claude-opus-5-5 (plan)"}
-    assert costs.spent_on(conn, TODAY) == pytest.approx(0.10)
+    rows = conn.execute("SELECT model, cost_usd FROM usage_log").fetchall()
+    assert {r["model"] for r in rows} == {"claude-opus-5-5 (plan)"}
+    assert sum(r["cost_usd"] for r in rows) == pytest.approx(0.10)  # logged, for the record
+    assert costs.spent_on(conn, TODAY) == 0  # but no money was spent
+
+
+def test_plan_work_runs_even_when_the_api_money_cap_is_reached(conn, plan, monkeypatch):
+    costs.record_amount(conn, day=TODAY, job="study", model="claude-opus-5-5", cost_usd=5.0)
+    db.set_words_per_day(conn, 1)
+    monkeypatch.setattr(
+        subscription, "ask", ScriptedAsk({"cards": [card("pies")]}, {"svg": GOOD_SVG, "alt": "x"})
+    )
+
+    assert pipeline.run_daily(conn, None, plan, TODAY).saved == ["pies"]
+    assert art.draw_missing(conn, None, plan, TODAY).drawn == ["pies"]
+
+    # The same day on the API path is stopped by the cap.
+    with pytest.raises(costs.BudgetExceeded):
+        art.draw_card(conn, object(), replace(plan, polish_backend="api"), db.get_word(conn, "pies"), TODAY)
 
 
 def test_words_on_the_plan_give_up_after_the_round_limit(conn, plan):

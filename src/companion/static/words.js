@@ -263,7 +263,7 @@
     }
     try {
       const h = await api("/api/health");
-      $("spend").textContent = `Spent today: $${h.spent_today_usd.toFixed(2)} of $${h.daily_budget_usd.toFixed(2)}`;
+      $("spend").textContent = `Spent on the API today: $${h.spent_today_usd.toFixed(2)} of $${h.daily_budget_usd.toFixed(2)}`;
       if (!h.token_required) $("signout").hidden = true;
     } catch {
       /* not essential */

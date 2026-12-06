@@ -198,3 +198,23 @@ def test_budget_blocks_the_page_job(seeded):
         costs.record_amount(conn, day=TODAY, job="x", model="m", cost_usd=1)
         blocked = client.post("/api/polish/run", json={}, headers={"X-Companion": "1"})
         assert blocked.status_code == 429 and "Daily budget" in blocked.json()["detail"]
+
+
+def test_on_the_plan_the_page_job_is_not_capped(seeded, monkeypatch):
+    from companion import costs
+    from companion.polish import subscription
+
+    def no_plan_here(*args, **kwargs):
+        raise subscription.SubscriptionError("no Claude plan in the tests")
+
+    monkeypatch.setattr(subscription, "ask", no_plan_here)
+    client, jobs = make_client(replace(seeded, daily_budget_usd=0.0001, polish_backend="subscription"))
+    with client:
+        sign_in(client)
+        conn = db.connect(seeded.db_path)
+        costs.record_amount(conn, day=TODAY, job="x", model="m", cost_usd=1)
+        started = client.post("/api/polish/run", json={}, headers={"X-Companion": "1"})
+        assert started.status_code == 202  # API money over the cap does not block plan work
+        jobs.wait(10)
+        status = client.get("/api/polish/run").json()
+        assert status["state"] == "error" and "no Claude plan in the tests" in status["message"]

@@ -41,6 +41,21 @@ def test_usage_is_logged_under_the_model_that_answered(conn):
     assert costs.spent_on(conn, TODAY + timedelta(days=1)) == 0
 
 
+def test_plan_requests_are_logged_but_never_count_as_money(conn):
+    costs.record_amount(conn, day=TODAY, job="polish-art", model="claude-opus-5-5", cost_usd=0.50)
+    for _ in range(3):
+        costs.record_amount(
+            conn, day=TODAY, job="polish-art", model=costs.plan_model("claude-opus-5-5"),
+            cost_usd=2.00, output_tokens=1000,
+        )
+
+    assert costs.spent_on(conn, TODAY) == pytest.approx(0.50)
+    costs.check_budget(conn, TODAY, 1.00)  # $6 of plan requests do not reach a $1 cap
+    (row,) = costs.daily_totals(conn)
+    assert (row["calls"], row["cost_usd"], row["output_tokens"]) == (1, pytest.approx(0.50), 0)
+    assert (row["plan_calls"], row["plan_cost_usd"]) == (3, pytest.approx(6.00))
+
+
 def test_review_schedule(conn):
     db.add_card(conn, card("kot"), TODAY)
     tomorrow = TODAY + timedelta(days=1)

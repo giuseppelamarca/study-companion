@@ -182,14 +182,20 @@ def cmd_polish_import_known(
 
 def cmd_costs(conn: sqlite3.Connection, settings: Settings, args: argparse.Namespace) -> int:
     rows = costs.daily_totals(conn, args.days)
-    print(f"Daily cap: ${settings.daily_budget_usd:.2f}")
+    print(f"Daily cap on the API key: ${settings.daily_budget_usd:.2f} (Claude plan requests are not capped)")
     if not rows:
-        print("No API calls logged yet.")
+        print("No requests logged yet.")
     for row in rows:
-        print(
-            f"  {row['day']}  ${row['cost_usd']:.4f}  {row['calls']} calls  "
+        line = (
+            f"  {row['day']}  API ${row['cost_usd']:.4f}  {row['calls']} calls  "
             f"{row['input_tokens']} in / {row['output_tokens']} out"
         )
+        if row["plan_calls"]:
+            line += (
+                f"  |  plan: {row['plan_calls']} calls, "
+                f"${row['plan_cost_usd']:.2f} if it had been the API"
+            )
+        print(line)
     return 0
 
 

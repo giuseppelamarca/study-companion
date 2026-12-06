@@ -54,6 +54,11 @@ class StudyService:
 
     # --- starting work -------------------------------------------------------
 
+    def _check_budget(self) -> None:
+        """The money cap, only when turns are billed to the API key (not on the Claude plan)."""
+        if self.settings.study_backend == "api":
+            costs.check_budget(self.conn, self.today(), self.settings.daily_budget_usd)
+
     def start_session(self, title: str, url: str, text: str) -> str:
         """Create a session for a page and start writing its overview."""
         text = text.strip()
@@ -64,7 +69,7 @@ class StudyService:
                 f"The page is too long ({len(text):,} characters; the limit is "
                 f"{prompts.MAX_SOURCE_CHARS:,}). Select the part you want to study and try again."
             )
-        costs.check_budget(self.conn, self.today(), self.settings.daily_budget_usd)
+        self._check_budget()
 
         title = title.strip() or url
         session_id = store.create_session(self.conn, title, url, len(text))
@@ -99,7 +104,7 @@ class StudyService:
                     f"This screen is too long ({len(text):,} characters). Select the part you "
                     "want and ask about it instead."
                 )
-        costs.check_budget(self.conn, self.today(), self.settings.daily_budget_usd)
+        self._check_budget()
 
         if kind == "deeper":
             level = session["depth"] + 1
@@ -170,7 +175,7 @@ class StudyService:
             self.conn,
             day=self.today(),
             job=JOB_NAME,
-            model=f"{result.model} (plan)" if getattr(result, "plan", False) else result.model,
+            model=costs.plan_model(result.model) if getattr(result, "plan", False) else result.model,
             cost_usd=turn_cost,
             input_tokens=int(result.usage.get("input_tokens") or 0),
             output_tokens=int(result.usage.get("output_tokens") or 0),

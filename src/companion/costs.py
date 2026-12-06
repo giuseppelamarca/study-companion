@@ -37,8 +37,19 @@ PRICES_PER_MTOK: dict[str, Price] = {
 }
 
 
+# Requests on the Claude plan are logged with this mark after the model name. Their cost is
+# only what the same tokens would cost on the API: the plan bills nothing per request (the
+# worst case is reaching the plan's usage limit), so they never count toward the cap.
+PLAN_MARK = " (plan)"
+_NOT_PLAN = "model NOT LIKE '%" + PLAN_MARK + "'"
+
+
+def plan_model(model: str) -> str:
+    return f"{model}{PLAN_MARK}"
+
+
 class BudgetExceeded(RuntimeError):
-    """Today's logged spend has reached the daily cap."""
+    """Today's spend on the API key has reached the daily cap."""
 
 
 def estimate_cost(model: str, usage: Any, fallback_model: str | None = None) -> float:
@@ -57,15 +68,19 @@ def estimate_cost(model: str, usage: Any, fallback_model: str | None = None) -> 
 
 
 def spent_on(conn: sqlite3.Connection, day: date) -> float:
+    """Money spent on the API key that day. Requests on the Claude plan are not included."""
     row = conn.execute(
-        "SELECT COALESCE(SUM(cost_usd), 0) AS total FROM usage_log WHERE day = ?",
+        f"SELECT COALESCE(SUM(cost_usd), 0) AS total FROM usage_log WHERE day = ? AND {_NOT_PLAN}",
         (day.isoformat(),),
     ).fetchone()
     return float(row["total"])
 
 
 def check_budget(conn: sqlite3.Connection, day: date, daily_budget_usd: float) -> None:
-    """Call before every API request. Raises BudgetExceeded when the cap is reached."""
+    """Call before every request billed to the API key (not before plan requests).
+
+    Raises BudgetExceeded when the cap is reached.
+    """
     spent = spent_on(conn, day)
     if spent >= daily_budget_usd:
         raise BudgetExceeded(
@@ -139,9 +154,16 @@ def record_amount(
 
 
 def daily_totals(conn: sqlite3.Connection, days: int = 7) -> list[sqlite3.Row]:
+    """Per day: API-key calls, tokens and cost, and separately the Claude plan calls."""
+    api = f"CASE WHEN {_NOT_PLAN} THEN {{}} ELSE 0 END"
+    plan = f"CASE WHEN {_NOT_PLAN} THEN 0 ELSE {{}} END"
     return conn.execute(
-        "SELECT day, COUNT(*) AS calls, SUM(input_tokens) AS input_tokens, "
-        "SUM(output_tokens) AS output_tokens, SUM(cost_usd) AS cost_usd "
+        f"SELECT day, SUM({api.format(1)}) AS calls, "
+        f"SUM({api.format('input_tokens')}) AS input_tokens, "
+        f"SUM({api.format('output_tokens')}) AS output_tokens, "
+        f"SUM({api.format('cost_usd')}) AS cost_usd, "
+        f"SUM({plan.format(1)}) AS plan_calls, "
+        f"SUM({plan.format('cost_usd')}) AS plan_cost_usd "
         "FROM usage_log GROUP BY day ORDER BY day DESC LIMIT ?",
         (days,),
     ).fetchall()

@@ -383,10 +383,11 @@ def create_app(
     @app.post("/api/polish/run", status_code=202, dependencies=[Depends(authorize)])
     async def polish_run(body: PolishRun, request: Request) -> dict[str, Any]:
         conn = request.app.state.conn
-        try:
-            costs.check_budget(conn, date.today(), settings.daily_budget_usd)
-        except costs.BudgetExceeded as exc:
-            raise HTTPException(429, str(exc)) from exc
+        if settings.polish_backend == "api":  # the plan bills nothing per request: no cap
+            try:
+                costs.check_budget(conn, date.today(), settings.daily_budget_usd)
+            except costs.BudgetExceeded as exc:
+                raise HTTPException(429, str(exc)) from exc
         if not request.app.state.jobs.start(body.extra):
             raise HTTPException(409, "Already working on it.")
         return request.app.state.jobs.status()

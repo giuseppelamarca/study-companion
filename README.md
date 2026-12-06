@@ -173,8 +173,10 @@ Install the extension on each computer:
 The study companion runs on your Claude plan by default (`STUDY_BACKEND=subscription`),
 signed in with the same `CLAUDE_CODE_OAUTH_TOKEN` as the Polish job: nothing is billed per
 request, and each turn counts against your plan's usage limits, shared with Claude Code.
-Turns are still logged with what they would cost on the API, marked "(plan)", so the daily
-cap stops a runaway session. Set `STUDY_BACKEND=api` to bill `ANTHROPIC_API_KEY` instead.
+Turns are logged with what they would cost on the API, marked "(plan)", so you can see the
+usage, but they do not count toward the daily money cap: the worst case on the plan is
+reaching its usage limit, not a bill. Set `STUDY_BACKEND=api` to bill `ANTHROPIC_API_KEY`
+instead; then the cap applies.
 
 Limits of this version: PDFs are not read yet (phase 4); a page over 400,000 characters is
 refused, so select the part you want and use "Study only the text I selected"; one session
@@ -196,7 +198,7 @@ systemd, run `sudo -u companion env COMPANION_DATA_DIR=/var/lib/study-companion
 | `companion polish mark herbata knew` | Record a review: `knew`, `shaky` or `forgot` |
 | `companion polish words-per-day 8` | The slider: new words per day, 1 to 20 (default 5) |
 | `companion polish import-known words.txt` | Load words you already know, one per line, so they are skipped |
-| `companion costs` | Estimated spend per day against the cap |
+| `companion costs` | Estimated API spend per day against the cap, and the Claude plan requests beside it |
 
 Add `-v` before the subcommand to log every tool call.
 
@@ -214,11 +216,12 @@ All in `.env`; see `.env.example` for the full list.
   sound-alikes come from. Setting both to your first language keeps everything in one
   language you think in.
 - `COMPANION_DAILY_BUDGET_USD` (default `2.00`; each cartoon is roughly 10 to 30 cents of
-  API tokens). The cap is checked before every request, so a run can exceed it by at most
-  one request. Costs are estimated from token counts; the Console has the billed amount.
-  Requests on the Claude plan are logged too, marked `(plan)`, at what they would cost on
-  the API: the plan bills nothing extra, but the cap still stops a runaway job from using
-  up your plan's limits.
+  API tokens): a cap on money spent through `ANTHROPIC_API_KEY`. It is checked before every
+  request billed to the API key, so a run can exceed it by at most one request. Costs are
+  estimated from token counts; the Console has the billed amount. Requests on the Claude
+  plan are logged too, marked `(plan)`, at what they would cost on the API, but they are
+  never capped and never count toward it: the plan bills nothing per request, and the
+  worst case is reaching the plan's usage limit.
 - `CLAUDE_FALLBACKS` (default `on`). If the model declines a request for policy reasons,
   the API retries it on Anthropic's recommended fallback model. This is a beta feature;
   set it to `off` to use only the stable Messages endpoint.

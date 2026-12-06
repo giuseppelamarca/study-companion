@@ -271,7 +271,8 @@ def generate_cards_on_plan(
         missing = count - len(result.saved)
         if missing <= 0:
             break
-        costs.check_budget(conn, today, settings.daily_budget_usd)
+        # No money cap here: the plan bills nothing per request. The worst case is reaching
+        # the plan's usage limit, which stops the job with a SubscriptionError.
         prompt = build_request(missing, db.known_words(conn), settings, db.get_level(conn))
         if rejected:
             prompt += "\n\nThese earlier cards were rejected:\n- " + "\n- ".join(rejected)

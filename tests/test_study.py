@@ -171,6 +171,17 @@ def test_budget_cap_blocks_new_work(client, agent, settings):
     assert agent.calls == []
 
 
+def test_on_the_plan_the_money_cap_does_not_apply(settings, agent):
+    conn = db.connect(settings.db_path)
+    costs.record_amount(conn, day=__import__("datetime").date.today(), job="x", model="m", cost_usd=5)
+    on_plan = replace(settings, study_backend="subscription")
+    with TestClient(create_app(on_plan, agent), headers=BROWSER) as client:
+        response = client.post("/api/study/sessions", json=PAGE)
+        assert response.status_code == 202
+        wait_ready(client, response.json()["id"])
+    assert len(agent.calls) == 1
+
+
 def test_access_token(settings, agent):
     guarded = replace(settings, access_token="s3cret")
     with TestClient(create_app(guarded, agent), headers=BROWSER) as client:

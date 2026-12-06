@@ -193,7 +193,7 @@ def record(conn: sqlite3.Connection, *, day: date, job: str, answer: Answer) -> 
         conn,
         day=day,
         job=job,
-        model=f"{answer.model} (plan)",
+        model=costs.plan_model(answer.model),
         cost_usd=answer.cost_usd,
         input_tokens=int(usage.get("input_tokens") or 0),
         output_tokens=int(usage.get("output_tokens") or 0),

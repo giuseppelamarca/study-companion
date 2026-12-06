@@ -192,10 +192,11 @@ def draw_card(
     Raises ArtError for a failed drawing; subscription.SubscriptionError when Claude Code
     cannot work at all, which stops the run.
     """
-    costs.check_budget(conn, today, settings.daily_budget_usd)
     if settings.polish_backend == "subscription":
+        # No money cap on the plan: it bills nothing per request.
         answer, cost = ask_on_plan(conn, settings, card, today)
     else:
+        costs.check_budget(conn, today, settings.daily_budget_usd)
         answer, cost = ask_on_api(conn, client, settings, card, today)
     try:
         svg = sanitize(answer["svg"])
@@ -234,8 +235,8 @@ def draw_missing(
 ) -> ArtResult:
     """Draw every card of `day` (or of any day) that has no picture yet.
 
-    One failed drawing does not stop the others; it is retried on the next run. Reaching
-    the daily budget stops the run (costs.BudgetExceeded propagates).
+    One failed drawing does not stop the others; it is retried on the next run. On the API,
+    reaching the daily budget stops the run (costs.BudgetExceeded propagates).
     """
     result = ArtResult()
     for card in cards_without_picture(conn, day):
