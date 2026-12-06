@@ -50,12 +50,18 @@ def delete_session(conn: sqlite3.Connection, session_id: str) -> bool:
 
 
 def add_message(
-    conn: sqlite3.Connection, session_id: str, role: str, kind: str, content: str
+    conn: sqlite3.Connection,
+    session_id: str,
+    role: str,
+    kind: str,
+    content: str,
+    model: str | None = None,
+    effort: str | None = None,
 ) -> None:
     conn.execute(
-        "INSERT INTO study_messages (session_id, role, kind, content, created_at) "
-        "VALUES (?, ?, ?, ?, ?)",
-        (session_id, role, kind, content, _now()),
+        "INSERT INTO study_messages (session_id, role, kind, content, created_at, model, effort) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?)",
+        (session_id, role, kind, content, _now(), model, effort),
     )
     conn.commit()
 

@@ -24,7 +24,7 @@ def test_cost_estimate_uses_each_token_rate():
 
 def test_unknown_model_is_priced_at_the_highest_known_rate():
     usage = SimpleNamespace(input_tokens=0, output_tokens=1_000_000)
-    assert costs.estimate_cost("some-new-model", usage) == pytest.approx(25.00)
+    assert costs.estimate_cost("some-new-model", usage) == pytest.approx(40.00)  # Fable's rate
 
 
 def test_usage_is_logged_under_the_model_that_answered(conn):

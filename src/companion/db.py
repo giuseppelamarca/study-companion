@@ -73,9 +73,11 @@ CREATE TABLE IF NOT EXISTS study_messages (
     id         INTEGER PRIMARY KEY,
     session_id TEXT NOT NULL REFERENCES study_sessions (id) ON DELETE CASCADE,
     role       TEXT NOT NULL,            -- 'user' | 'assistant'
-    kind       TEXT NOT NULL,            -- 'overview' | 'deeper' | 'question'
+    kind       TEXT NOT NULL,            -- 'overview' | 'deeper' | 'question' | 'add' | 'mindmap'
     content    TEXT NOT NULL,
-    created_at TEXT NOT NULL
+    created_at TEXT NOT NULL,
+    model      TEXT,                     -- assistant messages: the model and effort used
+    effort     TEXT
 );
 CREATE INDEX IF NOT EXISTS study_messages_session ON study_messages (session_id, id);
 """
@@ -106,6 +108,10 @@ def _migrate(conn: sqlite3.Connection) -> None:
     for column in ("sound_alike", "sound_alike_language", "image_alt"):
         if column not in have:
             conn.execute(f"ALTER TABLE words ADD COLUMN {column} TEXT")
+    have = {row["name"] for row in conn.execute("PRAGMA table_info(study_messages)")}
+    for column in ("model", "effort"):
+        if column not in have:
+            conn.execute(f"ALTER TABLE study_messages ADD COLUMN {column} TEXT")
 
 
 def normalize_word(word: str) -> str:
@@ -150,6 +156,38 @@ def set_level(conn: sqlite3.Connection, level: str) -> None:
     if level not in LEVELS:
         raise ValueError(f"level must be one of {', '.join(LEVELS)}")
     set_setting(conn, "polish.level", level)
+
+
+# Models the study companion may use, most capable first.
+STUDY_MODELS = {
+    "claude-fable-5-2": "Fable 5.2: most capable",
+    "claude-opus-5-5": "Opus 5.5: very capable",
+    "claude-sonnet-5-5": "Sonnet 5.5: fast, cheaper",
+}
+EFFORTS = {
+    "low": "Low: quick",
+    "medium": "Medium: balanced",
+    "high": "High: careful",
+    "xhigh": "Extra high: much longer",
+    "max": "Max: no limit, slowest",
+}
+
+
+def get_study_choice(conn: sqlite3.Connection, default_model: str, default_effort: str) -> tuple[str, str]:
+    model = get_setting(conn, "study.model", default_model) or default_model
+    effort = get_setting(conn, "study.effort", default_effort) or default_effort
+    return model, effort
+
+
+def set_study_choice(conn: sqlite3.Connection, model: str | None, effort: str | None) -> None:
+    if model is not None:
+        if model not in STUDY_MODELS:
+            raise ValueError(f"model must be one of {', '.join(STUDY_MODELS)}")
+        set_setting(conn, "study.model", model)
+    if effort is not None:
+        if effort not in EFFORTS:
+            raise ValueError(f"effort must be one of {', '.join(EFFORTS)}")
+        set_setting(conn, "study.effort", effort)
 
 
 def get_words_per_day(conn: sqlite3.Connection) -> int:

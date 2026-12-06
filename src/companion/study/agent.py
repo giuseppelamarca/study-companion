@@ -38,7 +38,9 @@ class TurnResult:
 
 
 class StudyAgent(Protocol):
-    async def run_turn(self, prompt: str, *, workdir: Path, resume: str | None) -> TurnResult: ...
+    async def run_turn(
+        self, prompt: str, *, workdir: Path, resume: str | None, model: str, effort: str
+    ) -> TurnResult: ...
 
 
 ERROR_HINTS = {
@@ -56,14 +58,14 @@ class SdkStudyAgent:
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
 
-    def options(self, workdir: Path, resume: str | None) -> Any:
+    def options(self, workdir: Path, resume: str | None, model: str, effort: str) -> Any:
         from claude_agent_sdk import ClaudeAgentOptions
 
         return ClaudeAgentOptions(
             # A plain string replaces Claude Code's own system prompt entirely.
             system_prompt=SYSTEM_PROMPT,
-            model=self.settings.study_model,
-            effort=self.settings.study_effort,
+            model=model,
+            effort=effort,
             # No built-in tools at all: this agent only reads the text we give it. It cannot
             # touch files, run commands or browse. Tools arrive in a later phase, one by one.
             tools=[],
@@ -83,7 +85,9 @@ class SdkStudyAgent:
             },
         )
 
-    async def run_turn(self, prompt: str, *, workdir: Path, resume: str | None) -> TurnResult:
+    async def run_turn(
+        self, prompt: str, *, workdir: Path, resume: str | None, model: str, effort: str
+    ) -> TurnResult:
         from claude_agent_sdk import (
             AssistantMessage,
             ClaudeSDKError,
@@ -103,7 +107,7 @@ class SdkStudyAgent:
         gave_up = False
         # query() yields messages as the agent works: a system "init" message, the
         # assistant's messages, and last a ResultMessage with the outcome and the cost.
-        stream = query(prompt=prompt, options=self.options(workdir, resume))
+        stream = query(prompt=prompt, options=self.options(workdir, resume, model, effort))
         try:
             async for message in stream:
                 if isinstance(message, AssistantMessage):
@@ -157,6 +161,6 @@ class SdkStudyAgent:
             text=text,
             sdk_session_id=result.session_id,
             session_cost_usd=result.total_cost_usd,
-            model=models[0] if models else self.settings.study_model,
+            model=models[0] if models else model,
             usage=result.usage or {},
         )

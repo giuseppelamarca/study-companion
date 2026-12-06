@@ -236,6 +236,12 @@ function renderSession(session) {
       const kind = document.createElement("p");
       kind.className = "kind";
       kind.textContent = KIND_LABEL[message.kind] + (message.kind === "deeper" ? ` · level ${level}` : "");
+      if (message.model) {
+        const model = document.createElement("span");
+        model.className = "model";
+        model.textContent = ` · ${MODEL_NAMES[message.model] || message.model}${message.effort ? ` ${EFFORT_NAMES[message.effort] || message.effort}` : ""}`;
+        kind.append(model);
+      }
       element.append(kind);
     } else if (message.kind === "deeper" || message.kind === "add" || message.kind === "mindmap") {
       element.classList.add("step");
@@ -337,12 +343,49 @@ async function sendTurn(kind, text = "") {
 
 // ---------- settings ----------
 
+const MODEL_NAMES = { "claude-fable-5-2": "Fable 5.2", "claude-opus-5-5": "Opus 5.5", "claude-sonnet-5-5": "Sonnet 5.5" };
+const EFFORT_NAMES = { low: "low", medium: "medium", high: "high", xhigh: "extra high", max: "max" };
+const MODEL_PRICES = { "claude-fable-5-2": "$8 / $40", "claude-opus-5-5": "$4 / $20", "claude-sonnet-5-5": "$2 / $10" };
+const priceLine = (model) =>
+  MODEL_PRICES[model] ? ` Price: ${MODEL_PRICES[model]} per million tokens in / out; thinking counts as out.` : "";
+
 function showSettings() {
   show("settings");
   $("server").value = config.server || DEFAULT_SERVER;
   $("token").value = config.token;
   $("settings-result").textContent = "";
+  if (config.server) loadModelChoice();
 }
+
+// The model and effort live on the mini PC, so every computer studies the same way.
+async function loadModelChoice() {
+  let s;
+  try {
+    s = await api("/api/study/settings");
+  } catch {
+    $("model-form").hidden = true;
+    return;
+  }
+  const fill = (select, items, value) => {
+    select.replaceChildren(...items.map((i) => Object.assign(document.createElement("option"), { value: i.id, textContent: i.description })));
+    select.value = value;
+  };
+  fill($("model"), s.models, s.model);
+  fill($("effort"), s.efforts, s.effort);
+  $("model-help").textContent = "Applies from the next answer. More capable models and higher effort give deeper answers, but take longer and cost more." + priceLine(s.model);
+  $("model-form").hidden = false;
+}
+
+async function saveModelChoice() {
+  try {
+    await api("/api/study/settings", { method: "PUT", body: { model: $("model").value, effort: $("effort").value } });
+    $("model-help").textContent = `Saved: ${MODEL_NAMES[$("model").value]}, ${EFFORT_NAMES[$("effort").value]} effort. Applies from the next answer.` + priceLine($("model").value);
+  } catch (error) {
+    $("model-help").textContent = error.message;
+  }
+}
+$("model").addEventListener("change", saveModelChoice);
+$("effort").addEventListener("change", saveModelChoice);
 
 $("settings-form").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -352,6 +395,7 @@ $("settings-form").addEventListener("submit", async (event) => {
     const health = await api("/api/health");
     $("settings-result").textContent =
       `Connected. Spent today: $${health.spent_today_usd.toFixed(2)} of $${health.daily_budget_usd.toFixed(2)}.`;
+    loadModelChoice();
   } catch (error) {
     $("settings-result").textContent = error.message;
   }

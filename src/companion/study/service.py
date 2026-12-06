@@ -14,7 +14,7 @@ import sqlite3
 from datetime import date
 from typing import Callable
 
-from .. import costs
+from .. import costs, db
 from ..config import Settings
 from . import mindmap, prompts, store
 from .agent import AgentError, StudyAgent
@@ -136,13 +136,19 @@ class StudyService:
         self._tasks.add(task)
         task.add_done_callback(self._tasks.discard)
 
+    def choice(self) -> tuple[str, str]:
+        return db.get_study_choice(self.conn, self.settings.study_model, self.settings.study_effort)
+
     async def _run(self, session_id: str, prompt: str, kind: str) -> None:
         session = store.get_session(self.conn, session_id)
+        model, effort = self.choice()
         try:
             result = await self.agent.run_turn(
                 prompt,
                 workdir=self.settings.study_dir / session_id,
                 resume=session["sdk_session_id"],
+                model=model,
+                effort=effort,
             )
         except AgentError as exc:
             store.update_session(self.conn, session_id, status="error", error=str(exc))
@@ -179,7 +185,9 @@ class StudyService:
                 log.warning("Unusable mind map: %s", exc)
                 content, error = None, "Could not build the mind map this time. Try again."
         if content is not None:
-            store.add_message(self.conn, session_id, "assistant", kind, content)
+            store.add_message(
+                self.conn, session_id, "assistant", kind, content, model=result.model, effort=effort
+            )
         store.update_session(
             self.conn,
             session_id,

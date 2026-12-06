@@ -27,8 +27,10 @@ class FakeAgent:
         self.hold: asyncio.Event | None = None
         self.total_cost = 0.0
 
-    async def run_turn(self, prompt, *, workdir, resume):
-        self.calls.append({"prompt": prompt, "workdir": workdir, "resume": resume})
+    async def run_turn(self, prompt, *, workdir, resume, model="m", effort="e"):
+        self.calls.append(
+            {"prompt": prompt, "workdir": workdir, "resume": resume, "model": model, "effort": effort}
+        )
         if self.hold is not None:
             await self.hold.wait()
         if self.fail_with:
@@ -267,8 +269,8 @@ class MapAgent(FakeAgent):
         super().__init__()
         self.map_text = map_text
 
-    async def run_turn(self, prompt, *, workdir, resume):
-        result = await super().run_turn(prompt, workdir=workdir, resume=resume)
+    async def run_turn(self, prompt, *, workdir, resume, **choice):
+        result = await super().run_turn(prompt, workdir=workdir, resume=resume, **choice)
         if "mind map" in prompt:
             result.text = self.map_text
         return result
@@ -314,3 +316,25 @@ def test_unusable_mind_map_becomes_a_retryable_error(settings):
         session = wait_ready(client, session_id)
         assert session["status"] == "error" and "mind map" in session["error"]
         assert session["messages"][-1]["role"] == "user"  # no broken map stored
+
+
+def test_model_and_effort_are_chosen_on_the_server_and_shown_per_answer(client, agent, settings):
+    choice = client.get("/api/study/settings").json()
+    assert (choice["model"], choice["effort"]) == (settings.study_model, settings.study_effort)
+    assert [m["id"] for m in choice["models"]][0] == "claude-fable-5-2"
+
+    saved = client.put("/api/study/settings", json={"model": "claude-fable-5-2", "effort": "xhigh"}).json()
+    assert (saved["model"], saved["effort"]) == ("claude-fable-5-2", "xhigh")
+    assert client.put("/api/study/settings", json={"model": "gpt-9"}).status_code == 422
+    assert client.put("/api/study/settings", json={"effort": "turbo"}).status_code == 422
+
+    session_id = client.post("/api/study/sessions", json=PAGE).json()["id"]
+    session = wait_ready(client, session_id)
+    assert (agent.calls[-1]["model"], agent.calls[-1]["effort"]) == ("claude-fable-5-2", "xhigh")
+    answer = session["messages"][-1]
+    assert answer["effort"] == "xhigh" and answer["model"]  # the model the SDK reported
+
+    client.put("/api/study/settings", json={"effort": "high"})  # change mid-session
+    client.post(f"/api/study/sessions/{session_id}/turns", json={"kind": "deeper"})
+    wait_ready(client, session_id)
+    assert (agent.calls[-1]["model"], agent.calls[-1]["effort"]) == ("claude-fable-5-2", "high")

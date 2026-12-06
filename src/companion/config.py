@@ -88,8 +88,8 @@ class Settings:
             art=os.environ.get("POLISH_ART", "on").strip().lower() != "off",
             art_model=os.environ.get("POLISH_ART_MODEL", "claude-opus-5-5").strip(),
             art_effort=_effort_from_env("POLISH_ART_EFFORT"),
-            study_model=os.environ.get("STUDY_MODEL", "claude-opus-5-5").strip(),
-            study_effort=_effort_from_env("STUDY_EFFORT"),
+            study_model=os.environ.get("STUDY_MODEL", "claude-fable-5-2").strip(),
+            study_effort=_effort_from_env("STUDY_EFFORT", "xhigh"),
             study_language=os.environ.get("STUDY_LANGUAGE", "").strip(),
             host=os.environ.get("COMPANION_HOST", "127.0.0.1").strip() or "127.0.0.1",
             port=int(os.environ.get("COMPANION_PORT", "8765")),
@@ -102,8 +102,8 @@ class Settings:
         )
 
 
-def _effort_from_env(name: str) -> str:
-    effort = os.environ.get(name, "medium").strip().lower() or "medium"
+def _effort_from_env(name: str, default: str = "medium") -> str:
+    effort = os.environ.get(name, default).strip().lower() or default
     if effort not in EFFORT_LEVELS:
         raise ValueError(f"{name} must be one of {EFFORT_LEVELS}, got {effort!r}")
     return effort

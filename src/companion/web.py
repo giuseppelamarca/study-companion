@@ -61,6 +61,11 @@ class PolishRun(BaseModel):
     extra: int | None = Field(default=None, ge=1, le=db.MAX_WORDS_PER_DAY)
 
 
+class StudySettings(BaseModel):
+    model: Literal["claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5"] | None = None
+    effort: Literal["low", "medium", "high", "xhigh", "max"] | None = None
+
+
 class Login(BaseModel):
     token: str = Field(max_length=500)
 
@@ -175,7 +180,14 @@ def _session_json(row: Any, messages: list[Any] | None = None) -> dict[str, Any]
     }
     if messages is not None:
         data["messages"] = [
-            {"id": m["id"], "role": m["role"], "kind": m["kind"], "content": m["content"]}
+            {
+                "id": m["id"],
+                "role": m["role"],
+                "kind": m["kind"],
+                "content": m["content"],
+                "model": m["model"],
+                "effort": m["effort"],
+            }
             for m in messages
         ]
     return data
@@ -392,6 +404,23 @@ def create_app(
             "spent_today_usd": round(costs.spent_on(conn, date.today()), 4),
             "daily_budget_usd": settings.daily_budget_usd,
         }
+
+    @app.get("/api/study/settings", dependencies=[Depends(authorize)])
+    async def study_settings(service: StudyService = Depends(study)) -> dict[str, Any]:
+        model, effort = service.choice()
+        return {
+            "model": model,
+            "effort": effort,
+            "models": [{"id": k, "description": v} for k, v in db.STUDY_MODELS.items()],
+            "efforts": [{"id": k, "description": v} for k, v in db.EFFORTS.items()],
+        }
+
+    @app.put("/api/study/settings", dependencies=[Depends(authorize)])
+    async def save_study_settings(
+        body: StudySettings, service: StudyService = Depends(study)
+    ) -> dict[str, Any]:
+        db.set_study_choice(service.conn, body.model, body.effort)
+        return await study_settings(service)
 
     @app.get("/api/study/sessions", dependencies=[Depends(authorize)])
     async def list_sessions(service: StudyService = Depends(study)) -> list[dict[str, Any]]:

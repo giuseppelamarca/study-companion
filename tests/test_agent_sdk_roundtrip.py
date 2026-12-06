@@ -94,23 +94,31 @@ def test_tool_less_agent_resumes_its_session_from_a_new_process(settings, api):
     page = "FIRST-PAGE-MARKER " + "lorem ipsum " * 20_000  # about 240k characters
     assert len(page) < MAX_SOURCE_CHARS
     first = asyncio.run(
-        agent.run_turn(overview_prompt("T", "https://example.org", page, ""), workdir=workdir, resume=None)
+        agent.run_turn(
+            overview_prompt("T", "https://example.org", page, ""),
+            workdir=workdir, resume=None, model="claude-fable-5-2", effort="xhigh",
+        )
     )
     second = asyncio.run(
-        agent.run_turn("More detail, please.", workdir=workdir, resume=first.sdk_session_id)
+        agent.run_turn(
+            "More detail, please.", workdir=workdir, resume=first.sdk_session_id,
+            model="claude-opus-5-5", effort="medium",
+        )
     )
 
     assert first.text == "Reply number 1." and second.text == "Reply number 2."
     assert second.sdk_session_id == first.sdk_session_id
-    assert first.model == "claude-opus-5-5"
-    # 1000 input + 50 output tokens per turn; the second total includes the first turn.
-    assert first.session_cost_usd == pytest.approx(0.005)
-    assert second.session_cost_usd == pytest.approx(0.010)
+    assert first.model == "claude-fable-5-2"
+    # 1000 input + 50 output tokens per turn: $0.010 on Fable 5.2, $0.005 on Opus 5.5.
+    # The second total includes the first turn.
+    assert first.session_cost_usd == pytest.approx(0.010)
+    assert second.session_cost_usd == pytest.approx(0.015)
 
+    # The choice is applied per turn, even inside one resumed session.
+    assert (seen[0]["model"], seen[0]["output_config"]["effort"]) == ("claude-fable-5-2", "xhigh")
+    assert (seen[1]["model"], seen[1]["output_config"]["effort"]) == ("claude-opus-5-5", "medium")
     for body in seen:
         assert body["tools"] == []
-        assert body["model"] == "claude-opus-5-5"
-        assert body["output_config"]["effort"] == "medium"
         assert SYSTEM_PROMPT.splitlines()[0] in json.dumps(body["system"])
     # The whole long page went through, and the second request carries the first exchange.
     assert request_text(seen[0]).count("lorem ipsum") == 20_000
@@ -126,5 +134,9 @@ def test_rejected_api_key_becomes_a_readable_error(settings, api):
     seen, state = api
     state["status"] = 401
     with pytest.raises(AgentError, match="API key was rejected"):
-        asyncio.run(SdkStudyAgent(settings).run_turn("Hi", workdir=settings.study_dir / "s2", resume=None))
+        asyncio.run(
+            SdkStudyAgent(settings).run_turn(
+                "Hi", workdir=settings.study_dir / "s2", resume=None, model="claude-opus-5-5", effort="low"
+            )
+        )
     assert len(seen) >= 1
