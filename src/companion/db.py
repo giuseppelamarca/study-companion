@@ -1,0 +1,208 @@
+"""SQLite storage shared by both tools: settings, the word memory and the usage log."""
+
+from __future__ import annotations
+
+import sqlite3
+import unicodedata
+from datetime import date
+from pathlib import Path
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS settings (
+    key   TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);
+
+-- Every Polish word the learner has: generated daily cards and imported known words.
+-- `polish` is the normalized dictionary form and is what "already known" is checked against.
+CREATE TABLE IF NOT EXISTS words (
+    id                  INTEGER PRIMARY KEY,
+    polish              TEXT NOT NULL UNIQUE,
+    translation         TEXT,
+    part_of_speech      TEXT,
+    example_pl          TEXT,
+    example_translation TEXT,
+    sound_alike         TEXT,              -- keyword that sounds like the Polish word
+    sound_alike_language TEXT,
+    scene               TEXT,
+    image_prompt        TEXT,
+    image_path          TEXT,              -- filled in phase 2
+    source              TEXT NOT NULL,     -- 'daily' | 'import'
+    added_on            TEXT NOT NULL,     -- ISO date
+    box                 INTEGER NOT NULL DEFAULT 0,
+    due_on              TEXT,              -- ISO date of the next review; NULL = not scheduled
+    last_mark           TEXT               -- 'knew' | 'shaky' | 'forgot'
+);
+CREATE INDEX IF NOT EXISTS words_added_on ON words (added_on);
+CREATE INDEX IF NOT EXISTS words_due_on ON words (due_on);
+
+-- One row per API call, so the cost guard can add up today's spend.
+CREATE TABLE IF NOT EXISTS usage_log (
+    id                 INTEGER PRIMARY KEY,
+    ts                 TEXT NOT NULL,
+    day                TEXT NOT NULL,
+    job                TEXT NOT NULL,
+    model              TEXT NOT NULL,
+    input_tokens       INTEGER NOT NULL,
+    output_tokens      INTEGER NOT NULL,
+    cache_read_tokens  INTEGER NOT NULL,
+    cache_write_tokens INTEGER NOT NULL,
+    cost_usd           REAL NOT NULL,
+    request_id         TEXT
+);
+CREATE INDEX IF NOT EXISTS usage_log_day ON usage_log (day);
+
+-- One study session per page being studied. The conversation itself lives in the Agent
+-- SDK's transcript (found again through sdk_session_id); study_messages is the copy the
+-- side panel shows.
+CREATE TABLE IF NOT EXISTS study_sessions (
+    id             TEXT PRIMARY KEY,
+    title          TEXT NOT NULL,
+    url            TEXT NOT NULL,
+    source_chars   INTEGER NOT NULL,
+    status         TEXT NOT NULL,        -- 'working' | 'ready' | 'error'
+    error          TEXT,
+    sdk_session_id TEXT,
+    depth          INTEGER NOT NULL DEFAULT 0,   -- how many "more detail" levels so far
+    sdk_cost_usd   REAL NOT NULL DEFAULT 0,      -- the SDK's running cost total for the session
+    created_at     TEXT NOT NULL,
+    updated_at     TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS study_messages (
+    id         INTEGER PRIMARY KEY,
+    session_id TEXT NOT NULL REFERENCES study_sessions (id) ON DELETE CASCADE,
+    role       TEXT NOT NULL,            -- 'user' | 'assistant'
+    kind       TEXT NOT NULL,            -- 'overview' | 'deeper' | 'question'
+    content    TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS study_messages_session ON study_messages (session_id, id);
+"""
+
+DEFAULT_WORDS_PER_DAY = 5
+MIN_WORDS_PER_DAY = 1
+MAX_WORDS_PER_DAY = 20
+
+
+def connect(db_path: Path | str) -> sqlite3.Connection:
+    """Open the database (creating the file and tables if needed)."""
+    if str(db_path) != ":memory:":
+        Path(db_path).parent.mkdir(parents=True, exist_ok=True)
+    # The web service uses one connection from its event loop and from worker threads.
+    conn = sqlite3.connect(db_path, check_same_thread=False)
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA journal_mode = WAL")
+    conn.execute("PRAGMA foreign_keys = ON")
+    conn.executescript(SCHEMA)
+    _migrate(conn)
+    conn.commit()
+    return conn
+
+
+def _migrate(conn: sqlite3.Connection) -> None:
+    """Add columns introduced after a database was first created."""
+    have = {row["name"] for row in conn.execute("PRAGMA table_info(words)")}
+    for column in ("sound_alike", "sound_alike_language"):
+        if column not in have:
+            conn.execute(f"ALTER TABLE words ADD COLUMN {column} TEXT")
+
+
+def normalize_word(word: str) -> str:
+    """Canonical form used for duplicate checks: NFC, trimmed, lower case, single spaces."""
+    return " ".join(unicodedata.normalize("NFC", word).strip().lower().split())
+
+
+# --- settings ---------------------------------------------------------------
+
+
+def get_setting(conn: sqlite3.Connection, key: str, default: str | None = None) -> str | None:
+    row = conn.execute("SELECT value FROM settings WHERE key = ?", (key,)).fetchone()
+    return row["value"] if row else default
+
+
+def set_setting(conn: sqlite3.Connection, key: str, value: str) -> None:
+    conn.execute(
+        "INSERT INTO settings (key, value) VALUES (?, ?) "
+        "ON CONFLICT (key) DO UPDATE SET value = excluded.value",
+        (key, value),
+    )
+    conn.commit()
+
+
+def get_words_per_day(conn: sqlite3.Connection) -> int:
+    return int(get_setting(conn, "polish.words_per_day", str(DEFAULT_WORDS_PER_DAY)))
+
+
+def set_words_per_day(conn: sqlite3.Connection, count: int) -> None:
+    if not MIN_WORDS_PER_DAY <= count <= MAX_WORDS_PER_DAY:
+        raise ValueError(
+            f"words per day must be between {MIN_WORDS_PER_DAY} and {MAX_WORDS_PER_DAY}"
+        )
+    set_setting(conn, "polish.words_per_day", str(count))
+
+
+# --- words ------------------------------------------------------------------
+
+
+def known_words(conn: sqlite3.Connection) -> list[str]:
+    """Every word the learner already has, sorted so the prompt text is stable."""
+    return [r["polish"] for r in conn.execute("SELECT polish FROM words ORDER BY polish")]
+
+
+def is_known(conn: sqlite3.Connection, word: str) -> bool:
+    row = conn.execute("SELECT 1 FROM words WHERE polish = ?", (normalize_word(word),)).fetchone()
+    return row is not None
+
+
+def add_card(conn: sqlite3.Connection, card: dict[str, str], today: date) -> bool:
+    """Store a generated card, due for its first review tomorrow. False if already known."""
+    cur = conn.execute(
+        "INSERT OR IGNORE INTO words (polish, translation, part_of_speech, example_pl, "
+        "example_translation, sound_alike, sound_alike_language, scene, image_prompt, "
+        "source, added_on, box, due_on) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'daily', ?, 0, date(?, '+1 day'))",
+        (
+            normalize_word(card["polish"]),
+            card["translation"],
+            card["part_of_speech"],
+            card["example_pl"],
+            card["example_translation"],
+            card["sound_alike"],
+            card["sound_alike_language"],
+            card["scene"],
+            card["image_prompt"],
+            today.isoformat(),
+            today.isoformat(),
+        ),
+    )
+    conn.commit()
+    return cur.rowcount == 1
+
+
+def import_known_words(conn: sqlite3.Connection, words: list[str], today: date) -> int:
+    """Add words the learner already knows (no card, no reviews). Returns how many were new."""
+    added = 0
+    for word in words:
+        normalized = normalize_word(word)
+        if not normalized:
+            continue
+        cur = conn.execute(
+            "INSERT OR IGNORE INTO words (polish, source, added_on) VALUES (?, 'import', ?)",
+            (normalized, today.isoformat()),
+        )
+        added += cur.rowcount
+    conn.commit()
+    return added
+
+
+def cards_for_day(conn: sqlite3.Connection, day: date) -> list[sqlite3.Row]:
+    return conn.execute(
+        "SELECT * FROM words WHERE source = 'daily' AND added_on = ? ORDER BY id",
+        (day.isoformat(),),
+    ).fetchall()
+
+
+def get_word(conn: sqlite3.Connection, word: str) -> sqlite3.Row | None:
+    return conn.execute(
+        "SELECT * FROM words WHERE polish = ?", (normalize_word(word),)
+    ).fetchone()

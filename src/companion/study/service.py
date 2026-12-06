@@ -1,0 +1,160 @@
+"""Study sessions: starts agent turns in the background and records their outcome.
+
+A turn can take a while, so the web API does not wait for it. It marks the session
+'working', returns at once, and the side panel polls until the session is 'ready' (or
+'error'). The work continues even if the panel is closed, and any computer that opens the
+session later sees the result.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+import sqlite3
+from datetime import date
+from typing import Callable
+
+from .. import costs
+from ..config import Settings
+from . import prompts, store
+from .agent import AgentError, StudyAgent
+
+log = logging.getLogger(__name__)
+
+JOB_NAME = "study"
+KINDS = ("deeper", "question")
+
+
+class SessionNotFound(LookupError):
+    pass
+
+
+class SessionBusy(RuntimeError):
+    """The session is still writing its previous answer."""
+
+
+class SourceTooLong(ValueError):
+    pass
+
+
+class StudyService:
+    def __init__(
+        self,
+        conn: sqlite3.Connection,
+        settings: Settings,
+        agent: StudyAgent,
+        today: Callable[[], date] = date.today,
+    ) -> None:
+        self.conn = conn
+        self.settings = settings
+        self.agent = agent
+        self.today = today
+        self._tasks: set[asyncio.Task[None]] = set()
+
+    # --- starting work -------------------------------------------------------
+
+    def start_session(self, title: str, url: str, text: str) -> str:
+        """Create a session for a page and start writing its overview."""
+        text = text.strip()
+        if not text:
+            raise ValueError("The page has no readable text.")
+        if len(text) > prompts.MAX_SOURCE_CHARS:
+            raise SourceTooLong(
+                f"The page is too long ({len(text):,} characters; the limit is "
+                f"{prompts.MAX_SOURCE_CHARS:,}). Select the part you want to study and try again."
+            )
+        costs.check_budget(self.conn, self.today(), self.settings.daily_budget_usd)
+
+        title = title.strip() or url
+        session_id = store.create_session(self.conn, title, url, len(text))
+        workdir = self.settings.study_dir / session_id
+        workdir.mkdir(parents=True, exist_ok=True)
+        # Kept on disk next to the session; a later phase lets the agent read it as a file.
+        (workdir / "source.txt").write_text(text, encoding="utf-8")
+
+        prompt = prompts.overview_prompt(title, url, text, self.settings.study_language)
+        self._spawn(session_id, prompt, "overview")
+        return session_id
+
+    def start_turn(self, session_id: str, kind: str, text: str = "", quote: str = "") -> None:
+        """Ask for more detail, or ask a question, in an existing session."""
+        if kind not in KINDS:
+            raise ValueError(f"kind must be one of {KINDS}")
+        session = store.get_session(self.conn, session_id)
+        if session is None:
+            raise SessionNotFound(session_id)
+        if session["status"] == "working":
+            raise SessionBusy("Still writing the previous answer.")
+        text, quote = text.strip(), quote.strip()
+        if kind == "question" and not text:
+            raise ValueError("The question is empty.")
+        costs.check_budget(self.conn, self.today(), self.settings.daily_budget_usd)
+
+        if kind == "deeper":
+            level = session["depth"] + 1
+            prompt = prompts.deeper_prompt(level, text)
+            shown = "More detail" + (f": {text}" if text else "")
+            store.update_session(self.conn, session_id, status="working", error=None, depth=level)
+        else:
+            prompt = prompts.question_prompt(text, quote)
+            shown = (f"> {quote}\n\n" if quote else "") + text
+            store.update_session(self.conn, session_id, status="working", error=None)
+        store.add_message(self.conn, session_id, "user", kind, shown)
+        self._spawn(session_id, prompt, kind)
+
+    # --- the background turn -------------------------------------------------
+
+    def _spawn(self, session_id: str, prompt: str, kind: str) -> None:
+        task = asyncio.create_task(self._run(session_id, prompt, kind))
+        self._tasks.add(task)
+        task.add_done_callback(self._tasks.discard)
+
+    async def _run(self, session_id: str, prompt: str, kind: str) -> None:
+        session = store.get_session(self.conn, session_id)
+        try:
+            result = await self.agent.run_turn(
+                prompt,
+                workdir=self.settings.study_dir / session_id,
+                resume=session["sdk_session_id"],
+            )
+        except AgentError as exc:
+            store.update_session(self.conn, session_id, status="error", error=str(exc))
+            return
+        except Exception:  # noqa: BLE001 - a background task must always leave a final status
+            log.exception("Study turn crashed")
+            store.update_session(
+                self.conn, session_id, status="error", error="Something went wrong on the server."
+            )
+            return
+        if store.get_session(self.conn, session_id) is None:
+            return  # deleted while the answer was being written
+
+        # The SDK reports a running total per session, so this turn cost the difference.
+        total = result.session_cost_usd or 0.0
+        before = session["sdk_cost_usd"]
+        turn_cost = total - before if total >= before else total
+        costs.record_amount(
+            self.conn,
+            day=self.today(),
+            job=JOB_NAME,
+            model=result.model,
+            cost_usd=turn_cost,
+            input_tokens=int(result.usage.get("input_tokens") or 0),
+            output_tokens=int(result.usage.get("output_tokens") or 0),
+            cache_read_tokens=int(result.usage.get("cache_read_input_tokens") or 0),
+            cache_write_tokens=int(result.usage.get("cache_creation_input_tokens") or 0),
+        )
+        store.add_message(self.conn, session_id, "assistant", kind, result.text)
+        store.update_session(
+            self.conn,
+            session_id,
+            status="ready",
+            error=None,
+            sdk_session_id=result.sdk_session_id,
+            sdk_cost_usd=max(total, before),
+        )
+
+    async def wait_idle(self) -> None:
+        """Wait for all running turns (used at shutdown and in tests)."""
+        while self._tasks:
+            await asyncio.gather(*list(self._tasks), return_exceptions=True)

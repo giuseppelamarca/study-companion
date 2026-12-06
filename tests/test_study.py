@@ -1,0 +1,193 @@
+"""Study sessions through the web API, with a scripted agent in place of the Agent SDK."""
+
+from __future__ import annotations
+
+import asyncio
+from dataclasses import replace
+
+import pytest
+from fastapi.testclient import TestClient
+
+from companion import costs, db
+from companion.study.agent import AgentError, TurnResult
+from companion.study.prompts import MAX_SOURCE_CHARS
+from companion.web import create_app
+
+PAGE = {"title": "Photosynthesis", "url": "https://example.org/photo", "text": "Plants make sugar."}
+
+
+class FakeAgent:
+    """Answers at once, or waits for `release` when `hold` is set."""
+
+    def __init__(self):
+        self.calls: list[dict] = []
+        self.fail_with: str | None = None
+        self.hold: asyncio.Event | None = None
+        self.total_cost = 0.0
+
+    async def run_turn(self, prompt, *, workdir, resume):
+        self.calls.append({"prompt": prompt, "workdir": workdir, "resume": resume})
+        if self.hold is not None:
+            await self.hold.wait()
+        if self.fail_with:
+            raise AgentError(self.fail_with)
+        self.total_cost += 0.02  # cumulative, like the SDK reports it
+        return TurnResult(
+            text=f"answer {len(self.calls)}",
+            sdk_session_id="sdk-123",
+            session_cost_usd=self.total_cost,
+            model="claude-opus-5-5",
+            usage={"input_tokens": 100, "output_tokens": 20},
+        )
+
+
+@pytest.fixture
+def agent():
+    return FakeAgent()
+
+
+@pytest.fixture
+def client(settings, agent):
+    with TestClient(create_app(settings, agent)) as test_client:
+        yield test_client
+
+
+def wait_ready(client, session_id):
+    for _ in range(200):
+        session = client.get(f"/api/study/sessions/{session_id}").json()
+        if session["status"] != "working":
+            return session
+    raise AssertionError("session never left 'working'")
+
+
+def test_overview_then_deeper_then_question(client, agent, settings):
+    created = client.post("/api/study/sessions", json=PAGE)
+    assert created.status_code == 202
+    session_id = created.json()["id"]
+    session = wait_ready(client, session_id)
+
+    assert session["status"] == "ready"
+    assert [(m["role"], m["kind"], m["content"]) for m in session["messages"]] == [
+        ("assistant", "overview", "answer 1")
+    ]
+    first = agent.calls[0]
+    assert first["resume"] is None
+    assert "<page>\nPlants make sugar.\n</page>" in first["prompt"]
+    assert "Title: Photosynthesis" in first["prompt"]
+    assert (settings.study_dir / session_id / "source.txt").read_text() == "Plants make sugar."
+
+    assert client.post(
+        f"/api/study/sessions/{session_id}/turns", json={"kind": "deeper"}
+    ).status_code == 202
+    session = wait_ready(client, session_id)
+    assert session["depth"] == 1
+    # Every later turn resumes the same Agent SDK session and does not resend the page.
+    assert agent.calls[1]["resume"] == "sdk-123"
+    assert "level 1" in agent.calls[1]["prompt"] and "Plants make sugar" not in agent.calls[1]["prompt"]
+
+    client.post(
+        f"/api/study/sessions/{session_id}/turns",
+        json={"kind": "question", "text": "Why sugar?", "quote": "Plants make sugar."},
+    )
+    session = wait_ready(client, session_id)
+    assert "<passage>\nPlants make sugar.\n</passage>" in agent.calls[2]["prompt"]
+    assert [m["kind"] for m in session["messages"]] == [
+        "overview", "deeper", "deeper", "question", "question",
+    ]
+    assert session["messages"][3]["content"] == "> Plants make sugar.\n\nWhy sugar?"
+
+    listed = client.get("/api/study/sessions").json()
+    assert [s["id"] for s in listed] == [session_id] and "messages" not in listed[0]
+
+
+def test_each_turn_is_logged_at_its_own_cost_not_the_running_total(client, agent, settings):
+    session_id = client.post("/api/study/sessions", json=PAGE).json()["id"]
+    wait_ready(client, session_id)
+    client.post(f"/api/study/sessions/{session_id}/turns", json={"kind": "deeper"})
+    wait_ready(client, session_id)
+
+    conn = db.connect(settings.db_path)
+    rows = conn.execute("SELECT job, cost_usd FROM usage_log ORDER BY id").fetchall()
+    assert [(r["job"], round(r["cost_usd"], 4)) for r in rows] == [("study", 0.02), ("study", 0.02)]
+    assert client.get("/api/health").json()["spent_today_usd"] == 0.04
+
+
+def test_agent_failure_is_shown_and_the_session_can_be_retried(client, agent):
+    agent.fail_with = "The API key was rejected."
+    session_id = client.post("/api/study/sessions", json=PAGE).json()["id"]
+    session = wait_ready(client, session_id)
+    assert (session["status"], session["error"]) == ("error", "The API key was rejected.")
+
+    agent.fail_with = None
+    client.post(f"/api/study/sessions/{session_id}/turns", json={"kind": "question", "text": "Hi?"})
+    session = wait_ready(client, session_id)
+    assert (session["status"], session["error"]) == ("ready", None)
+
+
+def test_busy_session_rejects_a_second_turn_and_delete(client, agent):
+    session_id = client.post("/api/study/sessions", json=PAGE).json()["id"]
+    wait_ready(client, session_id)
+    agent.hold = asyncio.Event()
+
+    assert client.post(
+        f"/api/study/sessions/{session_id}/turns", json={"kind": "deeper"}
+    ).status_code == 202
+    again = client.post(f"/api/study/sessions/{session_id}/turns", json={"kind": "deeper"})
+    assert again.status_code == 409
+    assert client.delete(f"/api/study/sessions/{session_id}").status_code == 409
+
+    client.portal.call(agent.hold.set)
+    assert wait_ready(client, session_id)["status"] == "ready"
+    assert client.delete(f"/api/study/sessions/{session_id}").status_code == 204
+    assert client.get(f"/api/study/sessions/{session_id}").status_code == 404
+
+
+def test_input_checks(client, agent):
+    assert client.post("/api/study/sessions", json=PAGE | {"text": "   "}).status_code == 422
+    too_long = client.post("/api/study/sessions", json=PAGE | {"text": "x" * (MAX_SOURCE_CHARS + 1)})
+    assert too_long.status_code == 413 and "Select the part" in too_long.json()["detail"]
+    assert client.get("/api/study/sessions/nope").status_code == 404
+    assert client.post("/api/study/sessions/nope/turns", json={"kind": "deeper"}).status_code == 404
+
+    session_id = client.post("/api/study/sessions", json=PAGE).json()["id"]
+    wait_ready(client, session_id)
+    empty = client.post(f"/api/study/sessions/{session_id}/turns", json={"kind": "question"})
+    assert empty.status_code == 422
+    assert client.post(
+        f"/api/study/sessions/{session_id}/turns", json={"kind": "sing"}
+    ).status_code == 422
+    assert len(agent.calls) == 1
+
+
+def test_budget_cap_blocks_new_work(client, agent, settings):
+    conn = db.connect(settings.db_path)
+    costs.record_amount(conn, day=__import__("datetime").date.today(), job="x", model="m", cost_usd=5)
+    response = client.post("/api/study/sessions", json=PAGE)
+    assert response.status_code == 429 and "Daily budget reached" in response.json()["detail"]
+    assert agent.calls == []
+
+
+def test_access_token(settings, agent):
+    guarded = replace(settings, access_token="s3cret")
+    with TestClient(create_app(guarded, agent)) as client:
+        assert client.get("/api/health").status_code == 401
+        assert client.get("/api/health", headers={"Authorization": "Bearer nope"}).status_code == 401
+        assert client.get("/api/health", headers={"Authorization": "Bearer s3cret"}).status_code == 200
+
+
+def test_refuses_to_listen_on_the_network_without_a_token(settings, agent):
+    with pytest.raises(ValueError, match="COMPANION_ACCESS_TOKEN"):
+        create_app(replace(settings, host="0.0.0.0"), agent)
+    create_app(replace(settings, host="0.0.0.0", access_token="t"), agent)
+    create_app(replace(settings, host="::1"), agent)
+
+
+def test_turns_cut_off_by_a_restart_are_marked_failed(settings, agent):
+    agent.hold = asyncio.Event()
+    conn = db.connect(settings.db_path)
+    from companion.study import store
+
+    session_id = store.create_session(conn, "T", "u", 3)  # left 'working' by a crash
+    with TestClient(create_app(settings, agent)) as client:
+        session = client.get(f"/api/study/sessions/{session_id}").json()
+        assert session["status"] == "error" and "restarted" in session["error"]

@@ -1,0 +1,175 @@
+# Study companion and Polish vocabulary
+
+Backend for the mini PC, plus the Chrome extension for the study companion. This version
+covers the shared foundation, the Polish tool in text only, and the first study companion
+phase.
+
+| Phase | Status |
+| --- | --- |
+| 0 · Foundation: isolated service, secrets, cost log and daily cap | Done, except private access (Tailscale), which is set up on the mini PC itself |
+| 1 · Polish words, text only: daily job, word cards, word memory in SQLite | Done |
+| 2 · Comic panels, phone page, prompt caching, Batch API | Next |
+| 3 · Study companion in Chrome: side panel, overview, more detail, questions | Done |
+| 4 · PDFs | Next |
+| 5 · Mind maps, linking the two tools | Later |
+
+## What it does
+
+Each morning `companion polish run` asks Claude for your new words. Claude answers by
+calling one tool, `save_word_card`, once per word. Each card has the word, translation,
+part of speech, an example sentence, a sound-alike keyword from a language you speak, a
+mnemonic scene that ties the keyword to the meaning, and an image prompt (stored now,
+drawn in phase 2). Cards go into SQLite, and words you already have are never picked
+again.
+
+The study companion is a Chrome side panel. "Study this page" sends the page text to the
+mini PC, which answers with a short overview: what the topic is, the key terms, what to
+expect. "More detail" goes one level deeper each time. You can ask a question, and if you
+select a passage on the page first, the question is about that passage. Sessions are kept
+on the mini PC, so any computer with the extension sees them and can carry on.
+
+## Where to read the Claude API parts
+
+| File | What it shows |
+| --- | --- |
+| `src/companion/polish/pipeline.py` | The tool-use loop written by hand: request, `tool_use` blocks, running the tool, `tool_result` blocks, stop reasons |
+| `src/companion/polish/cards.py` | A strict tool schema (structured output) and the checks the schema cannot express |
+| `src/companion/costs.py` | Reading `usage` from each response, pricing it, and the daily cap |
+| `tests/test_sdk_roundtrip.py` | The exact JSON the SDK sends on turn one and turn two |
+| `src/companion/study/agent.py` | The same job done with the Agent SDK: options, the message stream, resuming a session |
+| `src/companion/study/service.py` | Running agent turns in the background and logging their cost |
+
+## Set up on the mini PC
+
+You need an API key from the Claude Console (a separate account from claude.ai). It goes
+in `.env` on the mini PC and nowhere else.
+
+```bash
+cp .env.example .env
+```
+
+Then edit `.env` and set `ANTHROPIC_API_KEY`. Choose one of the two ways to run it.
+
+### Option A: Docker
+
+```bash
+docker compose build
+```
+
+```bash
+docker compose run --rm companion polish run
+```
+
+The container runs as an unprivileged user with a read-only filesystem. Its only writable
+place is the `companion-data` volume. To run it daily, point a host timer or cron entry at
+the second command.
+
+### Option B: system user and systemd timer
+
+```bash
+sudo useradd --system --home /opt/study-companion --shell /usr/sbin/nologin companion
+sudo mkdir -p /opt/study-companion /var/lib/study-companion
+sudo cp -r . /opt/study-companion
+sudo python3 -m venv /opt/study-companion/.venv
+sudo /opt/study-companion/.venv/bin/pip install /opt/study-companion
+sudo chown -R companion:companion /var/lib/study-companion
+sudo chown root:companion /opt/study-companion/.env
+sudo chmod 640 /opt/study-companion/.env
+sudo cp deploy/systemd/polish-daily.* /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now polish-daily.timer
+```
+
+The job runs at 06:30, or at the next boot if the mini PC was off. The unit can write only
+to `/var/lib/study-companion`. Run it once by hand to check:
+
+```bash
+sudo systemctl start polish-daily.service
+```
+
+```bash
+journalctl -u polish-daily.service -n 20
+```
+
+## Study companion
+
+Start the web service on the mini PC:
+
+```bash
+docker compose up -d web
+```
+
+With systemd, install `deploy/systemd/companion-web.service` the same way as the Polish
+timer and enable it with `sudo systemctl enable --now companion-web.service`.
+
+By default it listens on `127.0.0.1:8765`, which only the mini PC itself can reach. To use
+it from your other computers:
+
+1. Install Tailscale on the mini PC and on each computer.
+2. Set `COMPANION_ACCESS_TOKEN` in `.env` to a long random string.
+3. Docker: in `docker-compose.yml`, replace `127.0.0.1:8765:8765` with
+   `<mini PC Tailscale address>:8765:8765`. systemd: set `COMPANION_HOST` to that address.
+4. Restart the service.
+
+The service refuses to start on a network address without a token.
+
+Install the extension on each computer:
+
+1. Open `chrome://extensions` and turn on Developer mode.
+2. Choose "Load unpacked" and pick the `extension` folder.
+3. Click the extension's icon to open the side panel. The first time, it asks for the mini
+   PC's address (`http://<Tailscale address>:8765`) and the access token.
+
+Limits of this version: PDFs are not read yet (phase 4); a page over 400,000 characters is
+refused, so select the part you want and use "Study only the text I selected"; one session
+answers one request at a time.
+
+## Daily use
+
+With Docker, put `docker compose run --rm companion` in front of the arguments. With
+systemd, run `sudo -u companion env COMPANION_DATA_DIR=/var/lib/study-companion
+/opt/study-companion/.venv/bin/companion` from `/opt/study-companion`.
+
+| Command | What it does |
+| --- | --- |
+| `companion polish run` | Generate today's words. Safe to repeat: a complete day is skipped, a half-finished day is topped up |
+| `companion polish run --extra 3` | Three more words today |
+| `companion polish today` | Today's cards and the words due for review |
+| `companion polish mark herbata knew` | Record a review: `knew`, `shaky` or `forgot` |
+| `companion polish words-per-day 8` | The slider: new words per day, 1 to 20 (default 5) |
+| `companion polish import-known words.txt` | Load words you already know, one per line, so they are skipped |
+| `companion costs` | Estimated spend per day against the cap |
+
+Add `-v` before the subcommand to log every tool call.
+
+## Settings
+
+All in `.env`; see `.env.example` for the full list.
+
+- `POLISH_MODEL` (default `claude-opus-5-5`) and `POLISH_EFFORT` (default `medium`).
+- `POLISH_MNEMONIC_LANGUAGES` (default `Italian, English`): where sound-alikes come from.
+- `COMPANION_DAILY_BUDGET_USD` (default `1.00`). The cap is checked before every API call,
+  so a run can exceed it by at most one call. Costs are estimated from token counts; the
+  Console has the billed amount.
+- `CLAUDE_FALLBACKS` (default `on`). If the model declines a request for policy reasons,
+  the API retries it on Anthropic's recommended fallback model. This is a beta feature;
+  set it to `off` to use only the stable Messages endpoint.
+
+## Development
+
+```bash
+python3 -m venv .venv
+```
+
+```bash
+.venv/bin/pip install -e '.[dev]'
+```
+
+```bash
+.venv/bin/pytest
+```
+
+The tests never call the real API. Most use a scripted fake client or agent. Two files run
+the real SDKs against a local stand-in server: `test_sdk_roundtrip.py` (Messages API) and
+`test_agent_sdk_roundtrip.py` (Agent SDK, which starts its bundled Claude Code program, so
+it takes a few seconds).

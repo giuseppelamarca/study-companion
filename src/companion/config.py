@@ -1,0 +1,93 @@
+"""Settings, read from environment variables.
+
+On the mini PC the variables come from the `.env` file (systemd `EnvironmentFile=` or
+Docker `env_file:`). For runs by hand, `load_env_file()` reads the same file.
+"""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+EFFORT_LEVELS = ("low", "medium", "high", "xhigh", "max")
+
+
+def load_env_file(path: str | os.PathLike[str] | None = None) -> None:
+    """Load KEY=VALUE lines from a .env file without overriding variables already set."""
+    env_path = Path(path or os.environ.get("COMPANION_ENV_FILE", ".env"))
+    if not env_path.is_file():
+        return
+    for raw in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+            value = value[1:-1]
+        os.environ.setdefault(key.strip(), value)
+
+
+@dataclass(frozen=True)
+class Settings:
+    data_dir: Path
+    daily_budget_usd: float
+    polish_model: str
+    polish_effort: str
+    translation_language: str
+    mnemonic_languages: str
+    learner_note: str
+    fallbacks: bool
+    study_model: str = "claude-opus-5-5"
+    study_effort: str = "medium"
+    study_language: str = ""
+    host: str = "127.0.0.1"
+    port: int = 8765
+    access_token: str = ""
+
+    @property
+    def db_path(self) -> Path:
+        return self.data_dir / "companion.db"
+
+    @property
+    def study_dir(self) -> Path:
+        """One sub-folder per study session; the agent's working directory lives here."""
+        return self.data_dir / "study"
+
+    @property
+    def claude_config_dir(self) -> Path:
+        """Where the Agent SDK keeps its session transcripts, so they survive restarts."""
+        return self.data_dir / "claude"
+
+    @classmethod
+    def from_env(cls) -> "Settings":
+        effort = _effort_from_env("POLISH_EFFORT")
+        budget = float(os.environ.get("COMPANION_DAILY_BUDGET_USD", "1.00"))
+        if budget <= 0:
+            raise ValueError("COMPANION_DAILY_BUDGET_USD must be greater than 0")
+        return cls(
+            data_dir=Path(os.environ.get("COMPANION_DATA_DIR", "./data")),
+            daily_budget_usd=budget,
+            polish_model=os.environ.get("POLISH_MODEL", "claude-opus-5-5").strip(),
+            polish_effort=effort,
+            translation_language=os.environ.get("POLISH_TRANSLATION_LANGUAGE", "English").strip()
+            or "English",
+            mnemonic_languages=os.environ.get("POLISH_MNEMONIC_LANGUAGES", "").strip()
+            or "Italian, English",
+            learner_note=os.environ.get("POLISH_LEARNER_NOTE", "").strip(),
+            fallbacks=os.environ.get("CLAUDE_FALLBACKS", "on").strip().lower() != "off",
+            study_model=os.environ.get("STUDY_MODEL", "claude-opus-5-5").strip(),
+            study_effort=_effort_from_env("STUDY_EFFORT"),
+            study_language=os.environ.get("STUDY_LANGUAGE", "").strip(),
+            host=os.environ.get("COMPANION_HOST", "127.0.0.1").strip() or "127.0.0.1",
+            port=int(os.environ.get("COMPANION_PORT", "8765")),
+            access_token=os.environ.get("COMPANION_ACCESS_TOKEN", "").strip(),
+        )
+
+
+def _effort_from_env(name: str) -> str:
+    effort = os.environ.get(name, "medium").strip().lower() or "medium"
+    if effort not in EFFORT_LEVELS:
+        raise ValueError(f"{name} must be one of {EFFORT_LEVELS}, got {effort!r}")
+    return effort

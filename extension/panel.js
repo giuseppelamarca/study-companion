@@ -1,0 +1,328 @@
+// Side panel logic. It holds no API key and does no AI work: it sends the page text to the
+// backend on the mini PC and shows what comes back. Sessions live on the mini PC, so the
+// same list appears on every computer that points at it.
+
+const $ = (id) => document.getElementById(id);
+const views = { home: $("view-home"), session: $("view-session"), settings: $("view-settings") };
+const DEFAULT_SERVER = "http://127.0.0.1:8765";
+const POLL_MS = 1500;
+
+let config = { server: "", token: "" };
+let current = null;      // the session being shown
+let pollTimer = null;
+let pageUrl = "";        // address of the tab the panel sits next to
+
+// ---------- backend ----------
+
+async function api(path, { method = "GET", body } = {}) {
+  let response;
+  try {
+    response = await fetch(config.server.replace(/\/+$/, "") + path, {
+      method,
+      headers: {
+        ...(body ? { "Content-Type": "application/json" } : {}),
+        ...(config.token ? { Authorization: `Bearer ${config.token}` } : {}),
+      },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    throw new Error(`Cannot reach the mini PC at ${config.server}. Is it on, and is the address right?`);
+  }
+  if (response.status === 204) return null;
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const detail = typeof data.detail === "string" ? data.detail : `The server answered ${response.status}.`;
+    throw Object.assign(new Error(detail), { status: response.status });
+  }
+  return data;
+}
+
+// ---------- the page next to the panel ----------
+
+async function targetTab() {
+  const tabs = await chrome.tabs.query({ currentWindow: true });
+  const own = chrome.runtime.getURL("");
+  const active = tabs.find((tab) => tab.active);
+  if (active && !(active.url || "").startsWith(own)) return active;
+  // The panel was opened as a full tab: use the page that was in front before it.
+  return tabs
+    .filter((tab) => /^https?:/.test(tab.url || ""))
+    .sort((a, b) => (b.lastAccessed || 0) - (a.lastAccessed || 0))[0];
+}
+
+// Runs inside the web page. Prefers the article body over menus and footers.
+function readPage() {
+  const main = document.querySelector("article, main, [role=main]");
+  const root = main && main.innerText.trim().length > 1500 ? main : document.body;
+  return {
+    title: document.title,
+    url: location.href,
+    text: root ? root.innerText : "",
+    selection: String(getSelection() || "").trim(),
+  };
+}
+
+async function capture() {
+  const tab = await targetTab();
+  if (!tab) throw new Error("Open the page you want to study first.");
+  if (/\.pdf($|[?#])/i.test(tab.url || "")) {
+    throw new Error("This is a PDF. PDF support comes in a later version.");
+  }
+  try {
+    const [{ result }] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: readPage });
+    return result;
+  } catch {
+    throw new Error("The browser does not let extensions read this page.");
+  }
+}
+
+async function refreshPageCard() {
+  const tab = await targetTab().catch(() => null);
+  pageUrl = tab?.url || "";
+  $("page-title").textContent = tab?.title || "No page";
+}
+
+// ---------- views ----------
+
+function show(name) {
+  for (const [key, element] of Object.entries(views)) element.hidden = key !== name;
+  $("back").hidden = name === "home";
+  $("open-settings").hidden = name === "settings";
+  $("heading").textContent = name === "session" && current ? current.title : name === "settings" ? "Settings" : "Study Companion";
+  $("notice").hidden = true;
+  if (name !== "session") stopPolling();
+}
+
+function notify(message) {
+  $("notice").textContent = message;
+  $("notice").hidden = false;
+}
+
+function timeAgo(iso) {
+  const minutes = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+  if (minutes < 1) return "just now";
+  if (minutes < 60) return `${minutes} min ago`;
+  if (minutes < 60 * 24) return `${Math.round(minutes / 60)} h ago`;
+  return new Date(iso).toLocaleDateString();
+}
+
+async function showHome() {
+  current = null;
+  show("home");
+  const list = $("sessions");
+  list.setAttribute("aria-busy", "true");
+  await refreshPageCard();
+  let sessions;
+  try {
+    sessions = await api("/api/study/sessions");
+  } catch (error) {
+    notify(error.message);
+    return;
+  }
+  // Sessions for the page in front of you come first.
+  sessions.sort((a, b) => (b.url === pageUrl) - (a.url === pageUrl));
+  list.replaceChildren();
+  for (const session of sessions) {
+    const item = document.createElement("li");
+    const open = document.createElement("button");
+    open.className = "open";
+    const title = document.createElement("strong");
+    title.textContent = session.title;
+    const meta = document.createElement("span");
+    const state = session.status === "working" ? "writing… · " : session.status === "error" ? "stopped · " : "";
+    meta.textContent = state + timeAgo(session.updated_at);
+    if (session.url === pageUrl) {
+      const here = document.createElement("span");
+      here.className = "here";
+      here.textContent = "this page · ";
+      meta.prepend(here);
+    }
+    open.append(title, meta);
+    open.addEventListener("click", () => openSession(session.id));
+    const remove = document.createElement("button");
+    remove.className = "remove";
+    remove.textContent = "✕";
+    remove.title = "Delete this session";
+    remove.setAttribute("aria-label", `Delete session ${session.title}`);
+    remove.addEventListener("click", async () => {
+      if (!confirm(`Delete "${session.title}"?`)) return;
+      try { await api(`/api/study/sessions/${session.id}`, { method: "DELETE" }); } catch (error) { notify(error.message); }
+      showHome();
+    });
+    item.append(open, remove);
+    list.append(item);
+  }
+  $("no-sessions").hidden = sessions.length > 0;
+  list.setAttribute("aria-busy", "false");
+}
+
+const KIND_LABEL = { overview: "Overview", deeper: "More detail", question: "Answer" };
+
+function renderSession(session) {
+  const firstRender = !current || current.id !== session.id;
+  const hadMessages = current && current.id === session.id ? current.messages.length : 0;
+  current = session;
+  $("heading").textContent = session.title;
+  $("session-link").textContent = session.url;
+  $("session-link").href = /^https?:/.test(session.url) ? session.url : "#";
+
+  const box = $("messages");
+  if (firstRender) box.replaceChildren();
+  let level = 0;
+  session.messages.forEach((message, index) => {
+    if (message.role === "assistant" && message.kind === "deeper") level += 1;
+    if (!firstRender && index < hadMessages) return; // already on screen
+    const element = document.createElement("div");
+    element.className = `message ${message.role}`;
+    if (message.role === "assistant") {
+      const kind = document.createElement("p");
+      kind.className = "kind";
+      kind.textContent = KIND_LABEL[message.kind] + (message.kind === "deeper" ? ` · level ${level}` : "");
+      element.append(kind);
+    } else if (message.kind === "deeper") {
+      element.classList.add("step");
+    }
+    const body = document.createElement("div");
+    body.className = "body";
+    body.innerHTML = renderMarkdown(message.content); // renderMarkdown escapes all HTML first
+    element.append(body);
+    box.append(element);
+    if (index >= hadMessages) element.scrollIntoView({ block: "start", behavior: firstRender ? "auto" : "smooth" });
+  });
+
+  const working = session.status === "working";
+  $("working").hidden = !working;
+  $("working-text").textContent = session.messages.length ? "Writing…" : "Reading the page…";
+  $("session-error").hidden = session.status !== "error";
+  $("session-error").textContent = session.error || "";
+  $("deeper").disabled = working || !session.messages.some((m) => m.role === "assistant");
+  $("ask").disabled = working;
+
+  stopPolling();
+  if (working) pollTimer = setTimeout(() => refreshSession(session.id), POLL_MS);
+}
+
+function stopPolling() {
+  clearTimeout(pollTimer);
+  pollTimer = null;
+}
+
+async function refreshSession(id) {
+  if (!current || current.id !== id) return;
+  try {
+    renderSession(await api(`/api/study/sessions/${id}`));
+  } catch (error) {
+    notify(error.message);
+    if (error.status === 404) return showHome();
+    pollTimer = setTimeout(() => refreshSession(id), POLL_MS * 2); // the mini PC may be restarting
+  }
+}
+
+async function openSession(id) {
+  try {
+    const session = await api(`/api/study/sessions/${id}`);
+    current = null;
+    show("session");
+    renderSession(session);
+  } catch (error) {
+    notify(error.message);
+  }
+}
+
+async function study(selectionOnly) {
+  $("study-page").disabled = true;
+  try {
+    const page = await capture();
+    const text = selectionOnly ? page.selection : page.text;
+    if (selectionOnly && !text) throw new Error("Select some text on the page first.");
+    const session = await api("/api/study/sessions", { method: "POST", body: { title: page.title, url: page.url, text } });
+    current = null;
+    show("session");
+    renderSession(session);
+  } catch (error) {
+    notify(error.message);
+  } finally {
+    $("study-page").disabled = false;
+  }
+}
+
+async function sendTurn(kind, text = "") {
+  if (!current) return;
+  let quote = "";
+  if (kind === "question") {
+    // A selection counts as "the passage I mean" only if it is on the page being studied.
+    const page = await capture().catch(() => null);
+    if (page && page.url === current.url) quote = page.selection.slice(0, 8000);
+  }
+  try {
+    const session = await api(`/api/study/sessions/${current.id}/turns`, { method: "POST", body: { kind, text, quote } });
+    $("notice").hidden = true;
+    renderSession(session);
+    return true;
+  } catch (error) {
+    notify(error.message);
+    if (error.status === 409) refreshSession(current.id); // another computer got there first
+    return false;
+  }
+}
+
+// ---------- settings ----------
+
+function showSettings() {
+  show("settings");
+  $("server").value = config.server || DEFAULT_SERVER;
+  $("token").value = config.token;
+  $("settings-result").textContent = "";
+}
+
+$("settings-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  config = { server: $("server").value.trim(), token: $("token").value.trim() };
+  await chrome.storage.local.set({ config });
+  try {
+    const health = await api("/api/health");
+    $("settings-result").textContent =
+      `Connected. Spent today: $${health.spent_today_usd.toFixed(2)} of $${health.daily_budget_usd.toFixed(2)}.`;
+  } catch (error) {
+    $("settings-result").textContent = error.message;
+  }
+});
+
+// ---------- wiring ----------
+
+$("back").addEventListener("click", showHome);
+$("open-settings").addEventListener("click", showSettings);
+$("study-page").addEventListener("click", () => study(false));
+$("study-selection").addEventListener("click", () => study(true));
+$("deeper").addEventListener("click", () => sendTurn("deeper"));
+$("composer").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const text = $("question").value.trim();
+  if (text && (await sendTurn("question", text))) $("question").value = "";
+});
+$("question").addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    $("composer").requestSubmit();
+  }
+});
+
+// Keep the "This page" card in step with the tab in front.
+chrome.tabs.onActivated.addListener(() => { if (!views.home.hidden) showHome(); });
+chrome.tabs.onUpdated.addListener((_id, change, tab) => {
+  if (tab.active && (change.title || change.url) && !views.home.hidden) refreshPageCard();
+});
+// Coming back to the panel: another computer may have moved the session on.
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && current) refreshSession(current.id);
+});
+
+(async function start() {
+  const stored = await chrome.storage.local.get("config");
+  if (stored.config?.server) {
+    config = stored.config;
+    showHome();
+  } else {
+    showSettings();
+  }
+})();

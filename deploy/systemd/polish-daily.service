@@ -1,0 +1,23 @@
+[Unit]
+Description=Daily Polish vocabulary job
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=companion
+Group=companion
+WorkingDirectory=/opt/study-companion
+EnvironmentFile=/opt/study-companion/.env
+Environment=COMPANION_DATA_DIR=/var/lib/study-companion
+ExecStart=/opt/study-companion/.venv/bin/companion polish run
+
+# Keep the job away from everything except its own data folder.
+ReadWritePaths=/var/lib/study-companion
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+NoNewPrivileges=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX

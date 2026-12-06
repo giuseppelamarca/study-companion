@@ -1,0 +1,27 @@
+[Unit]
+Description=Study companion web service
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=companion
+Group=companion
+WorkingDirectory=/opt/study-companion
+EnvironmentFile=/opt/study-companion/.env
+Environment=COMPANION_DATA_DIR=/var/lib/study-companion
+ExecStart=/opt/study-companion/.venv/bin/companion serve
+Restart=on-failure
+RestartSec=5
+
+# Keep the service away from everything except its own data folder.
+ReadWritePaths=/var/lib/study-companion
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+NoNewPrivileges=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

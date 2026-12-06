@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the Polish vocabulary job every morning
+
+[Timer]
+OnCalendar=*-*-* 06:30:00
+# If the mini PC was off at 06:30, run once at the next boot.
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

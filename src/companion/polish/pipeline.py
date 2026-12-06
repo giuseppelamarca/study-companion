@@ -1,0 +1,241 @@
+"""The daily Polish job: a tool-use loop on the Messages API, written by hand.
+
+How one run works:
+
+1. We send Claude the request (how many words, which words the learner already has)
+   together with one tool, `save_word_card`.
+2. Claude answers with `tool_use` blocks, one per word. Nothing has been saved yet:
+   a tool call is only Claude *asking* us to run the tool.
+3. We run each call ourselves (validate, check for duplicates, write to SQLite) and send
+   the outcomes back as `tool_result` blocks in the next user message.
+4. If a word was rejected, Claude sees the error and picks another. Repeat until the
+   target is reached or the turn limit is hit.
+
+The API is stateless, so every request carries the whole conversation so far.
+"""
+
+from __future__ import annotations
+
+import logging
+import sqlite3
+from dataclasses import dataclass, field
+from datetime import date
+from typing import Any
+
+from pydantic import ValidationError
+
+from .. import costs, db
+from ..config import Settings
+from .cards import SAVE_WORD_CARD_TOOL, WordCard
+
+log = logging.getLogger(__name__)
+
+JOB_NAME = "polish-daily"
+MAX_TURNS = 8
+MAX_TOKENS = 16000
+FALLBACK_BETA = "server-side-fallback-2026-07-01"
+
+SYSTEM_PROMPT = """\
+You choose daily Polish vocabulary for one learner and write a memorable card for each word.
+
+The learner studies a few new words every day and remembers them with the keyword
+method. For each Polish word you find a sound-alike: a word or phrase in a language the
+learner already speaks that sounds like the Polish word. Then you write a funny or
+emotional scene in which that sound-alike and the word's meaning meet in one image. Later
+the sound of the Polish word brings back the sound-alike, and the sound-alike brings back
+the scene and with it the meaning. An image model will draw each scene as a single comic
+panel, so the scene has to be something that can be seen.
+
+A good sound-alike matches the way the Polish word is actually pronounced, not the way it
+is spelled, and is a concrete, familiar word. If nothing sounds like the whole word, match
+its stressed syllable or its beginning.
+
+Choosing words:
+- Pick words the learner would actually use or hear in everyday life, most frequent first.
+- Skip words they already have (the request lists them) and trivial basics such as
+  personal pronouns.
+- Give each word in its dictionary form.
+- Keep example sentences short and simple enough for the learner's level, which you can
+  judge from the size and content of their known-word list.
+
+Save every card with the save_word_card tool. If a save is rejected, read the error and
+choose a different word. When the requested number of cards is saved, stop; no summary
+is needed.
+"""
+
+
+class PipelineError(RuntimeError):
+    """The run could not finish (refusal, truncated response, turn limit)."""
+
+
+@dataclass
+class RunResult:
+    day: date
+    target: int
+    saved: list[str] = field(default_factory=list)
+    skipped: bool = False
+    api_calls: int = 0
+    cost_usd: float = 0.0
+
+
+def build_request(count: int, known: list[str], settings: Settings) -> str:
+    """The user message: today's target, the learner's language and their known words."""
+    parts = [
+        f"Save {count} new Polish word card{'s' if count != 1 else ''} for today.",
+        f"Write translations and scenes in {settings.translation_language}.",
+        f"Take sound-alikes from these languages, which the learner speaks: "
+        f"{settings.mnemonic_languages}.",
+    ]
+    if settings.learner_note:
+        parts.append(f"About the learner: {settings.learner_note}")
+    if known:
+        parts.append(
+            f"The learner already has these {len(known)} words, so do not choose them:\n"
+            + ", ".join(known)
+        )
+    else:
+        parts.append("The learner has no words yet: they are starting from zero.")
+    return "\n\n".join(parts)
+
+
+def call_claude(client: Any, settings: Settings, messages: list[dict[str, Any]]) -> Any:
+    """One Messages API request."""
+    request: dict[str, Any] = {
+        "model": settings.polish_model,
+        "max_tokens": MAX_TOKENS,
+        "system": SYSTEM_PROMPT,
+        "tools": [SAVE_WORD_CARD_TOOL],
+        "messages": messages,
+        # Claude decides how much to think; effort sets the depth and the token spend.
+        "thinking": {"type": "adaptive"},
+        "output_config": {"effort": settings.polish_effort},
+    }
+    if settings.fallbacks:
+        # If the model declines for policy reasons, the API retries the same request on
+        # the fallback model Anthropic recommends, inside this one call. Beta feature,
+        # so it goes through client.beta.messages.
+        return client.beta.messages.create(betas=[FALLBACK_BETA], fallbacks="default", **request)
+    return client.messages.create(**request)
+
+
+def handle_save_word_card(
+    conn: sqlite3.Connection, tool_input: Any, today: date, saved: list[str], count: int
+) -> tuple[str, bool]:
+    """Run one save_word_card call. Returns (result text for Claude, is_error)."""
+    if len(saved) >= count:
+        return f"All {count} cards for today are already saved. Do not save more.", True
+    try:
+        card = WordCard.model_validate(tool_input)
+    except ValidationError as exc:
+        problems = "; ".join(f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in exc.errors())
+        return f"Invalid card ({problems}). Fix it and call the tool again.", True
+    if not db.add_card(conn, card.model_dump(), today):
+        return (
+            f"'{card.polish}' is already in the learner's word list. Choose a different word.",
+            True,
+        )
+    saved.append(db.normalize_word(card.polish))
+    return f"Saved '{card.polish}'. {len(saved)} of {count} cards saved.", False
+
+
+def generate_cards(
+    conn: sqlite3.Connection, client: Any, settings: Settings, today: date, count: int
+) -> RunResult:
+    """Run the tool loop until `count` new cards are saved for `today`."""
+    result = RunResult(day=today, target=count)
+    messages: list[dict[str, Any]] = [
+        {"role": "user", "content": build_request(count, db.known_words(conn), settings)}
+    ]
+
+    for _turn in range(MAX_TURNS):
+        costs.check_budget(conn, today, settings.daily_budget_usd)
+        response = call_claude(client, settings, messages)
+        result.api_calls += 1
+        result.cost_usd += costs.record_usage(
+            conn, day=today, job=JOB_NAME, requested_model=settings.polish_model, response=response
+        )
+
+        # Check why the model stopped before trusting the content.
+        if response.stop_reason == "refusal":
+            raise PipelineError("Claude declined the request (stop_reason: refusal).")
+        if response.stop_reason == "max_tokens":
+            # The reply was cut off, so a tool call in it may be incomplete. Don't run it.
+            raise PipelineError(f"Response truncated at max_tokens={MAX_TOKENS}.")
+
+        # Keep the whole assistant turn in the history, not just its text: the tool_use
+        # blocks (and thinking blocks) must be sent back unchanged on the next request.
+        messages.append({"role": "assistant", "content": response.content})
+
+        tool_uses = [block for block in response.content if block.type == "tool_use"]
+        if not tool_uses:
+            if response.stop_reason != "end_turn":
+                raise PipelineError(f"Unexpected stop_reason: {response.stop_reason!r}.")
+            if len(result.saved) >= count:
+                break
+            # Claude stopped early. The API can't force a tool call on this model
+            # (tool_choice is "auto"), so we ask again in words.
+            missing = count - len(result.saved)
+            messages.append(
+                {
+                    "role": "user",
+                    "content": (
+                        f"{len(result.saved)} of {count} cards are saved. "
+                        f"Save {missing} more with the save_word_card tool."
+                    ),
+                }
+            )
+            continue
+
+        # Run every tool call from this turn and return ALL results in ONE user message,
+        # each matched to its call by tool_use_id. A failed call still gets a result,
+        # flagged is_error, so Claude can react to it.
+        tool_results = []
+        for block in tool_uses:
+            if block.name == SAVE_WORD_CARD_TOOL["name"]:
+                text, is_error = handle_save_word_card(
+                    conn, block.input, today, result.saved, count
+                )
+            else:
+                text, is_error = f"Unknown tool: {block.name}", True
+            log.info("%s -> %s", block.name, text)
+            tool_results.append(
+                {
+                    "type": "tool_result",
+                    "tool_use_id": block.id,
+                    "content": text,
+                    "is_error": is_error,
+                }
+            )
+
+        if len(result.saved) >= count:
+            # Target reached. Everything is already in SQLite, so we stop here instead of
+            # paying for one more request just to hear Claude say it is done.
+            break
+        messages.append({"role": "user", "content": tool_results})
+    else:
+        raise PipelineError(
+            f"Stopped after {MAX_TURNS} turns with {len(result.saved)} of {count} cards saved."
+        )
+
+    return result
+
+
+def run_daily(
+    conn: sqlite3.Connection,
+    client: Any,
+    settings: Settings,
+    today: date,
+    extra: int | None = None,
+) -> RunResult:
+    """Top today's set up to the words-per-day setting, or add `extra` more words.
+
+    Safe to run more than once a day: cards are saved one by one, so a run that failed
+    halfway is completed by the next one, and a complete day is skipped.
+    """
+    target = db.get_words_per_day(conn)
+    have = len(db.cards_for_day(conn, today))
+    count = extra if extra is not None else target - have
+    if count <= 0:
+        log.info("Today's %d cards already exist; nothing to do.", have)
+        return RunResult(day=today, target=target, skipped=True)
+    return generate_cards(conn, client, settings, today, count)

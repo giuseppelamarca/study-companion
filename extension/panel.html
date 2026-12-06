@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Companion</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header class="bar">
+    <button id="back" class="icon" title="All sessions" aria-label="All sessions" hidden>&#8592;</button>
+    <h1 id="heading">Study Companion</h1>
+    <button id="open-settings" class="icon" title="Settings" aria-label="Settings">&#9881;</button>
+  </header>
+
+  <div id="notice" class="notice" role="alert" hidden></div>
+
+  <!-- Home: the page in front of you, and the sessions you can go back to -->
+  <main id="view-home" hidden>
+    <section class="card">
+      <p class="label">This page</p>
+      <p id="page-title" class="page-title">&nbsp;</p>
+      <button id="study-page" class="primary">Study this page</button>
+      <button id="study-selection" class="link">Study only the text I selected</button>
+    </section>
+    <section>
+      <p class="label">Your sessions</p>
+      <ul id="sessions" class="sessions"></ul>
+      <p id="no-sessions" class="muted" hidden>Nothing yet. Open a page you want to learn and press "Study this page".</p>
+    </section>
+  </main>
+
+  <!-- One study session -->
+  <main id="view-session" hidden>
+    <a id="session-link" class="source" target="_blank" rel="noopener noreferrer"></a>
+    <div id="messages" class="messages"></div>
+    <div id="working" class="working" hidden><span class="spinner"></span><span id="working-text">Reading the page…</span></div>
+    <div id="session-error" class="notice" role="alert" hidden></div>
+    <form id="composer" class="composer">
+      <button id="deeper" type="button" class="primary">More detail</button>
+      <textarea id="question" rows="2" placeholder="Ask a question. Select text on the page first to ask about that passage."></textarea>
+      <button id="ask" type="submit">Ask</button>
+    </form>
+  </main>
+
+  <!-- Settings -->
+  <main id="view-settings" hidden>
+    <form id="settings-form" class="card">
+      <label for="server">Mini PC address</label>
+      <input id="server" type="url" placeholder="http://127.0.0.1:8765" required>
+      <label for="token">Access token</label>
+      <input id="token" type="password" autocomplete="off" placeholder="COMPANION_ACCESS_TOKEN from the mini PC">
+      <button class="primary" type="submit">Save and test</button>
+      <p id="settings-result" class="muted"></p>
+    </form>
+  </main>
+
+  <script src="markdown.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+# Two ways in, one image:
+#   docker compose up -d                              the web service for the study companion
+#   docker compose run --rm companion polish run      one-shot jobs (the daily Polish words)
+x-companion: &companion
+  build: .
+  image: study-companion:latest
+  env_file: .env
+  volumes:
+    # The only place the containers can write. Printer and slicer paths are never
+    # mounted, so nothing in here can reach them.
+    - companion-data:/data
+  read_only: true
+  tmpfs:
+    - /tmp
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+
+services:
+  web:
+    <<: *companion
+    command: ["serve"]
+    environment:
+      COMPANION_DATA_DIR: /data
+      COMPANION_HOST: 0.0.0.0   # inside the container; the line below decides who can reach it
+    ports:
+      # Reachable from this machine only. To reach it from your other computers, replace
+      # 127.0.0.1 with the mini PC's Tailscale address (never 0.0.0.0).
+      - "127.0.0.1:8765:8765"
+    restart: unless-stopped
+
+  companion:
+    <<: *companion
+    environment:
+      COMPANION_DATA_DIR: /data
+    profiles: ["jobs"]
+
+volumes:
+  companion-data:
