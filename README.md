@@ -170,6 +170,12 @@ Install the extension on each computer:
 3. Click the extension's icon to open the side panel. The first time, it asks for the mini
    PC's address (`http://<Tailscale address>:8765`) and the access token.
 
+The study companion runs on your Claude plan by default (`STUDY_BACKEND=subscription`),
+signed in with the same `CLAUDE_CODE_OAUTH_TOKEN` as the Polish job: nothing is billed per
+request, and each turn counts against your plan's usage limits, shared with Claude Code.
+Turns are still logged with what they would cost on the API, marked "(plan)", so the daily
+cap stops a runaway session. Set `STUDY_BACKEND=api` to bill `ANTHROPIC_API_KEY` instead.
+
 Limits of this version: PDFs are not read yet (phase 4); a page over 400,000 characters is
 refused, so select the part you want and use "Study only the text I selected"; one session
 answers one request at a time.

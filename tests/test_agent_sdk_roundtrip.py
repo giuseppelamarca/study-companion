@@ -59,7 +59,10 @@ def api(monkeypatch):
             body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
             if "/v1/messages" not in self.path or "count_tokens" in self.path:
                 return self._send(200, "application/json", b'{"input_tokens": 1}')
-            seen.append(body)
+            seen.append(body | {"_auth": {
+                "x-api-key": self.headers.get("x-api-key"),
+                "authorization": self.headers.get("authorization"),
+            }})
             if state["status"] != 200:
                 error = {"type": "error", "error": {"type": "authentication_error",
                                                     "message": "invalid x-api-key"}}
@@ -140,3 +143,49 @@ def test_rejected_api_key_becomes_a_readable_error(settings, api):
             )
         )
     assert len(seen) >= 1
+
+
+
+def plan_agent(settings):
+    from dataclasses import replace
+
+    return SdkStudyAgent(replace(settings, study_backend="subscription"))
+
+
+def test_plan_mode_signs_in_with_the_plan_token_and_hides_the_api_key(settings, api, monkeypatch):
+    seen, _ = api
+    monkeypatch.setenv("CLAUDE_CODE_OAUTH_TOKEN", "sk-ant-oat01-test-plan-token")
+    # ANTHROPIC_API_KEY=test-key is still in the environment (see the api fixture).
+    result = asyncio.run(
+        plan_agent(settings).run_turn(
+            "Hi", workdir=settings.study_dir / "p1", resume=None, model="claude-fable-5-2", effort="xhigh"
+        )
+    )
+    assert result.plan is True and result.text == "Reply number 1."
+    auth = seen[0]["_auth"]
+    assert auth["x-api-key"] is None
+    assert auth["authorization"] == "Bearer sk-ant-oat01-test-plan-token"
+
+
+def test_plan_mode_needs_the_token(settings, api, monkeypatch):
+    seen, _ = api
+    monkeypatch.delenv("CLAUDE_CODE_OAUTH_TOKEN", raising=False)
+    with pytest.raises(AgentError, match="CLAUDE_CODE_OAUTH_TOKEN"):
+        asyncio.run(
+            plan_agent(settings).run_turn(
+                "Hi", workdir=settings.study_dir / "p2", resume=None, model="claude-opus-5-5", effort="low"
+            )
+        )
+    assert seen == []
+
+
+def test_plan_mode_rejected_token_says_how_to_fix_it(settings, api, monkeypatch):
+    seen, state = api
+    state["status"] = 401
+    monkeypatch.setenv("CLAUDE_CODE_OAUTH_TOKEN", "sk-ant-oat01-expired")
+    with pytest.raises(AgentError, match="claude setup-token"):
+        asyncio.run(
+            plan_agent(settings).run_turn(
+                "Hi", workdir=settings.study_dir / "p3", resume=None, model="claude-opus-5-5", effort="low"
+            )
+        )

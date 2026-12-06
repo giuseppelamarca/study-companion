@@ -346,8 +346,11 @@ async function sendTurn(kind, text = "") {
 const MODEL_NAMES = { "claude-fable-5-2": "Fable 5.2", "claude-opus-5-5": "Opus 5.5", "claude-sonnet-5-5": "Sonnet 5.5" };
 const EFFORT_NAMES = { low: "low", medium: "medium", high: "high", xhigh: "extra high", max: "max" };
 const MODEL_PRICES = { "claude-fable-5-2": "$8 / $40", "claude-opus-5-5": "$4 / $20", "claude-sonnet-5-5": "$2 / $10" };
+let studyBackend = "api";
 const priceLine = (model) =>
-  MODEL_PRICES[model] ? ` Price: ${MODEL_PRICES[model]} per million tokens in / out; thinking counts as out.` : "";
+  studyBackend === "subscription"
+    ? " Runs on your Claude plan: nothing is billed per request, it counts against your plan's usage limits."
+    : MODEL_PRICES[model] ? ` Price: ${MODEL_PRICES[model]} per million tokens in / out; thinking counts as out.` : "";
 
 function showSettings() {
   show("settings");
@@ -370,6 +373,7 @@ async function loadModelChoice() {
     select.replaceChildren(...items.map((i) => Object.assign(document.createElement("option"), { value: i.id, textContent: i.description })));
     select.value = value;
   };
+  studyBackend = s.backend || "api";
   fill($("model"), s.models, s.model);
   fill($("effort"), s.efforts, s.effort);
   $("model-help").textContent = "Applies from the next answer. More capable models and higher effort give deeper answers, but take longer and cost more." + priceLine(s.model);

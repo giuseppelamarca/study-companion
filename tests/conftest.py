@@ -35,6 +35,7 @@ def settings(tmp_path):
         fallbacks=True,
         # Most tests script the Messages API; test_subscription.py covers the plan path.
         polish_backend="api",
+        study_backend="api",
     )
 
 

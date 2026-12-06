@@ -43,6 +43,8 @@ class Settings:
     learner_note: str
     fallbacks: bool
     polish_backend: str = "subscription"
+    # Same choice for the study companion (Agent SDK): "subscription" or "api".
+    study_backend: str = "subscription"
     art: bool = True
     art_model: str = "claude-opus-5-5"
     art_effort: str = "medium"
@@ -81,6 +83,9 @@ class Settings:
         backend = os.environ.get("POLISH_BACKEND", "subscription").strip().lower() or "subscription"
         if backend not in POLISH_BACKENDS:
             raise ValueError(f"POLISH_BACKEND must be one of {POLISH_BACKENDS}, got {backend!r}")
+        study_backend = os.environ.get("STUDY_BACKEND", "subscription").strip().lower() or "subscription"
+        if study_backend not in POLISH_BACKENDS:
+            raise ValueError(f"STUDY_BACKEND must be one of {POLISH_BACKENDS}, got {study_backend!r}")
         return cls(
             data_dir=Path(os.environ.get("COMPANION_DATA_DIR", "./data")),
             daily_budget_usd=budget,
@@ -93,6 +98,7 @@ class Settings:
             learner_note=os.environ.get("POLISH_LEARNER_NOTE", "").strip(),
             fallbacks=os.environ.get("CLAUDE_FALLBACKS", "on").strip().lower() != "off",
             polish_backend=backend,
+            study_backend=study_backend,
             art=os.environ.get("POLISH_ART", "on").strip().lower() != "off",
             art_model=os.environ.get("POLISH_ART_MODEL", "claude-opus-5-5").strip(),
             art_effort=_effort_from_env("POLISH_ART_EFFORT"),

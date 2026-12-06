@@ -170,7 +170,7 @@ class StudyService:
             self.conn,
             day=self.today(),
             job=JOB_NAME,
-            model=result.model,
+            model=f"{result.model} (plan)" if getattr(result, "plan", False) else result.model,
             cost_usd=turn_cost,
             input_tokens=int(result.usage.get("input_tokens") or 0),
             output_tokens=int(result.usage.get("output_tokens") or 0),

@@ -411,6 +411,7 @@ def create_app(
         return {
             "model": model,
             "effort": effort,
+            "backend": settings.study_backend,
             "models": [{"id": k, "description": v} for k, v in db.STUDY_MODELS.items()],
             "efforts": [{"id": k, "description": v} for k, v in db.EFFORTS.items()],
         }
