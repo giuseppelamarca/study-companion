@@ -8,3 +8,5 @@ dist/
 # Secrets and local data never go in git.
 .env
 data/
+# Output of the daily cron job on the mini PC.
+polish.log
