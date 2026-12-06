@@ -48,6 +48,11 @@ class Settings:
     host: str = "127.0.0.1"
     port: int = 8765
     access_token: str = ""
+    # Docker: the host address the port is published on (the container itself listens on
+    # 0.0.0.0, so this is what decides who can reach the service).
+    bind: str = ""
+    # Allow running without a token when only the home network / Tailscale can reach it.
+    open_on_home_network: bool = False
 
     @property
     def db_path(self) -> Path:
@@ -89,6 +94,11 @@ class Settings:
             host=os.environ.get("COMPANION_HOST", "127.0.0.1").strip() or "127.0.0.1",
             port=int(os.environ.get("COMPANION_PORT", "8765")),
             access_token=os.environ.get("COMPANION_ACCESS_TOKEN", "").strip(),
+            bind=os.environ.get("COMPANION_BIND", "").strip(),
+            open_on_home_network=os.environ.get("COMPANION_NO_TOKEN_ON_HOME_NETWORK", "no")
+            .strip()
+            .lower()
+            in ("yes", "on", "true", "1"),
         )
 
 

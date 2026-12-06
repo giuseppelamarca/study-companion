@@ -13,6 +13,7 @@ from companion.study.agent import AgentError, TurnResult
 from companion.study.prompts import MAX_SOURCE_CHARS
 from companion.web import create_app
 
+BROWSER = {"X-Companion": "1"}  # what the page and the extension send
 PAGE = {"title": "Photosynthesis", "url": "https://example.org/photo", "text": "Plants make sugar."}
 
 
@@ -48,7 +49,7 @@ def agent():
 
 @pytest.fixture
 def client(settings, agent):
-    with TestClient(create_app(settings, agent)) as test_client:
+    with TestClient(create_app(settings, agent), headers=BROWSER) as test_client:
         yield test_client
 
 
@@ -169,7 +170,7 @@ def test_budget_cap_blocks_new_work(client, agent, settings):
 
 def test_access_token(settings, agent):
     guarded = replace(settings, access_token="s3cret")
-    with TestClient(create_app(guarded, agent)) as client:
+    with TestClient(create_app(guarded, agent), headers=BROWSER) as client:
         assert client.get("/api/health").status_code == 401
         assert client.get("/api/health", headers={"Authorization": "Bearer nope"}).status_code == 401
         assert client.get("/api/health", headers={"Authorization": "Bearer s3cret"}).status_code == 200
@@ -188,6 +189,44 @@ def test_turns_cut_off_by_a_restart_are_marked_failed(settings, agent):
     from companion.study import store
 
     session_id = store.create_session(conn, "T", "u", 3)  # left 'working' by a crash
-    with TestClient(create_app(settings, agent)) as client:
+    with TestClient(create_app(settings, agent), headers=BROWSER) as client:
         session = client.get(f"/api/study/sessions/{session_id}").json()
         assert session["status"] == "error" and "restarted" in session["error"]
+
+
+def test_changes_without_the_custom_header_are_refused_even_without_a_token(settings, agent):
+    # Another web site could make the browser POST here; it cannot add this header.
+    with TestClient(create_app(settings, agent)) as client:
+        refused = client.post("/api/study/sessions", json=PAGE)
+        assert refused.status_code == 403 and agent.calls == []
+        assert client.get("/api/study/sessions").status_code == 200
+
+
+@pytest.mark.parametrize(
+    "host, bind, open_lan, allowed",
+    [
+        ("127.0.0.1", "", False, True),
+        ("0.0.0.0", "127.0.0.1", False, True),  # Docker, published on the mini PC only
+        ("0.0.0.0", "192.168.68.134", False, False),  # home network needs a token...
+        ("0.0.0.0", "192.168.68.134", True, True),  # ...unless the owner opts out
+        ("0.0.0.0", "100.101.102.103", True, True),  # Tailscale
+        ("0.0.0.0", "8.8.8.8", True, False),  # never on a public address
+        ("0.0.0.0", "", True, False),  # all interfaces, unknown exposure
+        ("192.168.1.20", "", True, True),  # systemd on a home address
+    ],
+)
+def test_who_may_skip_the_token(settings, agent, host, bind, open_lan, allowed):
+    configured = replace(settings, host=host, bind=bind, open_on_home_network=open_lan)
+    if allowed:
+        create_app(configured, agent)
+    else:
+        with pytest.raises(ValueError, match="COMPANION_ACCESS_TOKEN"):
+            create_app(configured, agent)
+
+
+def test_open_home_network_needs_no_sign_in(settings, agent):
+    configured = replace(settings, host="0.0.0.0", bind="192.168.68.134", open_on_home_network=True)
+    with TestClient(create_app(configured, agent), headers=BROWSER, follow_redirects=False) as client:
+        assert client.get("/").status_code == 200
+        assert client.get("/login").headers["location"] == "/"
+        assert client.get("/api/health").json()["token_required"] is False

@@ -48,6 +48,11 @@ no links), and the page shows them only as images.
 2. Restart the service: `sudo docker compose up -d web`.
 3. On your phone, open `http://192.168.68.134:8765` and enter the access token once.
 
+If you'd rather not type a token, set `COMPANION_NO_TOKEN_ON_HOME_NETWORK=yes` and leave
+the token empty. This is allowed only when `COMPANION_BIND` is a home network or
+Tailscale address. Anyone on your Wi-Fi can then open the page and add words, spending
+up to the daily budget.
+
 That works at home. To open it from anywhere, install Tailscale on the mini PC and your
 phone, then use the mini PC's Tailscale address instead.
 

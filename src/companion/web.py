@@ -115,13 +115,48 @@ def is_loopback(host: str) -> bool:
         return False
 
 
+TAILSCALE = ipaddress.ip_network("100.64.0.0/10")
+
+
+def is_home_network(host: str) -> bool:
+    """A private LAN address (192.168.x.x, 10.x.x.x, ...) or a Tailscale address."""
+    try:
+        address = ipaddress.ip_address(host)
+    except ValueError:
+        return False
+    if address.is_loopback or address.is_unspecified:
+        return False
+    return address.is_private or (address.version == 4 and address in TAILSCALE)
+
+
+def exposed_address(settings: Settings) -> str:
+    """The address other machines can reach. In Docker the container listens on 0.0.0.0
+    and COMPANION_BIND says which host address the port is published on."""
+    if settings.host in ("0.0.0.0", "::") and settings.bind:
+        return settings.bind
+    return settings.host
+
+
 def check_exposure(settings: Settings) -> None:
-    """Refuse to listen beyond this machine without an access token."""
-    if not settings.access_token and not is_loopback(settings.host):
+    """Refuse to be reachable from other machines without an access token, unless the
+    owner chose to allow that on the home network only."""
+    if settings.access_token:
+        return
+    address = exposed_address(settings)
+    if is_loopback(address):
+        return
+    if settings.open_on_home_network and is_home_network(address):
+        return
+    if settings.open_on_home_network:
         raise ValueError(
-            f"COMPANION_HOST is {settings.host}, which other machines can reach, but "
-            "COMPANION_ACCESS_TOKEN is empty. Set a token, or use 127.0.0.1."
+            f"The service would be reachable on {address}, which is not a home network or "
+            "Tailscale address, so it needs COMPANION_ACCESS_TOKEN."
         )
+    raise ValueError(
+        f"The service would be reachable on {address}, but COMPANION_ACCESS_TOKEN is "
+        "empty. Set a token, or set COMPANION_NO_TOKEN_ON_HOME_NETWORK=yes to allow "
+        "devices on your home network without one."
+    )
 
 
 def _session_json(row: Any, messages: list[Any] | None = None) -> dict[str, Any]:
@@ -177,9 +212,10 @@ def create_app(
         if not signed_in(request):
             raise HTTPException(401, "Missing or wrong access token.")
         uses_header = request.headers.get("authorization", "").startswith("Bearer ")
+        # Without a Bearer header, a change must carry the custom header. That stops other
+        # web sites you visit from making your browser send changes here, token or not.
         if (
-            settings.access_token
-            and not uses_header
+            not uses_header
             and request.method not in ("GET", "HEAD", "OPTIONS")
             and request.headers.get(CSRF_HEADER) != "1"
         ):
@@ -216,6 +252,8 @@ def create_app(
 
     @app.get("/login", include_in_schema=False)
     async def login_page() -> Response:
+        if not settings.access_token:
+            return RedirectResponse("/", status_code=303)  # nothing to sign in to
         return page("login.html")
 
     @app.get("/static/{name}", include_in_schema=False)
@@ -340,6 +378,7 @@ def create_app(
         return {
             "ok": True,
             "version": __version__,
+            "token_required": bool(settings.access_token),
             "spent_today_usd": round(costs.spent_on(conn, date.today()), 4),
             "daily_budget_usd": settings.daily_budget_usd,
         }

@@ -20,6 +20,7 @@ async function api(path, { method = "GET", body } = {}) {
     response = await fetch(config.server.replace(/\/+$/, "") + path, {
       method,
       headers: {
+        "X-Companion": "1",
         ...(body ? { "Content-Type": "application/json" } : {}),
         ...(config.token ? { Authorization: `Bearer ${config.token}` } : {}),
       },
