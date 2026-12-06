@@ -14,7 +14,7 @@ from typing import Any, Callable
 
 from .. import costs, db
 from ..config import Settings
-from . import art, pipeline
+from . import art, pipeline, subscription
 
 log = logging.getLogger(__name__)
 
@@ -27,7 +27,7 @@ def default_client() -> Any:
 
 def describe_error(exc: Exception) -> str:
     """A sentence for the page, for errors from our code or from the Anthropic SDK."""
-    if isinstance(exc, (costs.BudgetExceeded, pipeline.PipelineError)):
+    if isinstance(exc, (costs.BudgetExceeded, pipeline.PipelineError, subscription.SubscriptionError)):
         return str(exc)
     name = type(exc).__name__
     if name == "AuthenticationError":
@@ -77,7 +77,9 @@ class PolishJobs:
         conn = db.connect(self.settings.db_path)
         today = self.today()
         try:
-            client = self.client_factory()
+            # The Messages API client is needed only with POLISH_BACKEND=api; the plan path
+            # starts Claude Code for each request instead.
+            client = self.client_factory() if self.settings.polish_backend == "api" else None
             words_error: pipeline.PipelineError | None = None
             try:
                 result = pipeline.run_daily(conn, client, self.settings, today, extra=extra)
@@ -99,7 +101,9 @@ class PolishJobs:
                     message += f" {len(pictures.failed)} picture(s) failed; they are retried next time."
             self._set(state="error" if words_error else "done", message=message)
         except Exception as exc:  # noqa: BLE001 - the page must always learn how it ended
-            if not isinstance(exc, (costs.BudgetExceeded, pipeline.PipelineError)):
+            if not isinstance(
+                exc, (costs.BudgetExceeded, pipeline.PipelineError, subscription.SubscriptionError)
+            ):
                 log.exception("Polish job failed")
             self._set(state="error", message=describe_error(exc))
         finally:

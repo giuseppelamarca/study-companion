@@ -46,6 +46,9 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.05); }
 .art { aspect-ratio: 4 / 3; background: var(--soft); display: grid; place-items: center; }
 .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.art .replay { all: unset; position: relative; display: block; width: 100%; height: 100%; cursor: pointer; }
+.art .replay::after { content: "↻"; position: absolute; right: 8px; bottom: 8px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: rgb(0 0 0 / 0.45); color: #fff; font-size: 16px; line-height: 1; opacity: 0.8; }
+.art .replay:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
 .art .waiting { color: var(--muted); font-size: 14px; display: flex; align-items: center; gap: 8px; padding: 16px; text-align: center; }
 .spinner { width: 16px; height: 16px; flex: none; border: 2px solid var(--line); border-top-color: var(--red); border-radius: 50%; animation: spin 0.9s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }

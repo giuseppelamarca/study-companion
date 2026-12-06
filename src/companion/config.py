@@ -11,6 +11,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 EFFORT_LEVELS = ("low", "medium", "high", "xhigh", "max")
+# How the Polish job reaches Claude: "subscription" = Claude Code signed in to your Claude
+# plan (CLAUDE_CODE_OAUTH_TOKEN); "api" = the Messages API, billed to ANTHROPIC_API_KEY.
+POLISH_BACKENDS = ("subscription", "api")
 
 
 def load_env_file(path: str | os.PathLike[str] | None = None) -> None:
@@ -39,6 +42,7 @@ class Settings:
     mnemonic_languages: str
     learner_note: str
     fallbacks: bool
+    polish_backend: str = "subscription"
     art: bool = True
     art_model: str = "claude-opus-5-5"
     art_effort: str = "medium"
@@ -74,6 +78,9 @@ class Settings:
         budget = float(os.environ.get("COMPANION_DAILY_BUDGET_USD", "2.00"))
         if budget <= 0:
             raise ValueError("COMPANION_DAILY_BUDGET_USD must be greater than 0")
+        backend = os.environ.get("POLISH_BACKEND", "subscription").strip().lower() or "subscription"
+        if backend not in POLISH_BACKENDS:
+            raise ValueError(f"POLISH_BACKEND must be one of {POLISH_BACKENDS}, got {backend!r}")
         return cls(
             data_dir=Path(os.environ.get("COMPANION_DATA_DIR", "./data")),
             daily_budget_usd=budget,
@@ -85,6 +92,7 @@ class Settings:
             or "Italian, English",
             learner_note=os.environ.get("POLISH_LEARNER_NOTE", "").strip(),
             fallbacks=os.environ.get("CLAUDE_FALLBACKS", "on").strip().lower() != "off",
+            polish_backend=backend,
             art=os.environ.get("POLISH_ART", "on").strip().lower() != "off",
             art_model=os.environ.get("POLISH_ART_MODEL", "claude-opus-5-5").strip(),
             art_effort=_effort_from_env("POLISH_ART_EFFORT"),

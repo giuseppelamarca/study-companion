@@ -1,10 +1,14 @@
-"""Draw each word's mnemonic scene as a small animated SVG picture.
+"""Draw each word's mnemonic scene as a tiny animated cartoon (an SVG of about six seconds).
 
-Claude writes text, and SVG is text, so Claude can draw the picture itself: no second
-model and no second account. One request per word, with the drawing rules in a cached
-system prompt, so the second and later words of a run reuse them at a tenth of the price.
-The answer comes back as structured output (JSON with the SVG inside), is cleaned by
-svgsafe, and is saved as a file next to the database.
+Claude writes text, and SVG is text, so Claude can animate the scene itself: no video
+model and no second account. One request per word. The answer comes back as structured
+output (JSON with the SVG inside), is cleaned by svgsafe, and is saved as a file next to
+the database.
+
+Two ways to send the request, chosen by POLISH_BACKEND: "subscription" (the default) goes
+through Claude Code on the Claude plan (subscription.py); "api" uses the Messages API with
+the drawing rules in a cached system prompt, so the second and later words of a run reuse
+them at a tenth of the price.
 """
 
 from __future__ import annotations
@@ -17,43 +21,66 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from .. import costs
+from .. import costs, db
 from ..config import Settings
+from . import subscription
 from .pipeline import FALLBACK_BETA
 from .svgsafe import UnsafeSvg, sanitize
 
 log = logging.getLogger(__name__)
 
 JOB_NAME = "polish-art"
-# Non-streamed requests must stay under the SDK's 10-minute limit; 16k is plenty for a
-# 12 KB picture plus thinking.
+# Non-streamed requests must stay under the SDK's 10-minute limit; 16k fits a 20 KB
+# cartoon (about 7k tokens) plus thinking.
 MAX_TOKENS = 16000
 
 ART_SYSTEM_PROMPT = """\
-You are the illustrator of a vocabulary app. For each Polish word you draw one small
-comic panel that shows its mnemonic scene, as a single self-contained, animated SVG.
+You are the animator of a vocabulary app. For each Polish word you make one tiny cartoon,
+about six seconds long, as a single self-contained animated SVG. It should make the
+learner laugh out loud or gasp, because that is what makes the word stick.
 
-The learner remembers the word through a sound-alike keyword from a language they know.
-The panel must make the link visible at a glance: the thing named by the sound-alike and
-the meaning of the Polish word, together in one funny or emotional moment. Someone who
-looks at the picture for two seconds should be able to say what is happening.
+The learner remembers the word through a sound-alike keyword: a word they already know
+that sounds like the Polish word. The cartoon acts out the mnemonic scene in three beats:
+1. Setup (0 to 1.5 s): the place and the main character pop in.
+2. The keyword bursts in (1.5 to 3.5 s): the thing named by the sound-alike arrives in the
+   most exaggerated way you can think of (crashing through, zooming in, falling from the
+   sky, growing huge), with a big comic burst or speech bubble that shows the keyword.
+3. Punchline (3.5 to 6 s): the twist that shows the meaning of the Polish word, with a
+   strong reaction (jaw drop, tears flying, hearts, stars, shaking). Then the Polish word
+   drops into a banner along the bottom with a bounce.
+After that the final frame stays, with at most one small idle movement (a blink, steam,
+a wobble) looping gently.
 
-Drawing rules:
-- Root element: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">. No width
-  or height attributes. Fill the whole 400 x 300 frame with a background.
-- Flat comic style: bold shapes, dark outlines of 3 to 4 px, a limited palette of four to
-  six warm, saturated colours, simple faces with big expressive eyes.
-- Two or three main figures at most, large and centred, with a hint of setting behind
-  them. No tiny details that vanish on a phone screen.
-- Animation: one or two gentle looping movements that tell the story (a bounce, a wobble,
-  rising steam, blinking, a sweat drop), made with CSS @keyframes in a <style> element or
-  with <animate>/<animateTransform>, each loop 1.5 to 4 seconds. Wrap the CSS animations
-  in @media (prefers-reduced-motion: no-preference) { ... }.
-- No text, letters or numbers anywhere in the picture: the app shows the words itself.
+Style:
+- Bright, saturated, joyful colours and a colourful background that fills the whole
+  400 x 300 frame. Thick dark outlines (3 to 5 px). Big expressive eyes and faces.
+- Exaggerate everything: squash and stretch, speed lines, motion trails, impact stars,
+  sweat drops, pop-in with overshoot.
+- Two or three large figures, centred. Nothing tiny: it must read on a phone at a glance.
+
+Text: only two pieces, each exactly as given in the request: the keyword, in capitals,
+inside the beat-2 burst or bubble, and the Polish word in the final banner. Use a bold
+sans-serif font (font-family: Arial, Helvetica, sans-serif; font-weight: 900) and make
+both large and easy to read. No other letters or numbers.
+
+Technical rules:
+- Root element: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">, with no
+  width or height attributes.
+- Animate with CSS only: @keyframes in one <style> element, with animation-delay to put
+  each element on the timeline and animation-fill-mode: both. The beats play once; only
+  the final idle movement repeats. No <animate>, <animateTransform> or <set>.
+- A CSS transform replaces an element's transform attribute, so animate a wrapping <g>
+  rather than an element positioned with transform="...". For anything you scale or
+  rotate, set transform-box: fill-box and a transform-origin, so it turns around itself.
+- Give every element, in its normal (not animated) style, its look in the final frame,
+  and put all the animation rules inside @media (prefers-reduced-motion: no-preference)
+  { ... }. Then someone who turned animations off still sees the finished last frame. An
+  element that is gone by the end gets opacity: 0 in its normal style and appears only
+  through its animation.
 - Only SVG drawing elements. No <script>, no <foreignObject>, no <image>, no links, no
   external fonts, files or URLs; url() only for references inside the SVG, like
-  url(#shadow).
-- Keep it compact: under about 12 KB of SVG. Reuse shapes with <defs>/<use>.
+  url(#glow).
+- Keep it under about 20 KB: reuse shapes with <defs> and <use>, keep paths simple.
 
 Answer with the JSON object only.
 """
@@ -95,8 +122,10 @@ def scene_request(card: sqlite3.Row) -> str:
         f"Polish word: {card['polish']} ({card['part_of_speech']}), meaning "
         f"\"{card['translation']}\".\n"
         f"Sound-alike keyword: \"{card['sound_alike']}\" ({card['sound_alike_language']}).\n"
-        f"Scene to draw: {card['scene']}\n"
-        f"Art direction: {card['image_prompt']}"
+        f"Scene to animate: {card['scene']}\n"
+        f"Art direction: {card['image_prompt']}\n"
+        f"Keyword to show in beat 2: {card['sound_alike'].upper()}\n"
+        f"Polish word for the final banner: {card['polish']}"
     )
 
 
@@ -118,11 +147,10 @@ def call_claude(client: Any, settings: Settings, card: sqlite3.Row) -> Any:
     return client.messages.create(**request)
 
 
-def draw_card(
+def ask_on_api(
     conn: sqlite3.Connection, client: Any, settings: Settings, card: sqlite3.Row, today: date
-) -> float:
-    """Draw one card's picture and store it. Returns the cost. Raises ArtError."""
-    costs.check_budget(conn, today, settings.daily_budget_usd)
+) -> tuple[Any, float]:
+    """The drawing request on the Messages API. Returns (parsed answer, cost)."""
     response = call_claude(client, settings, card)
     cost = costs.record_usage(
         conn, day=today, job=JOB_NAME, requested_model=settings.art_model, response=response
@@ -133,7 +161,43 @@ def draw_card(
         raise ArtError("The drawing was cut off before it was finished.")
     text = next((b.text for b in response.content if b.type == "text"), "")
     try:
-        answer = json.loads(text)
+        return json.loads(text), cost
+    except ValueError as exc:
+        raise ArtError(f"Unusable drawing: {exc}") from exc
+
+
+def ask_on_plan(
+    conn: sqlite3.Connection, settings: Settings, card: sqlite3.Row, today: date
+) -> tuple[Any, float]:
+    """The drawing request through Claude Code on the Claude plan. Returns (answer, cost)."""
+    try:
+        answer = subscription.ask(
+            settings,
+            system_prompt=ART_SYSTEM_PROMPT,
+            prompt=scene_request(card),
+            schema=OUTPUT_FORMAT["schema"],
+            model=settings.art_model,
+            effort=settings.art_effort,
+        )
+    except subscription.AnswerError as exc:
+        raise ArtError(str(exc)) from exc
+    return answer.data, subscription.record(conn, day=today, job=JOB_NAME, answer=answer)
+
+
+def draw_card(
+    conn: sqlite3.Connection, client: Any, settings: Settings, card: sqlite3.Row, today: date
+) -> float:
+    """Draw one card's picture and store it. Returns the cost.
+
+    Raises ArtError for a failed drawing; subscription.SubscriptionError when Claude Code
+    cannot work at all, which stops the run.
+    """
+    costs.check_budget(conn, today, settings.daily_budget_usd)
+    if settings.polish_backend == "subscription":
+        answer, cost = ask_on_plan(conn, settings, card, today)
+    else:
+        answer, cost = ask_on_api(conn, client, settings, card, today)
+    try:
         svg = sanitize(answer["svg"])
     except (ValueError, KeyError, TypeError) as exc:
         raise ArtError(f"Unusable drawing: {exc}") from exc
@@ -180,6 +244,29 @@ def draw_missing(
         except ArtError as exc:
             log.warning("No picture for %s: %s", card["polish"], exc)
             result.failed[card["polish"]] = str(exc)
+            continue
+        result.drawn.append(card["polish"])
+    return result
+
+
+def redraw(
+    conn: sqlite3.Connection, client: Any, settings: Settings, words: list[str], today: date
+) -> ArtResult:
+    """Draw these words again, even if they already have a picture (to try a new style).
+
+    The old picture stays until the new one is saved, so a failure loses nothing.
+    """
+    result = ArtResult()
+    for word in words:
+        card = db.get_word(conn, word)
+        if card is None or card["scene"] is None:
+            result.failed[word] = "not a daily card in the word list"
+            continue
+        try:
+            result.cost_usd += draw_card(conn, client, settings, card, today)
+        except ArtError as exc:
+            log.warning("No new picture for %s: %s", word, exc)
+            result.failed[word] = str(exc)
             continue
         result.drawn.append(card["polish"])
     return result

@@ -12,6 +12,10 @@ How one run works:
    target is reached or the turn limit is hit.
 
 The API is stateless, so every request carries the whole conversation so far.
+
+That is the POLISH_BACKEND=api path. With POLISH_BACKEND=subscription (the default) the
+same cards are asked for through Claude Code on the Claude plan instead: see
+`generate_cards_on_plan` and subscription.py.
 """
 
 from __future__ import annotations
@@ -26,29 +30,41 @@ from pydantic import ValidationError
 
 from .. import costs, db
 from ..config import Settings
-from .cards import SAVE_WORD_CARD_TOOL, WordCard
+from . import subscription
+from .cards import CARDS_SCHEMA, SAVE_WORD_CARD_TOOL, WordCard
 
 log = logging.getLogger(__name__)
 
 JOB_NAME = "polish-daily"
 MAX_TURNS = 8
+MAX_PLAN_ROUNDS = 4
 MAX_TOKENS = 16000
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 
-SYSTEM_PROMPT = """\
+BASE_PROMPT = """\
 You choose daily Polish vocabulary for one learner and write a memorable card for each word.
 
 The learner studies a few new words every day and remembers them with the keyword
 method. For each Polish word you find a sound-alike: a word or phrase in a language the
-learner already speaks that sounds like the Polish word. Then you write a funny or
-emotional scene in which that sound-alike and the word's meaning meet in one image. Later
-the sound of the Polish word brings back the sound-alike, and the sound-alike brings back
-the scene and with it the meaning. An image model will draw each scene as a single comic
-panel, so the scene has to be something that can be seen.
+learner already speaks that sounds like the Polish word. Then you write a scene in which
+that sound-alike and the word's meaning collide in one moment. Later the sound of the
+Polish word brings back the sound-alike, and the sound-alike brings back the scene and
+with it the meaning.
 
 A good sound-alike matches the way the Polish word is actually pronounced, not the way it
-is spelled, and is a concrete, familiar word. If nothing sounds like the whole word, match
-its stressed syllable or its beginning.
+is spelled, and is a concrete, familiar word that is easy to picture. If nothing sounds
+like the whole word, match its stressed syllable or its beginning.
+
+What makes a scene stick:
+- It is absurd, exaggerated and physical: the sound-alike does something impossible,
+  enormous or outrageous, and someone has a strong reaction (panic, triumph,
+  embarrassment, delight, disgust).
+- The meaning is shown by what happens, never explained.
+- One clear twist, not a list of details. One or two short sentences.
+- Write the sound-alike in CAPITALS inside the scene.
+An animator turns each scene into a six-second cartoon in three beats: the setup, the
+sound-alike bursting in, and a punchline that shows the meaning. So the scene has to be
+something that can be seen and acted out without words.
 
 Choosing words:
 - The request gives the learner's level (CEFR, A1 to C1). Choose words that belong to that
@@ -60,10 +76,19 @@ Choosing words:
 - Skip words they already have (the request lists them).
 - Give each word in its dictionary form.
 - Write the example sentence at the learner's level.
+"""
 
+# The Messages API path saves cards through a tool, one call per word.
+SYSTEM_PROMPT = BASE_PROMPT + """
 Save every card with the save_word_card tool. If a save is rejected, read the error and
 choose a different word. When the requested number of cards is saved, stop; no summary
 is needed.
+"""
+
+# The plan path asks for all the cards at once as structured output.
+PLAN_SYSTEM_PROMPT = BASE_PROMPT + """
+Answer with the cards in the requested JSON format, exactly as many as the request asks
+for.
 """
 
 
@@ -226,6 +251,61 @@ def generate_cards(
     return result
 
 
+def generate_cards_on_plan(
+    conn: sqlite3.Connection,
+    settings: Settings,
+    today: date,
+    count: int,
+    ask: Any = None,
+) -> RunResult:
+    """The same job through Claude Code on the Claude plan: ask for the cards as JSON.
+
+    There is no tool to save through, so each round asks for the missing cards at once,
+    and we validate and save them here with the same checks as the tool. A rejected card
+    (a word the learner already has, an empty field) is reported in the next round.
+    """
+    ask = ask or subscription.ask
+    result = RunResult(day=today, target=count)
+    rejected: list[str] = []
+    for _round in range(MAX_PLAN_ROUNDS):
+        missing = count - len(result.saved)
+        if missing <= 0:
+            break
+        costs.check_budget(conn, today, settings.daily_budget_usd)
+        prompt = build_request(missing, db.known_words(conn), settings, db.get_level(conn))
+        if rejected:
+            prompt += "\n\nThese earlier cards were rejected:\n- " + "\n- ".join(rejected)
+        try:
+            answer = ask(
+                settings,
+                system_prompt=PLAN_SYSTEM_PROMPT,
+                prompt=prompt,
+                schema=CARDS_SCHEMA,
+                model=settings.polish_model,
+                effort=settings.polish_effort,
+            )
+        except subscription.AnswerError as exc:
+            raise PipelineError(str(exc)) from exc
+        result.api_calls += 1
+        result.cost_usd += subscription.record(conn, day=today, job=JOB_NAME, answer=answer)
+
+        cards = answer.data.get("cards") if isinstance(answer.data, dict) else None
+        if not isinstance(cards, list):
+            raise PipelineError("Claude Code's answer had no list of cards.")
+        for item in cards:
+            if len(result.saved) >= count:
+                break
+            text, is_error = handle_save_word_card(conn, item, today, result.saved, count)
+            log.info("card -> %s", text)
+            if is_error:
+                rejected.append(text)
+    if len(result.saved) < count:
+        raise PipelineError(
+            f"Stopped after {MAX_PLAN_ROUNDS} rounds with {len(result.saved)} of {count} cards saved."
+        )
+    return result
+
+
 def run_daily(
     conn: sqlite3.Connection,
     client: Any,
@@ -244,4 +324,6 @@ def run_daily(
     if count <= 0:
         log.info("Today's %d cards already exist; nothing to do.", have)
         return RunResult(day=today, target=target, skipped=True)
+    if settings.polish_backend == "subscription":
+        return generate_cards_on_plan(conn, settings, today, count)
     return generate_cards(conn, client, settings, today, count)

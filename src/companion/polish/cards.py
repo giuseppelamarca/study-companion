@@ -97,17 +97,18 @@ SAVE_WORD_CARD_TOOL = {
             "scene": {
                 "type": "string",
                 "description": (
-                    "A funny or emotional scene of one or two sentences, in the learner's "
-                    "language, in which the sound_alike keyword and the word's meaning "
-                    "meet in one vivid image, so that hearing the Polish word recalls the "
-                    "keyword and the keyword recalls the meaning."
+                    "An absurd, exaggerated scene of one or two short sentences, in the "
+                    "learner's language, in which the sound_alike keyword (in CAPITALS) and "
+                    "the word's meaning collide in one moment, so that hearing the Polish "
+                    "word recalls the keyword and the keyword recalls the meaning."
                 ),
             },
             "image_prompt": {
                 "type": "string",
                 "description": (
-                    "A prompt for an image model to draw the scene as a single comic panel: "
-                    "subject, action, setting, mood. In English, with no text in the image."
+                    "Art direction for the animator, in English: the three beats (the "
+                    "setup, how the sound-alike bursts in, the punchline that shows the "
+                    "meaning), the characters, the setting, the colours and the mood."
                 ),
             },
         },
@@ -124,4 +125,12 @@ SAVE_WORD_CARD_TOOL = {
         ],
         "additionalProperties": False,
     },
+}
+
+# The same card, asked for as structured output on the Claude plan (several at once).
+CARDS_SCHEMA = {
+    "type": "object",
+    "properties": {"cards": {"type": "array", "items": SAVE_WORD_CARD_TOOL["input_schema"]}},
+    "required": ["cards"],
+    "additionalProperties": False,
 }

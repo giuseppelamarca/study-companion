@@ -56,15 +56,49 @@
   }
 
   // ---------- cards ----------
+  // Each picture is a cartoon of a few seconds that plays once. It starts when its card
+  // scrolls into view, and a tap plays it again. A new URL (?play=N) gives the browser a
+  // fresh copy of the SVG, which restarts its animation.
+  let plays = 0;
+  function playCartoon(img) {
+    plays += 1;
+    img.src = `${img.dataset.src}${img.dataset.src.includes("?") ? "&" : "?"}play=${plays}`;
+  }
+  const cartoonObserver =
+    "IntersectionObserver" in window
+      ? new IntersectionObserver(
+          (entries) =>
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              cartoonObserver.unobserve(entry.target);
+              playCartoon(entry.target);
+            }),
+          { threshold: 0.6 },
+        )
+      : null;
+
   function picture(card, small = false) {
     if (card.image_url) {
       const img = document.createElement("img");
-      img.src = card.image_url;
       img.alt = card.image_alt || `Picture for ${card.polish}`;
-      img.loading = "lazy";
       img.decoding = "async";
-      if (small) img.width = 96;
-      return img;
+      if (small) {
+        img.src = card.image_url;
+        img.loading = "lazy";
+        img.width = 96;
+        return img;
+      }
+      img.dataset.src = card.image_url;
+      if (cartoonObserver) cartoonObserver.observe(img);
+      else playCartoon(img);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "replay";
+      button.title = "Play again";
+      button.setAttribute("aria-label", `Play the cartoon for ${card.polish} again`);
+      button.append(img);
+      button.addEventListener("click", () => playCartoon(img));
+      return button;
     }
     const box = document.createElement("div");
     box.className = "waiting";

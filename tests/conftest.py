@@ -33,6 +33,8 @@ def settings(tmp_path):
         mnemonic_languages="Italian, English",
         learner_note="",
         fallbacks=True,
+        # Most tests script the Messages API; test_subscription.py covers the plan path.
+        polish_backend="api",
     )
 
 

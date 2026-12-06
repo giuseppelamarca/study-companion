@@ -31,14 +31,18 @@ on the mini PC, so any computer with the extension sees them and can carry on.
 ## The words page
 
 The mini PC serves a page, **Słówka**, that you open in any browser: today's words, each
-with an animated picture of its mnemonic scene, a button to hear the word (your phone's
+with a six-second cartoon of its mnemonic scene, a button to hear the word (your phone's
 Polish voice), and Knew it / Shaky / Forgot buttons. The arrows go back through earlier
 days. Words due for review appear at the top as quick flashcards. At the bottom: the
 words-per-day slider and a button to get more words now.
 
-The pictures are drawn by Claude as small animated SVG drawings, one request per word, so
-they need no other service or key. They are cleaned before they are stored (no scripts,
-no links), and the page shows them only as images.
+The cartoons are drawn by Claude as animated SVG drawings, one request per word, so they
+need no other service or key. Each plays in three beats: the setup, the sound-alike
+bursting in with the keyword in a bubble, and a punchline that shows the meaning, ending
+on the Polish word in a banner. It plays when its card scrolls into view; tap it to play
+it again. With "reduce motion" turned on in your phone or browser you see the last frame
+only. The drawings are cleaned before they are stored (no scripts, no links), and the page
+shows them only as images.
 
 ### Open it from your phone or another computer
 
@@ -70,6 +74,7 @@ Your home network address can change. Reserve it for the mini PC in your router.
 | `src/companion/polish/svgsafe.py` | Treating model output as untrusted before a browser sees it |
 | `src/companion/study/agent.py` | The same job done with the Agent SDK: options, the message stream, resuming a session |
 | `src/companion/study/service.py` | Running agent turns in the background and logging their cost |
+| `src/companion/polish/subscription.py` | The Polish requests through Claude Code on your Claude plan: Agent SDK options, structured output with `output_format`, checking which credential Claude Code used |
 
 ## Set up on the mini PC
 
@@ -80,7 +85,20 @@ in `.env` on the mini PC and nowhere else.
 cp .env.example .env
 ```
 
-Then edit `.env` and set `ANTHROPIC_API_KEY`. Choose one of the two ways to run it.
+Then edit `.env`. The Polish job runs on your Claude plan by default
+(`POLISH_BACKEND=subscription`), like any other Claude Code agent on the mini PC. Make a
+long-lived token once, on any computer where you are signed in to Claude Code:
+
+```bash
+claude setup-token
+```
+
+Put the token it prints in `.env` as `CLAUDE_CODE_OAUTH_TOKEN`. The Polish requests then
+count against your plan's usage limits, shared with your own Claude Code use, instead of
+the API bill. To use the API instead, set `POLISH_BACKEND=api`. The study companion still
+uses `ANTHROPIC_API_KEY`, so set that too if you use it.
+
+Choose one of the two ways to run it.
 
 ### Option A: Docker
 
@@ -166,6 +184,7 @@ systemd, run `sudo -u companion env COMPANION_DATA_DIR=/var/lib/study-companion
 | --- | --- |
 | `companion polish run` | Generate today's words and draw their pictures. Safe to repeat: a complete day is skipped, a half-finished day is topped up |
 | `companion polish draw` | Draw pictures for any cards that have none (for example after a failed run) |
+| `companion polish draw --word uparty` | Draw a word's cartoon again, even if it has one (repeat `--word` for more) |
 | `companion polish run --extra 3` | Three more words today |
 | `companion polish today` | Today's cards and the words due for review |
 | `companion polish mark herbata knew` | Record a review: `knew`, `shaky` or `forgot` |
@@ -179,11 +198,21 @@ Add `-v` before the subcommand to log every tool call.
 
 All in `.env`; see `.env.example` for the full list.
 
+- `POLISH_BACKEND` (default `subscription`): `subscription` runs the Polish requests
+  through Claude Code on your Claude plan with `CLAUDE_CODE_OAUTH_TOKEN`; `api` uses the
+  Messages API and `ANTHROPIC_API_KEY`. On the plan, the code checks that Claude Code
+  really signed in with the plan and stops if it would use an API key instead.
 - `POLISH_MODEL` (default `claude-opus-5-5`) and `POLISH_EFFORT` (default `medium`).
-- `POLISH_MNEMONIC_LANGUAGES` (default `Italian, English`): where sound-alikes come from.
-- `COMPANION_DAILY_BUDGET_USD` (default `2.00`; each picture costs roughly 5 to 15 cents). The cap is checked before every API call,
-  so a run can exceed it by at most one call. Costs are estimated from token counts; the
-  Console has the billed amount.
+- `POLISH_TRANSLATION_LANGUAGE` (default `English`) and `POLISH_MNEMONIC_LANGUAGES`
+  (default `Italian, English`): the language of translations and scenes, and where
+  sound-alikes come from. Setting both to your first language keeps everything in one
+  language you think in.
+- `COMPANION_DAILY_BUDGET_USD` (default `2.00`; each cartoon is roughly 10 to 30 cents of
+  API tokens). The cap is checked before every request, so a run can exceed it by at most
+  one request. Costs are estimated from token counts; the Console has the billed amount.
+  Requests on the Claude plan are logged too, marked `(plan)`, at what they would cost on
+  the API: the plan bills nothing extra, but the cap still stops a runaway job from using
+  up your plan's limits.
 - `CLAUDE_FALLBACKS` (default `on`). If the model declines a request for policy reasons,
   the API retries it on Anthropic's recommended fallback model. This is a beta feature;
   set it to `off` to use only the stable Messages endpoint.

@@ -11,7 +11,7 @@ from pathlib import Path
 
 from . import costs, db
 from .config import Settings, load_env_file
-from .polish import art, pipeline, review
+from .polish import art, pipeline, review, subscription
 
 
 def _print_card(row: sqlite3.Row) -> None:
@@ -33,15 +33,16 @@ def cmd_polish_run(conn: sqlite3.Connection, settings: Settings, args: argparse.
     import anthropic
 
     today = args.date or date.today()
-    # Reads ANTHROPIC_API_KEY from the environment. The SDK retries rate limits and
-    # server errors by itself (twice by default), so there is no retry loop here.
-    client = anthropic.Anthropic()
+    client = _client(settings)
     try:
         result = pipeline.run_daily(conn, client, settings, today, extra=args.extra)
     except costs.BudgetExceeded as exc:
         # Not a failure: the job is paused until tomorrow.
         print(f"Paused: {exc}")
         return 0
+    except subscription.SubscriptionError as exc:
+        print(f"Run failed: {exc}", file=sys.stderr)
+        return 1
     except pipeline.PipelineError as exc:
         print(f"Run failed: {exc}", file=sys.stderr)
         if settings.art and not args.no_pictures:
@@ -73,15 +74,36 @@ def cmd_polish_run(conn: sqlite3.Connection, settings: Settings, args: argparse.
     return _draw(conn, client, settings, today, day=None)
 
 
-def _draw(conn: sqlite3.Connection, client, settings: Settings, today: date, day: date | None) -> int:
+def _client(settings: Settings):
+    """The Messages API client, needed only with POLISH_BACKEND=api."""
+    if settings.polish_backend != "api":
+        return None  # the plan path starts Claude Code instead
+    import anthropic
+
+    # Reads ANTHROPIC_API_KEY from the environment. The SDK retries rate limits and
+    # server errors by itself (twice by default), so there is no retry loop here.
+    return anthropic.Anthropic()
+
+
+def _draw(
+    conn: sqlite3.Connection,
+    client,
+    settings: Settings,
+    today: date,
+    day: date | None,
+    words: list[str] | None = None,
+) -> int:
     import anthropic
 
     try:
-        pictures = art.draw_missing(conn, client, settings, today, day=day)
+        if words:
+            pictures = art.redraw(conn, client, settings, words, today)
+        else:
+            pictures = art.draw_missing(conn, client, settings, today, day=day)
     except costs.BudgetExceeded as exc:
         print(f"Pictures paused: {exc}")
         return 0
-    except anthropic.APIError as exc:
+    except (anthropic.APIError, subscription.SubscriptionError) as exc:
         print(f"Pictures failed: {exc}", file=sys.stderr)
         return 1
     if pictures.drawn:
@@ -94,9 +116,7 @@ def _draw(conn: sqlite3.Connection, client, settings: Settings, today: date, day
 
 
 def cmd_polish_draw(conn: sqlite3.Connection, settings: Settings, args: argparse.Namespace) -> int:
-    import anthropic
-
-    return _draw(conn, anthropic.Anthropic(), settings, date.today(), day=args.date)
+    return _draw(conn, _client(settings), settings, date.today(), day=args.date, words=args.word)
 
 
 def cmd_polish_today(
@@ -217,6 +237,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_draw = polish.add_parser("draw", help="draw pictures for cards that have none")
     p_draw.add_argument(
         "--date", type=date.fromisoformat, metavar="YYYY-MM-DD", help="only this day (default: all)"
+    )
+    p_draw.add_argument(
+        "--word",
+        action="append",
+        metavar="WORD",
+        help="draw this word again even if it has a picture (repeat for more words)",
     )
     p_draw.set_defaults(func=cmd_polish_draw)
 
