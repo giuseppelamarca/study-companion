@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 from dataclasses import replace
 
 import pytest
@@ -257,3 +258,59 @@ def test_add_the_next_screen_to_a_session(client, agent, settings):
         f"/api/study/sessions/{session_id}/turns", json={"kind": "question", "text": "x" * 4001}
     )
     assert too_long.status_code == 422
+
+
+class MapAgent(FakeAgent):
+    """Answers mind map requests with a JSON tree, everything else as usual."""
+
+    def __init__(self, map_text):
+        super().__init__()
+        self.map_text = map_text
+
+    async def run_turn(self, prompt, *, workdir, resume):
+        result = await super().run_turn(prompt, workdir=workdir, resume=resume)
+        if "mind map" in prompt:
+            result.text = self.map_text
+        return result
+
+
+@pytest.fixture
+def map_client(settings):
+    text = '```json\n{"central": "Photosynthesis", "branches": [{"label": "Light", "children": [{"label": "Chlorophyll"}]}]}\n```'
+    agent = MapAgent(text)
+    with TestClient(create_app(settings, agent), headers=BROWSER) as test_client:
+        yield test_client, agent
+
+
+def test_mind_map_turn_is_stored_as_clean_json_and_can_be_updated(map_client):
+    client, agent = map_client
+    session_id = client.post("/api/study/sessions", json=PAGE).json()["id"]
+    wait_ready(client, session_id)
+
+    client.post(f"/api/study/sessions/{session_id}/turns", json={"kind": "mindmap"})
+    session = wait_ready(client, session_id)
+    assert session["status"] == "ready"
+    shown, answer = session["messages"][-2:]
+    assert (shown["role"], shown["kind"], shown["content"]) == ("user", "mindmap", "Mind map")
+    assert answer["kind"] == "mindmap"
+    assert json.loads(answer["content"]) == {
+        "central": "Photosynthesis",
+        "branches": [{"label": "Light", "children": [{"label": "Chlorophyll"}]}],
+    }
+    assert "Turn everything" in agent.calls[-1]["prompt"] and agent.calls[-1]["resume"] == "sdk-123"
+
+    client.post(f"/api/study/sessions/{session_id}/turns", json={"kind": "mindmap"})
+    session = wait_ready(client, session_id)
+    assert session["messages"][-2]["content"] == "Update the mind map"
+    assert "Update the mind map" in agent.calls[-1]["prompt"]
+
+
+def test_unusable_mind_map_becomes_a_retryable_error(settings):
+    agent = MapAgent("I'd rather describe it in words.")
+    with TestClient(create_app(settings, agent), headers=BROWSER) as client:
+        session_id = client.post("/api/study/sessions", json=PAGE).json()["id"]
+        wait_ready(client, session_id)
+        client.post(f"/api/study/sessions/{session_id}/turns", json={"kind": "mindmap"})
+        session = wait_ready(client, session_id)
+        assert session["status"] == "error" and "mind map" in session["error"]
+        assert session["messages"][-1]["role"] == "user"  # no broken map stored

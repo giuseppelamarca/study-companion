@@ -1,0 +1,17 @@
+:root { color-scheme: light dark; --bg: #ffffff; --ink: #1f2328; --muted: #636b74; --line: #dedbd2; --surface: #ffffff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #16181b; --ink: #eceae6; --muted: #9aa1a9; --line: #353a41; --surface: #212429; } }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.bar { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.bar h1 { flex: 1; margin: 0; font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.tools { display: flex; gap: 6px; }
+.tools button { min-width: 40px; height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.tools button:hover { border-color: #2f6f5e; }
+.stage { flex: 1; min-height: 0; overflow: hidden; cursor: grab; touch-action: none; }
+.stage.dragging { cursor: grabbing; }
+.stage svg { width: 100%; height: 100%; display: block; }
+.note { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); max-width: min(640px, 92vw); padding: 10px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--note-color, #2f6f5e); box-shadow: 0 8px 24px rgb(0 0 0 / 0.15); }
+.note strong { margin-right: 6px; }
+.error { margin: 24px; color: #b3261e; }
+button:focus-visible, .stage:focus-visible { outline: 3px solid #2f6f5e; outline-offset: 2px; }

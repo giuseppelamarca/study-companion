@@ -180,7 +180,41 @@ async function showHome() {
   list.setAttribute("aria-busy", "false");
 }
 
-const KIND_LABEL = { overview: "Overview", deeper: "More detail", question: "Answer", add: "New part" };
+const KIND_LABEL = { overview: "Overview", deeper: "More detail", question: "Answer", add: "New part", mindmap: "Mind map" };
+
+function openMindMap(sessionId, messageId) {
+  chrome.tabs.create({ url: chrome.runtime.getURL(`mindmap.html#${sessionId}/${messageId}`) });
+}
+
+// A mind map message: a picture of the map (click for full size) and an outline.
+function renderMindMapMessage(message, sessionId) {
+  const box = document.createElement("div");
+  let data;
+  try {
+    data = JSON.parse(message.content);
+  } catch {
+    box.textContent = "This mind map could not be read.";
+    return box;
+  }
+  const thumb = document.createElement("button");
+  thumb.type = "button";
+  thumb.className = "mm-thumb";
+  thumb.title = "Open full size";
+  thumb.setAttribute("aria-label", `Open the mind map of ${data.central} full size`);
+  thumb.append(MindMap.render(data));
+  thumb.addEventListener("click", () => openMindMap(sessionId, message.id));
+  const buttons = document.createElement("div");
+  buttons.className = "mm-buttons";
+  const open = Object.assign(document.createElement("button"), { type: "button", textContent: "Open full size" });
+  open.addEventListener("click", () => openMindMap(sessionId, message.id));
+  buttons.append(open);
+  const details = document.createElement("details");
+  const summary = document.createElement("summary");
+  summary.textContent = "Outline";
+  details.append(summary, MindMap.outline(data));
+  box.append(thumb, buttons, details);
+  return box;
+}
 
 function renderSession(session) {
   const firstRender = !current || current.id !== session.id;
@@ -203,12 +237,16 @@ function renderSession(session) {
       kind.className = "kind";
       kind.textContent = KIND_LABEL[message.kind] + (message.kind === "deeper" ? ` · level ${level}` : "");
       element.append(kind);
-    } else if (message.kind === "deeper" || message.kind === "add") {
+    } else if (message.kind === "deeper" || message.kind === "add" || message.kind === "mindmap") {
       element.classList.add("step");
     }
     const body = document.createElement("div");
     body.className = "body";
-    body.innerHTML = renderMarkdown(message.content); // renderMarkdown escapes all HTML first
+    if (message.role === "assistant" && message.kind === "mindmap") {
+      body.append(renderMindMapMessage(message, session.id));
+    } else {
+      body.innerHTML = renderMarkdown(message.content); // renderMarkdown escapes all HTML first
+    }
     element.append(body);
     box.append(element);
     if (index >= hadMessages) element.scrollIntoView({ block: "start", behavior: firstRender ? "auto" : "smooth" });
@@ -216,11 +254,17 @@ function renderSession(session) {
 
   const working = session.status === "working";
   $("working").hidden = !working;
-  $("working-text").textContent = session.messages.length ? "Writing…" : "Reading the page…";
+  const lastAsk = session.messages[session.messages.length - 1];
+  $("working-text").textContent = !session.messages.length
+    ? "Reading the page…"
+    : lastAsk && lastAsk.kind === "mindmap" ? "Building the mind map…" : "Writing…";
   $("session-error").hidden = session.status !== "error";
   $("session-error").textContent = session.error || "";
   $("deeper").disabled = working || !session.messages.some((m) => m.role === "assistant");
   $("add-screen").disabled = working;
+  const hasMap = session.messages.some((m) => m.role === "assistant" && m.kind === "mindmap");
+  $("make-map").textContent = hasMap ? "Update map" : "Mind map";
+  $("make-map").disabled = working || !session.messages.some((m) => m.role === "assistant");
   $("ask").disabled = working;
 
   stopPolling();
@@ -321,6 +365,7 @@ $("study-page").addEventListener("click", () => study(false));
 $("study-selection").addEventListener("click", () => study(true));
 $("deeper").addEventListener("click", () => sendTurn("deeper"));
 $("add-screen").addEventListener("click", addScreen);
+$("make-map").addEventListener("click", () => sendTurn("mindmap"));
 
 // Courses often show one screen at a time at the same address: add the screen in front
 // of you to this session, so summaries and questions cover everything read so far.

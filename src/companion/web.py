@@ -40,7 +40,7 @@ class NewSession(BaseModel):
 
 
 class NewTurn(BaseModel):
-    kind: Literal["deeper", "question", "add"]
+    kind: Literal["deeper", "question", "add", "mindmap"]
     # A question is short; "add" carries a whole screen. The service checks each kind.
     text: str = Field(default="", max_length=5_000_000)
     # For a question: the selected passage. For "add": the screen's title.

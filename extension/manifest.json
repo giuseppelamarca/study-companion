@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Study Companion",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Study the page you are reading: a quick overview first, more detail when you ask, answers about any passage.",
   "permissions": ["sidePanel", "scripting", "storage"],
   "host_permissions": ["<all_urls>"],

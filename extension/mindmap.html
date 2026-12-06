@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mind map</title>
+  <link rel="stylesheet" href="mindmap.css">
+</head>
+<body>
+  <header class="bar">
+    <h1 id="title">Mind map</h1>
+    <div class="tools">
+      <button id="zoom-out" aria-label="Zoom out" title="Zoom out">&minus;</button>
+      <button id="fit" title="Fit to window">Fit</button>
+      <button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+      <button id="download" title="Save the map as an SVG image">Save as image</button>
+    </div>
+  </header>
+  <main id="stage" class="stage" tabindex="0" aria-label="Mind map. Drag to move, scroll or use + and - to zoom."></main>
+  <aside id="note" class="note" hidden><strong id="note-label"></strong><span id="note-text"></span></aside>
+  <p id="error" class="error" role="alert" hidden></p>
+  <script src="mindmap.js"></script>
+  <script src="mindmap-page.js"></script>
+</body>
+</html>

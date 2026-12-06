@@ -16,13 +16,13 @@ from typing import Callable
 
 from .. import costs
 from ..config import Settings
-from . import prompts, store
+from . import mindmap, prompts, store
 from .agent import AgentError, StudyAgent
 
 log = logging.getLogger(__name__)
 
 JOB_NAME = "study"
-KINDS = ("deeper", "question", "add")
+KINDS = ("deeper", "question", "add", "mindmap")
 MAX_QUESTION_CHARS = 4000
 
 
@@ -106,6 +106,14 @@ class StudyService:
             prompt = prompts.deeper_prompt(level, text)
             shown = "More detail" + (f": {text}" if text else "")
             store.update_session(self.conn, session_id, status="working", error=None, depth=level)
+        elif kind == "mindmap":
+            updating = any(
+                m["role"] == "assistant" and m["kind"] == "mindmap"
+                for m in store.messages(self.conn, session_id)
+            )
+            prompt = mindmap.prompt(updating)
+            shown = "Update the mind map" if updating else "Mind map"
+            store.update_session(self.conn, session_id, status="working", error=None)
         elif kind == "add":
             title = quote or "Next part"
             prompt = prompts.add_part_prompt(title, session["url"], text)
@@ -163,12 +171,20 @@ class StudyService:
             cache_read_tokens=int(result.usage.get("cache_read_input_tokens") or 0),
             cache_write_tokens=int(result.usage.get("cache_creation_input_tokens") or 0),
         )
-        store.add_message(self.conn, session_id, "assistant", kind, result.text)
+        content, error = result.text, None
+        if kind == "mindmap":
+            try:
+                content = mindmap.parse(result.text)
+            except mindmap.MindMapError as exc:
+                log.warning("Unusable mind map: %s", exc)
+                content, error = None, "Could not build the mind map this time. Try again."
+        if content is not None:
+            store.add_message(self.conn, session_id, "assistant", kind, content)
         store.update_session(
             self.conn,
             session_id,
-            status="ready",
-            error=None,
+            status="error" if error else "ready",
+            error=error,
             sdk_session_id=result.sdk_session_id,
             sdk_cost_usd=max(total, before),
         )

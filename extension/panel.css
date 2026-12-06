@@ -111,7 +111,20 @@ button.link { border: none; background: none; padding: 6px 0 0; color: var(--acc
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
 
 .composer { display: grid; grid-template-columns: 1fr auto; gap: 6px; padding: 10px 12px 12px; border-top: 1px solid var(--line); background: var(--surface); }
-.composer .actions { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 6px; }
+.composer .actions { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+.composer .actions button { padding-inline: 6px; }
+
+.mm-thumb { display: block; width: 100%; padding: 0; margin: 8px 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); cursor: zoom-in; }
+.mm-thumb svg { display: block; width: 100%; height: auto; max-height: 340px; }
+.mm-thumb .mm-node { pointer-events: none; }
+.mm-buttons { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 6px; }
+.mm-buttons button { font-size: 13px; padding: 5px 10px; }
+.mm-outline, .mm-outline ul { margin: 6px 0; padding-left: 18px; }
+.mm-outline li { margin: 3px 0; }
+.mm-outline li::marker { color: var(--mm-color); }
+.mm-outline .mm-o1 > strong { color: var(--mm-color); }
+.mm-outline span { color: var(--muted); }
+.mm-outline details summary { cursor: pointer; color: var(--accent); }
 .composer textarea { resize: none; border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; background: var(--bg); min-width: 0; }
 
 #settings-form label { font-weight: 600; margin-top: 4px; }
