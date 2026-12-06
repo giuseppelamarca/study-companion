@@ -1,18 +1,32 @@
-"""The HTTP API the browser extension talks to. Start it with `companion serve`."""
+"""The mini PC's web service. Start it with `companion serve`.
+
+- /            the Polish words page, for any browser on the home network or Tailscale
+- /api/polish  what that page uses
+- /api/study   what the study companion extension uses
+
+Two ways to sign in, both with COMPANION_ACCESS_TOKEN: the extension sends it as a Bearer
+header; a browser signs in once at /login and then carries it in a cookie.
+"""
 
 from __future__ import annotations
 
 import hmac
 import ipaddress
+import re
 import shutil
 from contextlib import asynccontextmanager
+from datetime import date
+from importlib import resources
 from typing import Any, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, RedirectResponse, Response
 from pydantic import BaseModel, Field
 
 from . import __version__, costs, db
 from .config import Settings
+from .polish import art, review
+from .polish.jobs import PolishJobs
 from .study import store
 from .study.agent import SdkStudyAgent, StudyAgent
 from .study.service import SessionBusy, SessionNotFound, SourceTooLong, StudyService
@@ -29,6 +43,67 @@ class NewTurn(BaseModel):
     kind: Literal["deeper", "question"]
     text: str = Field(default="", max_length=4000)
     quote: str = Field(default="", max_length=8000)
+
+
+class Mark(BaseModel):
+    word: str = Field(max_length=200)
+    mark: Literal["knew", "shaky", "forgot"]
+
+
+class PolishSettings(BaseModel):
+    words_per_day: int = Field(ge=db.MIN_WORDS_PER_DAY, le=db.MAX_WORDS_PER_DAY)
+
+
+class PolishRun(BaseModel):
+    extra: int | None = Field(default=None, ge=1, le=db.MAX_WORDS_PER_DAY)
+
+
+class Login(BaseModel):
+    token: str = Field(max_length=500)
+
+
+COOKIE = "companion_token"
+# Browsers attach cookies to requests from other sites' forms too. A form cannot add a
+# custom header, so requiring one on cookie-signed changes blocks that (CSRF).
+CSRF_HEADER = "x-companion"
+PAGE_CSP = (
+    "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
+    "connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+)
+SVG_CSP = "default-src 'none'; style-src 'unsafe-inline'"
+STATIC_FILES = {
+    "words.html": "text/html; charset=utf-8",
+    "login.html": "text/html; charset=utf-8",
+    "words.css": "text/css; charset=utf-8",
+    "words.js": "text/javascript; charset=utf-8",
+    "login.js": "text/javascript; charset=utf-8",
+    "icon.svg": "image/svg+xml",
+}
+PICTURE_NAME = re.compile(r"^[0-9]{1,10}\.svg$")
+
+
+def static_file(name: str) -> bytes:
+    return resources.files("companion").joinpath("static", name).read_bytes()
+
+
+def card_json(row: Any) -> dict[str, Any]:
+    return {
+        "id": row["id"],
+        "polish": row["polish"],
+        "translation": row["translation"],
+        "part_of_speech": row["part_of_speech"],
+        "example_pl": row["example_pl"],
+        "example_translation": row["example_translation"],
+        "sound_alike": row["sound_alike"],
+        "sound_alike_language": row["sound_alike_language"],
+        "scene": row["scene"],
+        "image_url": f"/media/{row['image_path']}" if row["image_path"] else None,
+        "image_alt": row["image_alt"] or "",
+        "added_on": row["added_on"],
+        "due_on": row["due_on"],
+        "last_mark": row["last_mark"],
+        "box": row["box"],
+    }
 
 
 def is_loopback(host: str) -> bool:
@@ -68,8 +143,11 @@ def _session_json(row: Any, messages: list[Any] | None = None) -> dict[str, Any]
     return data
 
 
-def create_app(settings: Settings, agent: StudyAgent | None = None) -> FastAPI:
+def create_app(
+    settings: Settings, agent: StudyAgent | None = None, polish_jobs: PolishJobs | None = None
+) -> FastAPI:
     check_exposure(settings)
+    jobs = polish_jobs or PolishJobs(settings)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -77,19 +155,35 @@ def create_app(settings: Settings, agent: StudyAgent | None = None) -> FastAPI:
         store.fail_interrupted(conn)
         app.state.conn = conn
         app.state.study = StudyService(conn, settings, agent or SdkStudyAgent(settings))
+        app.state.jobs = jobs
         yield
         await app.state.study.wait_idle()
         conn.close()
 
     app = FastAPI(title="Study companion", version=__version__, lifespan=lifespan)
 
-    def authorize(request: Request) -> None:
+    def token_matches(supplied: str) -> bool:
+        return hmac.compare_digest(supplied.encode(), settings.access_token.encode())
+
+    def signed_in(request: Request) -> bool:
         if not settings.access_token:
-            return  # only possible when listening on this machine alone
-        supplied = request.headers.get("authorization", "")
-        expected = f"Bearer {settings.access_token}"
-        if not hmac.compare_digest(supplied.encode(), expected.encode()):
+            return True  # only possible when listening on this machine alone
+        header = request.headers.get("authorization", "")
+        if header.startswith("Bearer ") and token_matches(header[len("Bearer "):]):
+            return True
+        return token_matches(request.cookies.get(COOKIE, ""))
+
+    def authorize(request: Request) -> None:
+        if not signed_in(request):
             raise HTTPException(401, "Missing or wrong access token.")
+        uses_header = request.headers.get("authorization", "").startswith("Bearer ")
+        if (
+            settings.access_token
+            and not uses_header
+            and request.method not in ("GET", "HEAD", "OPTIONS")
+            and request.headers.get(CSRF_HEADER) != "1"
+        ):
+            raise HTTPException(403, "Missing X-Companion header.")
 
     def study(request: Request) -> StudyService:
         return request.app.state.study
@@ -100,10 +194,148 @@ def create_app(settings: Settings, agent: StudyAgent | None = None) -> FastAPI:
             raise HTTPException(404, "No such study session.")
         return row
 
+    # ---------- pages ----------
+
+    def page(name: str) -> Response:
+        return Response(
+            static_file(name),
+            media_type=STATIC_FILES[name],
+            headers={
+                "Content-Security-Policy": PAGE_CSP,
+                "X-Content-Type-Options": "nosniff",
+                "Referrer-Policy": "no-referrer",
+                "Cache-Control": "no-cache",
+            },
+        )
+
+    @app.get("/", include_in_schema=False)
+    async def words_page(request: Request) -> Response:
+        if not signed_in(request):
+            return RedirectResponse("/login", status_code=303)
+        return page("words.html")
+
+    @app.get("/login", include_in_schema=False)
+    async def login_page() -> Response:
+        return page("login.html")
+
+    @app.get("/static/{name}", include_in_schema=False)
+    async def static(name: str) -> Response:
+        if name not in STATIC_FILES or name.endswith(".html"):
+            raise HTTPException(404)
+        return page(name)
+
+    @app.post("/api/login", include_in_schema=False)
+    async def login(body: Login, request: Request) -> Response:
+        if settings.access_token and not token_matches(body.token.strip()):
+            raise HTTPException(401, "That is not the access token set on the mini PC.")
+        response = Response(status_code=204)
+        response.set_cookie(
+            COOKIE,
+            settings.access_token,
+            max_age=365 * 24 * 3600,
+            httponly=True,
+            samesite="strict",
+            secure=request.url.scheme == "https",
+        )
+        return response
+
+    @app.post("/api/logout", include_in_schema=False)
+    async def logout() -> Response:
+        response = Response(status_code=204)
+        response.delete_cookie(COOKIE)
+        return response
+
+    @app.get("/media/polish/{name}", dependencies=[Depends(authorize)], include_in_schema=False)
+    async def picture(name: str) -> Response:
+        if not PICTURE_NAME.match(name):
+            raise HTTPException(404)
+        path = art.images_dir(settings) / "polish" / name
+        if not path.is_file():
+            raise HTTPException(404)
+        return FileResponse(
+            path,
+            media_type="image/svg+xml",
+            headers={
+                "Content-Security-Policy": SVG_CSP,
+                "X-Content-Type-Options": "nosniff",
+                "Cache-Control": "private, max-age=86400",
+            },
+        )
+
+    # ---------- Polish words ----------
+
+    @app.get("/api/polish/days", dependencies=[Depends(authorize)])
+    async def polish_days(request: Request) -> list[dict[str, Any]]:
+        rows = request.app.state.conn.execute(
+            "SELECT added_on AS day, COUNT(*) AS words FROM words WHERE source = 'daily' "
+            "GROUP BY added_on ORDER BY added_on DESC LIMIT 366"
+        ).fetchall()
+        return [{"day": r["day"], "words": r["words"]} for r in rows]
+
+    @app.get("/api/polish/day/{day}", dependencies=[Depends(authorize)])
+    async def polish_day(day: date, request: Request) -> dict[str, Any]:
+        conn = request.app.state.conn
+        iso = day.isoformat()
+        before = conn.execute(
+            "SELECT MAX(added_on) FROM words WHERE source = 'daily' AND added_on < ?", (iso,)
+        ).fetchone()[0]
+        after = conn.execute(
+            "SELECT MIN(added_on) FROM words WHERE source = 'daily' AND added_on > ?", (iso,)
+        ).fetchone()[0]
+        return {
+            "day": iso,
+            "today": date.today().isoformat(),
+            "previous": before,
+            "next": after,
+            "cards": [card_json(row) for row in db.cards_for_day(conn, day)],
+        }
+
+    @app.get("/api/polish/review", dependencies=[Depends(authorize)])
+    async def polish_review(request: Request) -> list[dict[str, Any]]:
+        return [card_json(row) for row in review.due_words(request.app.state.conn, date.today())]
+
+    @app.post("/api/polish/mark", dependencies=[Depends(authorize)])
+    async def polish_mark(body: Mark, request: Request) -> dict[str, Any]:
+        try:
+            due = review.mark_word(request.app.state.conn, body.word, body.mark, date.today())
+        except LookupError as exc:
+            raise HTTPException(404, str(exc)) from exc
+        return {"word": body.word, "mark": body.mark, "next_review": due.isoformat()}
+
+    @app.get("/api/polish/settings", dependencies=[Depends(authorize)])
+    async def polish_settings(request: Request) -> dict[str, Any]:
+        return {
+            "words_per_day": db.get_words_per_day(request.app.state.conn),
+            "min": db.MIN_WORDS_PER_DAY,
+            "max": db.MAX_WORDS_PER_DAY,
+            "pictures": settings.art,
+        }
+
+    @app.put("/api/polish/settings", dependencies=[Depends(authorize)])
+    async def save_polish_settings(body: PolishSettings, request: Request) -> dict[str, Any]:
+        db.set_words_per_day(request.app.state.conn, body.words_per_day)
+        return await polish_settings(request)
+
+    @app.get("/api/polish/run", dependencies=[Depends(authorize)])
+    async def polish_run_status(request: Request) -> dict[str, Any]:
+        return request.app.state.jobs.status()
+
+    @app.post("/api/polish/run", status_code=202, dependencies=[Depends(authorize)])
+    async def polish_run(body: PolishRun, request: Request) -> dict[str, Any]:
+        conn = request.app.state.conn
+        try:
+            costs.check_budget(conn, date.today(), settings.daily_budget_usd)
+        except costs.BudgetExceeded as exc:
+            raise HTTPException(429, str(exc)) from exc
+        if not request.app.state.jobs.start(body.extra):
+            raise HTTPException(409, "Already working on it.")
+        return request.app.state.jobs.status()
+
+    # ---------- shared ----------
+
     @app.get("/api/health", dependencies=[Depends(authorize)])
     async def health(request: Request) -> dict[str, Any]:
         conn = request.app.state.conn
-        from datetime import date
 
         return {
             "ok": True,

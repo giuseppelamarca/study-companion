@@ -39,6 +39,9 @@ class Settings:
     mnemonic_languages: str
     learner_note: str
     fallbacks: bool
+    art: bool = True
+    art_model: str = "claude-opus-5-5"
+    art_effort: str = "medium"
     study_model: str = "claude-opus-5-5"
     study_effort: str = "medium"
     study_language: str = ""
@@ -63,7 +66,7 @@ class Settings:
     @classmethod
     def from_env(cls) -> "Settings":
         effort = _effort_from_env("POLISH_EFFORT")
-        budget = float(os.environ.get("COMPANION_DAILY_BUDGET_USD", "1.00"))
+        budget = float(os.environ.get("COMPANION_DAILY_BUDGET_USD", "2.00"))
         if budget <= 0:
             raise ValueError("COMPANION_DAILY_BUDGET_USD must be greater than 0")
         return cls(
@@ -77,6 +80,9 @@ class Settings:
             or "Italian, English",
             learner_note=os.environ.get("POLISH_LEARNER_NOTE", "").strip(),
             fallbacks=os.environ.get("CLAUDE_FALLBACKS", "on").strip().lower() != "off",
+            art=os.environ.get("POLISH_ART", "on").strip().lower() != "off",
+            art_model=os.environ.get("POLISH_ART_MODEL", "claude-opus-5-5").strip(),
+            art_effort=_effort_from_env("POLISH_ART_EFFORT"),
             study_model=os.environ.get("STUDY_MODEL", "claude-opus-5-5").strip(),
             study_effort=_effort_from_env("STUDY_EFFORT"),
             study_language=os.environ.get("STUDY_LANGUAGE", "").strip(),

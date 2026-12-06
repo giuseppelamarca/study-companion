@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Słówka</title>
+  <link rel="icon" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/words.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="/static/icon.svg" alt="" width="34" height="34"><span>Słówka</span></div>
+    <nav class="days" aria-label="Choose a day">
+      <button id="prev" class="nav" aria-label="Previous day">&#8249;</button>
+      <h1 id="day-title">Today</h1>
+      <button id="next" class="nav" aria-label="Next day">&#8250;</button>
+      <button id="today" class="pill" hidden>Today</button>
+    </nav>
+  </header>
+
+  <p id="notice" class="notice" role="status" hidden></p>
+
+  <section id="review" class="band review" hidden>
+    <h2>To review <span id="review-count" class="count"></span></h2>
+    <p class="hint">Say the meaning out loud, then check.</p>
+    <ul id="review-list" class="review-list"></ul>
+  </section>
+
+  <main class="band">
+    <div id="cards" class="cards" aria-live="polite"></div>
+    <div id="empty" class="empty" hidden>
+      <p id="empty-text">No words for this day yet.</p>
+      <button id="get-words" class="primary">Get today's words</button>
+    </div>
+  </main>
+
+  <footer class="band controls">
+    <div class="control">
+      <label for="per-day">New words each day: <strong id="per-day-value"></strong></label>
+      <input id="per-day" type="range" min="1" max="20" step="1">
+    </div>
+    <div class="control">
+      <label for="extra">More words right now</label>
+      <div class="row">
+        <select id="extra">
+          <option value="1">1 word</option>
+          <option value="3" selected>3 words</option>
+          <option value="5">5 words</option>
+        </select>
+        <button id="add-words" class="primary">Add</button>
+      </div>
+    </div>
+    <p id="job" class="job" role="status"></p>
+    <p class="meta"><span id="spend"></span> · <button id="logout" class="link">Sign out</button></p>
+  </footer>
+
+  <template id="card-template">
+    <article class="card">
+      <div class="art"></div>
+      <div class="body">
+        <div class="word-row">
+          <h3 class="word" lang="pl"></h3>
+          <button class="speak" type="button" aria-label="Hear it" title="Hear it">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <p class="meaning"><span class="pos"></span> <span class="translation"></span></p>
+        <p class="sounds"><span class="label">Sounds like</span> <strong class="alike"></strong> <span class="lang"></span></p>
+        <p class="scene"></p>
+        <p class="example"><span class="pl" lang="pl"></span><span class="en"></span></p>
+        <div class="marks" role="group" aria-label="How well did you know it?">
+          <button data-mark="knew">Knew it</button>
+          <button data-mark="shaky">Shaky</button>
+          <button data-mark="forgot">Forgot</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="/static/words.js"></script>
+</body>
+</html>

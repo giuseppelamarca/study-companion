@@ -11,7 +11,7 @@ from pathlib import Path
 
 from . import costs, db
 from .config import Settings, load_env_file
-from .polish import pipeline, review
+from .polish import art, pipeline, review
 
 
 def _print_card(row: sqlite3.Row) -> None:
@@ -44,6 +44,8 @@ def cmd_polish_run(conn: sqlite3.Connection, settings: Settings, args: argparse.
         return 0
     except pipeline.PipelineError as exc:
         print(f"Run failed: {exc}", file=sys.stderr)
+        if settings.art and not args.no_pictures:
+            _draw(conn, client, settings, today, day=None)  # for the cards saved before it stopped
         return 1
     except anthropic.AuthenticationError:
         print("Run failed: the API key was rejected. Check ANTHROPIC_API_KEY.", file=sys.stderr)
@@ -65,7 +67,36 @@ def cmd_polish_run(conn: sqlite3.Connection, settings: Settings, args: argparse.
             f"Saved {len(result.saved)} word(s) in {result.api_calls} API call(s), "
             f"about ${result.cost_usd:.4f}: {', '.join(result.saved)}"
         )
-    return 0
+    if args.no_pictures or not settings.art:
+        return 0
+    # Every card still without a picture, including any left over from earlier days.
+    return _draw(conn, client, settings, today, day=None)
+
+
+def _draw(conn: sqlite3.Connection, client, settings: Settings, today: date, day: date | None) -> int:
+    import anthropic
+
+    try:
+        pictures = art.draw_missing(conn, client, settings, today, day=day)
+    except costs.BudgetExceeded as exc:
+        print(f"Pictures paused: {exc}")
+        return 0
+    except anthropic.APIError as exc:
+        print(f"Pictures failed: {exc}", file=sys.stderr)
+        return 1
+    if pictures.drawn:
+        print(f"Drew {len(pictures.drawn)} picture(s), about ${pictures.cost_usd:.4f}.")
+    for word, reason in pictures.failed.items():
+        print(f"No picture for {word}: {reason}", file=sys.stderr)
+    if not pictures.drawn and not pictures.failed:
+        print("Every card already has a picture.")
+    return 1 if pictures.failed and not pictures.drawn else 0
+
+
+def cmd_polish_draw(conn: sqlite3.Connection, settings: Settings, args: argparse.Namespace) -> int:
+    import anthropic
+
+    return _draw(conn, anthropic.Anthropic(), settings, date.today(), day=args.date)
 
 
 def cmd_polish_today(
@@ -168,7 +199,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_run = polish.add_parser("run", help="generate today's words (what the daily timer runs)")
     p_run.add_argument("--extra", type=int, metavar="N", help="add N more words on top of today's")
     p_run.add_argument("--date", **day_arg)
+    p_run.add_argument("--no-pictures", action="store_true", help="skip drawing the pictures")
     p_run.set_defaults(func=cmd_polish_run)
+
+    p_draw = polish.add_parser("draw", help="draw pictures for cards that have none")
+    p_draw.add_argument(
+        "--date", type=date.fromisoformat, metavar="YYYY-MM-DD", help="only this day (default: all)"
+    )
+    p_draw.set_defaults(func=cmd_polish_draw)
 
     p_today = polish.add_parser("today", help="show today's words and the words due for review")
     p_today.add_argument("--date", **day_arg)

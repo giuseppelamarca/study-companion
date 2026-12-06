@@ -1,0 +1,321 @@
+// The words page. Everything comes from the mini PC's /api/polish routes; text is always
+// inserted with textContent, and pictures are shown through <img>, never inlined.
+{
+  const $ = (id) => document.getElementById(id);
+  const POLL_MS = 2000;
+  const MARK_LABEL = { knew: "Knew it", shaky: "Shaky", forgot: "Forgot" };
+  let today = "";
+  let current = "";      // the day on screen, YYYY-MM-DD
+  let jobRunning = false;
+
+  async function api(path, options = {}) {
+    const init = { ...options, headers: { ...(options.headers || {}) } };
+    if (init.body !== undefined) {
+      init.headers["Content-Type"] = "application/json";
+      init.body = JSON.stringify(init.body);
+    }
+    if (init.method && init.method !== "GET") init.headers["X-Companion"] = "1";
+    let response;
+    try {
+      response = await fetch(path, init);
+    } catch {
+      throw new Error("Cannot reach the mini PC.");
+    }
+    if (response.status === 401) {
+      location.href = "/login";
+      throw new Error("Signed out.");
+    }
+    const data = response.status === 204 ? null : await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data && typeof data.detail === "string" ? data.detail : `Error ${response.status}`);
+    return data;
+  }
+
+  function notify(text) {
+    $("notice").textContent = text;
+    $("notice").hidden = !text;
+  }
+
+  function dayLabel(iso) {
+    if (iso === today) return "Today";
+    const d = new Date(iso + "T12:00:00");
+    const diff = Math.round((new Date(today + "T12:00:00") - d) / 86400000);
+    if (diff === 1) return "Yesterday";
+    return d.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
+  }
+
+  // ---------- pronunciation (the phone's own Polish voice, free) ----------
+  const canSpeak = "speechSynthesis" in window;
+  function speak(word) {
+    const u = new SpeechSynthesisUtterance(word);
+    u.lang = "pl-PL";
+    u.rate = 0.85;
+    const voice = speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith("pl"));
+    if (voice) u.voice = voice;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  }
+
+  // ---------- cards ----------
+  function picture(card, small = false) {
+    if (card.image_url) {
+      const img = document.createElement("img");
+      img.src = card.image_url;
+      img.alt = card.image_alt || `Picture for ${card.polish}`;
+      img.loading = "lazy";
+      img.decoding = "async";
+      if (small) img.width = 96;
+      return img;
+    }
+    const box = document.createElement("div");
+    box.className = "waiting";
+    if (jobRunning && card.added_on === today) {
+      box.append(Object.assign(document.createElement("span"), { className: "spinner" }), "Drawing the picture…");
+    } else {
+      box.textContent = "No picture yet";
+    }
+    return box;
+  }
+
+  function markButtons(container, card, after) {
+    const buttons = container.querySelectorAll("[data-mark]");
+    const note = document.createElement("p");
+    note.className = "next";
+    const show = (mark, due) => {
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mark === mark)));
+      note.textContent = mark && due ? `${MARK_LABEL[mark]} · next review ${dayLabel(due) === "Today" ? "today" : new Date(due + "T12:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short" })}` : "";
+    };
+    show(card.last_mark, card.due_on);
+    buttons.forEach((button) =>
+      button.addEventListener("click", async () => {
+        buttons.forEach((b) => (b.disabled = true));
+        try {
+          const result = await api("/api/polish/mark", { method: "POST", body: { word: card.polish, mark: button.dataset.mark } });
+          card.last_mark = result.mark;
+          card.due_on = result.next_review;
+          show(result.mark, result.next_review);
+          if (after) after();
+        } catch (error) {
+          notify(error.message);
+        } finally {
+          buttons.forEach((b) => (b.disabled = false));
+        }
+      }),
+    );
+    container.append(note);
+  }
+
+  function renderCard(card) {
+    const node = $("card-template").content.firstElementChild.cloneNode(true);
+    node.querySelector(".art").append(picture(card));
+    node.querySelector(".word").textContent = card.polish;
+    const speakButton = node.querySelector(".speak");
+    if (canSpeak) speakButton.addEventListener("click", () => speak(card.polish));
+    else speakButton.remove();
+    node.querySelector(".pos").textContent = card.part_of_speech || "";
+    node.querySelector(".translation").textContent = card.translation || "";
+    if (card.sound_alike) {
+      node.querySelector(".alike").textContent = card.sound_alike;
+      node.querySelector(".lang").textContent = card.sound_alike_language ? `(${card.sound_alike_language})` : "";
+    } else {
+      node.querySelector(".sounds").remove();
+    }
+    node.querySelector(".scene").textContent = card.scene || "";
+    node.querySelector(".example .pl").textContent = card.example_pl || "";
+    node.querySelector(".example .en").textContent = card.example_translation || "";
+    markButtons(node.querySelector(".marks"), card);
+    return node;
+  }
+
+  async function showDay(iso) {
+    notify("");
+    let data;
+    try {
+      data = await api(`/api/polish/day/${iso}`);
+    } catch (error) {
+      notify(error.message);
+      return;
+    }
+    today = data.today;
+    current = data.day;
+    $("day-title").textContent = dayLabel(current);
+    $("prev").disabled = !data.previous;
+    $("prev").dataset.day = data.previous || "";
+    // You can always step forward to today, even if no day with words lies between.
+    const next = data.next || (current < today ? today : "");
+    $("next").disabled = !next;
+    $("next").dataset.day = next;
+    $("today").hidden = current === today;
+    $("cards").replaceChildren(...data.cards.map(renderCard));
+    $("empty").hidden = data.cards.length > 0;
+    $("get-words").hidden = current !== today;
+    $("empty-text").textContent = current === today ? "No words for today yet." : "No words on this day.";
+    await showReview();
+  }
+
+  async function showReview() {
+    if (current !== today) {
+      $("review").hidden = true;
+      return;
+    }
+    let due = [];
+    try {
+      due = await api("/api/polish/review");
+    } catch {
+      return;
+    }
+    $("review").hidden = due.length === 0;
+    $("review-count").textContent = due.length ? `(${due.length})` : "";
+    $("review-list").replaceChildren(
+      ...due.map((card) => {
+        const item = document.createElement("li");
+        const front = document.createElement("div");
+        front.className = "front";
+        const word = Object.assign(document.createElement("strong"), { textContent: card.polish, lang: "pl" });
+        const reveal = Object.assign(document.createElement("button"), { className: "reveal", textContent: "Check", type: "button" });
+        front.append(word, reveal);
+        const back = document.createElement("div");
+        back.className = "back";
+        back.hidden = true;
+        const text = document.createElement("p");
+        text.append(Object.assign(document.createElement("strong"), { textContent: card.translation }));
+        if (card.sound_alike) text.append(document.createElement("br"), `Sounds like ${card.sound_alike}`);
+        back.append(picture(card, true), text);
+        const marks = document.createElement("div");
+        marks.className = "marks";
+        marks.hidden = true;
+        for (const mark of ["knew", "shaky", "forgot"]) {
+          marks.append(Object.assign(document.createElement("button"), { textContent: MARK_LABEL[mark], type: "button" }));
+          marks.lastElementChild.dataset.mark = mark;
+        }
+        card.last_mark = null; // asked again today: start unmarked
+        markButtons(marks, card, () => setTimeout(() => item.remove(), 600));
+        reveal.addEventListener("click", () => {
+          back.hidden = false;
+          marks.hidden = false;
+          reveal.hidden = true;
+          if (canSpeak) speak(card.polish);
+        });
+        item.append(front, back, marks);
+        return item;
+      }),
+    );
+  }
+
+  // ---------- settings and new words ----------
+  async function loadSettings() {
+    try {
+      const s = await api("/api/polish/settings");
+      $("per-day").min = s.min;
+      $("per-day").max = s.max;
+      $("per-day").value = s.words_per_day;
+      $("per-day-value").textContent = s.words_per_day;
+    } catch (error) {
+      notify(error.message);
+    }
+    try {
+      const h = await api("/api/health");
+      $("spend").textContent = `Spent today: $${h.spent_today_usd.toFixed(2)} of $${h.daily_budget_usd.toFixed(2)}`;
+    } catch {
+      /* not essential */
+    }
+  }
+
+  $("per-day").addEventListener("input", () => ($("per-day-value").textContent = $("per-day").value));
+  $("per-day").addEventListener("change", async () => {
+    try {
+      await api("/api/polish/settings", { method: "PUT", body: { words_per_day: Number($("per-day").value) } });
+    } catch (error) {
+      notify(error.message);
+    }
+  });
+
+  function showJob(status) {
+    jobRunning = status.state === "running";
+    const line = $("job");
+    line.replaceChildren();
+    if (jobRunning) line.append(Object.assign(document.createElement("span"), { className: "spinner" }));
+    line.append(status.message || "");
+    $("add-words").disabled = jobRunning;
+    $("get-words").disabled = jobRunning;
+  }
+
+  async function pollJob() {
+    let status;
+    try {
+      status = await api("/api/polish/run");
+    } catch {
+      setTimeout(pollJob, POLL_MS * 2);
+      return;
+    }
+    const wasRunning = jobRunning;
+    showJob(status);
+    if (status.state === "running") {
+      setTimeout(pollJob, POLL_MS);
+      // Show cards as soon as they are saved, then their pictures as they are drawn.
+      if (current === today) refreshToday();
+    } else if (wasRunning) {
+      await showDay(today);
+      loadSettings();
+    }
+  }
+
+  let refreshing = false;
+  async function refreshToday() {
+    if (refreshing) return;
+    refreshing = true;
+    try {
+      const data = await api(`/api/polish/day/${today}`);
+      const shown = $("cards").children.length;
+      const drawn = $("cards").querySelectorAll(".art img").length;
+      const ready = data.cards.filter((c) => c.image_url).length;
+      if (data.cards.length !== shown || ready !== drawn) {
+        $("cards").replaceChildren(...data.cards.map(renderCard));
+        $("empty").hidden = data.cards.length > 0;
+      }
+    } catch {
+      /* the next poll tries again */
+    } finally {
+      refreshing = false;
+    }
+  }
+
+  async function startJob(extra) {
+    try {
+      const status = await api("/api/polish/run", { method: "POST", body: extra ? { extra } : {} });
+      if (current !== today) location.hash = today;
+      showJob(status);
+      setTimeout(pollJob, POLL_MS);
+    } catch (error) {
+      notify(error.message);
+    }
+  }
+
+  $("add-words").addEventListener("click", () => startJob(Number($("extra").value)));
+  $("get-words").addEventListener("click", () => startJob(null));
+  $("logout").addEventListener("click", async () => {
+    await api("/api/logout", { method: "POST" }).catch(() => {});
+    location.href = "/login";
+  });
+
+  // ---------- navigation: the day lives in the address (#2026-12-06) ----------
+  const go = (day) => { if (day) location.hash = day; };
+  $("prev").addEventListener("click", () => go($("prev").dataset.day));
+  $("next").addEventListener("click", () => go($("next").dataset.day));
+  $("today").addEventListener("click", () => go(today));
+  document.addEventListener("keydown", (event) => {
+    if (event.target.closest("input, select, textarea")) return;
+    if (event.key === "ArrowLeft" && !$("prev").disabled) go($("prev").dataset.day);
+    if (event.key === "ArrowRight" && !$("next").disabled) go($("next").dataset.day);
+  });
+  const fromHash = () => (/^#\d{4}-\d{2}-\d{2}$/.test(location.hash) ? location.hash.slice(1) : "");
+  window.addEventListener("hashchange", () => showDay(fromHash() || today));
+
+  (async function start() {
+    const local = new Date();
+    const localToday = `${local.getFullYear()}-${String(local.getMonth() + 1).padStart(2, "0")}-${String(local.getDate()).padStart(2, "0")}`;
+    await showDay(fromHash() || localToday);
+    if (!fromHash() && current !== today) await showDay(today); // the mini PC's date wins
+    loadSettings();
+    pollJob();
+  })();
+}

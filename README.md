@@ -8,7 +8,7 @@ phase.
 | --- | --- |
 | 0 · Foundation: isolated service, secrets, cost log and daily cap | Done, except private access (Tailscale), which is set up on the mini PC itself |
 | 1 · Polish words, text only: daily job, word cards, word memory in SQLite | Done |
-| 2 · Comic panels, phone page, prompt caching, Batch API | Next |
+| 2 · Words page in the browser, animated pictures drawn by Claude, prompt caching | Done |
 | 3 · Study companion in Chrome: side panel, overview, more detail, questions | Done |
 | 4 · PDFs | Next |
 | 5 · Mind maps, linking the two tools | Later |
@@ -28,6 +28,31 @@ expect. "More detail" goes one level deeper each time. You can ask a question, a
 select a passage on the page first, the question is about that passage. Sessions are kept
 on the mini PC, so any computer with the extension sees them and can carry on.
 
+## The words page
+
+The mini PC serves a page, **Słówka**, that you open in any browser: today's words, each
+with an animated picture of its mnemonic scene, a button to hear the word (your phone's
+Polish voice), and Knew it / Shaky / Forgot buttons. The arrows go back through earlier
+days. Words due for review appear at the top as quick flashcards. At the bottom: the
+words-per-day slider and a button to get more words now.
+
+The pictures are drawn by Claude as small animated SVG drawings, one request per word, so
+they need no other service or key. They are cleaned before they are stored (no scripts,
+no links), and the page shows them only as images.
+
+### Open it from your phone or another computer
+
+1. In `.env`, set `COMPANION_BIND` to the mini PC's address on your home network, for
+   example `COMPANION_BIND=192.168.68.134`, and set `COMPANION_ACCESS_TOKEN` to a long
+   random string.
+2. Restart the service: `sudo docker compose up -d web`.
+3. On your phone, open `http://192.168.68.134:8765` and enter the access token once.
+
+That works at home. To open it from anywhere, install Tailscale on the mini PC and your
+phone, then use the mini PC's Tailscale address instead.
+
+Your home network address can change. Reserve it for the mini PC in your router.
+
 ## Where to read the Claude API parts
 
 | File | What it shows |
@@ -36,6 +61,8 @@ on the mini PC, so any computer with the extension sees them and can carry on.
 | `src/companion/polish/cards.py` | A strict tool schema (structured output) and the checks the schema cannot express |
 | `src/companion/costs.py` | Reading `usage` from each response, pricing it, and the daily cap |
 | `tests/test_sdk_roundtrip.py` | The exact JSON the SDK sends on turn one and turn two |
+| `src/companion/polish/art.py` | Structured output (JSON schema) and prompt caching on a fixed system prompt |
+| `src/companion/polish/svgsafe.py` | Treating model output as untrusted before a browser sees it |
 | `src/companion/study/agent.py` | The same job done with the Agent SDK: options, the message stream, resuming a session |
 | `src/companion/study/service.py` | Running agent turns in the background and logging their cost |
 
@@ -132,7 +159,8 @@ systemd, run `sudo -u companion env COMPANION_DATA_DIR=/var/lib/study-companion
 
 | Command | What it does |
 | --- | --- |
-| `companion polish run` | Generate today's words. Safe to repeat: a complete day is skipped, a half-finished day is topped up |
+| `companion polish run` | Generate today's words and draw their pictures. Safe to repeat: a complete day is skipped, a half-finished day is topped up |
+| `companion polish draw` | Draw pictures for any cards that have none (for example after a failed run) |
 | `companion polish run --extra 3` | Three more words today |
 | `companion polish today` | Today's cards and the words due for review |
 | `companion polish mark herbata knew` | Record a review: `knew`, `shaky` or `forgot` |
@@ -148,7 +176,7 @@ All in `.env`; see `.env.example` for the full list.
 
 - `POLISH_MODEL` (default `claude-opus-5-5`) and `POLISH_EFFORT` (default `medium`).
 - `POLISH_MNEMONIC_LANGUAGES` (default `Italian, English`): where sound-alikes come from.
-- `COMPANION_DAILY_BUDGET_USD` (default `1.00`). The cap is checked before every API call,
+- `COMPANION_DAILY_BUDGET_USD` (default `2.00`; each picture costs roughly 5 to 15 cents). The cap is checked before every API call,
   so a run can exceed it by at most one call. Costs are estimated from token counts; the
   Console has the billed amount.
 - `CLAUDE_FALLBACKS` (default `on`). If the model declines a request for policy reasons,

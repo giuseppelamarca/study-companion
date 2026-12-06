@@ -25,9 +25,10 @@ services:
       COMPANION_DATA_DIR: /data
       COMPANION_HOST: 0.0.0.0   # inside the container; the line below decides who can reach it
     ports:
-      # Reachable from this machine only. To reach it from your other computers, replace
-      # 127.0.0.1 with the mini PC's Tailscale address (never 0.0.0.0).
-      - "127.0.0.1:8765:8765"
+      # Who can open the page is set by COMPANION_BIND in .env: 127.0.0.1 = the mini PC
+      # only (default); its home network address (e.g. 192.168.68.134) = any device at
+      # home; its Tailscale address = your devices anywhere. Never 0.0.0.0.
+      - "${COMPANION_BIND:-127.0.0.1}:8765:8765"
     restart: unless-stopped
 
   companion:
