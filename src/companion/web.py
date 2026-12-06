@@ -299,7 +299,9 @@ def create_app(
             headers={
                 "Content-Security-Policy": SVG_CSP,
                 "X-Content-Type-Options": "nosniff",
-                "Cache-Control": "private, max-age=86400",
+                # A word can be drawn again under the same name, so always check for a
+                # newer file (a cheap 304 when nothing changed).
+                "Cache-Control": "private, no-cache",
             },
         )
 
