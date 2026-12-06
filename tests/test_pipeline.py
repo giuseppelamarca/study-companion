@@ -28,6 +28,7 @@ def test_saves_cards_and_stops_without_an_extra_call(conn, settings):
     assert "tool_choice" not in request  # forced tool use is rejected by this model
     assert "Save 3 new Polish word cards" in request["messages"][0]["content"]
     assert "Italian, English" in request["messages"][0]["content"]
+    assert "The learner's level is A2" in request["messages"][0]["content"]
     assert db.get_word(conn, "kot")["sound_alike"] == "kot-ish"
 
 
@@ -158,3 +159,14 @@ def test_fallbacks_off_uses_the_stable_endpoint(conn, settings):
 
     assert "fallbacks" not in client.requests[0]
     assert "betas" not in client.requests[0]
+
+
+def test_level_is_sent_and_validated(conn, settings):
+    db.set_level(conn, "b2")
+    db.set_words_per_day(conn, 1)
+    client = FakeClient([response([tool_use("t1", card("kot"))])])
+    pipeline.run_daily(conn, client, settings, TODAY)
+    assert "The learner's level is B2 (upper intermediate" in client.requests[0]["messages"][0]["content"]
+    with pytest.raises(ValueError):
+        db.set_level(conn, "Z9")
+    assert db.get_level(conn) == "B2"

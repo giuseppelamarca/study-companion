@@ -139,6 +139,18 @@ def cmd_polish_words_per_day(
     return 0
 
 
+def cmd_polish_level(conn: sqlite3.Connection, settings: Settings, args: argparse.Namespace) -> int:
+    if args.level is not None:
+        try:
+            db.set_level(conn, args.level)
+        except ValueError as exc:
+            print(exc, file=sys.stderr)
+            return 1
+    level = db.get_level(conn)
+    print(f"Level: {level} ({db.LEVELS[level]})")
+    return 0
+
+
 def cmd_polish_import_known(
     conn: sqlite3.Connection, settings: Settings, args: argparse.Namespace
 ) -> int:
@@ -221,6 +233,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_wpd = polish.add_parser("words-per-day", help="show or set how many new words a day")
     p_wpd.add_argument("count", type=int, nargs="?")
     p_wpd.set_defaults(func=cmd_polish_words_per_day)
+
+    p_level = polish.add_parser("level", help="show or set your level: A1, A2, B1, B2 or C1")
+    p_level.add_argument("level", nargs="?")
+    p_level.set_defaults(func=cmd_polish_level)
 
     p_import = polish.add_parser(
         "import-known", help="load words you already know from a text file, one per line"

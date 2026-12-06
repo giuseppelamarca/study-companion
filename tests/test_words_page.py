@@ -116,6 +116,10 @@ def test_days_cards_review_and_marks(seeded):
         assert client.get("/api/polish/settings").json()["words_per_day"] == 5
         assert client.put("/api/polish/settings", json={"words_per_day": 8}, headers=h).json()["words_per_day"] == 8
         assert client.put("/api/polish/settings", json={"words_per_day": 21}, headers=h).status_code == 422
+        assert client.get("/api/polish/settings").json()["level"] == "A2"
+        changed = client.put("/api/polish/settings", json={"level": "B2"}, headers=h).json()
+        assert changed["level"] == "B2" and changed["words_per_day"] == 8
+        assert client.put("/api/polish/settings", json={"level": "Z9"}, headers=h).status_code == 422
 
 
 def test_pictures_are_served_safely(seeded):

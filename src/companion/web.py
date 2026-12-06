@@ -51,7 +51,8 @@ class Mark(BaseModel):
 
 
 class PolishSettings(BaseModel):
-    words_per_day: int = Field(ge=db.MIN_WORDS_PER_DAY, le=db.MAX_WORDS_PER_DAY)
+    words_per_day: int | None = Field(default=None, ge=db.MIN_WORDS_PER_DAY, le=db.MAX_WORDS_PER_DAY)
+    level: Literal["A1", "A2", "B1", "B2", "C1"] | None = None
 
 
 class PolishRun(BaseModel):
@@ -344,6 +345,8 @@ def create_app(
     async def polish_settings(request: Request) -> dict[str, Any]:
         return {
             "words_per_day": db.get_words_per_day(request.app.state.conn),
+            "level": db.get_level(request.app.state.conn),
+            "levels": [{"code": code, "description": text} for code, text in db.LEVELS.items()],
             "min": db.MIN_WORDS_PER_DAY,
             "max": db.MAX_WORDS_PER_DAY,
             "pictures": settings.art,
@@ -351,7 +354,10 @@ def create_app(
 
     @app.put("/api/polish/settings", dependencies=[Depends(authorize)])
     async def save_polish_settings(body: PolishSettings, request: Request) -> dict[str, Any]:
-        db.set_words_per_day(request.app.state.conn, body.words_per_day)
+        if body.words_per_day is not None:
+            db.set_words_per_day(request.app.state.conn, body.words_per_day)
+        if body.level is not None:
+            db.set_level(request.app.state.conn, body.level)
         return await polish_settings(request)
 
     @app.get("/api/polish/run", dependencies=[Depends(authorize)])

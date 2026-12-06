@@ -130,6 +130,28 @@ def set_setting(conn: sqlite3.Connection, key: str, value: str) -> None:
     conn.commit()
 
 
+LEVELS = {
+    "A1": "beginner: the first everyday words",
+    "A2": "elementary: common words for familiar situations",
+    "B1": "intermediate: knows the everyday basics, wants the words that come next",
+    "B2": "upper intermediate: wants precise, less common words for work, news and ideas",
+    "C1": "advanced: wants nuanced, idiomatic and literary vocabulary",
+}
+DEFAULT_LEVEL = "A2"
+
+
+def get_level(conn: sqlite3.Connection) -> str:
+    level = get_setting(conn, "polish.level", DEFAULT_LEVEL) or DEFAULT_LEVEL
+    return level if level in LEVELS else DEFAULT_LEVEL
+
+
+def set_level(conn: sqlite3.Connection, level: str) -> None:
+    level = level.strip().upper()
+    if level not in LEVELS:
+        raise ValueError(f"level must be one of {', '.join(LEVELS)}")
+    set_setting(conn, "polish.level", level)
+
+
 def get_words_per_day(conn: sqlite3.Connection) -> int:
     return int(get_setting(conn, "polish.words_per_day", str(DEFAULT_WORDS_PER_DAY)))
 

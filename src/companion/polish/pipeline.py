@@ -51,12 +51,15 @@ is spelled, and is a concrete, familiar word. If nothing sounds like the whole w
 its stressed syllable or its beginning.
 
 Choosing words:
-- Pick words the learner would actually use or hear in everyday life, most frequent first.
-- Skip words they already have (the request lists them) and trivial basics such as
-  personal pronouns.
+- The request gives the learner's level (CEFR, A1 to C1). Choose words that belong to that
+  level: words a learner at that level does not know yet but will meet often in real
+  life, at work, in the news or in books. Above A2, assume every basic word (house,
+  water, bread, cat, day, numbers, colours, family) is already known even if it is not
+  in their list, and never give those.
+- Prefer words that open up conversations: useful verbs and adjectives as much as nouns.
+- Skip words they already have (the request lists them).
 - Give each word in its dictionary form.
-- Keep example sentences short and simple enough for the learner's level, which you can
-  judge from the size and content of their known-word list.
+- Write the example sentence at the learner's level.
 
 Save every card with the save_word_card tool. If a save is rejected, read the error and
 choose a different word. When the requested number of cards is saved, stop; no summary
@@ -78,10 +81,13 @@ class RunResult:
     cost_usd: float = 0.0
 
 
-def build_request(count: int, known: list[str], settings: Settings) -> str:
-    """The user message: today's target, the learner's language and their known words."""
+def build_request(
+    count: int, known: list[str], settings: Settings, level: str = db.DEFAULT_LEVEL
+) -> str:
+    """The user message: today's target, the learner's level and languages, known words."""
     parts = [
         f"Save {count} new Polish word card{'s' if count != 1 else ''} for today.",
+        f"The learner's level is {level} ({db.LEVELS[level]}).",
         f"Write translations and scenes in {settings.translation_language}.",
         f"Take sound-alikes from these languages, which the learner speaks: "
         f"{settings.mnemonic_languages}.",
@@ -94,7 +100,7 @@ def build_request(count: int, known: list[str], settings: Settings) -> str:
             + ", ".join(known)
         )
     else:
-        parts.append("The learner has no words yet: they are starting from zero.")
+        parts.append("The learner has not saved any words in this app yet.")
     return "\n\n".join(parts)
 
 
@@ -144,7 +150,7 @@ def generate_cards(
     """Run the tool loop until `count` new cards are saved for `today`."""
     result = RunResult(day=today, target=count)
     messages: list[dict[str, Any]] = [
-        {"role": "user", "content": build_request(count, db.known_words(conn), settings)}
+        {"role": "user", "content": build_request(count, db.known_words(conn), settings, db.get_level(conn))}
     ]
 
     for _turn in range(MAX_TURNS):

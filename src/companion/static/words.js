@@ -209,6 +209,21 @@
       $("per-day").max = s.max;
       $("per-day").value = s.words_per_day;
       $("per-day-value").textContent = s.words_per_day;
+      const levels = new Map(s.levels.map((l) => [l.code, l.description]));
+      $("level").replaceChildren(
+        ...s.levels.map((l) => Object.assign(document.createElement("option"), { value: l.code, textContent: l.code })),
+      );
+      $("level").value = s.level;
+      const help = () => ($("level-help").textContent = `${levels.get($("level").value)}. Applies to new words.`);
+      help();
+      $("level").onchange = async () => {
+        help();
+        try {
+          await api("/api/polish/settings", { method: "PUT", body: { level: $("level").value } });
+        } catch (error) {
+          notify(error.message);
+        }
+      };
     } catch (error) {
       notify(error.message);
     }
