@@ -54,6 +54,17 @@ def deeper_prompt(level: int, focus: str) -> str:
     return request
 
 
+def add_part_prompt(title: str, url: str, text: str) -> str:
+    return (
+        "Here is the next part of the same material (for example the next screen of a "
+        "course). Give me a quick overview of this part, about 100 to 200 words: what it "
+        "adds, any new key terms with a one-line explanation, and how it connects to what "
+        "came before. From now on, \"more detail\" and my questions cover all the parts "
+        "so far.\n\n"
+        f"Title: {title}\nAddress: {url}\n\n<page>\n{text}\n</page>"
+    )
+
+
 def question_prompt(question: str, quote: str) -> str:
     if quote:
         return (

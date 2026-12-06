@@ -111,7 +111,7 @@ button.link { border: none; background: none; padding: 6px 0 0; color: var(--acc
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
 
 .composer { display: grid; grid-template-columns: 1fr auto; gap: 6px; padding: 10px 12px 12px; border-top: 1px solid var(--line); background: var(--surface); }
-.composer #deeper { grid-column: 1 / -1; }
+.composer .actions { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 6px; }
 .composer textarea { resize: none; border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; background: var(--bg); min-width: 0; }
 
 #settings-form label { font-weight: 600; margin-top: 4px; }

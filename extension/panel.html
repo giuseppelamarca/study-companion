@@ -37,7 +37,10 @@
     <div id="working" class="working" hidden><span class="spinner"></span><span id="working-text">Reading the page…</span></div>
     <div id="session-error" class="notice" role="alert" hidden></div>
     <form id="composer" class="composer">
-      <button id="deeper" type="button" class="primary">More detail</button>
+      <div class="actions">
+        <button id="deeper" type="button" class="primary">More detail</button>
+        <button id="add-screen" type="button" title="For courses shown one screen at a time: add the screen in front of you to this session">Add this screen</button>
+      </div>
       <textarea id="question" rows="2" placeholder="Ask a question. Select text on the page first to ask about that passage."></textarea>
       <button id="ask" type="submit">Ask</button>
     </form>

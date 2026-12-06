@@ -69,12 +69,35 @@ async function capture() {
   if (/\.pdf($|[?#])/i.test(tab.url || "")) {
     throw new Error("This is a PDF. PDF support comes in a later version.");
   }
+  // Read every frame, not just the outer page: course players, e-learning sites and
+  // embedded readers put the lesson inside an iframe, often from another site.
+  let results;
   try {
-    const [{ result }] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: readPage });
-    return result;
+    results = await chrome.scripting.executeScript({ target: { tabId: tab.id, allFrames: true }, func: readPage });
   } catch {
-    throw new Error("The browser does not let extensions read this page.");
+    try {
+      results = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: readPage });
+    } catch {
+      throw new Error("The browser does not let extensions read this page.");
+    }
   }
+  return combineFrames(results);
+}
+
+// The outer page gives the title and address; the frame with the most text is the
+// lesson. A selection counts from whichever frame it was made in.
+function combineFrames(results) {
+  const frames = results.filter((r) => r && r.result).map((r) => ({ ...r.result, top: r.frameId === 0 }));
+  if (!frames.length) throw new Error("The browser does not let extensions read this page.");
+  const top = frames.find((f) => f.top) || frames[0];
+  const longest = frames.reduce((a, b) => (b.text.trim().length > a.text.trim().length ? b : a));
+  const selected = frames.find((f) => f.selection);
+  return {
+    title: top.title || longest.title,
+    url: top.url || longest.url,
+    text: longest.text,
+    selection: selected ? selected.selection : "",
+  };
 }
 
 async function refreshPageCard() {
@@ -157,7 +180,7 @@ async function showHome() {
   list.setAttribute("aria-busy", "false");
 }
 
-const KIND_LABEL = { overview: "Overview", deeper: "More detail", question: "Answer" };
+const KIND_LABEL = { overview: "Overview", deeper: "More detail", question: "Answer", add: "New part" };
 
 function renderSession(session) {
   const firstRender = !current || current.id !== session.id;
@@ -180,7 +203,7 @@ function renderSession(session) {
       kind.className = "kind";
       kind.textContent = KIND_LABEL[message.kind] + (message.kind === "deeper" ? ` · level ${level}` : "");
       element.append(kind);
-    } else if (message.kind === "deeper") {
+    } else if (message.kind === "deeper" || message.kind === "add") {
       element.classList.add("step");
     }
     const body = document.createElement("div");
@@ -197,6 +220,7 @@ function renderSession(session) {
   $("session-error").hidden = session.status !== "error";
   $("session-error").textContent = session.error || "";
   $("deeper").disabled = working || !session.messages.some((m) => m.role === "assistant");
+  $("add-screen").disabled = working;
   $("ask").disabled = working;
 
   stopPolling();
@@ -296,6 +320,36 @@ $("open-settings").addEventListener("click", showSettings);
 $("study-page").addEventListener("click", () => study(false));
 $("study-selection").addEventListener("click", () => study(true));
 $("deeper").addEventListener("click", () => sendTurn("deeper"));
+$("add-screen").addEventListener("click", addScreen);
+
+// Courses often show one screen at a time at the same address: add the screen in front
+// of you to this session, so summaries and questions cover everything read so far.
+async function addScreen() {
+  if (!current) return;
+  let page;
+  try {
+    page = await capture();
+  } catch (error) {
+    notify(error.message);
+    return;
+  }
+  if (!page.text.trim()) {
+    notify("This screen has no readable text.");
+    return;
+  }
+  const heading = page.text.trim().split("\n").find((line) => line.trim().length > 3) || page.title;
+  try {
+    const session = await api(`/api/study/sessions/${current.id}/turns`, {
+      method: "POST",
+      body: { kind: "add", text: page.text, quote: heading.trim().slice(0, 200) },
+    });
+    $("notice").hidden = true;
+    renderSession(session);
+  } catch (error) {
+    notify(error.message);
+    if (error.status === 409) refreshSession(current.id);
+  }
+}
 $("composer").addEventListener("submit", async (event) => {
   event.preventDefault();
   const text = $("question").value.trim();

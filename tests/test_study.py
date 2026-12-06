@@ -230,3 +230,30 @@ def test_open_home_network_needs_no_sign_in(settings, agent):
         assert client.get("/").status_code == 200
         assert client.get("/login").headers["location"] == "/"
         assert client.get("/api/health").json()["token_required"] is False
+
+
+def test_add_the_next_screen_to_a_session(client, agent, settings):
+    session_id = client.post("/api/study/sessions", json=PAGE).json()["id"]
+    wait_ready(client, session_id)
+
+    added = client.post(
+        f"/api/study/sessions/{session_id}/turns",
+        json={"kind": "add", "text": "Screen two: chlorophyll absorbs red and blue light.", "quote": "Screen two"},
+    )
+    assert added.status_code == 202
+    session = wait_ready(client, session_id)
+    assert session["messages"][-2]["content"] == "Added: Screen two (51 characters)"
+    assert session["messages"][-1]["kind"] == "add"
+    prompt = agent.calls[-1]
+    assert prompt["resume"] == "sdk-123"
+    assert "next part of the same material" in prompt["prompt"]
+    assert "<page>\nScreen two: chlorophyll absorbs red and blue light.\n</page>" in prompt["prompt"]
+    source = (settings.study_dir / session_id / "source.txt").read_text()
+    assert source.startswith("Plants make sugar.") and "----- Screen two -----" in source
+
+    empty = client.post(f"/api/study/sessions/{session_id}/turns", json={"kind": "add", "text": "  "})
+    assert empty.status_code == 422
+    too_long = client.post(
+        f"/api/study/sessions/{session_id}/turns", json={"kind": "question", "text": "x" * 4001}
+    )
+    assert too_long.status_code == 422

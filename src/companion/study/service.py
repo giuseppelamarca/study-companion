@@ -22,7 +22,8 @@ from .agent import AgentError, StudyAgent
 log = logging.getLogger(__name__)
 
 JOB_NAME = "study"
-KINDS = ("deeper", "question")
+KINDS = ("deeper", "question", "add")
+MAX_QUESTION_CHARS = 4000
 
 
 class SessionNotFound(LookupError):
@@ -88,6 +89,16 @@ class StudyService:
         text, quote = text.strip(), quote.strip()
         if kind == "question" and not text:
             raise ValueError("The question is empty.")
+        if kind == "question" and len(text) > MAX_QUESTION_CHARS:
+            raise ValueError(f"The question is too long (over {MAX_QUESTION_CHARS} characters).")
+        if kind == "add":
+            if not text:
+                raise ValueError("This screen has no readable text.")
+            if len(text) > prompts.MAX_SOURCE_CHARS:
+                raise SourceTooLong(
+                    f"This screen is too long ({len(text):,} characters). Select the part you "
+                    "want and ask about it instead."
+                )
         costs.check_budget(self.conn, self.today(), self.settings.daily_budget_usd)
 
         if kind == "deeper":
@@ -95,6 +106,14 @@ class StudyService:
             prompt = prompts.deeper_prompt(level, text)
             shown = "More detail" + (f": {text}" if text else "")
             store.update_session(self.conn, session_id, status="working", error=None, depth=level)
+        elif kind == "add":
+            title = quote or "Next part"
+            prompt = prompts.add_part_prompt(title, session["url"], text)
+            shown = f"Added: {title} ({len(text):,} characters)"
+            source = self.settings.study_dir / session_id / "source.txt"
+            with source.open("a", encoding="utf-8") as handle:
+                handle.write(f"\n\n----- {title} -----\n\n{text}")
+            store.update_session(self.conn, session_id, status="working", error=None)
         else:
             prompt = prompts.question_prompt(text, quote)
             shown = (f"> {quote}\n\n" if quote else "") + text
