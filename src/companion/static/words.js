@@ -56,12 +56,15 @@
   }
 
   // ---------- cards ----------
-  // Each picture is a cartoon of a few seconds that plays once. It starts when its card
-  // scrolls into view, and a tap plays it again. A new URL (?play=N) gives the browser a
-  // fresh copy of the SVG, which restarts its animation.
+  // Each picture is a cartoon of a few seconds that plays once. It starts silently when its
+  // card scrolls into view, and a tap plays it again with its soundtrack (sound.js). A new
+  // URL (?play=N) gives the browser a fresh copy of the SVG, which restarts its animation;
+  // the sound starts when that copy has loaded, so picture and sound share one clock.
+  const sound = window.SlowkaSound;
   let plays = 0;
-  function playCartoon(img) {
+  function playCartoon(img, withSoundFor = null) {
     plays += 1;
+    img.onload = withSoundFor ? () => sound.play(withSoundFor.soundtrack, withSoundFor) : null;
     img.src = `${img.dataset.src}${img.dataset.src.includes("?") ? "&" : "?"}play=${plays}`;
   }
   const cartoonObserver =
@@ -93,11 +96,15 @@
       else playCartoon(img);
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "replay";
-      button.title = "Play again";
-      button.setAttribute("aria-label", `Play the cartoon for ${card.polish} again`);
+      const hasSound = Boolean(card.soundtrack && sound);
+      button.className = hasSound ? "replay has-sound" : "replay";
+      button.title = hasSound ? "Play with sound" : "Play again";
+      button.setAttribute("aria-label", `Play the cartoon for ${card.polish}${hasSound ? " with sound" : " again"}`);
       button.append(img);
-      button.addEventListener("click", () => playCartoon(img));
+      button.addEventListener("click", () => {
+        // unlock() must run inside the tap; it says no when sound is switched off.
+        playCartoon(img, hasSound && sound.unlock() ? card : null);
+      });
       return button;
     }
     const box = document.createElement("div");
@@ -346,6 +353,23 @@
     await api("/api/logout", { method: "POST" }).catch(() => {});
     location.href = "/login";
   });
+
+  // ---------- sound on/off (remembered on this device) ----------
+  function showSoundSwitch() {
+    const on = Boolean(sound) && sound.enabled();
+    $("sound").textContent = on ? "🔊" : "🔇";
+    $("sound").setAttribute("aria-pressed", String(on));
+    $("sound").title = on ? "Sound on: tap a cartoon to hear it" : "Sound off";
+  }
+  if (sound) {
+    $("sound").addEventListener("click", () => {
+      sound.setEnabled(!sound.enabled());
+      showSoundSwitch();
+    });
+    showSoundSwitch();
+  } else {
+    $("sound").hidden = true;
+  }
 
   // ---------- navigation: the day lives in the address (#2026-12-06) ----------
   const go = (day) => { if (day) location.hash = day; };

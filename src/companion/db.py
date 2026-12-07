@@ -28,6 +28,7 @@ CREATE TABLE IF NOT EXISTS words (
     image_prompt        TEXT,
     image_path          TEXT,              -- picture file, relative to data_dir/images
     image_alt           TEXT,              -- one-sentence description of the picture
+    image_sound         TEXT,              -- the cartoon's soundtrack (JSON), checked by art.py
     source              TEXT NOT NULL,     -- 'daily' | 'import'
     added_on            TEXT NOT NULL,     -- ISO date
     box                 INTEGER NOT NULL DEFAULT 0,
@@ -105,7 +106,7 @@ def connect(db_path: Path | str) -> sqlite3.Connection:
 def _migrate(conn: sqlite3.Connection) -> None:
     """Add columns introduced after a database was first created."""
     have = {row["name"] for row in conn.execute("PRAGMA table_info(words)")}
-    for column in ("sound_alike", "sound_alike_language", "image_alt"):
+    for column in ("sound_alike", "sound_alike_language", "image_alt", "image_sound"):
         if column not in have:
             conn.execute(f"ALTER TABLE words ADD COLUMN {column} TEXT")
     have = {row["name"] for row in conn.execute("PRAGMA table_info(study_messages)")}

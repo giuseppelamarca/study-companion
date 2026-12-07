@@ -70,7 +70,10 @@ SAVE_WORD_CARD_TOOL = {
             },
             "translation": {
                 "type": "string",
-                "description": "Short translation in the learner's language.",
+                "description": (
+                    "Short translation in the learner's language, the most common meaning "
+                    "first (the one the scene shows)."
+                ),
             },
             "part_of_speech": {"type": "string", "enum": PARTS_OF_SPEECH},
             "example_pl": {
@@ -98,9 +101,10 @@ SAVE_WORD_CARD_TOOL = {
                 "type": "string",
                 "description": (
                     "An absurd, exaggerated scene of one or two short sentences, in the "
-                    "learner's language, in which the sound_alike keyword (in CAPITALS) and "
-                    "the word's meaning collide in one moment, so that hearing the Polish "
-                    "word recalls the keyword and the keyword recalls the meaning."
+                    "learner's language, in which the sound_alike keyword (in CAPITALS) "
+                    "causes, suffers or performs the word's meaning, and the meaning is the "
+                    "unmistakable outcome: someone seeing only the scene would name exactly "
+                    "this meaning, not a neighbouring one."
                 ),
             },
             "image_prompt": {

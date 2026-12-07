@@ -121,3 +121,68 @@ def test_budget_stops_drawing(two_cards, settings):
     with pytest.raises(costs.BudgetExceeded):
         art.draw_missing(two_cards, client, replace(settings, daily_budget_usd=1.0), TODAY)
     assert len(client.requests) == 1
+
+
+# ---------- the cartoon's soundtrack ----------
+
+SOUNDTRACK = {
+    "ambience": "sea",
+    "effects": [
+        {"at": 2.0, "sound": "crash"},
+        {"at": 0.5, "sound": "whoosh"},
+        {"at": 3.0, "sound": "explode_the_page"},  # not a known sound: dropped
+        {"at": 99, "sound": "tada"},  # clamped to the cartoon's length
+        {"at": "soon", "sound": "pop"},  # not a time: dropped
+    ],
+    "keyword_at": 1.8,
+    "word_at": 4.6,
+}
+
+
+def test_soundtrack_keeps_only_known_sounds_and_sensible_times():
+    track = art.clean_soundtrack(SOUNDTRACK)
+    assert track == {
+        "ambience": "sea",
+        "effects": [{"at": 0.5, "sound": "whoosh"}, {"at": 2.0, "sound": "crash"}, {"at": 7.0, "sound": "tada"}],
+        "keyword_at": 1.8,
+        "word_at": 4.6,
+    }
+    many = {"ambience": "disco", "effects": [{"at": i / 10, "sound": "pop"} for i in range(30)]}
+    cleaned = art.clean_soundtrack(many)
+    assert cleaned["ambience"] == "none" and len(cleaned["effects"]) == art.MAX_EFFECTS
+    for useless in (None, "loud", [], {"ambience": "none", "effects": []}):
+        assert art.clean_soundtrack(useless) is None
+
+
+def test_soundtrack_is_stored_with_the_picture(two_cards, settings):
+    client = FakeClient([art_response(), art_response()])
+    client._responses[0].content[0].text = json.dumps(
+        {"svg": GOOD_SVG, "alt": "A cat.", "soundtrack": SOUNDTRACK}
+    )
+    art.draw_missing(two_cards, client, settings, TODAY)
+    stored = json.loads(db.get_word(two_cards, "kot")["image_sound"])
+    assert stored["ambience"] == "sea" and [e["sound"] for e in stored["effects"]] == ["whoosh", "crash", "tada"]
+    assert db.get_word(two_cards, "pies")["image_sound"] is None  # no soundtrack: a silent cartoon
+
+
+def test_the_request_asks_for_a_soundtrack_from_the_known_sounds():
+    schema = art.OUTPUT_FORMAT["schema"]
+    assert "soundtrack" in schema["required"]
+    track = schema["properties"]["soundtrack"]
+    assert track["properties"]["ambience"]["enum"] == art.AMBIENCES
+    assert track["properties"]["effects"]["items"]["properties"]["sound"]["enum"] == art.EFFECTS
+    assert "keyword is spoken aloud at keyword_at" in " ".join(art.ART_SYSTEM_PROMPT.split())
+
+
+def test_every_allowed_sound_exists_in_the_page_synthesiser():
+    import re
+    from pathlib import Path
+
+    source = (Path(art.__file__).parents[1] / "static" / "sound.js").read_text()
+
+    def keys(name):
+        block = source.split(f"const {name} = {{", 1)[1].split("\n  };", 1)[0]
+        return set(re.findall(r"^    (\w+): ", block, re.M))
+
+    assert keys("EFFECTS") == set(art.EFFECTS)
+    assert keys("AMBIENCES") == set(art.AMBIENCES)

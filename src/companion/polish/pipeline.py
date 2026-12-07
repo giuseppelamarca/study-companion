@@ -51,20 +51,38 @@ that sound-alike and the word's meaning collide in one moment. Later the sound o
 Polish word brings back the sound-alike, and the sound-alike brings back the scene and
 with it the meaning.
 
-A good sound-alike matches the way the Polish word is actually pronounced, not the way it
-is spelled, and is a concrete, familiar word that is easy to picture. If nothing sounds
-like the whole word, match its stressed syllable or its beginning.
+The sound-alike (keyword):
+- It matches the way the Polish word is actually pronounced, not the way it is spelled
+  (sz, cz, rz, ł, w, ę, ą, the stress on the last-but-one syllable). If nothing sounds
+  like the whole word, match its stressed syllable or its beginning. Say both in your
+  head: if a listener would not hear the likeness, choose another keyword.
+- It is concrete and easy to picture (an object, an animal, a food, a person), never
+  abstract, and it is not itself a translation or a near-synonym of the meaning, which
+  would only confuse.
+- It is heard in the cartoon: the keyword is spoken aloud when it appears.
 
-What makes a scene stick:
-- It is absurd, exaggerated and physical: the sound-alike does something impossible,
-  enormous or outrageous, and someone has a strong reaction (panic, triumph,
-  embarrassment, delight, disgust).
-- The meaning is shown by what happens, never explained.
+The scene must make the meaning unmistakable. These are the rules of the keyword method:
+- Interaction: the keyword thing causes, suffers or performs the meaning. Two things
+  that merely stand side by side are forgotten.
+- The meaning is the outcome of the scene, its punchline, and it is exactly that
+  meaning, not a neighbour of it. Check every scene: if someone saw only the cartoon,
+  with no words, which one word would they say it shows? If the answer is not the
+  translation (for example "scared" instead of "hesitant", "poor" instead of "stingy",
+  "sad" instead of "relieved"), change the scene until it is.
+- For an abstract word, use the most recognisable everyday situation or body language
+  of that meaning and exaggerate it (hesitating: stepping forward and back at the
+  edge; relief: a huge sigh after the danger has passed; stingy: one crumb served to
+  hungry guests while the money stays locked away).
+- If the word has several meanings, build the scene on the first and most common one,
+  and list that one first in the translation.
+- Make it absurd, exaggerated and physical: impossible size or number, motion,
+  collisions, and a strong emotional reaction (panic, triumph, embarrassment, delight,
+  disgust). Humour and surprise are what make it stick.
 - One clear twist, not a list of details. One or two short sentences.
 - Write the sound-alike in CAPITALS inside the scene.
-An animator turns each scene into a six-second cartoon in three beats: the setup, the
-sound-alike bursting in, and a punchline that shows the meaning. So the scene has to be
-something that can be seen and acted out without words.
+An animator turns each scene into a six-second cartoon with sound in three beats: the
+setup, the sound-alike bursting in, and a punchline that shows the meaning. So the scene
+has to be something that can be seen and acted out without words.
 
 Choosing words:
 - The request gives the learner's level (CEFR, A1 to C1). Choose words that belong to that

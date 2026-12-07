@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hmac
 import ipaddress
+import json
 import re
 import shutil
 from contextlib import asynccontextmanager
@@ -84,6 +85,7 @@ STATIC_FILES = {
     "login.html": "text/html; charset=utf-8",
     "words.css": "text/css; charset=utf-8",
     "words.js": "text/javascript; charset=utf-8",
+    "sound.js": "text/javascript; charset=utf-8",
     "login.js": "text/javascript; charset=utf-8",
     "icon.svg": "image/svg+xml",
 }
@@ -107,6 +109,7 @@ def card_json(row: Any) -> dict[str, Any]:
         "scene": row["scene"],
         "image_url": f"/media/{row['image_path']}" if row["image_path"] else None,
         "image_alt": row["image_alt"] or "",
+        "soundtrack": json.loads(row["image_sound"]) if row["image_sound"] else None,
         "added_on": row["added_on"],
         "due_on": row["due_on"],
         "last_mark": row["last_mark"],

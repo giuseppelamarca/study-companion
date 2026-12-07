@@ -1,0 +1,334 @@
+// Sound for the cartoons: a background ambience, timed sound effects, and the keyword and
+// the Polish word spoken aloud. Everything is synthesised here with the Web Audio API and
+// the device's own voices: no audio files, nothing fetched. The soundtrack only names
+// sounds from the fixed lists below (the server drops anything else), so it cannot make
+// the page do anything but play these.
+"use strict";
+window.SlowkaSound = (() => {
+  const KEY = "slowka.sound";
+  const DURATION = 6.8; // seconds of ambience under a cartoon
+  let ctx = null;
+  let master = null;
+  let noise = null;
+  let live = []; // sources to stop when another cartoon starts
+  let timers = [];
+
+  const enabled = () => localStorage.getItem(KEY) !== "off";
+
+  // Browsers allow sound only after the person touched the page, so this runs in a tap.
+  function unlock() {
+    if (!enabled()) return false;
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = 0.8;
+      master.connect(ctx.destination);
+      noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+      const data = noise.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      try {
+        // iPhone: play even with the ring/silent switch on (Safari 17 and later).
+        if (navigator.audioSession) navigator.audioSession.type = "playback";
+      } catch {}
+    }
+    if (ctx.state === "suspended") ctx.resume();
+    if ("speechSynthesis" in window) {
+      // The first spoken word must also start inside a tap on some phones.
+      const u = new SpeechSynthesisUtterance(" ");
+      u.volume = 0;
+      speechSynthesis.speak(u);
+    }
+    return true;
+  }
+
+  // ---------- building blocks ----------
+  function envelope(t, peak, attack, hold, release, dest = master) {
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + attack);
+    g.gain.setValueAtTime(peak, t + attack + hold);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + attack + hold + release);
+    g.connect(dest);
+    return g;
+  }
+
+  function run(source, t, seconds) {
+    source.start(t);
+    source.stop(t + seconds + 0.05);
+    live.push(source);
+    return source;
+  }
+
+  function tone(t, { type = "sine", from, to = from, dur = 0.2, vol = 0.3, attack = 0.005, dest }) {
+    const o = ctx.createOscillator();
+    o.type = type;
+    o.frequency.setValueAtTime(from, t);
+    if (to !== from) o.frequency.exponentialRampToValueAtTime(to, t + attack + dur);
+    o.connect(envelope(t, vol, attack, 0, dur, dest));
+    return run(o, t, attack + dur);
+  }
+
+  function hiss(t, { dur = 0.3, vol = 0.3, type = "bandpass", freq = 1000, to = freq, q = 1, attack = 0.005, hold = 0, dest }) {
+    const s = ctx.createBufferSource();
+    s.buffer = noise;
+    s.loop = true;
+    const f = ctx.createBiquadFilter();
+    f.type = type;
+    f.Q.value = q;
+    f.frequency.setValueAtTime(freq, t);
+    if (to !== freq) f.frequency.exponentialRampToValueAtTime(to, t + attack + hold + dur);
+    s.connect(f);
+    f.connect(envelope(t, vol, attack, hold, dur, dest));
+    return run(s, t, attack + hold + dur);
+  }
+
+  function notes(t, list, opts) {
+    for (const [dt, freq, dur] of list) tone(t + dt, { ...opts, from: freq, dur: dur ?? opts.dur });
+  }
+
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  // ---------- one-shot effects ----------
+  const EFFECTS = {
+    pop: (t) => tone(t, { from: 400, to: 1200, dur: 0.08, vol: 0.4 }),
+    boing: (t) => {
+      const o = ctx.createOscillator();
+      o.type = "triangle";
+      o.frequency.setValueCurveAtTime(new Float32Array([180, 620, 260, 480, 300, 380]), t, 0.45);
+      o.connect(envelope(t, 0.35, 0.005, 0.2, 0.25));
+      run(o, t, 0.5);
+    },
+    whoosh: (t) => hiss(t, { dur: 0.35, vol: 0.35, freq: 300, to: 2500, q: 2, attack: 0.15 }),
+    crash: (t) => {
+      hiss(t, { dur: 1.2, vol: 0.45, type: "highpass", freq: 1200, attack: 0.002 });
+      EFFECTS.thud(t);
+    },
+    splash: (t) => {
+      hiss(t, { dur: 0.8, vol: 0.4, type: "lowpass", freq: 3000, to: 500, attack: 0.01 });
+      EFFECTS.bubbles(t + 0.2);
+    },
+    thud: (t) => {
+      tone(t, { from: 140, to: 40, dur: 0.3, vol: 0.6 });
+      hiss(t, { dur: 0.1, vol: 0.3, type: "lowpass", freq: 400 });
+    },
+    zap: (t) => tone(t, { type: "sawtooth", from: 1500, to: 80, dur: 0.3, vol: 0.2 }),
+    ding: (t) => {
+      tone(t, { from: 1320, dur: 1.2, vol: 0.3 });
+      tone(t, { from: 2640, dur: 0.8, vol: 0.1 });
+    },
+    drumroll: (t) => {
+      for (let i = 0; i < 24; i++) hiss(t + i * 0.045, { dur: 0.05, vol: 0.08 + i * 0.008, freq: 1800, q: 0.8 });
+    },
+    tada: (t) => {
+      tone(t, { type: "sawtooth", from: 523, dur: 0.12, vol: 0.15 });
+      for (const f of [523, 659, 784, 1046]) tone(t + 0.16, { type: "sawtooth", from: f, dur: 0.9, vol: 0.08 });
+    },
+    sad_trombone: (t) =>
+      notes(t, [[0, 392, 0.35], [0.4, 370, 0.35], [0.8, 349, 0.35], [1.2, 330, 1.0]], { type: "sawtooth", vol: 0.15 }),
+    slide_up: (t) => tone(t, { from: 300, to: 1600, dur: 0.5, vol: 0.25 }),
+    slide_down: (t) => tone(t, { from: 1600, to: 250, dur: 0.6, vol: 0.25 }),
+    honk: (t) => {
+      tone(t, { type: "square", from: 220, dur: 0.35, vol: 0.12 });
+      tone(t, { type: "square", from: 277, dur: 0.35, vol: 0.12 });
+    },
+    bubbles: (t) => {
+      for (let i = 0; i < 6; i++) tone(t + i * 0.09 + rand(0, 0.04), { from: rand(300, 600), to: rand(900, 1400), dur: 0.07, vol: 0.18 });
+    },
+    sizzle: (t) => hiss(t, { dur: 0.7, vol: 0.18, type: "highpass", freq: 4000, attack: 0.05, hold: 0.3 }),
+    heartbeat: (t) => [0, 0.2, 0.8, 1.0].forEach((d, i) => tone(t + d, { from: i % 2 ? 60 : 80, to: 40, dur: 0.15, vol: 0.6 })),
+    tick_tock: (t) => {
+      for (let i = 0; i < 6; i++) tone(t + i * 0.25, { type: "square", from: i % 2 ? 900 : 1300, dur: 0.03, vol: 0.12 });
+    },
+    snore: (t) => {
+      hiss(t, { dur: 0.5, vol: 0.25, type: "lowpass", freq: 300, attack: 0.5 });
+      tone(t, { type: "sawtooth", from: 55, to: 70, dur: 0.5, vol: 0.06, attack: 0.5 });
+    },
+    applause: (t) => {
+      for (let i = 0; i < 60; i++) hiss(t + rand(0, 1.6), { dur: 0.04, vol: 0.12, freq: rand(1500, 3000), q: 1.5 });
+    },
+    squeak: (t) => {
+      tone(t, { from: 2000, to: 2600, dur: 0.08, vol: 0.12 });
+      tone(t + 0.09, { from: 2500, to: 1900, dur: 0.08, vol: 0.12 });
+    },
+    rumble: (t) => hiss(t, { dur: 0.9, vol: 0.5, type: "lowpass", freq: 120, attack: 0.3, hold: 0.3 }),
+    gulp: (t) => {
+      tone(t, { from: 320, to: 110, dur: 0.14, vol: 0.4 });
+      tone(t + 0.18, { from: 260, to: 90, dur: 0.12, vol: 0.3 });
+    },
+    sparkle: (t) => notes(t, [[0, 1568], [0.07, 2093], [0.14, 2637], [0.21, 3136], [0.28, 4186]], { dur: 0.35, vol: 0.12 }),
+    footsteps: (t) => {
+      for (let i = 0; i < 4; i++) hiss(t + i * 0.28, { dur: 0.08, vol: 0.4, type: "lowpass", freq: 600 });
+    },
+    knock: (t) =>
+      [0, 0.18, 0.36].forEach((d) => {
+        tone(t + d, { from: 190, to: 120, dur: 0.08, vol: 0.5 });
+        hiss(t + d, { dur: 0.04, vol: 0.3, type: "lowpass", freq: 1500 });
+      }),
+    cash: (t) => {
+      hiss(t, { dur: 0.12, vol: 0.3, type: "highpass", freq: 3000 });
+      tone(t + 0.12, { from: 2637, dur: 0.6, vol: 0.18 });
+      tone(t + 0.12, { from: 3520, dur: 0.6, vol: 0.12 });
+    },
+    alarm: (t) => {
+      for (let i = 0; i < 6; i++) tone(t + i * 0.16, { type: "square", from: i % 2 ? 660 : 880, dur: 0.14, vol: 0.1 });
+    },
+  };
+
+  // ---------- backgrounds ----------
+  function bus(t, d, vol) {
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.6);
+    g.gain.setValueAtTime(vol, t + d - 0.8);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    g.connect(master);
+    return g;
+  }
+
+  function bed(t, d, dest, { type = "lowpass", freq = 800, q = 0.7 } = {}) {
+    const s = ctx.createBufferSource();
+    s.buffer = noise;
+    s.loop = true;
+    const f = ctx.createBiquadFilter();
+    f.type = type;
+    f.frequency.value = freq;
+    f.Q.value = q;
+    s.connect(f);
+    f.connect(dest);
+    run(s, t, d);
+    return f;
+  }
+
+  function wobble(t, d, rate, depth, param) {
+    const o = ctx.createOscillator();
+    o.frequency.value = rate;
+    const g = ctx.createGain();
+    g.gain.value = depth;
+    o.connect(g);
+    g.connect(param);
+    run(o, t, d);
+  }
+
+  function swell(dest, base) {
+    const g = ctx.createGain();
+    g.gain.value = base;
+    g.connect(dest);
+    return g;
+  }
+
+  const AMBIENCES = {
+    none: () => {},
+    sea: (t, d) => {
+      const g = swell(bus(t, d, 0.3), 0.6);
+      bed(t, d, g, { freq: 700 });
+      wobble(t, d, 0.18, 0.4, g.gain);
+    },
+    rain: (t, d) => bed(t, d, bus(t, d, 0.16), { type: "highpass", freq: 1500 }),
+    wind: (t, d) => {
+      const f = bed(t, d, bus(t, d, 0.35), { type: "bandpass", freq: 500, q: 1.5 });
+      wobble(t, d, 0.2, 300, f.frequency);
+    },
+    city: (t, d) => {
+      bed(t, d, bus(t, d, 0.35), { freq: 200 });
+      tone(t + 2.6, { type: "square", from: 330, dur: 0.25, vol: 0.03 });
+      tone(t + 4.9, { type: "square", from: 294, dur: 0.3, vol: 0.03 });
+    },
+    crowd: (t, d) => {
+      const g = swell(bus(t, d, 0.28), 0.7);
+      const f = bed(t, d, g, { type: "bandpass", freq: 800, q: 0.8 });
+      wobble(t, d, 3.1, 0.25, g.gain);
+      wobble(t, d, 0.7, 200, f.frequency);
+    },
+    kitchen: (t, d) => {
+      bed(t, d, bus(t, d, 0.1), { type: "highpass", freq: 3500 });
+      for (let i = 0; i < 4; i++) tone(t + 0.8 + i * 1.4 + rand(0, 0.5), { from: rand(2500, 4000), dur: 0.25, vol: 0.04 });
+    },
+    night: (t, d) => {
+      for (let s = 0.2; s < d - 0.5; s += 0.55) {
+        for (let k = 0; k < 3; k++) tone(t + s + k * 0.05, { from: 4500, dur: 0.03, vol: 0.035 });
+      }
+    },
+    birds: (t, d) => {
+      for (let i = 0; i < 8; i++) {
+        const s = t + rand(0.3, d - 1);
+        tone(s, { from: rand(2200, 3000), to: rand(3500, 4500), dur: 0.1, vol: 0.05 });
+        tone(s + 0.14, { from: rand(2200, 3000), to: rand(3500, 4500), dur: 0.08, vol: 0.04 });
+      }
+    },
+    party: (t, d) => {
+      for (let s = 0; s < d - 0.3; s += 0.5) {
+        tone(t + s, { from: 110, to: 45, dur: 0.18, vol: 0.3 });
+        hiss(t + s + 0.25, { dur: 0.04, vol: 0.05, type: "highpass", freq: 7000 });
+      }
+    },
+    office: (t, d) => {
+      const b = bus(t, d, 0.5);
+      tone(t, { from: 60, dur: d, vol: 0.03, attack: 0.3, dest: b });
+      tone(t, { from: 120, dur: d, vol: 0.015, attack: 0.3, dest: b });
+      for (let i = 0; i < 14; i++) hiss(t + rand(0.3, d - 0.5), { dur: 0.02, vol: 0.06, type: "highpass", freq: 3000 });
+    },
+    circus: (t, d) => {
+      const melody = [523, 659, 784, 659, 523, 587, 659, 523];
+      for (let s = 0, i = 0; s < d - 0.3; s += 0.25, i++) {
+        if (i % 2 === 0) tone(t + s, { type: "triangle", from: i % 4 === 0 ? 131 : 196, dur: 0.2, vol: 0.1 });
+        tone(t + s, { type: "triangle", from: melody[i % melody.length], dur: 0.18, vol: 0.05 });
+      }
+    },
+  };
+
+  // ---------- spoken words ----------
+  const LANGS = { italian: "it-IT", english: "en-GB", polish: "pl-PL", spanish: "es-ES", french: "fr-FR", german: "de-DE", portuguese: "pt-PT" };
+
+  function say(text, language, at, rate) {
+    if (at == null || !text || !("speechSynthesis" in window)) return;
+    const lang = LANGS[String(language || "").toLowerCase()];
+    if (!lang) return;
+    const words = String(text).replace(/\s*\(.*?\)\s*/g, " ").trim(); // "bava (drool)" -> "bava"
+    timers.push(
+      setTimeout(() => {
+        const u = new SpeechSynthesisUtterance(words);
+        u.lang = lang;
+        const code = lang.slice(0, 2);
+        const voice = speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith(code));
+        if (voice) u.voice = voice;
+        u.rate = rate;
+        speechSynthesis.speak(u);
+      }, at * 1000 + 50),
+    );
+  }
+
+  // ---------- playing ----------
+  function stop() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    for (const source of live) {
+      try {
+        source.stop();
+      } catch {}
+    }
+    live = [];
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+  }
+
+  // Call when the cartoon's picture has (re)started, so both run on the same clock.
+  function play(track, card) {
+    stop();
+    if (!track || !ctx || !enabled()) return;
+    const t0 = ctx.currentTime + 0.05;
+    (AMBIENCES[track.ambience] || AMBIENCES.none)(t0, DURATION);
+    for (const effect of track.effects || []) {
+      if (EFFECTS[effect.sound] && typeof effect.at === "number") EFFECTS[effect.sound](t0 + effect.at);
+    }
+    say(card.sound_alike, card.sound_alike_language, track.keyword_at, 0.95);
+    say(card.polish, "Polish", track.word_at, 0.8);
+  }
+
+  function setEnabled(on) {
+    localStorage.setItem(KEY, on ? "on" : "off");
+    if (!on) stop();
+  }
+
+  return { enabled, setEnabled, unlock, play, stop };
+})();

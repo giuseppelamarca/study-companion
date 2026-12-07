@@ -51,6 +51,21 @@ that sounds like the Polish word. The cartoon acts out the mnemonic scene in thr
 After that the final frame stays, with at most one small idle movement (a blink, steam,
 a wobble) looping gently.
 
+The punchline must show the meaning so clearly that someone who does not know the word
+would name it from the picture alone. Use the classic visual signs of exactly that
+meaning, exaggerated (stingy: clutching coins, a padlocked purse, a tiny portion served
+to hungry guests; relief: a huge sigh, sweat flying off, shoulders dropping; to
+hesitate: one foot forward, then back, at the edge). Do not show a neighbouring meaning
+instead (scared for hesitant, poor for stingy, sad for tired).
+
+Sound: the cartoon plays with a soundtrack that you write as well. Choose one ambience
+for the place, and 3 to 8 sound effects, each at the second where it happens on screen
+(a whoosh as something flies in, a crash on impact, a boing on a bounce, a tada or a
+sad trombone on the punchline). Match the times to your animation delays. The keyword is
+spoken aloud at keyword_at (when its bubble appears) and the Polish word at word_at
+(when it lands in the banner); keep loud effects at least 0.8 s away from those two
+moments so the spoken words can be heard.
+
 Style:
 - Bright, saturated, joyful colours and a colourful background that fills the whole
   400 x 300 frame. Thick dark outlines (3 to 5 px). Big expressive eyes and faces.
@@ -85,6 +100,21 @@ Technical rules:
 Answer with the JSON object only.
 """
 
+# The sounds the words page can make (static/sound.js synthesises each one in the
+# browser, so there are no audio files). The model picks from these lists only.
+AMBIENCES = [
+    "none", "sea", "rain", "wind", "city", "crowd", "kitchen", "night", "birds", "party",
+    "office", "circus",
+]
+EFFECTS = [
+    "pop", "boing", "whoosh", "crash", "splash", "thud", "zap", "ding", "drumroll", "tada",
+    "sad_trombone", "slide_up", "slide_down", "honk", "bubbles", "sizzle", "heartbeat",
+    "tick_tock", "snore", "applause", "squeak", "rumble", "gulp", "sparkle", "footsteps",
+    "knock", "cash", "alarm",
+]
+MAX_EFFECTS = 10
+CARTOON_SECONDS = 7.0
+
 OUTPUT_FORMAT = {
     "type": "json_schema",
     "schema": {
@@ -95,11 +125,81 @@ OUTPUT_FORMAT = {
                 "type": "string",
                 "description": "One sentence describing the picture, for screen readers.",
             },
+            "soundtrack": {
+                "type": "object",
+                "properties": {
+                    "ambience": {
+                        "type": "string",
+                        "enum": AMBIENCES,
+                        "description": "Background sound for the place, for the whole cartoon.",
+                    },
+                    "effects": {
+                        "type": "array",
+                        "description": "3 to 8 sound effects, in time order.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "at": {
+                                    "type": "number",
+                                    "description": "Seconds from the start (0 to 6.5).",
+                                },
+                                "sound": {"type": "string", "enum": EFFECTS},
+                            },
+                            "required": ["at", "sound"],
+                            "additionalProperties": False,
+                        },
+                    },
+                    "keyword_at": {
+                        "type": "number",
+                        "description": "Second at which the keyword is spoken (its bubble appears).",
+                    },
+                    "word_at": {
+                        "type": "number",
+                        "description": "Second at which the Polish word is spoken (it lands in the banner).",
+                    },
+                },
+                "required": ["ambience", "effects", "keyword_at", "word_at"],
+                "additionalProperties": False,
+            },
         },
-        "required": ["svg", "alt"],
+        "required": ["svg", "alt", "soundtrack"],
         "additionalProperties": False,
     },
 }
+
+
+def _second(value: Any) -> float | None:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return round(min(max(float(value), 0.0), CARTOON_SECONDS), 2)
+
+
+def clean_soundtrack(raw: Any) -> dict[str, Any] | None:
+    """Keep only known sounds and sensible times. None if there is nothing usable.
+
+    The page plays this, so it is treated like the SVG: untrusted until checked. A bad
+    soundtrack never costs the picture; the cartoon is then simply silent.
+    """
+    if not isinstance(raw, dict):
+        return None
+    effects = []
+    for item in raw.get("effects") or []:
+        if not isinstance(item, dict) or item.get("sound") not in EFFECTS:
+            continue
+        at = _second(item.get("at"))
+        if at is not None:
+            effects.append({"at": at, "sound": item["sound"]})
+    effects = sorted(effects, key=lambda e: e["at"])[:MAX_EFFECTS]
+    ambience = raw.get("ambience") if raw.get("ambience") in AMBIENCES else "none"
+    track = {
+        "ambience": ambience,
+        "effects": effects,
+        "keyword_at": _second(raw.get("keyword_at")),
+        "word_at": _second(raw.get("word_at")),
+    }
+    if ambience == "none" and not effects and track["keyword_at"] is None and track["word_at"] is None:
+        return None
+    return track
 
 
 class ArtError(RuntimeError):
@@ -202,6 +302,7 @@ def draw_card(
         svg = sanitize(answer["svg"])
     except (ValueError, KeyError, TypeError) as exc:
         raise ArtError(f"Unusable drawing: {exc}") from exc
+    soundtrack = clean_soundtrack(answer.get("soundtrack"))
 
     relative = f"polish/{card['id']}.svg"
     path = images_dir(settings) / relative
@@ -210,8 +311,13 @@ def draw_card(
     tmp.write_text(svg, encoding="utf-8")
     tmp.replace(path)  # never leave a half-written picture behind
     conn.execute(
-        "UPDATE words SET image_path = ?, image_alt = ? WHERE id = ?",
-        (relative, str(answer.get("alt", ""))[:300], card["id"]),
+        "UPDATE words SET image_path = ?, image_alt = ?, image_sound = ? WHERE id = ?",
+        (
+            relative,
+            str(answer.get("alt", ""))[:300],
+            json.dumps(soundtrack) if soundtrack else None,
+            card["id"],
+        ),
     )
     conn.commit()
     return cost

@@ -39,10 +39,19 @@ words-per-day slider and a button to get more words now.
 The cartoons are drawn by Claude as animated SVG drawings, one request per word, so they
 need no other service or key. Each plays in three beats: the setup, the sound-alike
 bursting in with the keyword in a bubble, and a punchline that shows the meaning, ending
-on the Polish word in a banner. It plays when its card scrolls into view; tap it to play
-it again. With "reduce motion" turned on in your phone or browser you see the last frame
+on the Polish word in a banner. It plays silently when its card scrolls into view; **tap
+it to play it with sound**: a background for the place, sound effects timed to the
+action, the keyword spoken in its language when it appears and the Polish word spoken
+when it lands in the banner. The 🔊 button at the top switches sound off and on for that
+device. With "reduce motion" turned on in your phone or browser you see the last frame
 only. The drawings are cleaned before they are stored (no scripts, no links), and the page
 shows them only as images.
+
+The sound needs no audio files either. Claude writes a short soundtrack with each cartoon,
+naming sounds from a fixed list (`AMBIENCES` and `EFFECTS` in `polish/art.py`), and the
+page synthesises them in the browser (`static/sound.js`); the spoken words use your
+phone's own voices, so install the Polish and Italian voices in its settings if they are
+missing. The server drops any sound name that is not on the list.
 
 ### Open it from your phone or another computer
 
