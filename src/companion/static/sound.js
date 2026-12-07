@@ -317,11 +317,15 @@ window.SlowkaSound = (() => {
     stop();
     if (!track || !ctx || !enabled()) return;
     const t0 = ctx.currentTime + 0.05;
-    (AMBIENCES[track.ambience] || AMBIENCES.none)(t0, DURATION);
+    const length = Math.max(DURATION, (track.word_at || 0) + 1.5);
+    (AMBIENCES[track.ambience] || AMBIENCES.none)(t0, length);
     for (const effect of track.effects || []) {
       if (EFFECTS[effect.sound] && typeof effect.at === "number") EFFECTS[effect.sound](t0 + effect.at);
     }
-    say(card.sound_alike, card.sound_alike_language, track.keyword_at, 0.95);
+    // Each keyword of the chain is spoken when its bubble appears (older cards: one keyword).
+    const keywords = card.sound_parts ? card.sound_parts.map((p) => p.keyword) : [card.sound_alike];
+    const times = Array.isArray(track.keywords_at) ? track.keywords_at : [track.keyword_at];
+    keywords.forEach((word, i) => say(word, card.sound_alike_language, times[i], 0.95));
     say(card.polish, "Polish", track.word_at, 0.8);
   }
 

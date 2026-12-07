@@ -47,6 +47,7 @@ def card(polish: str, **overrides) -> dict:
         "example_pl": f"To jest {polish}.",
         "example_translation": f"This is a {polish}-en.",
         "sound_alike": f"{polish}-ish",
+        "sound_parts": [{"part": polish, "keyword": f"{polish}-ish"}],
         "sound_alike_language": "Italian",
         "scene": f"A {polish} juggling pierogi.",
         "image_prompt": f"Comic panel: a {polish} juggling pierogi, cheerful.",

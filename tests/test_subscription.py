@@ -188,7 +188,7 @@ def test_cartoons_on_the_plan(conn, plan, monkeypatch):
     request = fake.calls[0]
     assert request["system_prompt"] == art.ART_SYSTEM_PROMPT
     assert request["schema"] == art.OUTPUT_FORMAT["schema"]
-    assert "Keyword to show in beat 2: KOT-ISH" in request["prompt"]
+    assert '1. KOT-ISH  (for the Polish chunk "kot")' in request["prompt"]
     assert "Polish word for the final banner: kot" in request["prompt"]
     assert db.get_word(conn, "kot")["image_alt"] == "A cat bursts in."
 

@@ -65,6 +65,9 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .sounds { margin: 4px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--red-soft); }
 .sounds .label { color: var(--muted); font-size: 13px; }
 .sounds .lang { color: var(--muted); font-size: 13px; }
+.sounds .alike { font-weight: 400; }
+.sounds .chunk { white-space: nowrap; }
+.sounds .chunk span { color: var(--red); font-weight: 650; }
 .scene { margin: 2px 0 0; }
 .example { margin: 2px 0 0; color: var(--muted); font-size: 15px; display: flex; flex-direction: column; }
 .example .pl { color: var(--ink); font-weight: 550; }

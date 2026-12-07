@@ -222,7 +222,7 @@ def test_on_the_plan_the_page_job_is_not_capped(seeded, monkeypatch):
 
 def test_cards_carry_their_soundtrack_and_the_page_loads_the_synthesiser(seeded):
     conn = db.connect(seeded.db_path)
-    track = {"ambience": "sea", "effects": [{"at": 1.0, "sound": "boing"}], "keyword_at": 1.8, "word_at": 4.5}
+    track = {"ambience": "sea", "effects": [{"at": 1.0, "sound": "boing"}], "keywords_at": [1.8], "word_at": 4.5}
     conn.execute("UPDATE words SET image_path = 'polish/2.svg', image_sound = ? WHERE polish = 'pies'", (json.dumps(track),))
     conn.commit()
     client, _ = make_client(seeded)
@@ -230,6 +230,7 @@ def test_cards_carry_their_soundtrack_and_the_page_loads_the_synthesiser(seeded)
         sign_in(client)
         cards = {c["polish"]: c for c in client.get(f"/api/polish/day/{TODAY.isoformat()}").json()["cards"]}
         assert cards["pies"]["soundtrack"] == track
+        assert cards["pies"]["sound_parts"] == [{"part": "pies", "keyword": "pies-ish"}]
         script = client.get("/static/sound.js")
         assert script.status_code == 200 and script.headers["content-type"].startswith("text/javascript")
         assert "SlowkaSound" in script.text

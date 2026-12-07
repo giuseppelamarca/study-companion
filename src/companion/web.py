@@ -106,6 +106,7 @@ def card_json(row: Any) -> dict[str, Any]:
         "example_translation": row["example_translation"],
         "sound_alike": row["sound_alike"],
         "sound_alike_language": row["sound_alike_language"],
+        "sound_parts": json.loads(row["sound_parts"]) if row["sound_parts"] else None,
         "scene": row["scene"],
         "image_url": f"/media/{row['image_path']}" if row["image_path"] else None,
         "image_alt": row["image_alt"] or "",

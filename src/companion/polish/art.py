@@ -36,20 +36,27 @@ MAX_TOKENS = 16000
 
 ART_SYSTEM_PROMPT = """\
 You are the animator of a vocabulary app. For each Polish word you make one tiny cartoon,
-about six seconds long, as a single self-contained animated SVG. It should make the
+six to ten seconds long, as a single self-contained animated SVG. It should make the
 learner laugh out loud or gasp, because that is what makes the word stick.
 
-The learner remembers the word through a sound-alike keyword: a word they already know
-that sounds like the Polish word. The cartoon acts out the mnemonic scene in three beats:
-1. Setup (0 to 1.5 s): the place and the main character pop in.
-2. The keyword bursts in (1.5 to 3.5 s): the thing named by the sound-alike arrives in the
-   most exaggerated way you can think of (crashing through, zooming in, falling from the
-   sky, growing huge), with a big comic burst or speech bubble that shows the keyword.
-3. Punchline (3.5 to 6 s): the twist that shows the meaning of the Polish word, with a
-   strong reaction (jaw drop, tears flying, hearts, stars, shaking). Then the Polish word
-   drops into a banner along the bottom with a bounce.
-After that the final frame stays, with at most one small idle movement (a blink, steam,
-a wobble) looping gently.
+The learner remembers the word through a chain of keywords: the Polish word is split into
+its spoken chunks, and each chunk has a keyword they already know that sounds like it.
+The request lists the chain in order. The cartoon acts out the story in beats:
+1. Setup (about 1 s): the place and the main character pop in.
+2. One beat per keyword, in the order given (about 1.5 s each): the thing named by the
+   keyword arrives in the most exaggerated way you can think of (crashing through,
+   zooming in, falling from the sky, growing huge), with a big comic burst or speech
+   bubble showing the keyword in capitals and, small underneath, the Polish chunk it
+   stands for. Each keyword hits, carries or sets off the next, so the beats are one
+   chain of events. Give each keyword's bubble its own bright colour.
+3. Punchline (about 2 s): the twist that shows the meaning of the Polish word, with a
+   strong reaction (jaw drop, tears flying, hearts, stars, shaking).
+4. Banner: the whole Polish word drops into a banner along the bottom with a bounce,
+   each chunk coloured like its keyword's bubble, so the eye links every sound to its
+   keyword.
+With one keyword the cartoon lasts about 6 s; with four, about 10 s. After that the final
+frame stays, with at most one small idle movement (a blink, steam, a wobble) looping
+gently.
 
 The punchline must show the meaning so clearly that someone who does not know the word
 would name it from the picture alone. Use the classic visual signs of exactly that
@@ -61,10 +68,10 @@ instead (scared for hesitant, poor for stingy, sad for tired).
 Sound: the cartoon plays with a soundtrack that you write as well. Choose one ambience
 for the place, and 3 to 8 sound effects, each at the second where it happens on screen
 (a whoosh as something flies in, a crash on impact, a boing on a bounce, a tada or a
-sad trombone on the punchline). Match the times to your animation delays. The keyword is
-spoken aloud at keyword_at (when its bubble appears) and the Polish word at word_at
-(when it lands in the banner); keep loud effects at least 0.8 s away from those two
-moments so the spoken words can be heard.
+sad trombone on the punchline). Match the times to your animation delays. Each keyword is
+spoken aloud at its time in keywords_at (when its bubble appears; one time per keyword,
+in order) and the Polish word at word_at (when it lands in the banner); keep loud
+effects at least 0.8 s away from those moments so the spoken words can be heard.
 
 Style:
 - Bright, saturated, joyful colours and a colourful background that fills the whole
@@ -73,10 +80,11 @@ Style:
   sweat drops, pop-in with overshoot.
 - Two or three large figures, centred. Nothing tiny: it must read on a phone at a glance.
 
-Text: only two pieces, each exactly as given in the request: the keyword, in capitals,
-inside the beat-2 burst or bubble, and the Polish word in the final banner. Use a bold
-sans-serif font (font-family: Arial, Helvetica, sans-serif; font-weight: 900) and make
-both large and easy to read. No other letters or numbers.
+Text: only what the request gives, exactly as given: each keyword in capitals inside its
+burst or bubble, its Polish chunk small underneath, and the whole Polish word in the
+final banner. Use a bold sans-serif font (font-family: Arial, Helvetica, sans-serif;
+font-weight: 900) and make the keywords and the banner large and easy to read. No other
+letters or numbers.
 
 Technical rules:
 - Root element: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">, with no
@@ -112,8 +120,9 @@ EFFECTS = [
     "tick_tock", "snore", "applause", "squeak", "rumble", "gulp", "sparkle", "footsteps",
     "knock", "cash", "alarm",
 ]
-MAX_EFFECTS = 10
-CARTOON_SECONDS = 7.0
+MAX_EFFECTS = 12
+MAX_KEYWORDS = 4
+CARTOON_SECONDS = 12.0
 
 OUTPUT_FORMAT = {
     "type": "json_schema",
@@ -135,13 +144,13 @@ OUTPUT_FORMAT = {
                     },
                     "effects": {
                         "type": "array",
-                        "description": "3 to 8 sound effects, in time order.",
+                        "description": "3 to 10 sound effects, in time order.",
                         "items": {
                             "type": "object",
                             "properties": {
                                 "at": {
                                     "type": "number",
-                                    "description": "Seconds from the start (0 to 6.5).",
+                                    "description": "Seconds from the start (0 to 11).",
                                 },
                                 "sound": {"type": "string", "enum": EFFECTS},
                             },
@@ -149,16 +158,20 @@ OUTPUT_FORMAT = {
                             "additionalProperties": False,
                         },
                     },
-                    "keyword_at": {
-                        "type": "number",
-                        "description": "Second at which the keyword is spoken (its bubble appears).",
+                    "keywords_at": {
+                        "type": "array",
+                        "items": {"type": "number"},
+                        "description": (
+                            "Second at which each keyword is spoken (its bubble appears), "
+                            "one per keyword, in the order of the chain."
+                        ),
                     },
                     "word_at": {
                         "type": "number",
                         "description": "Second at which the Polish word is spoken (it lands in the banner).",
                     },
                 },
-                "required": ["ambience", "effects", "keyword_at", "word_at"],
+                "required": ["ambience", "effects", "keywords_at", "word_at"],
                 "additionalProperties": False,
             },
         },
@@ -191,13 +204,17 @@ def clean_soundtrack(raw: Any) -> dict[str, Any] | None:
             effects.append({"at": at, "sound": item["sound"]})
     effects = sorted(effects, key=lambda e: e["at"])[:MAX_EFFECTS]
     ambience = raw.get("ambience") if raw.get("ambience") in AMBIENCES else "none"
+    times = raw.get("keywords_at")
+    if not isinstance(times, list):
+        times = [raw.get("keyword_at")]  # an older single-keyword soundtrack
+    keywords_at = [t for t in (_second(t) for t in times[:MAX_KEYWORDS]) if t is not None]
     track = {
         "ambience": ambience,
         "effects": effects,
-        "keyword_at": _second(raw.get("keyword_at")),
+        "keywords_at": keywords_at,
         "word_at": _second(raw.get("word_at")),
     }
-    if ambience == "none" and not effects and track["keyword_at"] is None and track["word_at"] is None:
+    if ambience == "none" and not effects and not keywords_at and track["word_at"] is None:
         return None
     return track
 
@@ -217,14 +234,26 @@ def images_dir(settings: Settings) -> Path:
     return settings.data_dir / "images"
 
 
+def keyword_chain(card: sqlite3.Row) -> list[dict[str, str]]:
+    """The card's keyword chain; an older card has a single keyword for the whole word."""
+    if card["sound_parts"]:
+        return json.loads(card["sound_parts"])
+    return [{"part": card["polish"], "keyword": card["sound_alike"]}]
+
+
 def scene_request(card: sqlite3.Row) -> str:
+    chain = keyword_chain(card)
+    beats = "\n".join(
+        f"  {i}. {p['keyword'].upper()}  (for the Polish chunk \"{p['part']}\")"
+        for i, p in enumerate(chain, 1)
+    )
     return (
         f"Polish word: {card['polish']} ({card['part_of_speech']}), meaning "
         f"\"{card['translation']}\".\n"
-        f"Sound-alike keyword: \"{card['sound_alike']}\" ({card['sound_alike_language']}).\n"
-        f"Scene to animate: {card['scene']}\n"
+        f"Keyword chain ({card['sound_alike_language']}), one beat per keyword, in this order:\n"
+        f"{beats}\n"
+        f"Story to animate: {card['scene']}\n"
         f"Art direction: {card['image_prompt']}\n"
-        f"Keyword to show in beat 2: {card['sound_alike'].upper()}\n"
         f"Polish word for the final banner: {card['polish']}"
     )
 

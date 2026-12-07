@@ -154,7 +154,19 @@
     else speakButton.remove();
     node.querySelector(".pos").textContent = card.part_of_speech || "";
     node.querySelector(".translation").textContent = card.translation || "";
-    if (card.sound_alike) {
+    if (card.sound_parts && card.sound_parts.length) {
+      // The keyword chain: each Polish chunk with the keyword that sounds like it.
+      const chain = node.querySelector(".alike");
+      card.sound_parts.forEach((p, i) => {
+        if (i) chain.append(" · ");
+        const piece = document.createElement("span");
+        piece.className = "chunk";
+        piece.append(Object.assign(document.createElement("span"), { lang: "pl", textContent: p.part }));
+        piece.append(" ≈ ", Object.assign(document.createElement("b"), { textContent: p.keyword }));
+        chain.append(piece);
+      });
+      node.querySelector(".lang").textContent = card.sound_alike_language ? `(${card.sound_alike_language})` : "";
+    } else if (card.sound_alike) {
       node.querySelector(".alike").textContent = card.sound_alike;
       node.querySelector(".lang").textContent = card.sound_alike_language ? `(${card.sound_alike_language})` : "";
     } else {

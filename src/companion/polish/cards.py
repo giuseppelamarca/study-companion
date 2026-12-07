@@ -9,14 +9,39 @@ in code before anything is stored.
 
 from __future__ import annotations
 
+import unicodedata
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 PartOfSpeech = Literal[
     "noun", "verb", "adjective", "adverb", "preposition", "conjunction", "phrase", "other"
 ]
 PARTS_OF_SPEECH = list(PartOfSpeech.__args__)
+
+
+MAX_SOUND_PARTS = 4
+
+
+def _letters(text: str) -> str:
+    """The word's letters only, to compare a sound chain with the word it must spell."""
+    return "".join(ch for ch in unicodedata.normalize("NFC", text).lower() if ch.isalpha())
+
+
+class SoundPart(BaseModel):
+    """One spoken chunk of the Polish word and the keyword that sounds like it."""
+
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    part: str
+    keyword: str
+
+    @field_validator("part", "keyword")
+    @classmethod
+    def _not_empty(cls, value: str) -> str:
+        if not value:
+            raise ValueError("must not be empty")
+        return value
 
 
 class WordCard(BaseModel):
@@ -27,7 +52,10 @@ class WordCard(BaseModel):
     part_of_speech: PartOfSpeech
     example_pl: str
     example_translation: str
-    sound_alike: str
+    # The keyword chain: the whole word split into spoken chunks, in order, each with a
+    # sound-alike. sound_alike is the chain written as one line ("UÈ + POUF + CASA").
+    sound_parts: list[SoundPart] = Field(default_factory=list)
+    sound_alike: str = ""
     sound_alike_language: str
     scene: str
     image_prompt: str
@@ -37,7 +65,6 @@ class WordCard(BaseModel):
         "translation",
         "example_pl",
         "example_translation",
-        "sound_alike",
         "sound_alike_language",
         "scene",
         "image_prompt",
@@ -47,6 +74,25 @@ class WordCard(BaseModel):
         if not value:
             raise ValueError("must not be empty")
         return value
+
+    @model_validator(mode="after")
+    def _chain_spells_the_whole_word(self) -> "WordCard":
+        if not self.sound_parts:
+            if not self.sound_alike:
+                raise ValueError("sound_parts must not be empty")
+            return self  # an older single-keyword card
+        if len(self.sound_parts) > MAX_SOUND_PARTS:
+            raise ValueError(f"sound_parts: at most {MAX_SOUND_PARTS} parts; join short syllables")
+        joined = "".join(p.part for p in self.sound_parts)
+        if _letters(joined) != _letters(self.polish):
+            raise ValueError(
+                f"sound_parts must spell the whole word, in order, leaving nothing out: the parts "
+                f"join to '{joined}' but the word is '{self.polish}'. Split every sound of the "
+                "word into parts and give each one a keyword."
+            )
+        if not self.sound_alike:
+            self.sound_alike = " + ".join(p.keyword for p in self.sound_parts)
+        return self
 
 
 SAVE_WORD_CARD_TOOL = {
@@ -84,35 +130,56 @@ SAVE_WORD_CARD_TOOL = {
                 "type": "string",
                 "description": "The example sentence in the learner's language.",
             },
-            "sound_alike": {
-                "type": "string",
+            "sound_parts": {
+                "type": "array",
                 "description": (
-                    "The keyword for the mnemonic: a word or short phrase the learner "
-                    "already knows, in one of their mnemonic languages, that sounds like "
-                    "the Polish word or its stressed part. It does not need to share the "
-                    "meaning."
+                    "The keyword chain: the whole Polish word, as pronounced, split in order "
+                    "into its spoken chunks (usually syllables, at most 4), each with a "
+                    "keyword that sounds like it. Joined together the parts must spell the "
+                    "whole word exactly, leaving no letter out: łapówka -> ła + pów + ka."
                 ),
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "part": {
+                            "type": "string",
+                            "description": "This chunk of the Polish word, in Polish letters (ła).",
+                        },
+                        "keyword": {
+                            "type": "string",
+                            "description": (
+                                "A concrete, easy-to-picture word in one of the learner's "
+                                "mnemonic languages that sounds like this chunk read the "
+                                "Polish way (ła sounds like 'wa'). Never a translation of "
+                                "the meaning."
+                            ),
+                        },
+                    },
+                    "required": ["part", "keyword"],
+                    "additionalProperties": False,
+                },
             },
             "sound_alike_language": {
                 "type": "string",
-                "description": "The language of sound_alike, for example Italian.",
+                "description": "The language of the keywords, for example Italian.",
             },
             "scene": {
                 "type": "string",
                 "description": (
-                    "An absurd, exaggerated scene of one or two short sentences, in the "
-                    "learner's language, in which the sound_alike keyword (in CAPITALS) "
-                    "causes, suffers or performs the word's meaning, and the meaning is the "
-                    "unmistakable outcome: someone seeing only the scene would name exactly "
-                    "this meaning, not a neighbouring one."
+                    "An absurd, exaggerated little story of two or three short sentences, "
+                    "in the learner's language, that meets every keyword of sound_parts in "
+                    "the same order (each in CAPITALS), each one leading to the next, and "
+                    "ends with the word's meaning as its unmistakable outcome: someone "
+                    "seeing only the story would name exactly this meaning, not a "
+                    "neighbouring one."
                 ),
             },
             "image_prompt": {
                 "type": "string",
                 "description": (
-                    "Art direction for the animator, in English: the three beats (the "
-                    "setup, how the sound-alike bursts in, the punchline that shows the "
-                    "meaning), the characters, the setting, the colours and the mood."
+                    "Art direction for the animator, in English: the beats (the setup, each "
+                    "keyword bursting in, in order, the punchline that shows the meaning), "
+                    "the characters, the setting, the colours and the mood."
                 ),
             },
         },
@@ -122,7 +189,7 @@ SAVE_WORD_CARD_TOOL = {
             "part_of_speech",
             "example_pl",
             "example_translation",
-            "sound_alike",
+            "sound_parts",
             "sound_alike_language",
             "scene",
             "image_prompt",

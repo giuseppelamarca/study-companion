@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import sqlite3
 import unicodedata
 from datetime import date
@@ -24,6 +25,7 @@ CREATE TABLE IF NOT EXISTS words (
     example_translation TEXT,
     sound_alike         TEXT,              -- keyword that sounds like the Polish word
     sound_alike_language TEXT,
+    sound_parts         TEXT,              -- the keyword chain (JSON): [{part, keyword}, ...]
     scene               TEXT,
     image_prompt        TEXT,
     image_path          TEXT,              -- picture file, relative to data_dir/images
@@ -106,7 +108,7 @@ def connect(db_path: Path | str) -> sqlite3.Connection:
 def _migrate(conn: sqlite3.Connection) -> None:
     """Add columns introduced after a database was first created."""
     have = {row["name"] for row in conn.execute("PRAGMA table_info(words)")}
-    for column in ("sound_alike", "sound_alike_language", "image_alt", "image_sound"):
+    for column in ("sound_alike", "sound_alike_language", "image_alt", "image_sound", "sound_parts"):
         if column not in have:
             conn.execute(f"ALTER TABLE words ADD COLUMN {column} TEXT")
     have = {row["name"] for row in conn.execute("PRAGMA table_info(study_messages)")}
@@ -220,9 +222,9 @@ def add_card(conn: sqlite3.Connection, card: dict[str, str], today: date) -> boo
     """Store a generated card, due for its first review tomorrow. False if already known."""
     cur = conn.execute(
         "INSERT OR IGNORE INTO words (polish, translation, part_of_speech, example_pl, "
-        "example_translation, sound_alike, sound_alike_language, scene, image_prompt, "
-        "source, added_on, box, due_on) "
-        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'daily', ?, 0, date(?, '+1 day'))",
+        "example_translation, sound_alike, sound_parts, sound_alike_language, scene, "
+        "image_prompt, source, added_on, box, due_on) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'daily', ?, 0, date(?, '+1 day'))",
         (
             normalize_word(card["polish"]),
             card["translation"],
@@ -230,6 +232,7 @@ def add_card(conn: sqlite3.Connection, card: dict[str, str], today: date) -> boo
             card["example_pl"],
             card["example_translation"],
             card["sound_alike"],
+            json.dumps(card["sound_parts"], ensure_ascii=False) if card.get("sound_parts") else None,
             card["sound_alike_language"],
             card["scene"],
             card["image_prompt"],

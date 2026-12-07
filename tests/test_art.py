@@ -99,7 +99,7 @@ def test_draw_missing_saves_clean_pictures_and_caches_the_rules(two_cards, setti
     assert request["output_config"]["effort"] == "medium"
     assert request["fallbacks"] == "default"
     assert "tool_choice" not in request
-    assert 'Sound-alike keyword: "kot-ish" (Italian)' in request["messages"][0]["content"]
+    assert '1. KOT-ISH  (for the Polish chunk "kot")' in request["messages"][0]["content"]
     jobs = [r["job"] for r in two_cards.execute("SELECT job FROM usage_log")]
     assert jobs == ["polish-art", "polish-art"]
 
@@ -134,7 +134,7 @@ SOUNDTRACK = {
         {"at": 99, "sound": "tada"},  # clamped to the cartoon's length
         {"at": "soon", "sound": "pop"},  # not a time: dropped
     ],
-    "keyword_at": 1.8,
+    "keywords_at": [1.8, 3.2],
     "word_at": 4.6,
 }
 
@@ -143,10 +143,12 @@ def test_soundtrack_keeps_only_known_sounds_and_sensible_times():
     track = art.clean_soundtrack(SOUNDTRACK)
     assert track == {
         "ambience": "sea",
-        "effects": [{"at": 0.5, "sound": "whoosh"}, {"at": 2.0, "sound": "crash"}, {"at": 7.0, "sound": "tada"}],
-        "keyword_at": 1.8,
+        "effects": [{"at": 0.5, "sound": "whoosh"}, {"at": 2.0, "sound": "crash"}, {"at": 12.0, "sound": "tada"}],
+        "keywords_at": [1.8, 3.2],
         "word_at": 4.6,
     }
+    older = art.clean_soundtrack({"ambience": "sea", "effects": [], "keyword_at": 2.5, "word_at": 5})
+    assert older["keywords_at"] == [2.5]  # a single-keyword soundtrack still plays
     many = {"ambience": "disco", "effects": [{"at": i / 10, "sound": "pop"} for i in range(30)]}
     cleaned = art.clean_soundtrack(many)
     assert cleaned["ambience"] == "none" and len(cleaned["effects"]) == art.MAX_EFFECTS
@@ -171,7 +173,7 @@ def test_the_request_asks_for_a_soundtrack_from_the_known_sounds():
     track = schema["properties"]["soundtrack"]
     assert track["properties"]["ambience"]["enum"] == art.AMBIENCES
     assert track["properties"]["effects"]["items"]["properties"]["sound"]["enum"] == art.EFFECTS
-    assert "keyword is spoken aloud at keyword_at" in " ".join(art.ART_SYSTEM_PROMPT.split())
+    assert "spoken aloud at its time in keywords_at" in " ".join(art.ART_SYSTEM_PROMPT.split())
 
 
 def test_every_allowed_sound_exists_in_the_page_synthesiser():

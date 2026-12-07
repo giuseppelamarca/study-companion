@@ -59,7 +59,7 @@ def test_invalid_card_is_returned_as_a_tool_error(conn, settings):
     db.set_words_per_day(conn, 1)
     client = FakeClient(
         [
-            response([tool_use("t1", card("kot", sound_alike="   "))]),
+            response([tool_use("t1", card("kot", sound_parts=[{"part": "ko", "keyword": "cocco"}]))]),
             response([tool_use("t2", card("kot"))]),
         ]
     )
@@ -69,7 +69,7 @@ def test_invalid_card_is_returned_as_a_tool_error(conn, settings):
     assert result.saved == ["kot"]
     first_result = client.requests[1]["messages"][2]["content"][0]
     assert first_result["is_error"] is True
-    assert "sound_alike" in first_result["content"]
+    assert "sound_parts must spell the whole word" in first_result["content"]
 
 
 def test_asks_again_when_claude_stops_early(conn, settings):
