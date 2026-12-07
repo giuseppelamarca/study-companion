@@ -70,6 +70,11 @@ class Settings:
         return self.data_dir / "study"
 
     @property
+    def copies_dir(self) -> Path:
+        """Saved copies of studied pages, one PDF per session (<session id>.pdf)."""
+        return self.data_dir / "copies"
+
+    @property
     def claude_config_dir(self) -> Path:
         """Where the Agent SDK keeps its session transcripts, so they survive restarts."""
         return self.data_dir / "claude"

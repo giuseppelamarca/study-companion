@@ -12,8 +12,8 @@ phase.
 | 3 · Study companion in Chrome: side panel, overview, more detail, questions | Done |
 | 3a · Marks: highlight passages on a web page, with notes, kept with the session | Done |
 | 3b · Pen layer: draw on a page with a pen, the mouse or a finger; sessions open their page | Done |
-| 3c · A saved copy of each page, for when the live page is gone or needs a login | Next |
-| 4 · PDFs: a viewer inside the extension, with marks and the pen | With the saved copy |
+| 3c · A saved copy of each page, for when the live page is gone or needs a login | Done |
+| 4 · PDFs: a viewer inside the extension, with marks and the pen | Done |
 | 5 · Mind maps, linking the two tools | Later |
 
 ## What it does
@@ -31,8 +31,11 @@ expect. "More detail" goes one level deeper each time. You can ask a question, a
 select a passage on the page first, the question is about that passage. While you read
 the page itself you can mark passages, add notes to them, draw on it with a pen, the mouse
 or a finger, and find it all again days later: clicking a session takes you back to its
-page with your marks and ink on it. Sessions, marks and ink are kept on the mini PC, so any
-computer with the extension sees them and can carry on.
+page with your marks and ink on it. Each studied page is also saved as a PDF, printed from
+your own tab, so you can still read, mark and draw on it when the page needs a sign-in,
+changes or is gone; PDFs are studied the same way and open in the same viewer. Sessions,
+marks, ink and copies are kept on the mini PC, so any computer with the extension sees them
+and can carry on.
 
 ## The words page
 
@@ -219,7 +222,9 @@ After pulling a new version (`git pull`), update the extension on each computer:
 `chrome://extensions` and press the reload arrow on the Study Companion card. Then reload
 the pages you have open, so they get the new page scripts (marks and ink); the panel also
 adds them to a page when you open that page's session. The version on the card shows which
-one you run (0.4.0 brought marks, 0.5.0 brings the pen).
+one you run (0.4.0 brought marks, 0.5.0 the pen, 0.6.0 saved copies and PDFs). 0.6.0 adds
+the `debugger` permission, which printing a tab to PDF needs; Chrome may list it as "Access
+the page debugger backend".
 
 ### Marks
 
@@ -299,6 +304,50 @@ Where it still drifts:
 - Pages drawn on a canvas (Google Docs, some viewers) have no text to tie strokes to:
   strokes keep their place on the canvas element and scale with it, nothing finer.
 
+### Saved copies and PDFs
+
+Pages change, disappear, or need a sign-in that this computer does not have. So when you
+study a page, the panel also prints it to a PDF from your own tab, where you are signed in,
+and keeps it on the mini PC with the session (Settings: "Save a copy of each page I study",
+on by default). Under the address at the top of a session, the panel says whether there is
+a copy: "Open saved copy" shows it, "Save a copy now" (or "Save again") makes one for a
+session that has none, going to the page first. While it prints, Chrome shows "Study
+Companion started debugging this browser" for a moment: printing a tab to PDF goes through
+Chrome's debugger API, the same as "Save as PDF".
+
+The copy opens in a page of the extension (`copy.html`), drawn with PDF.js (version 4.10.38,
+copied into `extension/vendor/pdfjs`, nothing loaded from the internet). Its text lies over
+the pages, so it can be selected, marked and asked about, and you can draw on it as on the
+live page (the ✎ tab, the panel's Draw button, or Alt+Shift+D). Text marks belong to the
+session, not to a surface: a passage marked on the live page is painted on the copy
+wherever its text is found, and the other way round. Ink belongs to what it was drawn on:
+strokes on the copy are tied to the PDF page they are on and only ever shown on the copy,
+strokes on the live page only on the live page, and the panel's list says "Drawing on the
+page" or "Drawing on the saved copy". The panel's marks, Show and Draw work on whichever of
+the two is in front.
+
+Why a PDF and not a snapshot of the page (MHTML): Chrome only shows an MHTML file opened
+from the disk, so the extension could not show one without rebuilding the page itself, and
+it would still reflow like the live page, which is what makes ink drift. A PDF has a fixed
+layout, so ink on it stays exactly where it was drawn, at any zoom; its text is real text,
+so marks work on it; and the same viewer shows PDFs you study.
+
+A PDF is studied like a page: open it in Chrome and press "Study this page". The panel
+downloads it (with your cookies), reads its text with PDF.js for the overview, keeps the
+PDF itself as the session's copy and opens it in the viewer, where you mark and draw on it.
+Clicking a PDF session opens the viewer, since Chrome's own PDF viewer takes no page
+scripts.
+
+What a copy does not have: it is the page as Chrome prints it, so the site's print style
+applies (menus and ads are often left out, and now and then something else), pictures that
+load only when you scroll to them may be missing, and videos and interactive parts are
+still pictures. Words broken across two lines in the print are not found by marks made on
+the live page. In the viewer, draw mode covers the zoom buttons: press Done to zoom, or use
+Ctrl and + or −. A PDF that is only scanned pictures has no text and is refused; a PDF
+opened from the disk needs "Allow access to file URLs" for Study Companion in
+`chrome://extensions`. Copies are kept in `data/copies/<session>.pdf` (60 MB at most) and
+deleted with their session.
+
 The study companion runs on your Claude plan by default (`STUDY_BACKEND=subscription`),
 signed in with the same `CLAUDE_CODE_OAUTH_TOKEN` as the Polish job: nothing is billed per
 request, and each turn counts against your plan's usage limits, shared with Claude Code.
@@ -307,10 +356,11 @@ usage, but they do not count toward the daily money cap: the worst case on the p
 reaching its usage limit, not a bill. Set `STUDY_BACKEND=api` to bill `ANTHROPIC_API_KEY`
 instead; then the cap applies.
 
-Limits of this version: PDFs are not read yet (phase 4); a page over 400,000 characters is
-refused, so select the part you want and use "Study only the text I selected"; one session
-answers one request at a time. Marks and ink work on web pages only (not on PDFs; marks not
-inside text fields or editors), and marks need Chrome 105 or later to be painted.
+Limits of this version: a page over 400,000 characters is refused, so select the part you
+want and use "Study only the text I selected" (a PDF is studied whole); one session answers
+one request at a time. Marks and ink work on web pages and on saved copies and PDFs in the
+viewer (marks not inside text fields or editors), and marks need Chrome 105 or later to be
+painted.
 
 ## Daily use
 
@@ -383,6 +433,8 @@ it takes a few seconds).
 unpacked extension: painting, finding marks again after a reload or a page change, the Mark
 bar, drawing with the mouse and a pen with pressure, strokes tied to text and pictures,
 undo, the eraser, clicks going through the ink with draw mode off, ink after a reload and
-in a narrower window, and the panel's list, Draw button and sessions that open their page. It runs entirely in Docker against a throwaway server with seeded
+in a narrower window, the panel's list, Draw button and sessions that open their page,
+saving a copy (printing the tab to PDF), the copy viewer with marks and ink on it and its
+zoom, and studying a PDF. It runs entirely in Docker against a throwaway server with seeded
 sessions, never the real one, and needs the image (`docker compose build web`) and
 `ghcr.io/puppeteer/puppeteer`.

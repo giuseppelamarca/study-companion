@@ -1,0 +1,53 @@
+/* The saved-copy viewer: pages of a PDF, with marks (marks.js) and ink (ink.js) on them. */
+:root {
+  --bg: #e9e7e1;
+  --bar: #ffffff;
+  --text: #1f2328;
+  --muted: #636b74;
+  --line: #dedbd2;
+  --accent: #2f6f5e;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #2a2d31; --bar: #212429; --text: #e6e4df; --muted: #9aa1a9; --line: #353a41; --accent: #7fc4ad; }
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; color: var(--text); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+[hidden] { display: none !important; }
+
+.top {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 12px; padding: 8px 14px;
+  background: var(--bar); border-bottom: 1px solid var(--line);
+}
+.what { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.what strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.meta { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tools { display: flex; align-items: center; gap: 6px; flex: none; }
+.tools button { font: inherit; color: inherit; background: var(--bar); border: 1px solid var(--line); border-radius: 8px; padding: 3px 10px; cursor: pointer; }
+.tools button:hover { border-color: var(--accent); }
+.zoom { min-width: 44px; text-align: center; font-size: 12px; color: var(--muted); }
+.live { color: var(--accent); margin-right: 8px; font-size: 13px; }
+
+.status { margin: 40px auto; max-width: 520px; text-align: center; color: var(--muted); }
+.pages { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 16px 0 40px; }
+
+.page {
+  position: relative; flex: none; background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+}
+.page canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* PDF.js text layer: transparent text over the drawn page, so it can be selected and marked */
+.textLayer {
+  position: absolute; text-align: initial; inset: 0; overflow: clip; opacity: 1; line-height: 1;
+  text-size-adjust: none; forced-color-adjust: none; transform-origin: 0 0; caret-color: CanvasText; z-index: 0;
+}
+.textLayer :is(span, br) { color: transparent; position: absolute; white-space: pre; cursor: text; transform-origin: 0% 0%; }
+.textLayer > :not(.markedContent), .textLayer .markedContent span:not(.markedContent) { z-index: 1; }
+.textLayer span.markedContent { top: 0; height: 0; }
+.textLayer span[role="img"] { user-select: none; cursor: default; }
+.textLayer ::selection { background: rgba(0, 0, 255, .25); }
+.textLayer br::selection { background: transparent; }
+.textLayer .endOfContent { display: block; position: absolute; inset: 100% 0 0; z-index: 0; cursor: default; user-select: none; }
+.textLayer.selecting .endOfContent { top: 0; }

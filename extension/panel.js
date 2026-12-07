@@ -14,7 +14,8 @@ let pageUrl = "";        // address of the tab the panel sits next to
 
 // ---------- backend ----------
 
-async function api(path, { method = "GET", body } = {}) {
+// `pdf`: a Blob sent as is (a saved copy), instead of a JSON `body`.
+async function api(path, { method = "GET", body, pdf } = {}) {
   let response;
   try {
     response = await fetch(config.server.replace(/\/+$/, "") + path, {
@@ -22,9 +23,10 @@ async function api(path, { method = "GET", body } = {}) {
       headers: {
         "X-Companion": "1",
         ...(body ? { "Content-Type": "application/json" } : {}),
+        ...(pdf ? { "Content-Type": "application/pdf" } : {}),
         ...(config.token ? { Authorization: `Bearer ${config.token}` } : {}),
       },
-      body: body ? JSON.stringify(body) : undefined,
+      body: pdf || (body ? JSON.stringify(body) : undefined),
     });
   } catch {
     throw new Error(`Cannot reach the mini PC at ${config.server}. Is it on, and is the address right?`);
@@ -40,14 +42,17 @@ async function api(path, { method = "GET", body } = {}) {
 
 // ---------- the page next to the panel ----------
 
+const VIEWER = chrome.runtime.getURL("copy.html"); // the saved-copy viewer
+const isViewer = (url) => String(url || "").startsWith(VIEWER);
+
 async function targetTab() {
   const tabs = await chrome.tabs.query({ currentWindow: true });
   const own = chrome.runtime.getURL("");
   const active = tabs.find((tab) => tab.active);
-  if (active && !(active.url || "").startsWith(own)) return active;
+  if (active && (!(active.url || "").startsWith(own) || isViewer(active.url))) return active;
   // The panel was opened as a full tab: use the page that was in front before it.
   return tabs
-    .filter((tab) => /^https?:/.test(tab.url || ""))
+    .filter((tab) => /^(https?|file):/.test(tab.url || "") || isViewer(tab.url))
     .sort((a, b) => (b.lastAccessed || 0) - (a.lastAccessed || 0))[0];
 }
 
@@ -60,15 +65,17 @@ function readPage() {
     url: location.href,
     text: root ? root.innerText : "",
     selection: String(getSelection() || "").trim(),
+    pdf: document.contentType === "application/pdf",
   };
 }
+
+const PDF_ADDRESS = /\.pdf($|[?#])/i;
 
 async function capture() {
   const tab = await targetTab();
   if (!tab) throw new Error("Open the page you want to study first.");
-  if (/\.pdf($|[?#])/i.test(tab.url || "")) {
-    throw new Error("This is a PDF. PDF support comes in a later version.");
-  }
+  if (isViewer(tab.url)) throw new Error("This is the saved copy of a session you already have.");
+  if (PDF_ADDRESS.test(tab.url || "")) return { pdf: true, tab, title: tab.title, url: tab.url, text: "", selection: "" };
   // Read every frame, not just the outer page: course players, e-learning sites and
   // embedded readers put the lesson inside an iframe, often from another site.
   let results;
@@ -81,7 +88,10 @@ async function capture() {
       throw new Error("The browser does not let extensions read this page.");
     }
   }
-  return combineFrames(results);
+  const page = combineFrames(results);
+  page.tab = tab;
+  page.pdf = results.some((r) => r && r.frameId === 0 && r.result && r.result.pdf); // Chrome's PDF viewer
+  return page;
 }
 
 // The outer page gives the title and address; the frame with the most text is the
@@ -229,6 +239,7 @@ function renderSession(session) {
   const hadMessages = current && current.id === session.id ? current.messages.length : 0;
   current = session;
   if (firstRender) openMarks(session);
+  renderCopyRow();
   $("heading").textContent = session.title;
   $("session-link").textContent = session.url;
   $("session-link").href = /^(https?|file):/.test(session.url) ? session.url : "#";
@@ -317,9 +328,41 @@ async function openSession(id, { page = false } = {}) {
 
 const canOpen = (url) => /^(https?|file):/i.test(url || "");
 
+// ---------- surfaces: the live page and the saved copy ----------
+// A session is read on its live page, or on its saved copy (copy.html, a PDF on the mini
+// PC). A studied PDF has only the copy: Chrome's own PDF viewer takes no page scripts.
+
+const viewerUrl = (session) => `${VIEWER}?session=${session.id}`;
+const isPdfSession = (session) => session?.copy?.kind === "pdf";
+const SURFACE_NAME = { page: "the page", copy: "the saved copy" };
+
+// Which surface of the session a tab shows: "page", "copy", or null.
+function surfaceOf(tab, session) {
+  if (!tab || !session) return null;
+  if (withoutHash(tab.url) === viewerUrl(session)) return "copy";
+  if (!isPdfSession(session) && samePage(tab.url, session.url)) return "page";
+  return null;
+}
+
+// Where the session opens: its page, or the copy when there is no page to go to.
+const homeSurface = (session) => (isPdfSession(session) || (!canOpen(session.url) && session.copy) ? "copy" : "page");
+
+async function openCopy(session) {
+  if (!session.copy) return null;
+  const tabs = await chrome.tabs.query({ currentWindow: true });
+  const open = tabs.find((tab) => withoutHash(tab.url) === viewerUrl(session));
+  if (open) {
+    if (!open.active) await chrome.tabs.update(open.id, { active: true });
+    return open;
+  }
+  return chrome.tabs.create({ url: viewerUrl(session), active: true });
+}
+
 // Bring the session's page to the front: its tab in this window if it is open, else a new
-// tab. Its marks and ink are painted there by marks.js and ink.js.
+// tab. Its marks and ink are painted there by marks.js and ink.js. A studied PDF opens in
+// the copy viewer.
 async function openPage(session) {
+  if (homeSurface(session) === "copy") return openCopy(session);
   if (!canOpen(session.url)) return null;
   // The page shows this session's marks even if it has others too.
   const { preferred = {} } = await chrome.storage.session.get("preferred");
@@ -338,17 +381,160 @@ async function study(selectionOnly) {
   $("study-page").disabled = true;
   try {
     const page = await capture();
+    if (page.pdf) {
+      if (selectionOnly) throw new Error("A PDF is studied whole. Then select passages in its copy to mark them or ask about them.");
+      return await studyPdf(page.tab);
+    }
     const text = selectionOnly ? page.selection : page.text;
     if (selectionOnly && !text) throw new Error("Select some text on the page first.");
     const session = await api("/api/study/sessions", { method: "POST", body: { title: page.title, url: page.url, text } });
     current = null;
     show("session");
     renderSession(session);
+    if (await autoCopy()) saveCopy(session, page.tab); // while you are on the page (and signed in)
   } catch (error) {
     notify(error.message);
   } finally {
     $("study-page").disabled = false;
   }
+}
+
+// ---------- saved copies ----------
+
+const MAX_COPY_BYTES = 60_000_000;
+let copySaving = new Set(); // session ids
+const autoCopy = async () => (await chrome.storage.local.get("autoCopy")).autoCopy !== false;
+
+// Print the tab to PDF, the way Chrome's "Save as PDF" does, through the debugger API.
+// Chrome shows "Study Companion started debugging this browser" until it is done.
+async function printTab(tabId) {
+  const target = { tabId };
+  try {
+    await chrome.debugger.attach(target, "1.3");
+  } catch (error) {
+    throw new Error(`Chrome does not let the extension print this page (${error.message}).`);
+  }
+  try {
+    const { data } = await chrome.debugger.sendCommand(target, "Page.printToPDF", {
+      printBackground: true,
+      preferCSSPageSize: true,
+      transferMode: "ReturnAsBase64",
+    });
+    return await (await fetch(`data:application/pdf;base64,${data}`)).blob();
+  } finally {
+    await chrome.debugger.detach(target).catch(() => {});
+  }
+}
+
+async function waitLoaded(tabId, wait = 30000) {
+  const until = Date.now() + wait;
+  while (Date.now() < until) {
+    const tab = await chrome.tabs.get(tabId).catch(() => null);
+    if (!tab) return false;
+    if (tab.status === "complete") return true;
+    await sleep(300);
+  }
+  return false;
+}
+
+// A copy of the session's page, printed from your own tab (where you are signed in) and
+// kept on the mini PC. Goes to the page first if it is not in front.
+async function saveCopy(session, tab = null) {
+  if (copySaving.has(session.id) || isPdfSession(session)) return;
+  copySaving.add(session.id);
+  renderCopyRow();
+  try {
+    if (!tab) {
+      const front = await targetTab().catch(() => null);
+      tab = surfaceOf(front, session) === "page" ? front : await openPage(session);
+      if (!tab) throw new Error("This session has no web page to copy.");
+      if (!(await waitLoaded(tab.id))) throw new Error("The page did not finish loading.");
+      await sleep(800); // late content
+    }
+    const pdf = await printTab(tab.id);
+    if (pdf.size > MAX_COPY_BYTES) throw new Error("The page printed to more than 60 MB.");
+    const saved = await api(`/api/study/sessions/${session.id}/copy?kind=print`, { method: "PUT", pdf });
+    if (current?.id === session.id) current.copy = saved.copy;
+  } catch (error) {
+    notify(`No copy saved: ${error.message}`);
+  } finally {
+    copySaving.delete(session.id);
+    renderCopyRow();
+  }
+}
+
+function renderCopyRow() {
+  const session = current;
+  if (!session) return;
+  const saving = copySaving.has(session.id);
+  const copy = session.copy;
+  const sizeText = copy ? ` (${copy.bytes >= 1e6 ? `${(copy.bytes / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(copy.bytes / 1000))} kB`})` : "";
+  $("copy-info").textContent = saving
+    ? "Saving a copy of the page…"
+    : isPdfSession(session)
+      ? `The PDF is kept on the mini PC${sizeText}.`
+      : copy
+        ? `Copy of the page saved ${new Date(copy.saved_at).toLocaleString()}${sizeText}.`
+        : "No saved copy of the page yet.";
+  $("open-copy").hidden = !copy;
+  $("open-copy").textContent = isPdfSession(session) ? "Open the PDF" : "Open saved copy";
+  $("save-copy").hidden = isPdfSession(session) || !canOpen(session.url);
+  $("save-copy").textContent = copy ? "Save again" : "Save a copy now";
+  $("save-copy").disabled = saving;
+}
+
+// Fetch a PDF from its address (with your cookies), read its text with PDF.js, make a
+// session of it, and keep the PDF itself as the session's copy.
+async function pdfText(bytes) {
+  const pdfjs = await import(chrome.runtime.getURL("vendor/pdfjs/pdf.min.mjs"));
+  pdfjs.GlobalWorkerOptions.workerSrc = chrome.runtime.getURL("vendor/pdfjs/pdf.worker.min.mjs");
+  const doc = await pdfjs.getDocument({
+    data: bytes,
+    isEvalSupported: false,
+    cMapUrl: chrome.runtime.getURL("vendor/pdfjs/cmaps/"),
+    cMapPacked: true,
+    standardFontDataUrl: chrome.runtime.getURL("vendor/pdfjs/standard_fonts/"),
+  }).promise;
+  try {
+    const parts = [];
+    for (let n = 1; n <= doc.numPages; n += 1) {
+      const content = await (await doc.getPage(n)).getTextContent();
+      parts.push(content.items.map((item) => (item.str || "") + (item.hasEOL ? "\n" : "")).join(""));
+    }
+    const meta = await doc.getMetadata().catch(() => null);
+    return { text: parts.join("\n\n"), title: (meta?.info?.Title || "").trim() };
+  } finally {
+    doc.destroy();
+  }
+}
+
+async function studyPdf(tab) {
+  notify("Reading the PDF…");
+  let response;
+  try {
+    response = await fetch(tab.url, { credentials: "include" });
+  } catch {
+    throw new Error(/^file:/i.test(tab.url)
+      ? "Chrome does not let the extension read this file. Turn on “Allow access to file URLs” for Study Companion in chrome://extensions."
+      : "Could not download this PDF.");
+  }
+  if (!response.ok) throw new Error(`Could not download this PDF (the site answered ${response.status}).`);
+  const pdf = await response.blob();
+  if (pdf.size > MAX_COPY_BYTES) throw new Error("This PDF is over 60 MB.");
+  const bytes = new Uint8Array(await pdf.arrayBuffer());
+  if (String.fromCharCode(...bytes.slice(0, 5)) !== "%PDF-") throw new Error("This address did not give a PDF.");
+  const { text, title } = await pdfText(bytes);
+  if (!text.trim()) throw new Error("This PDF has no text to read: it may be scanned pages.");
+  const name = decodeURIComponent((new URL(tab.url).pathname.split("/").pop() || "").replace(/\.pdf$/i, ""));
+  const session = await api("/api/study/sessions", { method: "POST", body: { title: title || name || tab.title || "PDF", url: tab.url, text } });
+  const saved = await api(`/api/study/sessions/${session.id}/copy?kind=pdf`, { method: "PUT", pdf });
+  session.copy = saved.copy;
+  $("notice").hidden = true;
+  current = null;
+  show("session");
+  renderSession(session);
+  await chrome.tabs.create({ url: viewerUrl(session), index: tab.index + 1, active: true });
+  return session;
 }
 
 async function sendTurn(kind, text = "") {
@@ -357,9 +543,16 @@ async function sendTurn(kind, text = "") {
   if (kind === "question" && askQuote) {
     quote = askQuote.slice(0, 8000); // "Ask" on a mark
   } else if (kind === "question") {
-    // A selection counts as "the passage I mean" only if it is on the page being studied.
-    const page = await capture().catch(() => null);
-    if (page && page.url === current.url) quote = page.selection.slice(0, 8000);
+    // A selection counts as "the passage I mean" only if it is on the page being studied,
+    // or on its saved copy.
+    const tab = await targetTab().catch(() => null);
+    if (surfaceOf(tab, current) === "copy") {
+      const [state] = await pageState(tab, current);
+      quote = (state?.selection || "").slice(0, 8000);
+    } else {
+      const page = await capture().catch(() => null);
+      if (page && !page.pdf && page.url === current.url) quote = page.selection.slice(0, 8000);
+    }
   }
   try {
     const session = await api(`/api/study/sessions/${current.id}/turns`, { method: "POST", body: { kind, text, quote } });
@@ -425,9 +618,14 @@ async function ensureMarker(tabId) {
   }
 }
 
-// What the page found of this session's marks (null if it has not loaded them).
-async function pageState(tabId) {
-  const frames = await inFrames(tabId, () => {
+// What the page (or the copy) found of this session's marks: one state per frame.
+async function pageState(tab, session) {
+  if (surfaceOf(tab, session) === "copy") {
+    // The viewer is an extension page: it answers messages instead of running scripts.
+    const state = await chrome.runtime.sendMessage({ type: "viewer:state", sessionId: session.id }).catch(() => null);
+    return state ? [state] : [];
+  }
+  const frames = await inFrames(tab.id, () => {
     const marks = globalThis.__studyCompanionMarks?.state() || null;
     const ink = globalThis.__studyCompanionInk?.state() || null;
     return marks ? { ...marks, ink } : null;
@@ -435,17 +633,17 @@ async function pageState(tabId) {
   return frames.map((frame) => frame.result).filter(Boolean);
 }
 
-// Wait until the session's page (just opened, perhaps still loading) shows its marks.
-async function pageReady(tabId, session, wait = 15000) {
+// Wait until the session's page or copy (just opened, perhaps still loading) shows its marks.
+async function pageReady(tabId, session, wait = 20000) {
   const until = Date.now() + wait;
   let nudged = false;
   while (Date.now() < until) {
     const tab = await chrome.tabs.get(tabId).catch(() => null);
     if (!tab) return false;
     if (tab.status === "complete") {
-      const states = await pageState(tabId);
+      const states = await pageState(tab, session);
       if (states.some((state) => state.sessionId === session.id && state.ink)) return true;
-      if (!nudged) {
+      if (!nudged && surfaceOf(tab, session) === "page") {
         nudged = true; // not there yet: add the scripts if missing, and load the session afresh
         await ensureMarker(tabId);
         await refreshPage(session, { prefer: true });
@@ -456,28 +654,34 @@ async function pageReady(tabId, session, wait = 15000) {
   return false;
 }
 
-// The session's page in front, ready: the tab, or null with a notice.
-async function sessionTab(session) {
+// The session's page or copy in front, ready: { tab, surface }, or null with a notice.
+// `want` asks for one surface; otherwise the one in front, else where the session opens.
+async function sessionTab(session, want = null) {
   let tab = await targetTab().catch(() => null);
-  if (!tab || !samePage(tab.url, session.url)) {
-    tab = await openPage(session);
+  let surface = surfaceOf(tab, session);
+  if (!surface || (want && surface !== want)) {
+    surface = want || homeSurface(session);
+    tab = surface === "copy" ? await openCopy(session) : await openPage(session);
     if (!tab) {
-      notify("This session has no web page to go to.");
+      notify(surface === "copy" ? "This session has no saved copy." : "This session has no web page to go to.");
       return null;
     }
   }
-  if (!(await pageReady(tab.id, session))) {
-    notify("The page has not loaded its marks. Reload the page and try again.");
+  if (!(await pageReady(tab.id, session, surface === "copy" ? 40000 : 20000))) {
+    notify(surface === "copy" ? "The saved copy has not finished loading. Try again in a moment." : "The page has not loaded its marks. Reload the page and try again.");
     return null;
   }
-  return tab;
+  return { tab, surface };
 }
 
 // If the tab in front shows this session's page, make it load its marks again. With
 // `prefer`, marks made on that page go to this session even if the page has several.
 async function refreshPage(session, { prefer = false } = {}) {
+  if (!session) return;
+  // Saved copies open in other tabs load theirs again too.
+  chrome.runtime.sendMessage({ type: "marks:refresh", fresh: true, sessionId: session.id }).catch(() => {});
   const tab = await targetTab().catch(() => null);
-  if (!tab || !session || !samePage(tab.url, session.url)) return;
+  if (surfaceOf(tab, session) !== "page") return;
   if (prefer) {
     const { preferred = {} } = await chrome.storage.session.get("preferred");
     preferred[withoutHash(tab.url)] = session.id;
@@ -489,7 +693,7 @@ async function refreshPage(session, { prefer = false } = {}) {
 
 async function openMarks(session) {
   marks = [];
-  markStatus = { onPage: false, ready: false, found: [], ink: null };
+  markStatus = { onPage: false, surface: null, ready: false, found: [], ink: null };
   setDrawButton(false);
   editing = null;
   clearAsk();
@@ -517,14 +721,14 @@ async function loadMarks() {
 // Which marks the page found, in page order (from every frame).
 async function refreshMarkStatus() {
   const id = current?.id;
-  const url = current?.url;
   if (!id) return;
   const tab = await targetTab().catch(() => null);
-  let status = { onPage: false, ready: false, found: [], ink: null };
-  if (tab && samePage(tab.url, url)) {
-    const mine = (await pageState(tab.id)).filter((state) => state.sessionId === id);
+  const surface = surfaceOf(tab, current);
+  let status = { onPage: false, surface: null, ready: false, found: [], ink: null };
+  if (surface) {
+    const mine = (await pageState(tab, current)).filter((state) => state.sessionId === id);
     const ink = mine.map((state) => state.ink).find((state) => state && state.sessionId === id) || null;
-    status = { onPage: true, ready: mine.length > 0, found: mine.flatMap((state) => state.found), ink };
+    status = { onPage: true, surface, ready: mine.length > 0, found: mine.flatMap((state) => state.found), ink };
   }
   if (current?.id !== id) return;
   markStatus = status;
@@ -584,12 +788,12 @@ function markItem(mark) {
   item.classList.toggle("missing", missing);
 
   const quote = button(mark.quote, () => revealMark(mark), "mark-quote");
-  quote.title = missing ? "Not found on the page" : "Show it on the page";
+  quote.title = missing ? `Not found on ${SURFACE_NAME[markStatus.surface]}` : "Show it on the page";
   item.append(quote);
   if (missing) {
     const status = document.createElement("p");
     status.className = "mark-status";
-    status.textContent = "Not found on the page any more";
+    status.textContent = markStatus.surface === "copy" ? "Not found on the saved copy" : "Not found on the page any more";
     item.append(status);
   }
 
@@ -657,14 +861,15 @@ function groupInk(list) {
   for (const mark of [...list].sort((a, b) => a.id - b.id)) {
     const at = Date.parse(mark.created_at) || 0;
     const y = strokes.get(mark.id)?.y;
+    const surface = mark.anchor?.surface === "copy" ? "copy" : "page";
     const last = groups[groups.length - 1];
     const close = y == null || last?.y == null || Math.abs(y - last.y) <= 300;
-    if (last && at - last.until <= 60_000 && close) {
+    if (last && last.surface === surface && at - last.until <= 60_000 && close) {
       last.marks.push(mark);
       last.until = at;
       if (y != null) last.y = y;
     } else {
-      groups.push({ marks: [mark], until: at, y });
+      groups.push({ marks: [mark], until: at, y, surface });
     }
   }
   for (const group of groups) {
@@ -673,7 +878,8 @@ function groupInk(list) {
     group.hidden = seen.length > 0 && seen.every((stroke) => stroke.hidden);
     group.approx = seen.some((stroke) => stroke.approx);
   }
-  return groups.sort((a, b) => a.y - b.y || a.marks[0].id - b.marks[0].id);
+  const order = (group) => (group.surface === markStatus.surface ? 0 : 1); // the one in front first
+  return groups.sort((a, b) => order(a) - order(b) || a.y - b.y || a.marks[0].id - b.marks[0].id);
 }
 
 function drawingItem(group) {
@@ -689,7 +895,9 @@ function drawingItem(group) {
     dot.style.setProperty("--ink", `var(--ink-${["red", "blue", "green", "black"].includes(color) ? color : "red"})`);
     title.append(dot);
   }
-  title.append(document.createTextNode(`Drawing · ${count} stroke${count === 1 ? "" : "s"}`));
+  // Ink belongs to the surface it was drawn on: say which.
+  const where = isPdfSession(current) ? "" : group.surface === "copy" ? " on the saved copy" : " on the page";
+  title.append(document.createTextNode(`Drawing${where} · ${count} stroke${count === 1 ? "" : "s"}`));
   item.append(title);
   const quote = group.marks.map((mark) => mark.quote).find(Boolean);
   if (quote) {
@@ -698,7 +906,7 @@ function drawingItem(group) {
     near.textContent = `By “${quote}”`;
     item.append(near);
   }
-  if (markStatus.onPage && (group.hidden || group.approx)) {
+  if (markStatus.surface === group.surface && (group.hidden || group.approx)) {
     const status = document.createElement("p");
     status.className = "mark-status";
     status.textContent = group.hidden
@@ -718,19 +926,31 @@ function drawingItem(group) {
   return item;
 }
 
+// Ask the page or the copy to show something; true if it could.
+async function showThere(found, session, what) {
+  if (found.surface === "copy") {
+    const reply = await chrome.runtime.sendMessage({ type: "viewer:reveal", sessionId: session.id, ...what }).catch(() => null);
+    return Boolean(reply?.ok);
+  }
+  if (what.inkIds) {
+    const [frame] = await chrome.scripting.executeScript({
+      target: { tabId: found.tab.id, frameIds: [0] },
+      func: (list) => Boolean(globalThis.__studyCompanionInk?.reveal(list)),
+      args: [what.inkIds],
+    }).catch(() => []);
+    return Boolean(frame?.result);
+  }
+  const frames = await inFrames(found.tab.id, (id) => Boolean(globalThis.__studyCompanionMarks?.reveal(id)), [what.markId]);
+  return frames.some((frame) => frame.result);
+}
+
 async function revealInk(group) {
   const session = current;
   if (!session) return;
-  const tab = await sessionTab(session);
-  if (!tab || current?.id !== session.id) return;
-  const ids = group.marks.map((mark) => mark.id);
-  const [frame] = await chrome.scripting.executeScript({
-    target: { tabId: tab.id, frameIds: [0] },
-    func: (list) => Boolean(globalThis.__studyCompanionInk?.reveal(list)),
-    args: [ids],
-  }).catch(() => []);
-  if (frame?.result) $("notice").hidden = true;
-  else notify("This drawing is not shown on the page now.");
+  const found = await sessionTab(session, group.surface);
+  if (!found || current?.id !== session.id) return;
+  if (await showThere(found, session, { inkIds: group.marks.map((mark) => mark.id) })) $("notice").hidden = true;
+  else notify(`This drawing is not shown on ${SURFACE_NAME[group.surface]} now.`);
 }
 
 async function deleteDrawing(group) {
@@ -762,9 +982,12 @@ async function toggleDraw() {
   if (!session) return;
   $("draw").disabled = true;
   try {
-    const tab = await sessionTab(session);
-    if (!tab || current?.id !== session.id) return;
-    const reply = await chrome.tabs.sendMessage(tab.id, { type: "ink:mode", on: !drawOn }, { frameId: 0 }).catch(() => null);
+    const found = await sessionTab(session);
+    if (!found || current?.id !== session.id) return;
+    const message = { type: "ink:mode", on: !drawOn, sessionId: session.id };
+    const reply = await (found.surface === "copy"
+      ? chrome.runtime.sendMessage(message)
+      : chrome.tabs.sendMessage(found.tab.id, message, { frameId: 0 })).catch(() => null);
     if (!reply) notify("The page did not answer. Reload it and try again.");
     else if (!reply.ok) notify(reply.error);
     else {
@@ -779,17 +1002,14 @@ async function toggleDraw() {
 async function revealMark(mark) {
   const session = current;
   if (!session) return;
-  let tab = await targetTab().catch(() => null);
-  if (!tab || !samePage(tab.url, session.url)) {
-    tab = await sessionTab(session); // go to the page first
-    if (!tab || current?.id !== session.id) return;
-    await refreshMarkStatus();
-  }
-  const frames = await inFrames(tab.id, (id) => Boolean(globalThis.__studyCompanionMarks?.reveal(id)), [mark.id]);
-  if (frames.some((frame) => frame.result)) {
+  const front = await targetTab().catch(() => null);
+  const found = await sessionTab(session); // the page or copy in front, else go to the page
+  if (!found || current?.id !== session.id) return;
+  if (surfaceOf(front, session) !== found.surface) await refreshMarkStatus();
+  if (await showThere(found, session, { markId: mark.id })) {
     $("notice").hidden = true;
-  } else if (!markStatus.ready) {
-    notify("The page has not loaded its marks. Reload the page and try again.");
+  } else if (found.surface === "copy") {
+    notify("This passage is not on the saved copy. The mark stays here with its note.");
   } else {
     notify("This passage is not on the page any more. The mark stays here with its note.");
   }
@@ -843,6 +1063,10 @@ function clearAsk() {
 
 $("ask-about-clear").addEventListener("click", clearAsk);
 $("draw").addEventListener("click", toggleDraw);
+$("open-copy").addEventListener("click", async () => {
+  if (current) await openCopy(current).catch((error) => notify(error.message));
+});
+$("save-copy").addEventListener("click", () => { if (current) saveCopy(current); });
 $("session-link").addEventListener("click", (event) => {
   event.preventDefault();
   if (current) openPage(current).catch((error) => notify(error.message));
@@ -883,6 +1107,7 @@ const priceLine = (model) =>
 
 function showSettings() {
   show("settings");
+  autoCopy().then((on) => { $("auto-copy").checked = on; });
   $("server").value = config.server || DEFAULT_SERVER;
   $("token").value = config.token;
   $("settings-result").textContent = "";
@@ -918,6 +1143,7 @@ async function saveModelChoice() {
   }
 }
 $("model").addEventListener("change", saveModelChoice);
+$("auto-copy").addEventListener("change", () => chrome.storage.local.set({ autoCopy: $("auto-copy").checked }));
 $("effort").addEventListener("change", saveModelChoice);
 
 $("settings-form").addEventListener("submit", async (event) => {

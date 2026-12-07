@@ -74,6 +74,7 @@ class NewPageMark(BaseModel):
 InkColor = Literal["red", "blue", "green", "black"]
 Coord = Annotated[float, Field(allow_inf_nan=False, ge=-1_000_000, le=1_000_000)]
 MAX_INK_POINTS = 2000  # per stroke; the extension thins longer strokes
+MAX_COPY_BYTES = 60_000_000  # a saved copy of a page, or a studied PDF
 
 
 class InkTextRef(BaseModel):
@@ -109,7 +110,8 @@ class InkDocRef(BaseModel):
 
 
 class InkAnchor(BaseModel):
-    surface: Literal["page"] = "page"
+    # Ink belongs to what it was drawn on: the live page, or the session's saved copy.
+    surface: Literal["page", "copy"] = "page"
     width: float = Field(ge=0.5, le=40)
     # x, y, pressure for every point, relative to the origin; pressure 0..1.
     points: list[Coord] = Field(min_length=3, max_length=3 * MAX_INK_POINTS)
@@ -295,6 +297,11 @@ def _session_json(row: Any, messages: list[Any] | None = None) -> dict[str, Any]
         "depth": row["depth"],
         "created_at": row["created_at"],
         "updated_at": row["updated_at"],
+        "copy": (
+            {"kind": row["copy_kind"], "bytes": row["copy_bytes"], "saved_at": row["copy_at"]}
+            if row["copy_kind"]
+            else None
+        ),
     }
     if messages is not None:
         data["messages"] = [
@@ -651,6 +658,44 @@ def create_app(
             raise HTTPException(409, "Still writing an answer. Try again when it is done.")
         store.delete_session(service.conn, session_id)  # its marks go with it
         shutil.rmtree(settings.study_dir / session_id, ignore_errors=True)
+        (settings.copies_dir / f"{session_id}.pdf").unlink(missing_ok=True)
+
+    # ---------- the saved copy of the studied page ----------
+    # A PDF printed from your own tab when the session was made (so pages behind a login,
+    # or changed or gone later, can still be read, marked and drawn on), or the PDF itself
+    # when what you studied was a PDF. The extension shows it in its own viewer.
+
+    @app.put("/api/study/sessions/{session_id}/copy", dependencies=[Depends(authorize)])
+    async def save_copy(
+        session_id: str,
+        request: Request,
+        kind: Literal["print", "pdf"] = "print",
+        service: StudyService = Depends(study),
+    ) -> dict[str, Any]:
+        session_or_404(service, session_id)
+        declared = request.headers.get("content-length")
+        if declared and declared.isdigit() and int(declared) > MAX_COPY_BYTES:
+            raise HTTPException(413, f"The copy is over {MAX_COPY_BYTES // 1_000_000} MB.")
+        data = await request.body()
+        if len(data) > MAX_COPY_BYTES:
+            raise HTTPException(413, f"The copy is over {MAX_COPY_BYTES // 1_000_000} MB.")
+        if not data.startswith(b"%PDF-"):
+            raise HTTPException(422, "The copy is not a PDF.")
+        settings.copies_dir.mkdir(parents=True, exist_ok=True)
+        path = settings.copies_dir / f"{session_id}.pdf"
+        partial = path.with_suffix(".part")
+        partial.write_bytes(data)
+        partial.replace(path)
+        store.set_copy(service.conn, session_id, kind, len(data))
+        return _session_json(session_or_404(service, session_id))
+
+    @app.get("/api/study/sessions/{session_id}/copy", dependencies=[Depends(authorize)])
+    async def get_copy(session_id: str, service: StudyService = Depends(study)) -> FileResponse:
+        row = session_or_404(service, session_id)
+        path = settings.copies_dir / f"{session_id}.pdf"
+        if not row["copy_kind"] or not path.exists():
+            raise HTTPException(404, "This session has no saved copy.")
+        return FileResponse(path, media_type="application/pdf", headers={"Cache-Control": "no-store"})
 
     # ---------- marks on the studied page ----------
 

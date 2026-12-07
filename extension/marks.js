@@ -91,7 +91,7 @@
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         if (node.nodeType === Node.TEXT_NODE) return NodeFilter.FILTER_ACCEPT;
-        if (SKIP.has(node.localName)) return NodeFilter.FILTER_REJECT;
+        if (SKIP.has(node.localName) || node.hasAttribute("data-study-skip")) return NodeFilter.FILTER_REJECT; // the copy viewer's own bar
         return node.localName === "br" ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
       },
     });

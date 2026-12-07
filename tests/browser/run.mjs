@@ -484,6 +484,118 @@ const reopenedMarks = reopened ? await painted(reopened) : {};
 check("and paints its marks", Boolean(reopenedMarks["study-companion-green"]), JSON.stringify(Object.keys(reopenedMarks)));
 if (reopened) await reopened.screenshot({ path: `${OUT}/reopened.png` });
 
+// 11. The saved copy: printed from the tab, opened in the viewer, marks and ink on it.
+const viewerOf = async (id) => (await browser.pages()).find((p) => p.url().includes(`/copy.html?session=${id}`));
+const ready = (p) => p.waitForFunction(() => document.documentElement.dataset.ready === "true", { timeout: 30000, polling: 300 });
+const live = reopened;
+await panel.bringToFront();
+check("no copy before saving one", (await panel.$eval("#copy-info", (e) => e.textContent)).includes("No saved copy"), await panel.$eval("#copy-info", (e) => e.textContent));
+await live.bringToFront();
+await panel.evaluate(() => document.getElementById("save-copy").click());
+await panel.waitForFunction(() => document.getElementById("copy-info").textContent.startsWith("Copy of the page saved"), { timeout: 30000, polling: 300 }).catch(() => {});
+const copyRes = await fetch(`${SERVER}/api/study/sessions/${article.id}/copy`, { headers: { Authorization: `Bearer ${TOKEN}` } });
+const copyBytes = Buffer.from(await copyRes.arrayBuffer());
+check("Save a copy prints the page to a PDF on the mini PC", copyRes.status === 200 && copyBytes.subarray(0, 5).toString() === "%PDF-", `${copyRes.status}, ${copyBytes.length} bytes`);
+check("the panel shows the copy", (await panel.$eval("#copy-info", (e) => e.textContent)).startsWith("Copy of the page saved") && !(await panel.$eval("#open-copy", (e) => e.hidden)), await panel.$eval("#copy-info", (e) => e.textContent));
+
+await panel.evaluate(() => document.getElementById("open-copy").click());
+await sleep(1500);
+const viewer = await viewerOf(article.id);
+check("Open saved copy opens the viewer", Boolean(viewer));
+viewer.on("console", (m) => { if (m.type() === "error") errors.push(`viewer console: ${m.text()}`); });
+await ready(viewer).catch(() => {});
+const shown = await viewer.evaluate(() => ({
+  pages: document.querySelectorAll(".page").length,
+  drawn: [...document.querySelectorAll(".page canvas")].filter((c) => c.width > 0).length,
+  text: document.getElementById("pages").textContent,
+  status: document.getElementById("status").hidden ? "" : document.getElementById("status").textContent,
+}));
+check("the copy shows its pages, drawn", shown.pages >= 1 && shown.drawn >= 1, JSON.stringify({ ...shown, text: shown.text.length }));
+check("the copy has the page's text", shown.text.includes("ribulose") && shown.text.includes("Photosynthesis"));
+await viewer.waitForFunction(() => CSS.highlights.size >= 2, { timeout: 10000, polling: 300 }).catch(() => {});
+hl = await painted(viewer);
+check("text marks made on the live page show on the copy", hl["study-companion-green"]?.some((r) => r.text === "the leaf"), JSON.stringify(hl));
+await viewer.screenshot({ path: `${OUT}/copy.png` });
+await sleep(800);
+const copyItems = await panel.evaluate(() => [...document.querySelectorAll("#marks-list .mark")].map((li) => ({ quote: li.querySelector(".mark-quote").textContent, status: li.querySelector(".mark-status")?.textContent || "" })));
+check("the panel says which marks are not on the copy", copyItems.find((i) => i.quote.startsWith("This sentence"))?.status === "Not found on the saved copy", JSON.stringify(copyItems));
+
+// a text mark made on the copy is a mark of the session: the live page shows it too
+await viewer.bringToFront();
+const barCopy = await selectAndMark(viewer, "#pages", "chlorophyll", "#pages", "chlorophyll");
+check("Mark bar on the copy", Boolean(barCopy));
+if (barCopy) await viewer.mouse.click(barCopy.x + 30, barCopy.y + barCopy.h / 2);
+await sleep(1200);
+saved = await marksOf(article.id);
+check("a text mark made on the copy is saved", saved.some((m) => m.kind === "text" && m.quote === "chlorophyll"), JSON.stringify(saved.filter((m) => m.kind === "text").map((m) => m.quote)));
+await live.bringToFront();
+await live.reload({ waitUntil: "load" });
+await live.waitForFunction(() => [...CSS.highlights.values()].some((h) => [...h].some((r) => r.toString() === "chlorophyll")), { timeout: 8000, polling: 200 }).catch(() => {});
+hl = await painted(live);
+check("…and the live page paints it", Object.values(hl).flat().some((r) => r.text === "chlorophyll"), JSON.stringify(Object.keys(hl)));
+
+// ink on the copy: tied to the sheet, kept apart from the live page's ink
+await viewer.bringToFront();
+await viewer.evaluate(() => document.getElementById("page-1").scrollIntoView({ block: "start" }));
+await sleep(300);
+await panel.evaluate(() => document.getElementById("draw").click());
+await sleep(1500);
+let copyInk = await viewer.evaluate(() => globalThis.__studyCompanionInk?.state());
+check("Draw works on the copy", copyInk?.on === true, JSON.stringify(copyInk));
+const sheet = await rectOf(viewer, "#page-1");
+await draw(viewer, [[sheet.left + 100, sheet.top + 150], [sheet.left + 160, sheet.top + 185], [sheet.left + 220, sheet.top + 170]]);
+await sleep(1200);
+inkMarks = await inkOf(article.id);
+const onCopy = inkMarks.find((m) => m.anchor.surface === "copy");
+check("a stroke on the copy is saved as the copy's, tied to its sheet", onCopy?.anchor?.element?.path === "#page-1" && near(onCopy.anchor.element.dx, 100), JSON.stringify(onCopy?.anchor?.element));
+copyInk = await viewer.evaluate(() => globalThis.__studyCompanionInk?.state());
+check("the copy shows only its own ink", copyInk.strokes.length === 1, JSON.stringify(copyInk.strokes.map((st) => st.id)));
+ink = await inkState(ARTICLE);
+check("the live page does not show the copy's ink", ink?.strokes.length === 4, String(ink?.strokes.length));
+await viewer.keyboard.press("Escape");
+await viewer.click("#zoom-in");
+await viewer.click("#zoom-in");
+await sleep(1200);
+const sheet2 = await rectOf(viewer, "#page-1");
+copyInk = await viewer.evaluate(() => globalThis.__studyCompanionInk?.state());
+placed = copyInk.strokes[0];
+const grow = sheet2.width / sheet.width;
+check("zoom: the copy's stroke grows with its sheet, in place", grow > 1.1 && placed && near(placed.s, grow, 0.01) && near(placed.x, sheet2.left + sheet2.sx + 100 * grow) && near(placed.y, sheet2.top + sheet2.sy + 150 * grow), JSON.stringify({ grow, placed, sheet2 }));
+await viewer.screenshot({ path: `${OUT}/copy-ink.png` });
+await sleep(500);
+const inkTitles = await panel.$$eval("#ink-list .drawing .mark-quote", (l) => l.map((e) => e.textContent));
+check("the panel says which drawing is on the copy", inkTitles.some((t) => t.includes("on the saved copy")) && inkTitles.some((t) => t.includes("on the page")), JSON.stringify(inkTitles));
+await panel.bringToFront();
+await panel.screenshot({ path: `${OUT}/panel-copy.png` });
+
+// 12. A PDF: studied from its tab, kept as the session's copy, opened in the viewer
+const pdfTab = await browser.newPage();
+let pdfOpened = "ok";
+await pdfTab.goto(BASE + "notes.pdf", { waitUntil: "load" }).catch((error) => { pdfOpened = error.message; });
+await sleep(800);
+console.log(`· PDF tab: ${pdfOpened}, ${pdfTab.url()}`);
+await home();
+await pdfTab.bringToFront();
+await panel.evaluate(() => document.getElementById("study-page").click());
+await sleep(4000);
+const pdfSession = (await api("/api/study/sessions")).find((x) => x.url.endsWith("notes.pdf"));
+check("studying a PDF makes a session that keeps the PDF as its copy", pdfSession?.copy?.kind === "pdf" && pdfSession.title === "Cell biology notes", JSON.stringify(pdfSession && { title: pdfSession.title, copy: pdfSession.copy }) + " " + (await panel.$eval("#notice", (e) => (e.hidden ? "" : e.textContent))));
+const pdfViewer = pdfSession ? await viewerOf(pdfSession.id) : null;
+if (pdfViewer) await ready(pdfViewer).catch(() => {});
+const pdfShown = pdfViewer ? await pdfViewer.evaluate(() => ({ pages: document.querySelectorAll(".page").length, text: document.getElementById("pages").textContent })) : null;
+check("the PDF opens in the viewer with its pages and text", pdfShown?.pages === 2 && pdfShown.text.includes("Mitochondria") && pdfShown.text.includes("Ribosomes"), JSON.stringify(pdfShown));
+if (pdfViewer) await pdfViewer.screenshot({ path: `${OUT}/pdf.png` });
+
+// Studying a page saves its copy by itself (on by default)
+const otherTab = await browser.newPage();
+await otherTab.goto(BASE + "other.html", { waitUntil: "load" });
+await home();
+await otherTab.bringToFront();
+await panel.evaluate(() => document.getElementById("study-page").click());
+await sleep(5000);
+const otherSession = (await api("/api/study/sessions")).find((x) => x.url.endsWith("other.html"));
+check("studying a page saves a copy of it by itself", otherSession?.copy?.kind === "print" && otherSession.copy.bytes > 500, JSON.stringify(otherSession?.copy));
+
 check("no page or console errors", errors.length === 0, errors.join(" || "));
 await browser.close();
 const failed = results.filter((r) => !r.ok).length;

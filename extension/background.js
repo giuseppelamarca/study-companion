@@ -89,20 +89,31 @@ function marksOf(sessionId, fresh) {
 
 const text = (value, max) => String(value || "").slice(0, max);
 
+// The saved-copy viewer, one of this extension's own pages: copy.html?session=<id>.
+const VIEWER = chrome.runtime.getURL("copy.html");
+function viewerSession(sender) {
+  if (!sender.url || !sender.url.startsWith(VIEWER) || sender.id !== chrome.runtime.id) return null;
+  const id = new URL(sender.url).searchParams.get("session") || "";
+  return /^[0-9a-f]{32}$/.test(id) ? { id } : null;
+}
+
 async function handle(message, sender) {
-  // The session always comes from the tab's own address, never from the message.
+  // The session always comes from the sender's own address, never from the message: the
+  // tab's page, or the viewer's ?session=. Ink is stored for the surface it came from.
   const url = sender.tab && sender.tab.url;
+  const viewer = viewerSession(sender);
+  const surface = viewer ? "copy" : "page";
   if (message.type === "marks:load") {
-    const session = await sessionFor(url, message.fresh);
+    const session = viewer || (await sessionFor(url, message.fresh));
     if (!session) return { session: null, marks: [] };
     return { session: { id: session.id }, marks: await marksOf(session.id, message.fresh) };
   }
   if (message.type === "marks:add") {
-    const session = await sessionFor(url, false);
+    const session = viewer || (await sessionFor(url, false));
     if (!session) throw new Error("This page has no study session.");
     const mark = message.mark || {};
     const body = mark.kind === "ink"
-      ? { kind: "ink", quote: text(mark.quote, 1000), anchor: mark.anchor, color: mark.color } // the server checks the stroke
+      ? { kind: "ink", quote: text(mark.quote, 1000), anchor: { ...mark.anchor, surface }, color: mark.color } // the server checks the stroke
       : {
         kind: "text",
         quote: text(mark.quote, 5000),
@@ -117,7 +128,7 @@ async function handle(message, sender) {
   }
   if (message.type === "marks:delete") {
     // The eraser and undo on the page. Only marks of the tab's own session.
-    const session = await sessionFor(url, false);
+    const session = viewer || (await sessionFor(url, false));
     if (!session) throw new Error("This page has no study session.");
     const id = Number(message.id);
     if (!Number.isInteger(id)) throw new Error("No such mark.");
@@ -151,7 +162,10 @@ chrome.tabs.onUpdated.addListener((tabId, change) => {
 
 // The keyboard shortcut for draw mode (Alt+Shift+D unless changed in chrome://extensions/shortcuts).
 chrome.commands.onCommand.addListener((command, tab) => {
-  if (command === "toggle-draw" && tab && tab.id != null) {
+  if (command !== "toggle-draw" || !tab || tab.id == null) return;
+  if ((tab.url || "").startsWith(VIEWER)) {
+    chrome.runtime.sendMessage({ type: "viewer:draw", tabId: tab.id }).catch(() => {}); // the copy viewer
+  } else {
     chrome.tabs.sendMessage(tab.id, { type: "ink:mode" }, { frameId: 0 }).catch(() => {});
   }
 });

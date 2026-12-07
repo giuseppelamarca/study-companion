@@ -36,6 +36,11 @@
       <a id="session-link" class="source" href="#" title="Go to this page"></a>
       <button id="draw" type="button" class="draw" aria-pressed="false" title="Draw on the page with a pen, the mouse or a finger (Alt+Shift+D). Esc stops.">&#9998; Draw</button>
     </div>
+    <div class="copy-row">
+      <span id="copy-info"></span>
+      <button id="open-copy" type="button" class="link" hidden>Open saved copy</button>
+      <button id="save-copy" type="button" class="link" title="Print the page, as you see it signed in, to a PDF kept with this session">Save a copy now</button>
+    </div>
     <details id="marks" class="marks">
       <summary>Marks <span id="marks-count"></span></summary>
       <p id="marks-help" class="marks-help">Select text on the page and press Mark, or press Draw to write on the page. Your marks, notes and the text by your drawings go with "More detail", your questions and the mind map.</p>
@@ -72,6 +77,10 @@
       <button class="primary" type="submit">Save and test</button>
       <p id="settings-result" class="muted"></p>
     </form>
+    <section class="card">
+      <label class="check"><input id="auto-copy" type="checkbox" checked> Save a copy of each page I study</label>
+      <p class="muted">A PDF printed from your own tab, kept on the mini PC with the session, so you can still read, mark and draw on the page when it needs a sign-in, changes or is gone. While it prints, Chrome shows “Study Companion started debugging this browser” for a moment.</p>
+    </section>
     <form id="model-form" class="card" hidden>
       <p class="label">Study model (for every computer)</p>
       <label for="model">Model</label>

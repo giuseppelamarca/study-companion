@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saved copy</title>
+  <link rel="icon" href="icons/icon16.png">
+  <link rel="stylesheet" href="copy.css">
+  <link rel="stylesheet" href="marks.css">
+</head>
+<body>
+  <!-- data-study-skip: marks.js leaves this bar out of the page text it searches -->
+  <header class="top" data-study-skip>
+    <div class="what">
+      <strong id="title">Saved copy</strong>
+      <span id="meta" class="meta"></span>
+    </div>
+    <nav class="tools">
+      <a id="live" class="live" href="#" target="_blank" rel="noopener noreferrer" hidden>Open the live page</a>
+      <button id="zoom-out" type="button" title="Smaller" aria-label="Smaller">&minus;</button>
+      <span id="zoom" class="zoom">100%</span>
+      <button id="zoom-in" type="button" title="Larger" aria-label="Larger">+</button>
+    </nav>
+  </header>
+  <p id="status" class="status" role="status" data-study-skip>Loading the saved copy…</p>
+  <main id="pages" class="pages"></main>
+  <script type="module" src="copy.js"></script>
+</body>
+</html>

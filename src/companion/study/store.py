@@ -45,6 +45,22 @@ def update_session(conn: sqlite3.Connection, session_id: str, **fields: Any) -> 
     conn.commit()
 
 
+COPY_KINDS = ("print", "pdf")
+
+
+def set_copy(conn: sqlite3.Connection, session_id: str, kind: str, size: int) -> None:
+    """Record that the session has a saved copy (the file is kept by the caller)."""
+    if kind not in COPY_KINDS:
+        raise ValueError(f"kind must be one of {COPY_KINDS}")
+    now = _now()
+    conn.execute(
+        "UPDATE study_sessions SET copy_kind = ?, copy_bytes = ?, copy_at = ?, updated_at = ? "
+        "WHERE id = ?",
+        (kind, size, now, now, session_id),
+    )
+    conn.commit()
+
+
 def delete_session(conn: sqlite3.Connection, session_id: str) -> bool:
     cur = conn.execute("DELETE FROM study_sessions WHERE id = ?", (session_id,))
     conn.commit()

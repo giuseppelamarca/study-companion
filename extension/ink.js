@@ -30,6 +30,9 @@
   const ERASER = 9; // radius in CSS pixels
   const SVG = "http://www.w3.org/2000/svg";
   const MEDIA = "img, video, canvas, svg, picture, iframe, embed, object";
+  // The live page, or the session's saved copy (copy.html sets this before loading us).
+  // Ink belongs to the surface it was drawn on and is only shown there.
+  const SURFACE = globalThis.__studyCompanionSurface === "copy" ? "copy" : "page";
 
   let session = null; // { id } when the page has a study session
   const strokes = new Map(); // key -> stroke (see makeStroke)
@@ -197,7 +200,7 @@
       kind: "ink",
       quote: stroke.quote,
       color: stroke.color,
-      anchor: { surface: "page", width: stroke.width, points: flat, ...stroke.anchor },
+      anchor: { surface: SURFACE, width: stroke.width, points: flat, ...stroke.anchor },
     };
   }
 
@@ -543,6 +546,26 @@
     ui.root.classList.add("probing"); // let hit tests through the layer
     try {
       const hit = document.elementFromPoint(cx, cy);
+      // A page of the saved copy: it has a fixed layout and only changes size with the
+      // zoom, so the stroke is tied to the page and scales with it, exactly.
+      const sheet = hit && hit.closest ? hit.closest("[data-ink-surface]") : null;
+      if (sheet && sheet.id) {
+        const rect = sheet.getBoundingClientRect();
+        anchor.element = {
+          tag: sheet.localName,
+          path: `#${CSS.escape(sheet.id)}`,
+          src: "",
+          index: 0,
+          dx: round1(box.left - rect.left),
+          dy: round1(box.top - rect.top),
+          w: round1(rect.width),
+        };
+        const api = marksApi();
+        const idx = textIndex();
+        const near = api && idx ? nearestChar(idx, cx, cy) : null;
+        if (near) quote = nearText(idx, api.text.offsetOf(idx, near.node, near.at), box);
+        return { anchor, quote };
+      }
       let media = hit && hit.closest ? hit.closest(MEDIA) : null;
       while (media && media.parentElement && media.parentElement.closest("svg")) media = media.parentElement.closest("svg");
       if (media && media.localName === "picture") media = media.querySelector("img") || media;
@@ -973,8 +996,9 @@
     const sep = () => el("span", { className: "sep" });
     bar.append(pen, rubber, sep(), ...dots, sep(), ...widths, sep(), back, message, again, done);
 
-    const toggle = el("button", { className: "toggle", textContent: "✎", title: "Draw on this page (Study Companion)", hidden: true });
-    toggle.setAttribute("aria-label", "Draw on this page");
+    const where = SURFACE === "copy" ? "this copy" : "this page";
+    const toggle = el("button", { className: "toggle", textContent: "✎", title: `Draw on ${where} (Study Companion)`, hidden: true });
+    toggle.setAttribute("aria-label", `Draw on ${where}`);
     toggle.addEventListener("click", () => setMode(true));
 
     const root = el("div", { className: "root" });
@@ -1089,7 +1113,7 @@
       undo.length = 0;
       if (on) setMode(false);
     }
-    const inkMarks = (session ? snap.marks : []).filter((mark) => mark.kind === "ink" && (!mark.anchor || (mark.anchor.surface || "page") === "page"));
+    const inkMarks = (session ? snap.marks : []).filter((mark) => mark.kind === "ink" && mark.anchor && (mark.anchor.surface || "page") === SURFACE);
     const wanted = new Map(inkMarks.map((mark) => [mark.id, mark]));
     const known = new Set();
     for (const stroke of [...strokes.values()]) {
@@ -1174,6 +1198,7 @@
 
   const onMessage = (message, _sender, sendResponse) => {
     if (!message || message.type !== "ink:mode") return false;
+    if (message.sessionId && (!session || message.sessionId !== session.id)) return false; // another copy's
     if (!session) {
       sendResponse({ ok: false, error: "This page has no study session yet. Reload the page and try again." });
       return false;

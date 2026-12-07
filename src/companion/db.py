@@ -84,7 +84,10 @@ CREATE TABLE IF NOT EXISTS study_sessions (
     depth          INTEGER NOT NULL DEFAULT 0,   -- how many "more detail" levels so far
     sdk_cost_usd   REAL NOT NULL DEFAULT 0,      -- the SDK's running cost total for the session
     created_at     TEXT NOT NULL,
-    updated_at     TEXT NOT NULL
+    updated_at     TEXT NOT NULL,
+    copy_kind      TEXT,                 -- saved copy: 'print' (the page printed) | 'pdf' (a PDF)
+    copy_bytes     INTEGER,
+    copy_at        TEXT
 );
 CREATE TABLE IF NOT EXISTS study_messages (
     id         INTEGER PRIMARY KEY,
@@ -149,6 +152,10 @@ def _migrate(conn: sqlite3.Connection) -> None:
     for column in ("model", "effort"):
         if column not in have:
             conn.execute(f"ALTER TABLE study_messages ADD COLUMN {column} TEXT")
+    have = {row["name"] for row in conn.execute("PRAGMA table_info(study_sessions)")}
+    for column, kind in (("copy_kind", "TEXT"), ("copy_bytes", "INTEGER"), ("copy_at", "TEXT")):
+        if column not in have:
+            conn.execute(f"ALTER TABLE study_sessions ADD COLUMN {column} {kind}")
 
 
 def normalize_word(word: str) -> str:
