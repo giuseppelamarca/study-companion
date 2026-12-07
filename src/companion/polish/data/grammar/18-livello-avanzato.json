@@ -1,0 +1,3469 @@
+{
+  "id": "livello-avanzato",
+  "title": "Livello avanzato (B2-C1)",
+  "intro": "Le rifiniture per passare da B2 a C1: prefissi che cambiano il senso dei verbi, formazione delle parole, declinazioni speciali, particelle del parlato, correlative e registro formale. Sono i dettagli che rendono il tuo polacco naturale, non solo corretto.",
+  "lessons": [
+    {
+      "id": "prefissi-pisac",
+      "title": "Un verbo, tanti prefissi: pisać e la sua famiglia",
+      "level": "B1",
+      "summary": "Un prefisso davanti a pisać rende il verbo perfettivo e quasi sempre ne cambia il senso: podpisać è firmare, odpisać rispondere, opisać descrivere.",
+      "explanation": "Dove l'italiano cambia verbo (firmare, ricopiare, descrivere), il polacco aggiunge un prefisso allo stesso verbo. Il prefisso fa due cose insieme: rende il verbo perfettivo e quasi sempre aggiunge un significato, spesso quello della preposizione corrispondente (pod = sotto, od = da, via, do = fino a, w / wy = dentro / fuori). Con pisać solo na- aggiunge quasi soltanto il perfettivo: napisać = scrivere e finire. Ogni verbo con significato nuovo si crea poi il suo imperfettivo con -ywać: podpisać → podpisywać, opisać → opisywać. Così da una sola radice nasce un'intera famiglia di coppie.",
+      "tables": [
+        {
+          "caption": "La famiglia di pisać",
+          "headers": [
+            "perfettivo",
+            "significato",
+            "imperfettivo"
+          ],
+          "rows": [
+            [
+              "napisać",
+              "scrivere (fino in fondo)",
+              "pisać"
+            ],
+            [
+              "zapisać",
+              "annotare; iscrivere",
+              "zapisywać"
+            ],
+            [
+              "przepisać",
+              "ricopiare; prescrivere",
+              "przepisywać"
+            ],
+            [
+              "dopisać",
+              "aggiungere scrivendo",
+              "dopisywać"
+            ],
+            [
+              "podpisać",
+              "firmare",
+              "podpisywać"
+            ],
+            [
+              "odpisać",
+              "rispondere per iscritto",
+              "odpisywać"
+            ],
+            [
+              "wypisać",
+              "compilare, scrivere (una ricetta, un elenco)",
+              "wypisywać"
+            ],
+            [
+              "opisać",
+              "descrivere",
+              "opisywać"
+            ],
+            [
+              "spisać",
+              "mettere per iscritto, fare l'elenco",
+              "spisywać"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "na-",
+          "keyword": "NASO",
+          "stands_for": "fare fino in fondo (napisać)"
+        },
+        {
+          "part": "pod-",
+          "keyword": "PODIO",
+          "stands_for": "sotto: firmare (podpisać)"
+        },
+        {
+          "part": "do-",
+          "keyword": "DOCCIA",
+          "stands_for": "aggiungere (dopisać)"
+        },
+        {
+          "part": "wy-",
+          "keyword": "VIOLINO",
+          "stands_for": "fuori, per esteso (wypisać)"
+        }
+      ],
+      "story": "Un NASO gigante, intinto nell'inchiostro, scrive una lettera fino all'ultima riga. La porta su un PODIO e ci firma sotto, in fondo al foglio. Una DOCCIA d'inchiostro gli piove addosso e aggiunge un poscritto, e dalla busta salta fuori un VIOLINO che compila tutti i moduli: la stessa penna ha fatto quattro lavori diversi.",
+      "art_direction": "Office desk, ink everywhere, comic chaos. Setup: one pen on a desk. Beat 1: a giant nose dipped in ink writes a whole letter, last line, done. Beat 2: it carries the letter onto a winner's podium and signs at the bottom. Beat 3: a shower of ink rains down and adds a P.S. Beat 4: a violin jumps out of the envelope and fills in forms. Punchline: four labels pop up over the same pen: write, sign, add, fill in.",
+      "banner": "na- · pod- · do- · wy-",
+      "examples": [
+        {
+          "pl": "Podpisz tutaj.",
+          "it": "Firma qui.",
+          "highlight": "Podpisz"
+        },
+        {
+          "pl": "Muszę odpisać na maila.",
+          "it": "Devo rispondere alla mail.",
+          "highlight": "odpisać"
+        },
+        {
+          "pl": "Zapisałem twój numer.",
+          "it": "Ho salvato il tuo numero.",
+          "highlight": "Zapisałem"
+        },
+        {
+          "pl": "Opisz mi swój dom.",
+          "it": "Descrivimi la tua casa.",
+          "highlight": "Opisz"
+        },
+        {
+          "pl": "Lekarz przepisał mi antybiotyk.",
+          "it": "Il medico mi ha prescritto un antibiotico.",
+          "highlight": "przepisał"
+        },
+        {
+          "pl": "Dopisz swoje nazwisko do listy.",
+          "it": "Aggiungi il tuo cognome alla lista.",
+          "highlight": "Dopisz"
+        }
+      ],
+      "pitfalls": [
+        "Podpiszę significa «firmerò», non «firmo»: il perfettivo non ha presente. Per il presente serve l'imperfettivo: podpisuję.",
+        "Odpisać vuole na + accusativo: odpisać na list, na wiadomość, na maila.",
+        "Przepisać ha due sensi: ricopiare un testo e prescrivere un farmaco. Decide il contesto."
+      ]
+    },
+    {
+      "id": "prefissi-significati",
+      "title": "Che cosa aggiunge ogni prefisso",
+      "level": "B2",
+      "summary": "Ogni prefisso porta un'idea di base, spesso quella della preposizione: roz- separa, wy- porta fuori, prze- attraversa o ripete, od- allontana, po- fa un po'.",
+      "explanation": "Conoscere l'idea di ogni prefisso aiuta a capire verbi nuovi, anche se non tutto è prevedibile. Molti coincidono con preposizioni: do (fino a), od (da, via), pod (sotto), nad (sopra); prze- ricorda przez (attraverso), wy- è il contrario di w (fuori invece di dentro). Altri hanno valori propri: roz- separa o sparpaglia, po- indica una durata breve («un po'») o un'azione su molti oggetti, za- spesso l'inizio di un'azione o di uno stato (zasnąć, zachorować), u- l'allontanarsi o un pezzo staccato (uciec, ukroić). Con i verbi di moto il valore spaziale è nettissimo: wyjść, przejść, odjechać, dojechać.",
+      "tables": [
+        {
+          "caption": "I prefissi e la loro idea",
+          "headers": [
+            "prefisso",
+            "idea",
+            "esempi"
+          ],
+          "rows": [
+            [
+              "na-",
+              "sopra, in quantità; a volte solo perfettivo",
+              "napisać, nalać (versare)"
+            ],
+            [
+              "za-",
+              "inizio di un'azione o di uno stato",
+              "zasnąć (addormentarsi), zachorować (ammalarsi)"
+            ],
+            [
+              "roz-",
+              "separare, in tutte le direzioni",
+              "rozdać (distribuire), rozbić (frantumare)"
+            ],
+            [
+              "do-",
+              "fino a, aggiungere",
+              "dojechać (arrivare), dolać (aggiungere versando)"
+            ],
+            [
+              "prze-",
+              "attraverso, di nuovo, troppo",
+              "przejść (attraversare), przesolić (salare troppo)"
+            ],
+            [
+              "wy-",
+              "fuori, fino all'esaurimento",
+              "wyjść (uscire), wypić (bere tutto)"
+            ],
+            [
+              "po-",
+              "un po', per un po'; tutti uno per uno",
+              "poczytać (leggere un po'), pozamykać (chiudere tutto)"
+            ],
+            [
+              "u-",
+              "via; staccare una parte",
+              "ukroić (tagliare una fetta), uciec (scappare)"
+            ],
+            [
+              "od-",
+              "via, indietro, in risposta",
+              "oddać (restituire), odjechać (partire)"
+            ],
+            [
+              "nad-",
+              "sopra, un poco, in più",
+              "nadgryźć (mordicchiare), nadrobić (recuperare)"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "roz-",
+          "keyword": "ROSA",
+          "stands_for": "separare, sparpagliare"
+        },
+        {
+          "part": "po-",
+          "keyword": "POMODORO",
+          "stands_for": "un po', per un po'"
+        },
+        {
+          "part": "u-",
+          "keyword": "UVA",
+          "stands_for": "togliere un pezzo"
+        },
+        {
+          "part": "za-",
+          "keyword": "ZAPPA",
+          "stands_for": "inizio di uno stato"
+        }
+      ],
+      "story": "Una ROSA gigante esplode e i petali volano in tutte le direzioni. Uno atterra su un POMODORO, che si mette a leggere un po' il giornale e poi si stufa. Il pomodoro rotola su un grappolo d'UVA e ne stacca un solo acino, che rimbalza su una ZAPPA: la zappa sbadiglia e si addormenta di colpo. Quattro prefissi, quattro mosse diverse.",
+      "art_direction": "Garden, sunny, slapstick. Beat 1: a giant rose bursts, petals flying everywhere. Beat 2: a petal lands on a tomato wearing glasses, who reads a newspaper for a moment, then yawns and drops it. Beat 3: the tomato rolls into a bunch of grapes and knocks off exactly one grape. Beat 4: the grape bounces off a hoe, which yawns and falls asleep, snoring. Punchline: four arrows show the moves: apart, a little, one piece off, start sleeping.",
+      "banner": "roz- · po- · u- · za-",
+      "examples": [
+        {
+          "pl": "Nauczyciel rozdał testy.",
+          "it": "L'insegnante ha distribuito i test.",
+          "highlight": "rozdał"
+        },
+        {
+          "pl": "Poczytam trochę przed snem.",
+          "it": "Leggerò un po' prima di dormire.",
+          "highlight": "Poczytam"
+        },
+        {
+          "pl": "Ukrój mi kawałek chleba.",
+          "it": "Tagliami un pezzo di pane.",
+          "highlight": "Ukrój"
+        },
+        {
+          "pl": "Dziecko szybko zasnęło.",
+          "it": "Il bambino si è addormentato subito.",
+          "highlight": "zasnęło"
+        },
+        {
+          "pl": "Oddaj mi książkę!",
+          "it": "Ridammi il libro!",
+          "highlight": "Oddaj"
+        },
+        {
+          "pl": "Przesoliłem zupę.",
+          "it": "Ho salato troppo la minestra.",
+          "highlight": "Przesoliłem"
+        }
+      ],
+      "pitfalls": [
+        "Il senso non è sempre deducibile: przepraszać (scusarsi) non ha niente di «attraverso». Usa l'idea del prefisso come aiuto, ma impara il verbo come parola nuova.",
+        "Davanti a gruppi di consonanti molti prefissi prendono una -e: odejść, podejść, rozebrać się, wejść.",
+        "Prefisso + verbo = perfettivo; l'imperfettivo nuovo si fa con -ywać, -iwać, -ać: rozdać → rozdawać, przesolić → przesalać."
+      ]
+    },
+    {
+      "id": "prefisso-sie",
+      "title": "Prefisso + się: a sazietà, fino in fondo, troppo",
+      "level": "B2",
+      "summary": "Na-…się, wy-…się, roz-…się e za-…się danno al verbo l'idea di farne abbastanza, di farlo fino in fondo, di lasciarsi andare o di esagerare.",
+      "explanation": "Con un prefisso e il riflessivo się molti verbi non descrivono l'azione, ma la sua misura. Na-…się = farne a sazietà: najeść się (mangiare fino a saziarsi), napić się (bersi qualcosa), naczekać się (aspettare a lungo). Wy-…się = fino in fondo, quanto serve: wyspać się (dormire abbastanza), wypłakać się (sfogarsi piangendo). Roz-…się = cominciare e lasciarsi andare: rozgadać się, rozpłakać się, rozśmiać się (scoppiare a ridere). Za-…się = perdersi nell'azione, troppo a lungo o del tutto: zasiedzieć się (trattenersi troppo), zagadać się (perdersi in chiacchiere), zakochać się (innamorarsi). Sono tutti perfettivi; con na-…się l'oggetto va al genitivo: najeść się pizzy, napić się kawy.",
+      "tables": [
+        {
+          "caption": "Quattro misure dell'azione",
+          "headers": [
+            "costruzione",
+            "idea",
+            "esempi"
+          ],
+          "rows": [
+            [
+              "na-…się",
+              "a sazietà, in quantità",
+              "najeść się, napić się, naczekać się"
+            ],
+            [
+              "wy-…się",
+              "fino in fondo, quanto basta",
+              "wyspać się, wypłakać się, wybiegać się"
+            ],
+            [
+              "roz-…się",
+              "cominciare e non fermarsi",
+              "rozgadać się, rozpłakać się, rozśmiać się"
+            ],
+            [
+              "za-…się",
+              "perdersi, troppo a lungo, del tutto",
+              "zasiedzieć się, zagadać się, zakochać się"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "na-…się",
+          "keyword": "NAPOLI",
+          "stands_for": "a sazietà"
+        },
+        {
+          "part": "wy-…się",
+          "keyword": "VIPERA",
+          "stands_for": "fino in fondo, quanto basta"
+        },
+        {
+          "part": "roz-…się",
+          "keyword": "ROSPO",
+          "stands_for": "cominciare e non smettere"
+        },
+        {
+          "part": "za-…się",
+          "keyword": "ZANZARA",
+          "stands_for": "troppo a lungo, perdersi"
+        }
+      ],
+      "story": "A NAPOLI un turista si mangia dieci pizze, pieno fino a scoppiare, e crolla sopra una VIPERA, che dorme tutta la notte e si sveglia finalmente riposata. Un ROSPO li guarda, scoppia a piangere e non smette più. Una ZANZARA, rimasta a consolarlo, si trattiene così a lungo che perde l'ultimo volo. Pancia piena, sonno pieno, pianto senza fine, volo perso: ognuno è andato fino in fondo, anzi TROPPO.",
+      "art_direction": "Naples waterfront at night, warm colours. Beat 1: a tourist eats ten pizzas, belly huge, buttons popping. Beat 2: he collapses onto a snake, which sleeps through the night and wakes up stretching, fully rested. Beat 3: a toad bursts into tears, a fountain that never stops. Beat 4: a mosquito stays to comfort it, checks her watch: the last plane flies away. Punchline: all four with a gauge needle in the red: too much.",
+      "banner": "najeść się · wyspać się",
+      "examples": [
+        {
+          "pl": "Wyspałeś się?",
+          "it": "Hai dormito abbastanza?",
+          "highlight": "Wyspałeś się"
+        },
+        {
+          "pl": "Najadłem się, dziękuję.",
+          "it": "Sono sazio, grazie.",
+          "highlight": "Najadłem się"
+        },
+        {
+          "pl": "Napijesz się kawy?",
+          "it": "Ti va un caffè?",
+          "highlight": "Napijesz się"
+        },
+        {
+          "pl": "Zasiedzieliśmy się u babci.",
+          "it": "Ci siamo trattenuti troppo dalla nonna.",
+          "highlight": "Zasiedzieliśmy się"
+        },
+        {
+          "pl": "Dziecko się rozpłakało.",
+          "it": "Il bambino è scoppiato a piangere.",
+          "highlight": "rozpłakało"
+        },
+        {
+          "pl": "Zakochał się w Polce.",
+          "it": "Si è innamorato di una polacca.",
+          "highlight": "Zakochał się"
+        }
+      ],
+      "pitfalls": [
+        "Napić się non vuol dire ubriacarsi: «Napijesz się czegoś?» è l'invito gentile «bevi qualcosa?». Ubriacarsi è upić się.",
+        "Wyspać się non è «addormentarsi» (zasnąć): è dormire abbastanza e svegliarsi riposati.",
+        "Con na-…się l'oggetto va al genitivo: najeść się chleba, napić się wody, nasłuchać się plotek. Ma naczekać się vuole na + accusativo: naczekać się na autobus."
+      ]
+    },
+    {
+      "id": "verbi-iterativi",
+      "title": "Verbi iterativi: bywać, jadać, widywać",
+      "level": "B2",
+      "summary": "Verbi come bywać, jadać, widywać indicano un'azione abituale, ripetuta di tanto in tanto: frequentare, mangiare di solito, vedersi ogni tanto.",
+      "explanation": "Accanto a molti imperfettivi esiste un terzo verbo, iterativo, che sottolinea la ripetizione: być → bywać (esserci di tanto in tanto, frequentare), jeść → jadać, pić → pijać, mówić → mawiać, czytać → czytywać, widzieć → widywać, grać → grywać, spać → sypiać. Sono tutti imperfettivi e stanno bene con zwykle, często, czasem, rzadko, nigdy. Bywać, widywać, jadać e sypiać sono comuni anche nel parlato; mawiać, czytywać e grywać suonano più letterari. È un po' come il nostro «soleva»: non un'azione, ma un'abitudine.",
+      "tables": [
+        {
+          "caption": "Verbo base e iterativo",
+          "headers": [
+            "base",
+            "iterativo",
+            "presente (io)",
+            "senso"
+          ],
+          "rows": [
+            [
+              "być",
+              "bywać",
+              "bywam",
+              "esserci spesso, frequentare"
+            ],
+            [
+              "jeść",
+              "jadać",
+              "jadam",
+              "mangiare di solito"
+            ],
+            [
+              "pić",
+              "pijać",
+              "pijam",
+              "bere di solito"
+            ],
+            [
+              "spać",
+              "sypiać",
+              "sypiam",
+              "dormire (abitualmente)"
+            ],
+            [
+              "widzieć",
+              "widywać",
+              "widuję",
+              "vedere ogni tanto"
+            ],
+            [
+              "czytać",
+              "czytywać",
+              "czytuję",
+              "leggere ogni tanto"
+            ],
+            [
+              "grać",
+              "grywać",
+              "grywam",
+              "giocare, suonare ogni tanto"
+            ],
+            [
+              "mówić",
+              "mawiać",
+              "mawiam",
+              "essere solito dire"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "bywać",
+          "keyword": "BIVACCO",
+          "stands_for": "esserci spesso, frequentare"
+        },
+        {
+          "part": "czytywać",
+          "keyword": "CITOFONO",
+          "stands_for": "leggere ogni tanto: -ywać = abitudine"
+        }
+      ],
+      "story": "Un BIVACCO in alta montagna: ogni domenica, da trent'anni, gli stessi tre alpinisti ci passano la notte. E ogni domenica uno di loro legge il giornale appeso a un CITOFONO che non suona mai. Domenica dopo domenica, la stessa identica scena: DI SOLITO va così.",
+      "art_direction": "Alpine hut in the snow, cosy, repetitive gag. Beat 1: a mountain bivouac hut, three climbers arrive, calendar page says Sunday. Beat 2: one reads a newspaper hung on an old intercom that never rings. Beat 3: fast loop: calendar flips Sunday, Sunday, Sunday, the climbers get older and greyer, same poses. Punchline: a stamp on screen: 'as usual', the climbers wave in unison.",
+      "banner": "bywać · jadać · -ywać",
+      "examples": [
+        {
+          "pl": "Rzadko jadam mięso.",
+          "it": "Mangio raramente carne.",
+          "highlight": "jadam"
+        },
+        {
+          "pl": "Bywam w Krakowie kilka razy w roku.",
+          "it": "Vado a Cracovia qualche volta all'anno.",
+          "highlight": "Bywam"
+        },
+        {
+          "pl": "Widujemy się w weekendy.",
+          "it": "Ci vediamo nei fine settimana.",
+          "highlight": "Widujemy się"
+        },
+        {
+          "pl": "Nie pijam kawy po południu.",
+          "it": "Il pomeriggio non bevo caffè (per abitudine).",
+          "highlight": "pijam"
+        },
+        {
+          "pl": "Ostatnio źle sypiam.",
+          "it": "Ultimamente dormo male.",
+          "highlight": "sypiam"
+        },
+        {
+          "pl": "Jak mawiała moja babcia, kto rano wstaje, temu Pan Bóg daje.",
+          "it": "Come diceva sempre mia nonna, il mattino ha l'oro in bocca.",
+          "highlight": "mawiała"
+        }
+      ],
+      "pitfalls": [
+        "Bywać non è un passato: bywam è presente. E bywa vale anche «capita»: Różnie bywa (capita di tutto).",
+        "Non usare l'iterativo per un'azione singola: per «ieri ho mangiato la pizza» si dice jadłem o zjadłem, mai «jadałem».",
+        "Gli iterativi non hanno un perfettivo: sono sempre imperfettivi."
+      ]
+    },
+    {
+      "id": "diminutivi-accrescitivi",
+      "title": "Diminutivi e accrescitivi",
+      "level": "B1",
+      "summary": "I diminutivi (-ek, -ka, -ko, poi -eczek, -eczka, -eczko) fanno piccolo e affettuoso; gli accrescitivi in -isko fanno grande, spesso rozzo.",
+      "explanation": "Il diminutivo mantiene il genere: maschile -ek / -ik (dom → domek, kot → kotek, stół → stolik), femminile -ka (głowa → główka, ręka → rączka), neutro -ko (piwo → piwko, słońce → słonko). Il secondo grado, ancora più tenero, usa -eczek, -eczka, -eczko: domeczek, główeczka, słoneczko. Spesso la vocale della radice cambia (ó / o, ę / ą). In polacco si usano molto più che in italiano: con i bambini, tra innamorati, al bar e nei negozi (kawka, piwko, chlebek suonano cordiali), e con ironia. Gli accrescitivi in -isko / -ysko (psisko, kocisko, chłopisko) indicano grandezza, con simpatia rude o con disprezzo. Alcuni diminutivi sono diventati parole autonome: wódka, rączka (maniglia), stolik (tavolino del bar).",
+      "tables": [
+        {
+          "caption": "Diminutivi di primo e secondo grado",
+          "headers": [
+            "base",
+            "diminutivo",
+            "ancora più tenero"
+          ],
+          "rows": [
+            [
+              "dom",
+              "domek",
+              "domeczek"
+            ],
+            [
+              "kot",
+              "kotek",
+              "koteczek"
+            ],
+            [
+              "stół",
+              "stolik",
+              "stoliczek"
+            ],
+            [
+              "głowa",
+              "główka",
+              "główeczka"
+            ],
+            [
+              "noga",
+              "nóżka",
+              "nóżeczka"
+            ],
+            [
+              "słońce",
+              "słonko",
+              "słoneczko"
+            ]
+          ]
+        },
+        {
+          "caption": "Accrescitivi",
+          "headers": [
+            "base",
+            "accrescitivo",
+            "sfumatura"
+          ],
+          "rows": [
+            [
+              "pies",
+              "psisko",
+              "cagnone"
+            ],
+            [
+              "kot",
+              "kocisko",
+              "gattone"
+            ],
+            [
+              "chłop",
+              "chłopisko",
+              "omone"
+            ],
+            [
+              "wilk",
+              "wilczysko",
+              "lupaccio"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-ek",
+          "keyword": "BISTECCA",
+          "stands_for": "diminutivo maschile"
+        },
+        {
+          "part": "-ka",
+          "keyword": "CAMMELLO",
+          "stands_for": "diminutivo femminile"
+        },
+        {
+          "part": "-ko",
+          "keyword": "COCCODRILLO",
+          "stands_for": "diminutivo neutro"
+        },
+        {
+          "part": "-isko",
+          "keyword": "BISCOTTO",
+          "stands_for": "accrescitivo: enorme, rozzo"
+        }
+      ],
+      "story": "Una BISTECCA minuscola, grande come un francobollo, cavalca un CAMMELLO tascabile. Il cammellino inciampa nella coda di un COCCODRILLO piccolo come una lucertola, e i tre si abbracciano teneri e carini. Finché dal cielo precipita un BISCOTTO enorme, grande come una casa, e li fa sobbalzare tutti: piccolo e tenero da una parte, gigante e minaccioso dall'altra.",
+      "art_direction": "Pastel kitchen table seen from very close, cute style. Beat 1: a tiny steak the size of a stamp. Beat 2: it rides a pocket-sized camel. Beat 3: the camel trips on a tiny crocodile; all three hug, hearts pop up. Beat 4: a gigantic biscuit crashes down from above, shadow over them, they jump in terror. Punchline: split screen: 'mini and sweet' versus 'huge and rough'.",
+      "banner": "-ek · -ka · -ko · -isko",
+      "examples": [
+        {
+          "pl": "Poproszę kawkę.",
+          "it": "Un caffettino, per favore.",
+          "highlight": "kawkę"
+        },
+        {
+          "pl": "Mamy mały domek na wsi.",
+          "it": "Abbiamo una casetta in campagna.",
+          "highlight": "domek"
+        },
+        {
+          "pl": "Synku, chodź tutaj!",
+          "it": "Figliolo, vieni qui!",
+          "highlight": "Synku"
+        },
+        {
+          "pl": "Usiądźmy przy stoliku pod oknem.",
+          "it": "Sediamoci al tavolino vicino alla finestra.",
+          "highlight": "stoliku"
+        },
+        {
+          "pl": "Co za psisko!",
+          "it": "Che cagnone!",
+          "highlight": "psisko"
+        }
+      ],
+      "pitfalls": [
+        "In una lettera ufficiale o in ufficio i diminutivi suonano infantili o ironici: lì si dice kawa, non kawka.",
+        "Alcuni diminutivi sono parole indipendenti: wódka non è più «acquetta», rączka è anche la maniglia, stolik è il tavolino del bar.",
+        "Il diminutivo spesso cambia la vocale: stół → stolik, głowa → główka, ręka → rączka."
+      ]
+    },
+    {
+      "id": "nomi-chi-fa",
+      "title": "Chi fa: -arz, -nik, -ciel, -ca, -acz e i femminili",
+      "level": "B1",
+      "summary": "Chi fa un mestiere o un'azione si forma con -arz, -nik, -ciel, -ca, -acz; il femminile si fa quasi sempre con -ka, a volte con -ica o -yni / -ini.",
+      "explanation": "Come l'italiano -aio, -tore, -ista, il polacco ha suffissi per chi fa: -arz (lekarz, piekarz, dziennikarz), -nik (pracownik, urzędnik, rolnik), -ciel (nauczyciel, właściciel), -ca (sprzedawca, kierowca, obrońca), -acz (słuchacz, badacz, palacz). Sono maschili; quelli in -ca si declinano al singolare come i femminili (z kierowcą) ma restano maschili. Il femminile prende per lo più -ka (lekarka, nauczycielka, słuchaczka), a volte -ica (pracownica), mentre -ca diventa -czyni (sprzedawczyni) e alcuni nomi prendono -yni / -ini (mistrz → mistrzyni, bóg → bogini).",
+      "tables": [
+        {
+          "caption": "Maschile e femminile dei mestieri",
+          "headers": [
+            "maschile",
+            "femminile",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "lekarz",
+              "lekarka",
+              "medico"
+            ],
+            [
+              "piekarz",
+              "piekarka",
+              "fornaio"
+            ],
+            [
+              "dziennikarz",
+              "dziennikarka",
+              "giornalista"
+            ],
+            [
+              "pracownik",
+              "pracownica",
+              "dipendente"
+            ],
+            [
+              "urzędnik",
+              "urzędniczka",
+              "impiegato pubblico"
+            ],
+            [
+              "nauczyciel",
+              "nauczycielka",
+              "insegnante"
+            ],
+            [
+              "właściciel",
+              "właścicielka",
+              "proprietario"
+            ],
+            [
+              "sprzedawca",
+              "sprzedawczyni",
+              "commesso"
+            ],
+            [
+              "słuchacz",
+              "słuchaczka",
+              "ascoltatore"
+            ],
+            [
+              "mistrz",
+              "mistrzyni",
+              "campione, maestro"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-arz",
+          "keyword": "PASCIÀ",
+          "stands_for": "chi fa un mestiere (lekarz)"
+        },
+        {
+          "part": "-nik",
+          "keyword": "PICNIC",
+          "stands_for": "chi lavora, chi fa (pracownik)"
+        },
+        {
+          "part": "-ciel",
+          "keyword": "VIOLONCELLO",
+          "stands_for": "chi fa (nauczyciel)"
+        },
+        {
+          "part": "-ca",
+          "keyword": "PIZZA",
+          "stands_for": "chi fa (kierowca), maschile in -a"
+        }
+      ],
+      "story": "Un PASCIÀ grasso e pigro ordina a tutti di mettersi al lavoro. Dal cestino di un PICNIC salta fuori un VIOLONCELLO che suona da solo, così forte da far volare via una PIZZA bollente, che atterra dritta sul turbante del pascià. Alla fine ognuno riceve un cartellino col suo mestiere: chi comanda, chi suona, chi cuoce. CHI FA, ha un nome.",
+      "art_direction": "Oriental palace garden, bright colours. Beat 1: a fat lazy pasha on cushions points and shouts orders. Beat 2: a picnic basket opens by itself. Beat 3: a cello jumps out and plays furiously. Beat 4: the music blasts a hot pizza into the air; it lands on the pasha's turban. Punchline: name tags pop onto each character: boss, musician, cook.",
+      "banner": "-arz · -nik · -ciel · -ca",
+      "examples": [
+        {
+          "pl": "Mój brat jest lekarzem.",
+          "it": "Mio fratello è medico.",
+          "highlight": "lekarzem"
+        },
+        {
+          "pl": "Moja siostra jest dziennikarką.",
+          "it": "Mia sorella è giornalista.",
+          "highlight": "dziennikarką"
+        },
+        {
+          "pl": "Pracownicy mają dziś wolne.",
+          "it": "Oggi i dipendenti hanno il giorno libero.",
+          "highlight": "Pracownicy"
+        },
+        {
+          "pl": "Pani Anna jest właścicielką sklepu.",
+          "it": "La signora Anna è la proprietaria del negozio.",
+          "highlight": "właścicielką"
+        },
+        {
+          "pl": "Nasz kierowca jest bardzo miły.",
+          "it": "Il nostro autista è molto gentile.",
+          "highlight": "kierowca"
+        }
+      ],
+      "pitfalls": [
+        "I maschili in -ca prendono desinenze femminili al singolare (z kierowcą, dla sprzedawcy), ma aggettivi e verbi restano maschili: dobry kierowca przyjechał.",
+        "Il plurale di questi nomi è personale: lekarze, nauczyciele, pracownicy (k → c).",
+        "Per titoli e cariche si usa spesso il maschile preceduto da pani: pani profesor, pani dyrektor, pani minister."
+      ]
+    },
+    {
+      "id": "nomi-astratti",
+      "title": "Nomi astratti: -ość, -stwo, -anie, -enie",
+      "level": "B1",
+      "summary": "Da aggettivi e verbi nascono nomi astratti: -ość (młodość, femminile), -stwo (bogactwo, neutro), -anie / -enie (czytanie, palenie: «il leggere», «il fumare»).",
+      "explanation": "-ość trasforma un aggettivo in qualità, come -ità e -ezza: młody → młodość (giovinezza), szybki → szybkość, wolny → wolność; i nomi in -ość sono femminili. -stwo (-ctwo, -dztwo) forma stati, gruppi e istituzioni, sempre neutri: dziecko → dzieciństwo, bogaty → bogactwo, sąsiad → sąsiedztwo. Quasi ogni verbo dà un nome d'azione neutro in -anie, -enie o -cie, che si ricava dal participio passivo: czytany → czytanie, palony → palenie, pity → picie. Corrisponde al nostro infinito sostantivato («il fumare») o ai nomi in -zione: zwiedzanie = la visita turistica.",
+      "tables": [
+        {
+          "caption": "Dalla qualità e dall'azione al nome",
+          "headers": [
+            "base",
+            "nome astratto",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "młody",
+              "młodość (f.)",
+              "giovinezza"
+            ],
+            [
+              "szybki",
+              "szybkość (f.)",
+              "velocità"
+            ],
+            [
+              "wolny",
+              "wolność (f.)",
+              "libertà"
+            ],
+            [
+              "dziecko",
+              "dzieciństwo (n.)",
+              "infanzia"
+            ],
+            [
+              "bogaty",
+              "bogactwo (n.)",
+              "ricchezza"
+            ],
+            [
+              "sąsiad",
+              "sąsiedztwo (n.)",
+              "vicinato"
+            ],
+            [
+              "czytać",
+              "czytanie (n.)",
+              "lettura, il leggere"
+            ],
+            [
+              "palić",
+              "palenie (n.)",
+              "il fumare"
+            ],
+            [
+              "pić",
+              "picie (n.)",
+              "il bere, le bevande"
+            ],
+            [
+              "zwiedzać",
+              "zwiedzanie (n.)",
+              "visita turistica"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-ość",
+          "keyword": "COSCIA",
+          "stands_for": "qualità, femminile (młodość)"
+        },
+        {
+          "part": "-stwo",
+          "keyword": "STIVALE",
+          "stands_for": "stato, gruppo, neutro (bogactwo)"
+        },
+        {
+          "part": "-anie",
+          "keyword": "LASAGNE",
+          "stands_for": "nome d'azione (czytanie)"
+        }
+      ],
+      "story": "Una COSCIA di pollo ringiovanisce di colpo e, piena di giovinezza, salta dentro uno STIVALE d'oro da gran signore. Lo stivale corre in cucina e si tuffa nelle LASAGNE al forno, mentre i cuochi gridano che il cucinare è sacro. Alla fine sulla teglia restano tre cartellini: non più «giovane», «ricco», «cucinare», ma la giovinezza, la ricchezza, il cucinare: qualità e azioni diventate COSE.",
+      "art_direction": "Restaurant kitchen, warm light, absurd. Beat 1: a chicken leg turns young, glowing, doing cartwheels. Beat 2: it leaps into a golden rich man's boot. Beat 3: the boot runs and dives into a tray of lasagne, cooks shout. Punchline: three labels rise from the tray like flags: youth, wealth, cooking, held like objects.",
+      "banner": "-ość · -stwo · -anie",
+      "examples": [
+        {
+          "pl": "Palenie zabronione.",
+          "it": "Vietato fumare.",
+          "highlight": "Palenie"
+        },
+        {
+          "pl": "Wolność jest najważniejsza.",
+          "it": "La libertà è la cosa più importante.",
+          "highlight": "Wolność"
+        },
+        {
+          "pl": "Miałem szczęśliwe dzieciństwo.",
+          "it": "Ho avuto un'infanzia felice.",
+          "highlight": "dzieciństwo"
+        },
+        {
+          "pl": "Czytanie to moje hobby.",
+          "it": "Leggere è il mio hobby.",
+          "highlight": "Czytanie"
+        },
+        {
+          "pl": "Zwiedzanie zamku trwa godzinę.",
+          "it": "La visita del castello dura un'ora.",
+          "highlight": "Zwiedzanie"
+        }
+      ],
+      "pitfalls": [
+        "I nomi in -ość sono femminili anche se finiscono in consonante: ta młodość, z miłością.",
+        "Dove l'italiano mette l'infinito («fumare fa male») il polacco preferisce spesso il nome d'azione: Palenie szkodzi zdrowiu.",
+        "Anche il nome d'azione ha l'aspetto: zwiedzanie (dall'imperfettivo) è l'azione in corso, przeczytanie o zrobienie (dal perfettivo) l'azione compiuta: po przeczytaniu książki = dopo aver letto il libro."
+      ]
+    },
+    {
+      "id": "aggettivi-derivati",
+      "title": "Aggettivi derivati: -owy, -ny, -ski, -liwy, -isty, nie-, bez-",
+      "level": "B1",
+      "summary": "Dai nomi nascono aggettivi con -owy, -ny, -ski / -cki, -liwy, -isty; nie- li nega (niedrogi) e bez- indica mancanza (bezpłatny).",
+      "explanation": "Dove l'italiano usa «di» + nome (succo di frutta, stazione ferroviaria), il polacco preferisce un aggettivo: sok owocowy, dworzec kolejowy. -owy è il più produttivo (owocowy, czekoladowy, deszczowy); -ny è frequentissimo e spesso fa cambiare la consonante (słońce → słoneczny, wiosna → wiosenny). -ski / -cki forma aggettivi di luogo e di popolo: Włochy → włoski, miasto → miejski, Niemcy → niemiecki. -liwy indica una tendenza (cierpliwy, gadatliwy, strachliwy), -isty / -ysty «pieno di» (kamienisty, górzysty). Nie- si scrive unito all'aggettivo (niemiły, niedrogi); bez- forma aggettivi di mancanza (bezpłatny, bezdomny, bezrobotny).",
+      "tables": [
+        {
+          "caption": "Dal nome all'aggettivo",
+          "headers": [
+            "base",
+            "aggettivo",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "owoc",
+              "owocowy",
+              "di frutta"
+            ],
+            [
+              "kolej",
+              "kolejowy",
+              "ferroviario"
+            ],
+            [
+              "deszcz",
+              "deszczowy",
+              "piovoso"
+            ],
+            [
+              "słońce",
+              "słoneczny",
+              "soleggiato"
+            ],
+            [
+              "wiosna",
+              "wiosenny",
+              "primaverile"
+            ],
+            [
+              "miasto",
+              "miejski",
+              "cittadino, comunale"
+            ],
+            [
+              "Włochy",
+              "włoski",
+              "italiano"
+            ],
+            [
+              "Niemcy",
+              "niemiecki",
+              "tedesco"
+            ],
+            [
+              "cierpieć",
+              "cierpliwy",
+              "paziente"
+            ],
+            [
+              "gadać",
+              "gadatliwy",
+              "chiacchierone"
+            ],
+            [
+              "kamień",
+              "kamienisty",
+              "sassoso"
+            ],
+            [
+              "drogi",
+              "niedrogi",
+              "non caro, economico"
+            ],
+            [
+              "dom",
+              "bezdomny",
+              "senzatetto"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-owy",
+          "keyword": "UOVO",
+          "stands_for": "di…: fatto di, che riguarda"
+        },
+        {
+          "part": "-ny",
+          "keyword": "NIDO",
+          "stands_for": "di…: aggettivo comune"
+        },
+        {
+          "part": "-ski",
+          "keyword": "SCHIENA",
+          "stands_for": "di un luogo, di un popolo"
+        },
+        {
+          "part": "-liwy",
+          "keyword": "OLIVA",
+          "stands_for": "che tende a…"
+        }
+      ],
+      "story": "Un UOVO di cioccolato rotola fuori da un NIDO e atterra sulla SCHIENA di un cameriere italiano. Il cameriere scivola su un'OLIVA, cade a gambe all'aria e, paziente, non si lamenta nemmeno. Alla fine ogni cosa ha la sua etichetta: di cioccolato, d'uccello, italiano, paziente. I nomi sono diventati qualità di altre cose.",
+      "art_direction": "Italian café terrace, sunny. Beat 1: a chocolate egg rolls out of a bird's nest on a tree. Beat 2: it lands on the back of an Italian waiter carrying a tray. Beat 3: he slips on an olive and falls flat, smiling patiently. Punchline: labels stick onto each thing like price tags: chocolate, bird's, Italian, patient.",
+      "banner": "-owy · -ny · -ski · -liwy",
+      "examples": [
+        {
+          "pl": "Poproszę sok pomarańczowy.",
+          "it": "Un succo d'arancia, per favore.",
+          "highlight": "pomarańczowy"
+        },
+        {
+          "pl": "Gdzie jest dworzec kolejowy?",
+          "it": "Dov'è la stazione ferroviaria?",
+          "highlight": "kolejowy"
+        },
+        {
+          "pl": "To był słoneczny dzień.",
+          "it": "È stata una giornata di sole.",
+          "highlight": "słoneczny"
+        },
+        {
+          "pl": "Wstęp jest bezpłatny.",
+          "it": "L'ingresso è gratuito.",
+          "highlight": "bezpłatny"
+        },
+        {
+          "pl": "Moja córka jest bardzo cierpliwa.",
+          "it": "Mia figlia è molto paziente.",
+          "highlight": "cierpliwa"
+        }
+      ],
+      "pitfalls": [
+        "Gli aggettivi di nazionalità vanno minuscoli (polski, włoski), i nomi degli abitanti maiuscoli (Polak, Włoch).",
+        "Nie- con l'aggettivo si scrive unito (niedrogi, niemiły), ma staccato davanti al comparativo: nie lepszy, nie droższy.",
+        "-ski e -cki al plurale personale diventano -scy, -ccy: polscy studenci, niemieccy turyści."
+      ]
+    },
+    {
+      "id": "neutri-ie-um",
+      "title": "Neutri speciali: imię, zwierzę, muzeum",
+      "level": "B1",
+      "summary": "I neutri in -ę allungano il tema (imię → imienia, zwierzę → zwierzęcia, zwierzęta); i neutri in -um non si declinano al singolare: w muzeum.",
+      "explanation": "Due gruppi di neutri seguono regole proprie. Imię (nome), ramię (spalla), plemię (tribù) aggiungono -ien- in tutti i casi tranne nominativo e accusativo singolare: imienia, imieniem; plurale imiona, imion. Zwierzę (animale) e i nomi dei cuccioli (kurczę, cielę, prosię, źrebię) aggiungono -ęci- al singolare e -ęt- / -ąt al plurale: zwierzęcia, zwierzęta, zwierząt. I prestiti latini in -um (muzeum, liceum, centrum, akwarium, stypendium) sono invariabili al singolare (w muzeum, do muzeum) e si declinano solo al plurale: muzea, muzeów, w muzeach.",
+      "tables": [
+        {
+          "caption": "Singolare",
+          "headers": [
+            "caso",
+            "imię",
+            "zwierzę",
+            "muzeum"
+          ],
+          "rows": [
+            [
+              "nominativo",
+              "imię",
+              "zwierzę",
+              "muzeum"
+            ],
+            [
+              "genitivo",
+              "imienia",
+              "zwierzęcia",
+              "muzeum"
+            ],
+            [
+              "dativo",
+              "imieniu",
+              "zwierzęciu",
+              "muzeum"
+            ],
+            [
+              "accusativo",
+              "imię",
+              "zwierzę",
+              "muzeum"
+            ],
+            [
+              "strumentale",
+              "imieniem",
+              "zwierzęciem",
+              "muzeum"
+            ],
+            [
+              "locativo",
+              "imieniu",
+              "zwierzęciu",
+              "muzeum"
+            ]
+          ]
+        },
+        {
+          "caption": "Plurale",
+          "headers": [
+            "caso",
+            "imię",
+            "zwierzę",
+            "muzeum"
+          ],
+          "rows": [
+            [
+              "nominativo",
+              "imiona",
+              "zwierzęta",
+              "muzea"
+            ],
+            [
+              "genitivo",
+              "imion",
+              "zwierząt",
+              "muzeów"
+            ],
+            [
+              "dativo",
+              "imionom",
+              "zwierzętom",
+              "muzeom"
+            ],
+            [
+              "accusativo",
+              "imiona",
+              "zwierzęta",
+              "muzea"
+            ],
+            [
+              "strumentale",
+              "imionami",
+              "zwierzętami",
+              "muzeami"
+            ],
+            [
+              "locativo",
+              "imionach",
+              "zwierzętach",
+              "muzeach"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-ienia",
+          "keyword": "IENA",
+          "stands_for": "genitivo di imię, ramię: il tema si allunga"
+        },
+        {
+          "part": "-ęta",
+          "keyword": "MENTA",
+          "stands_for": "plurale di zwierzę e dei cuccioli"
+        },
+        {
+          "part": "-um",
+          "keyword": "RUM",
+          "stands_for": "muzeum: invariabile al singolare"
+        }
+      ],
+      "story": "Una IENA si presenta, ma il suo nome si allunga a ogni frase: im… imie… imienia! Ridendo rotola in un campo di MENTA, e lì un cucciolo le si moltiplica attorno: uno, poi una nidiata intera. Poi tutti bevono un barile di RUM e restano immobili come statue di museo: da lì non cambia più niente. Il nome si allunga, i cuccioli si moltiplicano, il museo resta fermo.",
+      "art_direction": "Savannah turning into a museum hall, cartoon colours. Beat 1: a hyena introduces itself, a name tag stretching longer and longer. Beat 2: it rolls in a field of mint; one cub appears, then ten cubs. Beat 3: they all drink from a rum barrel and freeze into museum statues with plaques. Punchline: three signs: longer, many, frozen.",
+      "banner": "imienia · zwierzęta · -um",
+      "examples": [
+        {
+          "pl": "Jak masz na imię?",
+          "it": "Come ti chiami?",
+          "highlight": "imię"
+        },
+        {
+          "pl": "Nie pamiętam jego imienia.",
+          "it": "Non ricordo il suo nome.",
+          "highlight": "imienia"
+        },
+        {
+          "pl": "Lubię zwierzęta.",
+          "it": "Mi piacciono gli animali.",
+          "highlight": "zwierzęta"
+        },
+        {
+          "pl": "W zoo jest dużo zwierząt.",
+          "it": "Allo zoo ci sono molti animali.",
+          "highlight": "zwierząt"
+        },
+        {
+          "pl": "Byliśmy w muzeum.",
+          "it": "Siamo stati al museo.",
+          "highlight": "w muzeum"
+        },
+        {
+          "pl": "W Krakowie jest wiele muzeów.",
+          "it": "A Cracovia ci sono molti musei.",
+          "highlight": "muzeów"
+        }
+      ],
+      "pitfalls": [
+        "Muzeum al singolare non cambia mai: w muzeum, do muzeum, przed muzeum. Non dire «w muzeumie».",
+        "Dziecko non segue questo modello (dziecka, dzieci), ma i nomi dei cuccioli sì: kurczę → kurczęta, prosię → prosięta.",
+        "Al genitivo plurale la ę diventa ą: zwierząt, kurcząt."
+      ]
+    },
+    {
+      "id": "nomi-irregolari",
+      "title": "Nomi irregolari: człowiek / ludzie, rok / lata, przyjaciel, ksiądz",
+      "level": "B1",
+      "summary": "Alcuni nomi frequentissimi cambiano tema o parola: człowiek → ludzie, rok → lata, przyjaciel → przyjaciół, ksiądz → księża, tydzień → tygodnia.",
+      "explanation": "Come in italiano «uomo → uomini», ma più radicale: il plurale di człowiek (persona) è ludzie, con lo strumentale ludźmi; il plurale di rok (anno) è lata (dwa lata, pięć lat). Przyjaciel (amico) è regolare al singolare, ma al plurale alterna przyjaciele, przyjaciół, przyjaciołom, przyjaciółmi. Ksiądz (prete) fa księdza, księdzu, vocativo księże, e al plurale księża, księży. Tydzień (settimana) cambia tema in tutti gli altri casi (tygodnia, tygodnie) e dzień (giorno) perde la vocale (dnia, al plurale dni).",
+      "tables": [
+        {
+          "caption": "Singolare",
+          "headers": [
+            "caso",
+            "człowiek",
+            "przyjaciel",
+            "ksiądz",
+            "tydzień",
+            "rok"
+          ],
+          "rows": [
+            [
+              "nominativo",
+              "człowiek",
+              "przyjaciel",
+              "ksiądz",
+              "tydzień",
+              "rok"
+            ],
+            [
+              "genitivo",
+              "człowieka",
+              "przyjaciela",
+              "księdza",
+              "tygodnia",
+              "roku"
+            ],
+            [
+              "dativo",
+              "człowiekowi",
+              "przyjacielowi",
+              "księdzu",
+              "tygodniowi",
+              "rokowi"
+            ],
+            [
+              "accusativo",
+              "człowieka",
+              "przyjaciela",
+              "księdza",
+              "tydzień",
+              "rok"
+            ],
+            [
+              "strumentale",
+              "człowiekiem",
+              "przyjacielem",
+              "księdzem",
+              "tygodniem",
+              "rokiem"
+            ],
+            [
+              "locativo",
+              "człowieku",
+              "przyjacielu",
+              "księdzu",
+              "tygodniu",
+              "roku"
+            ],
+            [
+              "vocativo",
+              "człowieku",
+              "przyjacielu",
+              "księże",
+              "tygodniu",
+              "roku"
+            ]
+          ]
+        },
+        {
+          "caption": "Plurale",
+          "headers": [
+            "caso",
+            "człowiek",
+            "przyjaciel",
+            "ksiądz",
+            "tydzień",
+            "rok"
+          ],
+          "rows": [
+            [
+              "nominativo",
+              "ludzie",
+              "przyjaciele",
+              "księża",
+              "tygodnie",
+              "lata"
+            ],
+            [
+              "genitivo",
+              "ludzi",
+              "przyjaciół",
+              "księży",
+              "tygodni",
+              "lat"
+            ],
+            [
+              "dativo",
+              "ludziom",
+              "przyjaciołom",
+              "księżom",
+              "tygodniom",
+              "latom"
+            ],
+            [
+              "accusativo",
+              "ludzi",
+              "przyjaciół",
+              "księży",
+              "tygodnie",
+              "lata"
+            ],
+            [
+              "strumentale",
+              "ludźmi",
+              "przyjaciółmi",
+              "księżmi",
+              "tygodniami",
+              "latami"
+            ],
+            [
+              "locativo",
+              "ludziach",
+              "przyjaciołach",
+              "księżach",
+              "tygodniach",
+              "latach"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "ludzie",
+          "keyword": "LUCERTOLA",
+          "stands_for": "plurale di człowiek"
+        },
+        {
+          "part": "lata",
+          "keyword": "LATTE",
+          "stands_for": "plurale di rok: gli anni"
+        }
+      ],
+      "story": "Una LUCERTOLA solitaria si guarda allo specchio e di colpo si moltiplica: non è più una, è una folla, e nessuna somiglia all'originale. Per festeggiare bevono LATTE, così tanto e così a lungo che passano gli anni: le barbe arrivano a terra, il calendario vola via. Una diventa tante, un anno diventa anni: e al plurale sono parole del tutto nuove.",
+      "art_direction": "Desert rock with a mirror, warm tones. Beat 1: one lizard looks in a mirror, then splits into a crowd of different-looking lizards. Beat 2: they drink milk from huge glasses; calendar pages fly, beards grow to the floor. Punchline: label morphs on screen: one becomes a crowd, one year becomes years.",
+      "banner": "człowiek → ludzie · lata",
+      "examples": [
+        {
+          "pl": "Tu jest dużo ludzi.",
+          "it": "Qui c'è tanta gente.",
+          "highlight": "ludzi"
+        },
+        {
+          "pl": "Mam trzydzieści lat.",
+          "it": "Ho trent'anni.",
+          "highlight": "lat"
+        },
+        {
+          "pl": "Byłem tam dwa lata temu.",
+          "it": "Ci sono stato due anni fa.",
+          "highlight": "dwa lata"
+        },
+        {
+          "pl": "Spotykam się z przyjaciółmi.",
+          "it": "Mi vedo con gli amici.",
+          "highlight": "z przyjaciółmi"
+        },
+        {
+          "pl": "Wracam za dwa tygodnie.",
+          "it": "Torno fra due settimane.",
+          "highlight": "tygodnie"
+        },
+        {
+          "pl": "To dobry człowiek.",
+          "it": "È una brava persona.",
+          "highlight": "człowiek"
+        }
+      ],
+      "pitfalls": [
+        "Con gli anni: jeden rok, dwa / trzy / cztery lata, pięć lat. «Ho 30 anni» è Mam trzydzieści lat.",
+        "Ludzie è plurale personale: ci ludzie, ludzie przyszli. Il genitivo e l'accusativo sono ludzi.",
+        "In w latach dziewięćdziesiątych (negli anni Novanta) lata indica un decennio."
+      ]
+    },
+    {
+      "id": "resti-del-duale",
+      "title": "Resti del duale: ręce, rękoma, oczy, oczu, uszu",
+      "level": "B2",
+      "summary": "Ręka, oko e ucho, che vanno in coppia, conservano forme dell'antico duale: ręce, rękoma, w ręku; oczy, oczu, oczyma; uszy, uszu.",
+      "explanation": "Il polacco antico aveva un numero duale per le cose in coppia, e ne restano tracce proprio nelle parti del corpo doppie. Ręka ha il plurale ręce (non «ręki»), il genitivo rąk e, accanto a rękami, lo strumentale rękoma; il locativo singolare w ręku vive accanto a w ręce. Oko e ucho hanno plurali irregolari: oczy, oczu, oczami / oczyma; uszy, uszu, uszami / uszyma. Le forme in -oma e -yma oggi suonano un po' letterarie ma sono corrette; la stessa desinenza c'è in dwoma («con due»). Attenzione: oko nel senso di «maglia di una rete» è regolare, al plurale oka.",
+      "tables": [
+        {
+          "caption": "Plurale di ręka, oko, ucho",
+          "headers": [
+            "caso",
+            "ręka",
+            "oko",
+            "ucho"
+          ],
+          "rows": [
+            [
+              "nominativo",
+              "ręce",
+              "oczy",
+              "uszy"
+            ],
+            [
+              "genitivo",
+              "rąk",
+              "oczu",
+              "uszu"
+            ],
+            [
+              "dativo",
+              "rękom",
+              "oczom",
+              "uszom"
+            ],
+            [
+              "accusativo",
+              "ręce",
+              "oczy",
+              "uszy"
+            ],
+            [
+              "strumentale",
+              "rękami, rękoma",
+              "oczami, oczyma",
+              "uszami, uszyma"
+            ],
+            [
+              "locativo",
+              "rękach",
+              "oczach",
+              "uszach"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-oma",
+          "keyword": "ROMA",
+          "stands_for": "strumentale del duale (rękoma)"
+        },
+        {
+          "part": "-u",
+          "keyword": "UFO",
+          "stands_for": "genitivo plurale: oczu, uszu"
+        }
+      ],
+      "story": "A ROMA un gladiatore enorme alza le sue due mani e solleva il Colosseo con tutte e due. Dalle rovine decolla un UFO con due occhi giganti e due orecchie a parabola, che lo fissa senza battere ciglio. Mani, occhi, orecchie: tutto in COPPIA.",
+      "art_direction": "Ancient Rome, dusty gold light, epic parody. Beat 1: a huge gladiator lifts the Colosseum with both hands. Beat 2: from the rubble a UFO rises with two giant eyes and two satellite-dish ears, staring at him. Punchline: both freeze, then highlight rings appear around pairs: two hands, two eyes, two ears.",
+      "banner": "rękoma · oczu · uszu",
+      "examples": [
+        {
+          "pl": "Myję ręce.",
+          "it": "Mi lavo le mani.",
+          "highlight": "ręce"
+        },
+        {
+          "pl": "Nie wierzę własnym oczom.",
+          "it": "Non credo ai miei occhi.",
+          "highlight": "oczom"
+        },
+        {
+          "pl": "Ma niebieskie oczy.",
+          "it": "Ha gli occhi azzurri.",
+          "highlight": "oczy"
+        },
+        {
+          "pl": "Zrobił to własnymi rękoma.",
+          "it": "L'ha fatto con le sue mani.",
+          "highlight": "rękoma"
+        },
+        {
+          "pl": "Nie spuszczał z niej oczu.",
+          "it": "Non le toglieva gli occhi di dosso.",
+          "highlight": "oczu"
+        },
+        {
+          "pl": "Mam pełne ręce roboty.",
+          "it": "Ho un sacco da fare.",
+          "highlight": "ręce"
+        }
+      ],
+      "pitfalls": [
+        "Non dire «ręki», «oki», «uchy»: il plurale è ręce, oczy, uszy.",
+        "Il genitivo plurale di ręka è rąk (ę → ą): bez rąk, z rąk do rąk.",
+        "Oko della rete (maglia) e ucho della tazza o dell'ago possono avere il plurale regolare: oka, ucha."
+      ]
+    },
+    {
+      "id": "cognomi",
+      "title": "Cognomi: Kowalski, Kowalska, Kowalscy, Nowak",
+      "level": "B1",
+      "summary": "I cognomi in -ski / -cki si declinano come aggettivi (Kowalski, Kowalska, Kowalscy); quelli come Nowak si declinano per un uomo e restano invariati per una donna.",
+      "explanation": "In polacco anche i cognomi hanno i casi. Quelli in -ski, -cki, -dzki hanno forma maschile, femminile e plurale e si declinano come aggettivi: pan Kowalski, pani Kowalska, państwo Kowalscy; z panem Kowalskim, z panią Kowalską, u Kowalskich. I cognomi-sostantivi (Nowak, Mazur, Kowalczyk) si declinano come nomi per un uomo (pana Nowaka, z panem Nowakiem) ma restano invariati per una donna (pani Nowak, z panią Nowak); la famiglia è Nowakowie. I cognomi stranieri seguono la stessa logica: per un uomo si declinano (Rossi → Rossiego, z Rossim; Smith → Smitha), per una donna con cognome in consonante o in -i restano invariati (z panią Rossi).",
+      "tables": [
+        {
+          "caption": "Due tipi di cognome",
+          "headers": [
+            "caso",
+            "lui (-ski)",
+            "lei (-ska)",
+            "loro (-scy)",
+            "lui (Nowak)",
+            "lei (Nowak)",
+            "loro (Nowak)"
+          ],
+          "rows": [
+            [
+              "nominativo",
+              "Kowalski",
+              "Kowalska",
+              "Kowalscy",
+              "Nowak",
+              "Nowak",
+              "Nowakowie"
+            ],
+            [
+              "genitivo",
+              "Kowalskiego",
+              "Kowalskiej",
+              "Kowalskich",
+              "Nowaka",
+              "Nowak",
+              "Nowaków"
+            ],
+            [
+              "dativo",
+              "Kowalskiemu",
+              "Kowalskiej",
+              "Kowalskim",
+              "Nowakowi",
+              "Nowak",
+              "Nowakom"
+            ],
+            [
+              "accusativo",
+              "Kowalskiego",
+              "Kowalską",
+              "Kowalskich",
+              "Nowaka",
+              "Nowak",
+              "Nowaków"
+            ],
+            [
+              "strumentale",
+              "Kowalskim",
+              "Kowalską",
+              "Kowalskimi",
+              "Nowakiem",
+              "Nowak",
+              "Nowakami"
+            ],
+            [
+              "locativo",
+              "Kowalskim",
+              "Kowalskiej",
+              "Kowalskich",
+              "Nowaku",
+              "Nowak",
+              "Nowakach"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-ski",
+          "keyword": "SCHIUMA",
+          "stands_for": "lui: si declina come aggettivo"
+        },
+        {
+          "part": "-ska",
+          "keyword": "SCATOLA",
+          "stands_for": "lei"
+        },
+        {
+          "part": "-cy",
+          "keyword": "ZIO",
+          "stands_for": "loro, la famiglia (Kowalscy)"
+        }
+      ],
+      "story": "Il signor Kowalski emerge da una vasca di SCHIUMA con i baffi tutti bianchi. Sua moglie salta fuori da una SCATOLA regalo con un fiocco in testa. Dalla porta entra lo ZIO trascinando la famiglia intera, nonni, cugini e cane. Lo stesso cognome con tre vestiti diversi: per LUI, per LEI, per LORO.",
+      "art_direction": "Polish living room, cheerful sitcom style. Beat 1: Mr Kowalski rises from a foam-filled bathtub, white foam moustache. Beat 2: Mrs Kowalska pops out of a gift box with a bow on her head. Beat 3: the uncle bursts in dragging grandparents, cousins and a dog. Punchline: three nameplates above them: Kowalski, Kowalska, Kowalscy.",
+      "banner": "-ski · -ska · -scy",
+      "examples": [
+        {
+          "pl": "To jest pani Kowalska.",
+          "it": "Questa è la signora Kowalska.",
+          "highlight": "Kowalska"
+        },
+        {
+          "pl": "Rozmawiałem z panem Nowakiem.",
+          "it": "Ho parlato con il signor Nowak.",
+          "highlight": "Nowakiem"
+        },
+        {
+          "pl": "Byliśmy u Kowalskich.",
+          "it": "Siamo stati dai Kowalski.",
+          "highlight": "Kowalskich"
+        },
+        {
+          "pl": "Znasz panią Nowak?",
+          "it": "Conosci la signora Nowak?",
+          "highlight": "panią Nowak"
+        },
+        {
+          "pl": "Państwo Nowakowie mieszkają obok.",
+          "it": "I signori Nowak abitano qui accanto.",
+          "highlight": "Nowakowie"
+        }
+      ],
+      "pitfalls": [
+        "Per una donna non dire «pani Nowaka»: il cognome-sostantivo femminile non si declina, si declina solo pani: z panią Nowak.",
+        "Le vecchie forme Nowakowa (moglie) e Nowakówna (figlia) oggi si sentono solo in campagna o nei libri.",
+        "Anche il nome di battesimo si declina: Zapytaj Marka, Dzwoniłem do Ani."
+      ]
+    },
+    {
+      "id": "nomi-di-luogo",
+      "title": "Nomi di luogo: w Zakopanem, we Włoszech, na Węgrzech",
+      "level": "B1",
+      "summary": "Alcuni toponimi hanno forme speciali: Zakopane si declina come aggettivo (w Zakopanem) e Włochy, Niemcy, Węgry hanno il locativo antico in -ech.",
+      "explanation": "Tre tipi vanno imparati a parte. Le città con forma di aggettivo neutro si declinano come aggettivi: Zakopane → do Zakopanego, w Zakopanem (forma antica del locativo, oggi viva solo nei toponimi). I paesi e le città al plurale usano i casi del plurale: Katowice → z Katowic, w Katowicach; Czechy → w Czechach. Tre paesi conservano il locativo antico in -ech: we Włoszech, w Niemczech, na Węgrzech (genitivo: z Włoch, z Niemiec, z Węgier). Quanto alla preposizione, la maggior parte dei paesi vuole w / do (w Polsce, do Francji), ma alcuni vicini e le isole vogliono na: na Węgrzech, na Ukrainie, na Litwie, na Słowacji, na Sycylii.",
+      "tables": [
+        {
+          "caption": "Dove, da dove, verso dove",
+          "headers": [
+            "luogo",
+            "dove?",
+            "da dove?",
+            "verso dove?"
+          ],
+          "rows": [
+            [
+              "Zakopane",
+              "w Zakopanem",
+              "z Zakopanego",
+              "do Zakopanego"
+            ],
+            [
+              "Włochy",
+              "we Włoszech",
+              "z Włoch",
+              "do Włoch"
+            ],
+            [
+              "Niemcy",
+              "w Niemczech",
+              "z Niemiec",
+              "do Niemiec"
+            ],
+            [
+              "Węgry",
+              "na Węgrzech",
+              "z Węgier",
+              "na Węgry"
+            ],
+            [
+              "Czechy",
+              "w Czechach",
+              "z Czech",
+              "do Czech"
+            ],
+            [
+              "Katowice",
+              "w Katowicach",
+              "z Katowic",
+              "do Katowic"
+            ],
+            [
+              "Ukraina",
+              "na Ukrainie",
+              "z Ukrainy",
+              "na Ukrainę"
+            ],
+            [
+              "Sycylia",
+              "na Sycylii",
+              "z Sycylii",
+              "na Sycylię"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-em",
+          "keyword": "EMMENTAL",
+          "stands_for": "w Zakopanem: città-aggettivo"
+        },
+        {
+          "part": "-szech",
+          "keyword": "SCEICCO",
+          "stands_for": "we Włoszech: locativo antico"
+        },
+        {
+          "part": "na",
+          "keyword": "NAVE",
+          "stands_for": "na Węgrzech, na Ukrainie"
+        }
+      ],
+      "story": "Una forma di EMMENTAL rotola giù dai monti di Zakopane, attraversa mezza Europa e finisce in Italia, tra le braccia di uno SCEICCO in vacanza a Roma, che se ne innamora. Lo sceicco la carica su una NAVE diretta in Ungheria, dove il formaggio si stende finalmente su una sdraio. Ogni tappa ha il suo DOVE: a Zakopane, in Italia, in Ungheria.",
+      "art_direction": "Map-style travel cartoon, dotted route lines. Beat 1: a wheel of Emmental rolls down the Tatra mountains above Zakopane. Beat 2: it lands in the arms of a sheikh sightseeing in Rome, hearts around. Beat 3: he loads it onto a ship heading to Hungary. Punchline: the cheese relaxes on a deckchair; three location pins light up on the map.",
+      "banner": "w Zakopanem · we Włoszech",
+      "examples": [
+        {
+          "pl": "Mieszkam we Włoszech.",
+          "it": "Abito in Italia.",
+          "highlight": "we Włoszech"
+        },
+        {
+          "pl": "Jadę na narty do Zakopanego.",
+          "it": "Vado a sciare a Zakopane.",
+          "highlight": "do Zakopanego"
+        },
+        {
+          "pl": "W Zakopanem pada śnieg.",
+          "it": "A Zakopane nevica.",
+          "highlight": "W Zakopanem"
+        },
+        {
+          "pl": "Mój kolega pracuje w Niemczech.",
+          "it": "Il mio collega lavora in Germania.",
+          "highlight": "w Niemczech"
+        },
+        {
+          "pl": "Byłeś kiedyś na Węgrzech?",
+          "it": "Sei mai stato in Ungheria?",
+          "highlight": "na Węgrzech"
+        },
+        {
+          "pl": "Pochodzę z Włoch.",
+          "it": "Vengo dall'Italia.",
+          "highlight": "z Włoch"
+        }
+      ],
+      "pitfalls": [
+        "Davanti a Włochy la w diventa we: we Włoszech, non «w Włochach».",
+        "Węgry vuole na: na Węgrzech, na Węgry; non «w Węgrzech».",
+        "Nel genitivo compare una e mobile: Niemcy → z Niemiec, Węgry → z Węgier."
+      ]
+    },
+    {
+      "id": "oba-obaj-obie-oboje",
+      "title": "Entrambi: oba, obaj, obie, oboje",
+      "level": "B2",
+      "summary": "«Entrambi» ha quattro forme: oba per maschili non personali e neutri, obaj per due uomini, obie per i femminili, oboje per un uomo e una donna o per i bambini.",
+      "explanation": "L'italiano distingue solo «entrambi» ed «entrambe»; il polacco guarda chi sono i due. Oba va con i maschili non personali e i neutri (oba koty, oba okna), obaj con due uomini (obaj bracia), obie con i femminili (obie siostry), oboje con una coppia mista e con i nomi neutri di persona come dziecko (oboje dzieci). Negli altri casi oba, obaj e obie hanno quasi sempre obu (z obu stron), con lo strumentale anche oboma / obiema; oboje si declina come un collettivo: obojga, obojgu, obojgiem. Esistono le varianti più lunghe obydwa, obydwaj, obydwie, obydwoje, con lo stesso senso.",
+      "tables": [
+        {
+          "caption": "Le forme di «entrambi»",
+          "headers": [
+            "caso",
+            "oba",
+            "obaj",
+            "obie",
+            "oboje"
+          ],
+          "rows": [
+            [
+              "nominativo",
+              "oba",
+              "obaj",
+              "obie",
+              "oboje"
+            ],
+            [
+              "genitivo",
+              "obu",
+              "obu",
+              "obu",
+              "obojga"
+            ],
+            [
+              "dativo",
+              "obu",
+              "obu",
+              "obu",
+              "obojgu"
+            ],
+            [
+              "accusativo",
+              "oba",
+              "obu",
+              "obie",
+              "oboje"
+            ],
+            [
+              "strumentale",
+              "obu, oboma",
+              "obu, oboma",
+              "obu, obiema",
+              "obojgiem"
+            ],
+            [
+              "locativo",
+              "obu",
+              "obu",
+              "obu",
+              "obojgu"
+            ],
+            [
+              "uso",
+              "cose, animali, neutri",
+              "due uomini",
+              "femminili",
+              "uomo e donna, bambini"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "oba",
+          "keyword": "BAOBAB",
+          "stands_for": "cose, animali, neutri"
+        },
+        {
+          "part": "obaj",
+          "keyword": "COBAIA",
+          "stands_for": "due uomini"
+        },
+        {
+          "part": "obie",
+          "keyword": "OBIETTIVO",
+          "stands_for": "femminili"
+        },
+        {
+          "part": "oboje",
+          "keyword": "OBOE",
+          "stands_for": "lui e lei, bambini"
+        }
+      ],
+      "story": "Due gatti dormono sui due rami di un BAOBAB e cadono entrambi in testa a due signori. I signori urlano e scappano in groppa a una COBAIA gigante, che inciampa davanti a due signore armate di un OBIETTIVO enorme: flash, foto a tutti. A chiudere la scena, una coppia di sposi suona in due lo stesso OBOE. Sempre in due, ENTRAMBI, ogni volta con la forma giusta.",
+      "art_direction": "African savannah turning into a wedding party, bright. Beat 1: two cats asleep on two branches of a baobab fall on two men. Beat 2: the two men flee riding a giant guinea pig. Beat 3: it trips in front of two ladies with a huge camera lens: flash. Beat 4: a bride and groom play one oboe together. Punchline: four pairs side by side with a big '2' over each.",
+      "banner": "oba · obaj · obie · oboje",
+      "examples": [
+        {
+          "pl": "Oboje pracujemy.",
+          "it": "Lavoriamo tutti e due.",
+          "highlight": "Oboje"
+        },
+        {
+          "pl": "Obaj bracia są wysocy.",
+          "it": "Entrambi i fratelli sono alti.",
+          "highlight": "Obaj"
+        },
+        {
+          "pl": "Obie córki mieszkają w Warszawie.",
+          "it": "Entrambe le figlie abitano a Varsavia.",
+          "highlight": "Obie"
+        },
+        {
+          "pl": "Mam dwa psy, oba są czarne.",
+          "it": "Ho due cani, tutti e due neri.",
+          "highlight": "oba"
+        },
+        {
+          "pl": "Z obu stron rzeki są drzewa.",
+          "it": "Su entrambe le rive del fiume ci sono alberi.",
+          "highlight": "obu"
+        },
+        {
+          "pl": "Oboje byli zmęczeni.",
+          "it": "Erano stanchi tutti e due (lui e lei).",
+          "highlight": "Oboje"
+        }
+      ],
+      "pitfalls": [
+        "Per marito e moglie si dice oboje, non obaj: Oboje są lekarzami.",
+        "Dopo obaj il verbo va al plurale personale: obaj przyszli, obaj byli.",
+        "Il genitivo di oboje è obojga: prezent dla obojga (un regalo per tutti e due)."
+      ]
+    },
+    {
+      "id": "poltora-kilka-frazioni",
+      "title": "Półtora, kilkanaście, kilkaset e le frazioni",
+      "level": "B2",
+      "summary": "Półtora (1,5) vuole il genitivo singolare, półtorej coi femminili; kilkanaście, kilkadziesiąt, kilkaset sono numeri vaghi; le frazioni usano ordinali femminili.",
+      "explanation": "Półtora significa «uno e mezzo» e regge il genitivo singolare: półtora roku, półtora litra; con i femminili diventa półtorej: półtorej godziny. Da kilka (alcuni) nascono numeri vaghi: kilkanaście (fra 11 e 19), kilkadziesiąt (alcune decine), kilkaset (alcune centinaia); si comportano come pięć: genitivo plurale e verbo al neutro singolare (Przyszło kilkanaście osób), e con gli uomini prendono la forma in -u: kilkunastu studentów. Le frazioni dicono il numero più un ordinale femminile, come se sottintendessero «parte»: jedna trzecia, dwie trzecie, trzy czwarte, pięć ósmych. ½ è pół o połowa, ¼ anche ćwierć. Tutte reggono il genitivo: dwie trzecie mieszkańców.",
+      "tables": [
+        {
+          "caption": "Numeri vaghi e frazioni",
+          "headers": [
+            "valore",
+            "polacco",
+            "esempio"
+          ],
+          "rows": [
+            [
+              "1,5 (m., n.)",
+              "półtora",
+              "półtora roku"
+            ],
+            [
+              "1,5 (f.)",
+              "półtorej",
+              "półtorej godziny"
+            ],
+            [
+              "2,5",
+              "dwa i pół",
+              "dwa i pół roku"
+            ],
+            [
+              "11-19 circa",
+              "kilkanaście",
+              "kilkanaście lat"
+            ],
+            [
+              "alcune decine",
+              "kilkadziesiąt",
+              "kilkadziesiąt osób"
+            ],
+            [
+              "alcune centinaia",
+              "kilkaset",
+              "kilkaset złotych"
+            ],
+            [
+              "1/2",
+              "pół, połowa",
+              "pół litra, połowa miasta"
+            ],
+            [
+              "1/4",
+              "ćwierć, jedna czwarta",
+              "ćwierć wieku"
+            ],
+            [
+              "1/3",
+              "jedna trzecia",
+              "jedna trzecia studentów"
+            ],
+            [
+              "2/3",
+              "dwie trzecie",
+              "dwie trzecie mieszkańców"
+            ],
+            [
+              "5/8",
+              "pięć ósmych",
+              "pięć ósmych tortu"
+            ],
+            [
+              "3,5",
+              "trzy przecinek pięć",
+              "trzy przecinek pięć procent"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "półtora",
+          "keyword": "POLTRONA",
+          "stands_for": "uno e mezzo + genitivo singolare"
+        },
+        {
+          "part": "kilka-",
+          "keyword": "CHILO",
+          "stands_for": "qualche: kilkanaście, kilkaset"
+        }
+      ],
+      "story": "Su una POLTRONA si siede un signore e mezzo: un uomo intero e, accanto, metà di suo cugino. Dal soffitto cade un CHILO di ciliegie, poi qualche decina di chili, poi qualche centinaio, finché la poltrona sparisce sotto una montagna rossa. Uno e mezzo, una decina, qualche centinaio: QUANTO, più o meno.",
+      "art_direction": "Living room, slapstick. Beat 1: an armchair with one man and half of his cousin (cut-out style) sitting on it. Beat 2: one kilo bag of cherries falls from the ceiling, plop. Beat 3: then dozens, then hundreds of bags pour down until the armchair disappears. Punchline: counters on screen: 1.5, a dozen or so, a few hundred.",
+      "banner": "półtora · kilka- · 2/3",
+      "examples": [
+        {
+          "pl": "Czekam już półtorej godziny!",
+          "it": "Aspetto già da un'ora e mezza!",
+          "highlight": "półtorej godziny"
+        },
+        {
+          "pl": "Mieszkam tu od półtora roku.",
+          "it": "Abito qui da un anno e mezzo.",
+          "highlight": "półtora roku"
+        },
+        {
+          "pl": "Na koncercie było kilkaset osób.",
+          "it": "Al concerto c'erano alcune centinaia di persone.",
+          "highlight": "kilkaset osób"
+        },
+        {
+          "pl": "Kilkunastu studentów nie przyszło.",
+          "it": "Una dozzina di studenti non è venuta.",
+          "highlight": "Kilkunastu studentów"
+        },
+        {
+          "pl": "Dwie trzecie Polaków ma samochód.",
+          "it": "Due terzi dei polacchi hanno l'auto.",
+          "highlight": "Dwie trzecie"
+        },
+        {
+          "pl": "Wypiłem pół litra mleka.",
+          "it": "Ho bevuto mezzo litro di latte.",
+          "highlight": "pół litra"
+        }
+      ],
+      "pitfalls": [
+        "Non dire «półtora godziny»: con i femminili è półtorej godziny, półtorej szklanki.",
+        "Dopo półtora il nome resta al genitivo singolare: półtora roku, non «półtora lat».",
+        "Con kilka, kilkanaście, kilkaset e con le frazioni il verbo va al singolare: Przyszło kilkanaście osób (al passato neutro), Dwie trzecie Polaków ma samochód."
+      ]
+    },
+    {
+      "id": "particelle-przeciez-chyba",
+      "title": "Particelle del parlato (1): przecież, chyba, właśnie, akurat",
+      "level": "B1",
+      "summary": "Przecież = «ma (è ovvio)», chyba = «forse, credo», właśnie = «proprio, appunto», akurat = «proprio in quel momento, guarda caso»: parole che danno il tono.",
+      "explanation": "Queste particelle non cambiano il contenuto ma l'atteggiamento di chi parla, come «mica», «pure», «ma dai» in italiano. Przecież richiama qualcosa di ovvio, spesso con un rimprovero: Przecież ci mówiłem! (Ma te l'avevo detto!). Chyba esprime una supposizione: Chyba pada (credo che piova); con tono stupito, Chyba żartujesz! (Stai scherzando, spero!); chyba że = a meno che. Właśnie sottolinea: «proprio, appunto», e anche «ho appena / sto per»: Właśnie wychodzę; No właśnie! (Appunto!). Akurat indica una coincidenza di tempo o di misura: Akurat mam czas (guarda caso ho tempo); da solo e ironico, Akurat! vuol dire «Sì, figurati!».",
+      "tables": [
+        {
+          "caption": "Quattro particelle, otto usi",
+          "headers": [
+            "particella",
+            "idea",
+            "esempio",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "przecież",
+              "ovvietà, rimprovero",
+              "Przecież wiesz.",
+              "Ma lo sai benissimo."
+            ],
+            [
+              "chyba",
+              "supposizione",
+              "Chyba masz rację.",
+              "Forse hai ragione."
+            ],
+            [
+              "chyba że",
+              "eccezione",
+              "Przyjdę, chyba że będzie padać.",
+              "Verrò, a meno che non piova."
+            ],
+            [
+              "właśnie",
+              "proprio, appunto",
+              "No właśnie!",
+              "Appunto!"
+            ],
+            [
+              "właśnie",
+              "ho appena, sto per",
+              "Właśnie wróciłem.",
+              "Sono appena tornato."
+            ],
+            [
+              "akurat",
+              "coincidenza",
+              "Akurat przechodziłem.",
+              "Passavo di qui per caso."
+            ],
+            [
+              "akurat",
+              "misura giusta",
+              "Mam akurat tyle, ile trzeba.",
+              "Ho proprio quanto serve."
+            ],
+            [
+              "Akurat!",
+              "ironia",
+              "Akurat!",
+              "Sì, figurati!"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "przecież",
+          "keyword": "PESCE",
+          "stands_for": "ma è ovvio!"
+        },
+        {
+          "part": "chyba",
+          "keyword": "IBISCO",
+          "stands_for": "forse, credo"
+        },
+        {
+          "part": "akurat",
+          "keyword": "ACQUARIO",
+          "stands_for": "proprio in quel momento, guarda caso"
+        }
+      ],
+      "story": "Un PESCE salta fuori dal mare e grida offeso: «Ma è ovvio che so volare!». Atterra su un IBISCO, si guarda intorno e mormora: «Forse… credo… più o meno». Scivola dal fiore e piomba, proprio in quel momento, dentro un ACQUARIO dove gli amici stanno festeggiando il suo compleanno. Ovvio, forse, guarda caso: tre parole che cambiano solo il TONO.",
+      "art_direction": "Tropical beach to living room, comic. Beat 1: a fish leaps out of the sea, offended, wagging a fin: 'obviously!'. Beat 2: it lands on a hibiscus flower, unsure, shrugging. Beat 3: it slips and drops exactly into an aquarium where a surprise birthday party is happening, confetti. Punchline: three speech bubbles with tone icons: annoyed, doubtful, lucky.",
+      "banner": "przecież · chyba · akurat",
+      "examples": [
+        {
+          "pl": "Przecież ci mówiłem!",
+          "it": "Ma te l'avevo detto!",
+          "highlight": "Przecież"
+        },
+        {
+          "pl": "Chyba pada.",
+          "it": "Credo che stia piovendo.",
+          "highlight": "Chyba"
+        },
+        {
+          "pl": "Właśnie o tym myślałem.",
+          "it": "Stavo proprio pensando a questo.",
+          "highlight": "Właśnie"
+        },
+        {
+          "pl": "Akurat nie mam czasu.",
+          "it": "Proprio adesso non ho tempo.",
+          "highlight": "Akurat"
+        },
+        {
+          "pl": "Chyba żartujesz!",
+          "it": "Stai scherzando, spero!",
+          "highlight": "Chyba"
+        }
+      ],
+      "pitfalls": [
+        "Chyba non è «sicuramente»: indica un dubbio. Per «sicuramente» si dice na pewno.",
+        "Akurat da solo, con tono scettico, significa il contrario: Akurat! = «Sì, certo, come no!».",
+        "Przecież non è «perciò»: è vicino a «ma», «pure», «dopotutto»."
+      ]
+    },
+    {
+      "id": "particelle-niby-no-ze-to",
+      "title": "Particelle del parlato (2): niby, no, -że, to",
+      "level": "B2",
+      "summary": "Niby mette in dubbio («a quanto pare, sarebbe»), no apre o conferma («beh, dai»), -że rafforza un ordine o una domanda, to sottolinea il tema della frase.",
+      "explanation": "Niby presenta qualcosa come apparente o falso: Niby jest chory (sarebbe malato, dice lui); Niby dlaczego? (E perché mai?). No apre o chiude una battuta come il nostro «beh», «dai», «già»: No to idziemy (allora andiamo), No dobrze (va bene, dai). -że, dopo consonante, e -ż, dopo vocale, si attaccano a imperativi, pronomi e avverbi per insistere: Chodźże! (vieni, insomma!), Cóż mogę zrobić? (che ci posso fare?). To, oltre a «questo», mette in rilievo il tema o introduce una conclusione: Ty to masz szczęście! (Tu sì che hai fortuna!), To ja już pójdę (Allora io vado).",
+      "tables": [
+        {
+          "caption": "Le particelle del tono",
+          "headers": [
+            "particella",
+            "esempio",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "niby",
+              "Niby jest bogaty, a nie ma samochodu.",
+              "Sarebbe ricco, eppure non ha la macchina."
+            ],
+            [
+              "niby",
+              "Niby dlaczego?",
+              "E perché mai?"
+            ],
+            [
+              "no",
+              "No to idziemy.",
+              "Allora andiamo."
+            ],
+            [
+              "no",
+              "No dobrze.",
+              "Va bene, dai."
+            ],
+            [
+              "-że",
+              "Chodźże tu!",
+              "Ma vieni qui!"
+            ],
+            [
+              "-ż",
+              "Cóż mogę zrobić?",
+              "Che ci posso fare?"
+            ],
+            [
+              "to",
+              "Ty to masz szczęście!",
+              "Tu sì che hai fortuna!"
+            ],
+            [
+              "to",
+              "To ja już pójdę.",
+              "Allora io vado."
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "niby",
+          "keyword": "NIBBIO",
+          "stands_for": "a quanto pare, sarebbe"
+        },
+        {
+          "part": "no",
+          "keyword": "NONNA",
+          "stands_for": "beh, dai, allora"
+        },
+        {
+          "part": "-że",
+          "keyword": "GELATO",
+          "stands_for": "insistenza: dai, insomma!"
+        },
+        {
+          "part": "to",
+          "keyword": "TOPO",
+          "stands_for": "enfasi: tu sì che…"
+        }
+      ],
+      "story": "Un NIBBIO si pavoneggia sul ramo: a sentir lui sarebbe un'aquila reale. La NONNA sbuffa «beh, dai…» e, spazientita, gli lancia un GELATO: «Ma vola, insomma!». Il gelato manca il nibbio e centra un TOPO, che leccandoselo sospira: «Io sì che ho fortuna!». Nessuna di queste parole cambia i fatti: cambiano il TONO.",
+      "art_direction": "Village garden, comic. Beat 1: a kite bird struts on a branch wearing a paper crown, pretending to be an eagle. Beat 2: a grandma rolls her eyes and sighs. Beat 3: she throws an ice cream cone at it, shouting. Beat 4: it misses and lands on a mouse, who licks it blissfully. Punchline: four speech bubbles with tone icons: doubt, sigh, push, delight.",
+      "banner": "niby · no · -że · to",
+      "examples": [
+        {
+          "pl": "No dobrze, idę.",
+          "it": "Va bene, dai, vado.",
+          "highlight": "No"
+        },
+        {
+          "pl": "Niby dlaczego?",
+          "it": "E perché mai?",
+          "highlight": "Niby"
+        },
+        {
+          "pl": "Chodźże już!",
+          "it": "Dai, vieni!",
+          "highlight": "Chodźże"
+        },
+        {
+          "pl": "Ty to masz szczęście!",
+          "it": "Tu sì che hai fortuna!",
+          "highlight": "to"
+        },
+        {
+          "pl": "Cóż, trudno.",
+          "it": "Beh, pazienza.",
+          "highlight": "Cóż"
+        }
+      ],
+      "pitfalls": [
+        "No non vuol dire «no» (che è nie): è un «beh / sì / dai». No! detto con decisione significa addirittura «sì!».",
+        "-że si scrive unito senza trattino (chodźże, mówże); dopo vocale resta solo -ż, e in co e kto la o diventa ó: cóż, któż.",
+        "Niby è più scettico di chyba: chyba = penso di sì, niby = così dicono, ma non ci credo."
+      ]
+    },
+    {
+      "id": "juz-jeszcze",
+      "title": "Już e jeszcze: già, ancora, non più, non ancora",
+      "level": "B1",
+      "summary": "Już = già, jeszcze = ancora; con la negazione si incrociano: już nie = non più, jeszcze nie = non ancora.",
+      "explanation": "Sembrano facili, ma l'italiano usa «ancora» per idee che il polacco separa. Jeszcze significa «ancora» nel senso di «tuttora» e di «in più»: Jeszcze śpi (dorme ancora), jeszcze jedna kawa (un altro caffè), jeszcze raz (un'altra volta). Już significa «già», ma anche «ormai» e «subito»: Już idę! (arrivo subito!). Con nie la coppia si inverte: już nie = non più (Już tu nie mieszkam), jeszcze nie = non ancora (Jeszcze nie jadłem). Davanti al comparativo jeszcze vale «ancora più»: jeszcze lepiej (ancora meglio).",
+      "tables": [
+        {
+          "caption": "Già e ancora",
+          "headers": [
+            "polacco",
+            "italiano",
+            "esempio"
+          ],
+          "rows": [
+            [
+              "już",
+              "già",
+              "Już wiem."
+            ],
+            [
+              "już",
+              "subito, ormai",
+              "Już idę!"
+            ],
+            [
+              "jeszcze",
+              "ancora, tuttora",
+              "Jeszcze pada."
+            ],
+            [
+              "jeszcze",
+              "ancora, in più",
+              "Jeszcze jedno piwo."
+            ],
+            [
+              "już nie",
+              "non più",
+              "Już nie palę."
+            ],
+            [
+              "jeszcze nie",
+              "non ancora",
+              "Jeszcze nie wiem."
+            ],
+            [
+              "jeszcze + comparativo",
+              "ancora più",
+              "jeszcze lepiej"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "już",
+          "keyword": "SUSHI",
+          "stands_for": "già (już nie = non più)"
+        },
+        {
+          "part": "jeszcze",
+          "keyword": "YETI",
+          "stands_for": "ancora (jeszcze nie = non ancora)"
+        }
+      ],
+      "story": "Il vassoio di SUSHI è GIÀ vuoto: un ultimo chicco di riso rotola giù dal bordo e cade in bocca a uno YETI, che batte il pugno sul tavolo e ne vuole ANCORA. Il cuoco allarga le braccia: di sushi non ce n'è più, e il pesce fresco non è ancora arrivato.",
+      "art_direction": "Sushi bar on a snowy mountain, funny. Beat 1: an empty sushi tray, one last grain of rice rolls off. Beat 2: it drops into the mouth of a huge yeti, who bangs the table demanding more. Punchline: the chef shrugs, pointing at two signs: 'no more' over the empty tray and 'not yet' over a delivery truck still far away on the road.",
+      "banner": "już · jeszcze (nie)",
+      "examples": [
+        {
+          "pl": "Już idę!",
+          "it": "Arrivo subito!",
+          "highlight": "Już"
+        },
+        {
+          "pl": "Jeszcze nie skończyłem.",
+          "it": "Non ho ancora finito.",
+          "highlight": "Jeszcze nie"
+        },
+        {
+          "pl": "Już tu nie mieszkam.",
+          "it": "Non abito più qui.",
+          "highlight": "Już"
+        },
+        {
+          "pl": "Poproszę jeszcze jedną kawę.",
+          "it": "Un altro caffè, per favore.",
+          "highlight": "jeszcze"
+        },
+        {
+          "pl": "Czy on jeszcze śpi?",
+          "it": "Dorme ancora?",
+          "highlight": "jeszcze"
+        }
+      ],
+      "pitfalls": [
+        "«Non ancora» è jeszcze nie; już nie vuol dire «non più».",
+        "«Di nuovo», con fastidio, è znowu: Znowu pada! Jeszcze raz è «ancora una volta», neutro.",
+        "Już idę! non vuol dire «sto già andando»: è la risposta «arrivo!»."
+      ]
+    },
+    {
+      "id": "dopiero-az-tylko",
+      "title": "Dopiero, aż, tylko: tre modi di dire «solo»",
+      "level": "B2",
+      "summary": "Tylko = solo (poco, limitato); dopiero = solo, non prima (più tardi del previsto); aż = ben, addirittura, fino a (più del previsto).",
+      "explanation": "L'italiano «solo» copre due idee che il polacco separa. Tylko limita una quantità: Mam tylko pięć złotych (ho solo cinque złoty). Dopiero dice che qualcosa avviene più tardi o in una fase più iniziale del previsto: Wstał dopiero o dziesiątej (si è alzato solo alle dieci); To dopiero początek (è solo l'inizio); dopiero co = appena. Aż fa il contrario di tylko: sottolinea che è tanto, più del previsto, come «ben, addirittura»: Czekałem aż dwie godziny! Inoltre aż do = fino a (aż do morza) e aż, come congiunzione, = finché: Poczekam, aż wrócisz.",
+      "tables": [
+        {
+          "caption": "Poco, tardi, tanto",
+          "headers": [
+            "parola",
+            "idea",
+            "esempio",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "tylko",
+              "poco, soltanto",
+              "Mam tylko godzinę.",
+              "Ho solo un'ora."
+            ],
+            [
+              "dopiero",
+              "non prima, tardi",
+              "Przyjdzie dopiero jutro.",
+              "Verrà solo domani."
+            ],
+            [
+              "dopiero",
+              "appena all'inizio",
+              "To dopiero początek.",
+              "È solo l'inizio."
+            ],
+            [
+              "dopiero co",
+              "un attimo fa",
+              "Dopiero co wyszedł.",
+              "È appena uscito."
+            ],
+            [
+              "aż",
+              "ben, addirittura",
+              "Kosztuje aż sto złotych.",
+              "Costa ben cento złoty."
+            ],
+            [
+              "aż do",
+              "fino a",
+              "Szliśmy aż do morza.",
+              "Abbiamo camminato fino al mare."
+            ],
+            [
+              "aż",
+              "finché",
+              "Poczekam, aż wrócisz.",
+              "Aspetterò finché non torni."
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "dopiero",
+          "keyword": "DOPPIOPETTO",
+          "stands_for": "solo, non prima: tardi"
+        },
+        {
+          "part": "aż",
+          "keyword": "ASCIA",
+          "stands_for": "ben, addirittura: tanto"
+        }
+      ],
+      "story": "Lo sposo riesce a infilarsi il DOPPIOPETTO SOLO a mezzanotte, quando la festa è finita e gli invitati se ne sono andati: troppo tardi! Furioso, afferra un'ASCIA e abbatte BEN dieci alberi uno dopo l'altro, molti più del necessario. Da una parte il ritardo, dall'altra l'esagerazione.",
+      "art_direction": "Wedding garden at night, comic frustration. Beat 1: a groom struggles into a double-breasted suit while a clock strikes midnight; empty chairs, the band leaving. Beat 2: furious, he grabs an axe and chops down tree after tree, a counter rising to 10. Punchline: two signs: a clock icon labelled 'late' and a big pile of logs labelled 'that much!'.",
+      "banner": "tylko · dopiero · aż",
+      "examples": [
+        {
+          "pl": "Wrócił dopiero o północy.",
+          "it": "È tornato solo a mezzanotte.",
+          "highlight": "dopiero"
+        },
+        {
+          "pl": "Czekałem aż dwie godziny!",
+          "it": "Ho aspettato ben due ore!",
+          "highlight": "aż"
+        },
+        {
+          "pl": "Mam tylko dziesięć złotych.",
+          "it": "Ho solo dieci złoty.",
+          "highlight": "tylko"
+        },
+        {
+          "pl": "Dopiero teraz rozumiem.",
+          "it": "Solo ora capisco.",
+          "highlight": "Dopiero"
+        },
+        {
+          "pl": "Poczekaj, aż skończę.",
+          "it": "Aspetta che finisca.",
+          "highlight": "aż"
+        }
+      ],
+      "pitfalls": [
+        "«È arrivato solo alle otto» (in ritardo) è Przyszedł dopiero o ósmej: qui tylko non va bene.",
+        "Con aż nel senso di «finché» non serve il nie: Poczekam, aż wrócisz (aspetterò finché non torni).",
+        "Davanti allo stesso numero tylko e aż dicono il contrario: tylko sto złotych (poco), aż sto złotych (tanto)."
+      ]
+    },
+    {
+      "id": "im-tym",
+      "title": "Im… tym…: più… più…",
+      "level": "B2",
+      "summary": "Im + comparativo, tym + comparativo corrisponde a «più… più…»: Im więcej czytasz, tym lepiej piszesz.",
+      "explanation": "Per dire che due cose crescono o calano insieme, il polacco mette im all'inizio della prima parte e tym all'inizio della seconda, ognuno seguito da un comparativo (avverbio o aggettivo): Im szybciej, tym lepiej (prima è, meglio è). Dove l'italiano dice «più… più…» o «meno… meno…», qui servono sempre comparativi espliciti: więcej / mniej, lepiej / gorzej, dłużej, starszy. Tra le due parti va la virgola. Tym compare anche in tym bardziej (tanto più, a maggior ragione) e tym lepiej (tanto meglio).",
+      "tables": [
+        {
+          "caption": "Im… tym…",
+          "headers": [
+            "im…",
+            "tym…",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "Im więcej pracuję,",
+              "tym mniej mam czasu.",
+              "Più lavoro, meno tempo ho."
+            ],
+            [
+              "Im szybciej,",
+              "tym lepiej.",
+              "Prima è, meglio è."
+            ],
+            [
+              "Im dłużej czekam,",
+              "tym bardziej się denerwuję.",
+              "Più aspetto, più mi innervosisco."
+            ],
+            [
+              "Im starszy,",
+              "tym mądrzejszy.",
+              "Più invecchia, più diventa saggio."
+            ],
+            [
+              "Im mniej,",
+              "tym lepiej.",
+              "Meno è, meglio è."
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "im",
+          "keyword": "IMBUTO",
+          "stands_for": "più… (prima parte)"
+        },
+        {
+          "part": "tym",
+          "keyword": "TIMONE",
+          "stands_for": "…più (seconda parte)"
+        }
+      ],
+      "story": "Un marinaio versa acqua in un IMBUTO gigante: più acqua versa, più forte gira il TIMONE della barca collegata sotto. A ogni secchio un giro in più, sempre più veloce, finché la barca si stacca dal mare e decolla. PIÙ di qua, PIÙ di là: le due cose crescono insieme.",
+      "art_direction": "Harbour, sunny, Rube Goldberg machine. Beat 1: a sailor pours bucket after bucket into a giant funnel. Beat 2: a pipe connects it to a ship's wheel, which spins faster with every bucket. Punchline: the ship lifts off the water and flies; two meters on screen rise together: water up, speed up.",
+      "banner": "im więcej, tym lepiej",
+      "examples": [
+        {
+          "pl": "Im szybciej, tym lepiej.",
+          "it": "Prima è, meglio è.",
+          "highlight": "Im"
+        },
+        {
+          "pl": "Im więcej się uczysz, tym więcej wiesz.",
+          "it": "Più studi, più sai.",
+          "highlight": "tym więcej"
+        },
+        {
+          "pl": "Im dłużej o tym myślę, tym mniej rozumiem.",
+          "it": "Più ci penso, meno capisco.",
+          "highlight": "Im dłużej"
+        },
+        {
+          "pl": "Im wcześniej wyjdziemy, tym szybciej dojedziemy.",
+          "it": "Prima usciamo, prima arriviamo.",
+          "highlight": "tym szybciej"
+        }
+      ],
+      "pitfalls": [
+        "Non tradurre parola per parola «więcej…, więcej…»: servono im e tym.",
+        "Dopo im e tym ci vuole il comparativo: non «im dużo», ma im więcej.",
+        "Im e tym (in origine strumentali) qui sono parole fisse della coppia: non si accordano con niente e non cambiano mai."
+      ]
+    },
+    {
+      "id": "congiunzioni-correlative",
+      "title": "Congiunzioni in coppia: zarówno… jak i, nie tylko… ale",
+      "level": "B2",
+      "summary": "Zarówno… jak i = sia… sia; nie tylko… ale (i) o lecz także = non solo… ma anche; albo… albo = o… o; to… to = ora… ora.",
+      "explanation": "Come l'italiano «sia… sia» o «non solo… ma anche», il polacco ha congiunzioni che lavorano in coppia, con la prima parte davanti al primo elemento. Zarówno… jak i unisce due elementi in modo un po' formale: zarówno dzieci, jak i dorośli. Nie tylko… ale (i) è comune nel parlato; nie tylko… lecz także / lecz również è la versione scritta. Albo… albo propone un'alternativa esclusiva: albo teraz, albo nigdy; nello scritto c'è anche bądź… bądź. To… to descrive un'alternanza: to pada, to świeci słońce (ora piove, ora c'è il sole). La seconda parte è sempre preceduta dalla virgola.",
+      "tables": [
+        {
+          "caption": "Le coppie",
+          "headers": [
+            "polacco",
+            "italiano",
+            "esempio"
+          ],
+          "rows": [
+            [
+              "zarówno…, jak i…",
+              "sia… sia…",
+              "zarówno w domu, jak i w pracy"
+            ],
+            [
+              "nie tylko…, ale (i)…",
+              "non solo… ma anche…",
+              "nie tylko ładna, ale i mądra"
+            ],
+            [
+              "nie tylko…, lecz także…",
+              "non solo… ma anche (scritto)",
+              "nie tylko w Polsce, lecz także za granicą"
+            ],
+            [
+              "albo…, albo…",
+              "o… o…",
+              "albo teraz, albo nigdy"
+            ],
+            [
+              "bądź…, bądź…",
+              "o… o… (scritto)",
+              "bądź osobiście, bądź pocztą"
+            ],
+            [
+              "to…, to…",
+              "ora… ora…",
+              "to zimno, to gorąco"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "zarówno",
+          "keyword": "ZAR",
+          "stands_for": "sia… sia"
+        },
+        {
+          "part": "ale",
+          "keyword": "BALENA",
+          "stands_for": "non solo… ma anche"
+        },
+        {
+          "part": "albo",
+          "keyword": "ALBERO",
+          "stands_for": "o… o"
+        },
+        {
+          "part": "to… to",
+          "keyword": "TORTA",
+          "stands_for": "ora… ora"
+        }
+      ],
+      "story": "Lo ZAR dà un ballo e invita sia i principi sia i pescatori. Arriva una BALENA che non solo divora il buffet, ma anche il tavolo; poi esce di corsa e si incastra contro un ALBERO: o va a destra o va a sinistra, tutte e due non può. L'albero crolla su una TORTA nuziale, che ora ride, ora piange. Parole che arrivano sempre IN COPPIA.",
+      "art_direction": "Russian palace ballroom, lavish and silly. Beat 1: the Tsar welcomes princes and fishermen side by side. Beat 2: a whale eats the buffet and then the table. Beat 3: it gets stuck against a tree outside, a left arrow and a right arrow flashing. Beat 4: the tree falls on a wedding cake with a face that alternates laughing and crying. Punchline: four pairs of linked rings appear.",
+      "banner": "zarówno… jak i · albo… albo",
+      "examples": [
+        {
+          "pl": "Albo teraz, albo nigdy.",
+          "it": "O adesso o mai.",
+          "highlight": "Albo"
+        },
+        {
+          "pl": "Lubię zarówno kawę, jak i herbatę.",
+          "it": "Mi piace sia il caffè sia il tè.",
+          "highlight": "zarówno"
+        },
+        {
+          "pl": "To nie tylko mój kolega, ale i przyjaciel.",
+          "it": "Non è solo un mio collega, ma anche un amico.",
+          "highlight": "nie tylko"
+        },
+        {
+          "pl": "Pogoda była dziwna: to padało, to świeciło słońce.",
+          "it": "Il tempo era strano: ora pioveva, ora c'era il sole.",
+          "highlight": "to padało, to świeciło"
+        },
+        {
+          "pl": "Produkt jest dostępny nie tylko w Polsce, lecz także za granicą.",
+          "it": "Il prodotto è disponibile non solo in Polonia, ma anche all'estero.",
+          "highlight": "lecz także"
+        }
+      ],
+      "pitfalls": [
+        "Prima della seconda parte va sempre la virgola: zarówno kawę, jak i herbatę; albo teraz, albo nigdy.",
+        "Dopo zarówno ci vuole jak i, non solo i: «zarówno kawę i herbatę» è sbagliato.",
+        "Albo… albo esclude una delle due. Per un «o» semplice basta lub o albo; nelle domande si usa czy: Kawa czy herbata?"
+      ]
+    },
+    {
+      "id": "jakby-come-se",
+      "title": "Come se: jakby, jak gdyby",
+      "level": "B2",
+      "summary": "Jakby o jak gdyby + verbo nella forma in -ł significa «come se»: Wygląda, jakby nie spał całą noc.",
+      "explanation": "Dove l'italiano usa «come se» + congiuntivo imperfetto o trapassato, il polacco usa jakby o, più formale, jak gdyby, seguiti dalla forma in -ł del verbo (quella del passato), qualunque sia il tempo: Mówi, jakby wszystko wiedział (parla come se sapesse tutto). Le desinenze personali si attaccano a jakby: Patrzysz na mnie, jakbyś mnie nie znał. Nel parlato jakby vale anche «quasi, in un certo senso»: Jestem jakby zmęczony. Niby to, più letterario e ironico, presenta un pretesto: Wyszedł, niby to po papierosy (è uscito, a sentir lui per le sigarette).",
+      "tables": [
+        {
+          "caption": "Come se fossi stanco",
+          "headers": [
+            "persona",
+            "maschile",
+            "femminile"
+          ],
+          "rows": [
+            [
+              "ja",
+              "jakbym był zmęczony",
+              "jakbym była zmęczona"
+            ],
+            [
+              "ty",
+              "jakbyś był zmęczony",
+              "jakbyś była zmęczona"
+            ],
+            [
+              "on, ona",
+              "jakby był zmęczony",
+              "jakby była zmęczona"
+            ],
+            [
+              "my",
+              "jakbyśmy byli zmęczeni",
+              "jakbyśmy były zmęczone"
+            ],
+            [
+              "wy",
+              "jakbyście byli zmęczeni",
+              "jakbyście były zmęczone"
+            ],
+            [
+              "oni, one",
+              "jakby byli zmęczeni",
+              "jakby były zmęczone"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "jakby",
+          "keyword": "YAK",
+          "stands_for": "come se"
+        },
+        {
+          "part": "-ł",
+          "keyword": "UOMO",
+          "stands_for": "il verbo va nella forma in -ł"
+        }
+      ],
+      "story": "Uno YAK sale sul trono del re e si siede impettito, COME SE fosse il sovrano, con la corona di traverso sulle corna. Un UOMO piccolissimo entra, si inchina fino a terra e gli consegna le chiavi del castello, come se il re fosse davvero lui. Tutto finto, ma recitato benissimo.",
+      "art_direction": "Medieval throne room, theatrical. Beat 1: a shaggy yak climbs onto the throne, crown tilted on its horns, chin up, acting royal. Beat 2: a tiny man enters, bows to the floor and offers the castle keys. Punchline: a theatre curtain falls and a 'pretend' sign drops down; the yak winks.",
+      "banner": "jakby + -ł",
+      "examples": [
+        {
+          "pl": "Mówi, jakby wszystko wiedział.",
+          "it": "Parla come se sapesse tutto.",
+          "highlight": "jakby wszystko wiedział"
+        },
+        {
+          "pl": "Wyglądasz, jakbyś był zmęczony.",
+          "it": "Sembri stanco (hai l'aria di chi è stanco).",
+          "highlight": "jakbyś był"
+        },
+        {
+          "pl": "Zachowuje się, jak gdyby nic się nie stało.",
+          "it": "Si comporta come se niente fosse successo.",
+          "highlight": "jak gdyby"
+        },
+        {
+          "pl": "Jakby nigdy nic.",
+          "it": "Come se niente fosse.",
+          "highlight": "Jakby"
+        },
+        {
+          "pl": "Wyszedł, niby to po papierosy.",
+          "it": "È uscito, a sentir lui, per le sigarette.",
+          "highlight": "niby to"
+        }
+      ],
+      "pitfalls": [
+        "Dopo jakby non si usa né presente né futuro: «jakby wie» è sbagliato, si dice jakby wiedział.",
+        "Jakby si scrive unito; jak by staccato è un'altra cosa (come + condizionale): Nie wiem, jak by to zrobił (non so come lo farebbe)."
+      ]
+    },
+    {
+      "id": "oby-desiderio",
+      "title": "Desideri: oby + forma in -ł, e bodaj",
+      "level": "B2",
+      "summary": "Oby + forma in -ł esprime un augurio, «magari, speriamo che»: Oby nie padało! Le persone si attaccano a oby: obym, obyś, obyśmy.",
+      "explanation": "Per un desiderio l'italiano usa «magari», «speriamo che», «che tu possa». Il polacco ha la particella oby, che funziona come by: prende le desinenze personali (obym, obyś, oby, obyśmy, obyście) e vuole il verbo nella forma in -ł: Obyś był zdrowy! (che tu possa stare bene!). Si usa negli auguri e nelle speranze: Oby się udało! Nel parlato quotidiano spesso si dice anche Mam nadzieję, że… (spero che…). Bodaj, un tempo usato in auguri e maledizioni, oggi vale per lo più «almeno» (Zjedz bodaj kawałek) o, nella forma bodajże, «se non sbaglio, mi pare»: Było to bodajże w 1990 roku.",
+      "tables": [
+        {
+          "caption": "Oby con le persone",
+          "headers": [
+            "persona",
+            "augurio",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "ja",
+              "Obym zdążył!",
+              "Speriamo che io faccia in tempo!"
+            ],
+            [
+              "ty",
+              "Obyś był zdrowy!",
+              "Che tu possa stare bene!"
+            ],
+            [
+              "on, ona, ono",
+              "Oby się udało!",
+              "Speriamo che riesca!"
+            ],
+            [
+              "my",
+              "Obyśmy wygrali!",
+              "Speriamo di vincere!"
+            ],
+            [
+              "wy",
+              "Obyście mieli szczęście!",
+              "Che abbiate fortuna!"
+            ],
+            [
+              "oni, one",
+              "Oby szybko wrócili!",
+              "Speriamo che tornino presto!"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "oby",
+          "keyword": "HOBBIT",
+          "stands_for": "magari, speriamo che"
+        },
+        {
+          "part": "-ś",
+          "keyword": "SCIARPA",
+          "stands_for": "che tu… (obyś)"
+        }
+      ],
+      "story": "Un HOBBIT guarda le nuvole nere sopra la sua festa in giardino e incrocia le dita: MAGARI non piova! Poi si sfila la SCIARPA lunghissima e la avvolge al collo dell'amico raffreddato: che tu possa guarire presto! Due auguri sussurrati, e il sole torna fuori.",
+      "art_direction": "Hobbit-style round-door cottage garden, cosy. Beat 1: a small hobbit looks at black clouds over a party table, fingers crossed, eyes shut. Beat 2: he unwinds an endlessly long scarf and wraps it around a sneezing friend. Punchline: the clouds part, sunshine, both smile; floating text with two wishes.",
+      "banner": "oby + -ł: obyś był!",
+      "examples": [
+        {
+          "pl": "Oby nie padało!",
+          "it": "Speriamo che non piova!",
+          "highlight": "Oby"
+        },
+        {
+          "pl": "Obyś był zdrowy!",
+          "it": "Che tu possa stare bene!",
+          "highlight": "Obyś był"
+        },
+        {
+          "pl": "Obyśmy zdążyli na pociąg.",
+          "it": "Speriamo di fare in tempo per il treno.",
+          "highlight": "Obyśmy zdążyli"
+        },
+        {
+          "pl": "Oby to była prawda.",
+          "it": "Magari fosse vero.",
+          "highlight": "Oby"
+        },
+        {
+          "pl": "Było to bodajże w zeszłym roku.",
+          "it": "È stato, se non sbaglio, l'anno scorso.",
+          "highlight": "bodajże"
+        }
+      ],
+      "pitfalls": [
+        "Oby non vuole il presente: «oby pada» è sbagliato; si dice oby padało, oby nie padało.",
+        "Oby è per desideri ancora possibili; per un rimpianto («magari l'avessi saputo!») si usa gdyby: Gdybym wiedział!",
+        "«Magari» nel senso di «forse» non è oby: si dice może (Może przyjdę)."
+      ]
+    },
+    {
+      "id": "widac-slychac-czuc",
+      "title": "Si vede, si sente: widać, słychać, czuć, znać",
+      "level": "B2",
+      "summary": "Widać, słychać, czuć (e il letterario znać) sono impersonali: «si vede, si sente, c'è odore di»; l'oggetto va all'accusativo, al genitivo se c'è nie.",
+      "explanation": "Sono infiniti usati come verbi impersonali, senza soggetto: Widać morze (si vede il mare), Słychać muzykę (si sente la musica), Czuć gaz (si sente odore di gas). L'oggetto è all'accusativo, ma con la negazione passa al genitivo: Nic nie widać, Nie słychać muzyki. Il passato e il futuro si fanno con było e będzie: Było widać góry, Będzie słychać koncert. Znać, nel senso di «si nota», è letterario: Znać było po nim zmęczenie. Widać e słychać servono anche come commento: Widać, że jesteś zmęczony (si vede che…); Co słychać? è il comunissimo «come va?».",
+      "tables": [
+        {
+          "caption": "Presente, passato, futuro",
+          "headers": [
+            "forma",
+            "presente",
+            "passato",
+            "futuro"
+          ],
+          "rows": [
+            [
+              "widać",
+              "Widać góry.",
+              "Było widać góry.",
+              "Będzie widać góry."
+            ],
+            [
+              "słychać",
+              "Słychać ptaki.",
+              "Było słychać ptaki.",
+              "Będzie słychać ptaki."
+            ],
+            [
+              "czuć",
+              "Czuć dym.",
+              "Było czuć dym.",
+              "Będzie czuć dym."
+            ],
+            [
+              "con nie",
+              "Nic nie widać.",
+              "Nic nie było widać.",
+              "Nic nie będzie widać."
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "widać",
+          "keyword": "VIDEOCAMERA",
+          "stands_for": "si vede"
+        },
+        {
+          "part": "słychać",
+          "keyword": "SUINO",
+          "stands_for": "si sente (udito)"
+        },
+        {
+          "part": "czuć",
+          "keyword": "CIUCCIO",
+          "stands_for": "si sente (odore)"
+        }
+      ],
+      "story": "Una VIDEOCAMERA abbandonata filma il bosco: si vede il lago, ma nessuno sta guardando. Da un cespuglio un SUINO grugnisce fortissimo: si sente, ma non si vede. Il maiale fa cadere un CIUCCIO in una pozza di fango e si alza una puzza tremenda: si sente l'odore, ma di chi è la colpa? Nessun soggetto: le cose SI VEDONO, SI SENTONO, e basta.",
+      "art_direction": "Forest clearing, documentary parody. Beat 1: a camcorder on a tripod films a lake, no person around, 'REC' blinking. Beat 2: a bush shakes, loud grunting, a pig is only heard, not seen. Beat 3: a pacifier drops into a mud puddle, green stink lines rise. Punchline: three icons with no person attached: eye, ear, nose.",
+      "banner": "widać · słychać · czuć",
+      "examples": [
+        {
+          "pl": "Co słychać?",
+          "it": "Come va? (Che si dice?)",
+          "highlight": "słychać"
+        },
+        {
+          "pl": "Z okna widać morze.",
+          "it": "Dalla finestra si vede il mare.",
+          "highlight": "widać"
+        },
+        {
+          "pl": "Nic nie widać.",
+          "it": "Non si vede niente.",
+          "highlight": "nie widać"
+        },
+        {
+          "pl": "W kuchni czuć gaz.",
+          "it": "In cucina c'è odore di gas.",
+          "highlight": "czuć"
+        },
+        {
+          "pl": "Widać, że jesteś zmęczony.",
+          "it": "Si vede che sei stanco.",
+          "highlight": "Widać"
+        },
+        {
+          "pl": "Wczoraj było słychać burzę.",
+          "it": "Ieri si sentiva il temporale.",
+          "highlight": "było słychać"
+        }
+      ],
+      "pitfalls": [
+        "Widać non è «vedere» coniugato: «io vedo» è widzę; widać è «si vede», senza persona.",
+        "Con la negazione l'oggetto va al genitivo: Nie widać gór, Nie słychać muzyki.",
+        "L'odore di qualcosa si dice anche con lo strumentale: Czuć tu dymem (qui c'è puzza di fumo)."
+      ]
+    },
+    {
+      "id": "da-sie-warto",
+      "title": "Si può, conviene, peccato: da się, wypada, szkoda, warto",
+      "level": "B2",
+      "summary": "Da się = si può fare, nie sposób = è impossibile, wypada = è opportuno, szkoda = peccato, warto = vale la pena: espressioni impersonali seguite da infinito.",
+      "explanation": "Sono costruzioni senza soggetto, come «si può», «conviene», «è un peccato». Da się + infinito dice che una cosa è fattibile: Da się to naprawić? Nie da się. Nie sposób, più letterario, = è impossibile: Nie sposób tego opisać. Wypada / nie wypada riguarda le buone maniere: Nie wypada tak mówić (non sta bene parlare così). Szkoda = peccato, con że o con il genitivo: Szkoda, że nie przyszedłeś; Szkoda czasu (è tempo perso). Warto = vale la pena: Warto przeczytać tę książkę. Al passato e al futuro si aggiunge było / będzie (warto było, szkoda było), ma da się ha un passato suo: dało się, nie dało się.",
+      "tables": [
+        {
+          "caption": "Impersonali di giudizio",
+          "headers": [
+            "espressione",
+            "significato",
+            "passato"
+          ],
+          "rows": [
+            [
+              "da się",
+              "si può fare",
+              "dało się"
+            ],
+            [
+              "nie da się",
+              "non si può",
+              "nie dało się"
+            ],
+            [
+              "nie sposób",
+              "è impossibile",
+              "nie sposób było"
+            ],
+            [
+              "wypada",
+              "è opportuno, sta bene",
+              "wypadało"
+            ],
+            [
+              "szkoda",
+              "peccato",
+              "szkoda było"
+            ],
+            [
+              "warto",
+              "vale la pena",
+              "warto było"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "da się",
+          "keyword": "DADO",
+          "stands_for": "si può fare"
+        },
+        {
+          "part": "wypada",
+          "keyword": "SPADA",
+          "stands_for": "è opportuno, sta bene"
+        },
+        {
+          "part": "szkoda",
+          "keyword": "SCODELLA",
+          "stands_for": "peccato"
+        },
+        {
+          "part": "warto",
+          "keyword": "VARANO",
+          "stands_for": "vale la pena"
+        }
+      ],
+      "story": "Un DADO gigante rotola giù dalla collina: si può fermarlo? Un cavaliere alza la SPADA e fa un inchino elegante, come si conviene, prima di provarci. Il dado lo travolge e fa volare in aria una SCODELLA di minestra: che peccato! Ma la minestra atterra dritta in bocca a un VARANO affamato, che si lecca i baffi: ne valeva la pena.",
+      "art_direction": "Medieval hillside, slapstick. Beat 1: a giant die tumbles down a hill. Beat 2: a knight raises his sword and bows politely first. Beat 3: the die flattens him; a bowl of soup flies into the air, everyone groans. Beat 4: the soup lands in the open mouth of a hungry monitor lizard, who gives a thumbs up. Punchline: four captions: can, proper, pity, worth it.",
+      "banner": "da się · szkoda · warto",
+      "examples": [
+        {
+          "pl": "Nie da się.",
+          "it": "Non si può.",
+          "highlight": "Nie da się"
+        },
+        {
+          "pl": "Da się tu zaparkować?",
+          "it": "Si può parcheggiare qui?",
+          "highlight": "Da się"
+        },
+        {
+          "pl": "Szkoda, że nie przyszedłeś.",
+          "it": "Peccato che tu non sia venuto.",
+          "highlight": "Szkoda"
+        },
+        {
+          "pl": "Nie wypada przychodzić bez prezentu.",
+          "it": "Non sta bene venire senza regalo.",
+          "highlight": "Nie wypada"
+        },
+        {
+          "pl": "Warto było czekać.",
+          "it": "Valeva la pena aspettare.",
+          "highlight": "Warto było"
+        },
+        {
+          "pl": "Nie sposób tego zapomnieć.",
+          "it": "È impossibile dimenticarlo.",
+          "highlight": "Nie sposób"
+        }
+      ],
+      "pitfalls": [
+        "Da się è impersonale: non si dice «ja da się»; per «posso» usa mogę.",
+        "Szkoda con un nome vuole il genitivo: Szkoda pieniędzy (soldi sprecati), Szkoda czasu.",
+        "Il passato di da się è dało się, non «było da się»."
+      ]
+    },
+    {
+      "id": "miec-infinito",
+      "title": "Mieć + infinito: devo, dovrebbe, si dice che",
+      "level": "B2",
+      "summary": "Mieć + infinito esprime un compito ricevuto (Masz to zrobić), un piano (Miał przyjść) o una voce riferita, una previsione (Ma padać, ma być bogaty).",
+      "explanation": "Oltre ad «avere», mieć + infinito corrisponde a «dovere» nel senso di compito assegnato da altri o di programma: Masz to zrobić do jutra (devi farlo entro domani, te lo dico io); Co mam robić? (che cosa devo fare?). Al passato indica qualcosa che era previsto, spesso poi non avvenuto: Miał przyjść o piątej, ale nie przyszedł (doveva venire alle cinque). Ma + infinito e ma być riferiscono anche voci e previsioni, come il nostro condizionale giornalistico: Jutro ma padać (domani dovrebbe piovere), On ma być bardzo bogaty (si dice che sia molto ricco). Rispetto a musieć (necessità vera) è più debole: il dovere viene da fuori.",
+      "tables": [
+        {
+          "caption": "I sensi di mieć + infinito",
+          "headers": [
+            "frase",
+            "senso",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "Masz to zrobić.",
+              "ordine, compito",
+              "Devi farlo (te lo dico io)."
+            ],
+            [
+              "Co mam robić?",
+              "chiedere istruzioni",
+              "Che cosa devo fare?"
+            ],
+            [
+              "Miał przyjść o piątej.",
+              "piano non realizzato",
+              "Doveva venire alle cinque."
+            ],
+            [
+              "Jutro ma padać.",
+              "previsione",
+              "Domani dovrebbe piovere."
+            ],
+            [
+              "Ma być ciepło.",
+              "previsione",
+              "Dovrebbe fare caldo."
+            ],
+            [
+              "On ma być bogaty.",
+              "voce riferita",
+              "Pare che sia ricco."
+            ],
+            [
+              "To ma być żart?",
+              "incredulità",
+              "Questo sarebbe uno scherzo?"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "mam",
+          "keyword": "MAMMA",
+          "stands_for": "devo: compito dato da altri"
+        },
+        {
+          "part": "ma być",
+          "keyword": "MAGO",
+          "stands_for": "dovrebbe, si dice che"
+        }
+      ],
+      "story": "La MAMMA punta il cucchiaio di legno: «DEVI finire la minestra!». Il bambino, di nascosto, chiama un MAGO, che fissa la sfera di cristallo e annuncia solenne: «Domani, così pare, DOVREBBE piovere cioccolato». L'ordine viene dalla mamma, la notizia dal mago: nessuno dei due dipende dal bambino.",
+      "art_direction": "Family kitchen, warm comic tones. Beat 1: a mother points a wooden spoon at a kid and a full bowl of soup: an order. Beat 2: the kid secretly phones a wizard, who appears and gazes into a crystal ball. Beat 3: inside the ball, chocolate rain over tomorrow's calendar page. Punchline: two arrows pointing at the kid from outside: 'told to' and 'they say'.",
+      "banner": "mam + inf · ma być",
+      "examples": [
+        {
+          "pl": "Co mam robić?",
+          "it": "Che cosa devo fare?",
+          "highlight": "mam robić"
+        },
+        {
+          "pl": "Masz to zrobić do jutra.",
+          "it": "Devi farlo entro domani.",
+          "highlight": "Masz to zrobić"
+        },
+        {
+          "pl": "Miał przyjść, ale nie przyszedł.",
+          "it": "Doveva venire, ma non è venuto.",
+          "highlight": "Miał przyjść"
+        },
+        {
+          "pl": "Jutro ma padać.",
+          "it": "Domani dovrebbe piovere.",
+          "highlight": "ma padać"
+        },
+        {
+          "pl": "Ten film ma być bardzo dobry.",
+          "it": "Dicono che questo film sia molto bello.",
+          "highlight": "ma być"
+        }
+      ],
+      "pitfalls": [
+        "Masz to zrobić è un ordine, non «hai da fare»: per «ho molto da fare» si dice Mam dużo do zrobienia.",
+        "Muszę iść = devo andare (è necessario); Mam iść = mi hanno detto di andare, è previsto che vada."
+      ]
+    },
+    {
+      "id": "genitivo-partitivo",
+      "title": "Accusativo o genitivo? Il genitivo partitivo",
+      "level": "B2",
+      "summary": "Con il genitivo si prende «un po' di» qualcosa (daj mi chleba, nalej wody); con l'accusativo la cosa intera o determinata (daj mi chleb).",
+      "explanation": "Dove l'italiano usa l'articolo partitivo («del pane», «dell'acqua»), il polacco usa il genitivo. Con i verbi perfettivi di dare, prendere, versare, comprare, il genitivo indica una quantità indefinita: Nalej mi wody (versami dell'acqua), Kupiłam sera (ho comprato del formaggio); l'accusativo indica la cosa intera o già nota: Zjadł chleb (ha mangiato il pane, tutto). Con le parole di quantità (trochę, dużo, kilo) il genitivo è obbligatorio. Alcuni verbi cambiano senso secondo il caso: nabrać wody (attingere acqua) ma nabrać kogoś (imbrogliare qualcuno); dostać list (ricevere una lettera) ma dostać gorączki (farsi venire la febbre).",
+      "tables": [
+        {
+          "caption": "Tutto o un po'",
+          "headers": [
+            "verbo",
+            "+ accusativo: la cosa intera",
+            "+ genitivo: un po' di"
+          ],
+          "rows": [
+            [
+              "kupić",
+              "kupić chleb (il pane)",
+              "kupić chleba (del pane)"
+            ],
+            [
+              "zjeść",
+              "zjeść zupę (tutta la minestra)",
+              "zjeść zupy (un po' di minestra)"
+            ],
+            [
+              "nalać",
+              "nalać wodę do wazonu (l'acqua)",
+              "nalać wody (dell'acqua)"
+            ],
+            [
+              "dać",
+              "daj mi chleb (passami il pane)",
+              "daj mi chleba (dammi del pane)"
+            ]
+          ]
+        },
+        {
+          "caption": "Il caso cambia il senso",
+          "headers": [
+            "verbo",
+            "+ accusativo",
+            "+ genitivo"
+          ],
+          "rows": [
+            [
+              "nabrać",
+              "nabrać kogoś (imbrogliare qualcuno)",
+              "nabrać wody (attingere acqua)"
+            ],
+            [
+              "dostać",
+              "dostać list (ricevere una lettera)",
+              "dostać gorączki (farsi venire la febbre)"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "daj",
+          "keyword": "DAINO",
+          "stands_for": "dammi… + genitivo"
+        },
+        {
+          "part": "trochę",
+          "keyword": "TROTA",
+          "stands_for": "un po' di + genitivo"
+        }
+      ],
+      "story": "Un DAINO affamato entra in panetteria e bela: «Dammi del pane!». Il fornaio gli porge l'intera pagnotta, ma il daino scuote la testa: ne vuole solo UN PO'. Arriva una TROTA con un coltello in pinna e taglia una fettina sottilissima: perfetto, solo un po' di pane, non tutto.",
+      "art_direction": "Village bakery, warm light. Beat 1: a hungry fallow deer walks in and asks for bread. Beat 2: the baker proudly offers a whole giant loaf; the deer shakes its head. Beat 3: a trout with a knife in its fin cuts one thin slice. Punchline: split image: whole loaf crossed out, one slice ticked: 'some'.",
+      "banner": "daj chleba · trochę wody",
+      "examples": [
+        {
+          "pl": "Daj mi chleba.",
+          "it": "Dammi del pane.",
+          "highlight": "chleba"
+        },
+        {
+          "pl": "Nalej mi wody, proszę.",
+          "it": "Versami dell'acqua, per favore.",
+          "highlight": "wody"
+        },
+        {
+          "pl": "Kupiłam trochę sera.",
+          "it": "Ho comprato un po' di formaggio.",
+          "highlight": "trochę sera"
+        },
+        {
+          "pl": "Zjedz zupę!",
+          "it": "Mangia la minestra (tutta)!",
+          "highlight": "zupę"
+        },
+        {
+          "pl": "Dostałem gorączki.",
+          "it": "Mi è venuta la febbre.",
+          "highlight": "gorączki"
+        },
+        {
+          "pl": "Nie daj się nabrać!",
+          "it": "Non farti fregare!",
+          "highlight": "nabrać"
+        }
+      ],
+      "pitfalls": [
+        "Con le cose che si contano il partitivo va al plurale: Kup jabłek (compra delle mele).",
+        "Non tutti i verbi lo ammettono: con lubić, mieć, widzieć si usa l'accusativo: Lubię chleb.",
+        "Il partitivo è tipico dei perfettivi (nalać, kupić, dać); con l'imperfettivo di solito si usa l'accusativo: Piję wodę."
+      ]
+    },
+    {
+      "id": "congiunzioni-formali",
+      "title": "Registro formale: aby, by, ażeby, iż, gdyż, lecz",
+      "level": "B2",
+      "summary": "Nello scritto formale żeby diventa aby, by o ażeby; że diventa iż; bo diventa ponieważ o gdyż; ale diventa lecz.",
+      "explanation": "Il polacco scritto e ufficiale ha le sue congiunzioni, come il nostro «affinché», «poiché», «tuttavia». Aby, by e ażeby sostituiscono żeby: con lo stesso soggetto vogliono l'infinito (Przyszedłem, aby pomóc), con un soggetto diverso la forma in -ł con le desinenze personali (Proszę, aby pan zaczekał; Chcę, abyś wiedział). Iż sostituisce że dopo i verbi di dire e pensare (Stwierdzono, iż…) ed è utile anche per non ripetere że. Ponieważ e gdyż sostituiscono bo; lecz sostituisce ale; jeżeli è la variante formale di jeśli. Ażeby e iż suonano molto ufficiali: usali nei testi scritti, non al bar.",
+      "tables": [
+        {
+          "caption": "Parlato e scritto",
+          "headers": [
+            "parlato",
+            "formale, scritto",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "żeby",
+              "aby, by, ażeby",
+              "per, affinché"
+            ],
+            [
+              "że",
+              "iż",
+              "che"
+            ],
+            [
+              "bo",
+              "ponieważ, gdyż",
+              "perché, poiché"
+            ],
+            [
+              "ale",
+              "lecz, jednak",
+              "ma, tuttavia"
+            ],
+            [
+              "jeśli",
+              "jeżeli",
+              "se"
+            ],
+            [
+              "chociaż",
+              "aczkolwiek",
+              "sebbene"
+            ],
+            [
+              "więc",
+              "zatem, toteż",
+              "quindi"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "aby",
+          "keyword": "ABITO",
+          "stands_for": "per, affinché (formale)"
+        },
+        {
+          "part": "iż",
+          "keyword": "BISCIA",
+          "stands_for": "che (formale)"
+        }
+      ],
+      "story": "Un ABITO elegantissimo entra in tribunale da solo, affinché tutti lo ammirino, e si siede al banco del notaio. Accanto a lui una BISCIA con gli occhiali sul naso srotola un documento e legge con voce solenne: «Si comunica che…». Nessuno capisce una parola, ma tutti si alzano in piedi: è la lingua UFFICIALE.",
+      "art_direction": "Courtroom, pompous mood, wood panels. Beat 1: an empty elegant suit walks in by itself, posing for admiration. Beat 2: it sits at the notary's desk. Beat 3: a snake with glasses unrolls a long scroll and reads solemnly. Punchline: the whole room stands up, confused but respectful; a wax seal stamps 'official'.",
+      "banner": "aby · iż · gdyż · lecz",
+      "examples": [
+        {
+          "pl": "Przyszedłem, aby pomóc.",
+          "it": "Sono venuto per aiutare.",
+          "highlight": "aby"
+        },
+        {
+          "pl": "Proszę, aby pan zaczekał.",
+          "it": "La prego di attendere.",
+          "highlight": "aby pan zaczekał"
+        },
+        {
+          "pl": "Zrobię wszystko, by zdążyć.",
+          "it": "Farò di tutto per arrivare in tempo.",
+          "highlight": "by"
+        },
+        {
+          "pl": "Uprzejmie informujemy, iż sklep będzie nieczynny.",
+          "it": "Vi informiamo che il negozio resterà chiuso.",
+          "highlight": "iż"
+        },
+        {
+          "pl": "Nie przyszedł, gdyż był chory.",
+          "it": "Non è venuto poiché era malato.",
+          "highlight": "gdyż"
+        },
+        {
+          "pl": "Chciałem zadzwonić, lecz nie miałem telefonu.",
+          "it": "Volevo telefonare, ma non avevo il telefono.",
+          "highlight": "lecz"
+        }
+      ],
+      "pitfalls": [
+        "Gdyż non può aprire la frase: «Gdyż był chory, nie przyszedł» è sbagliato; in testa si usa ponieważ.",
+        "Con aby e un soggetto diverso non si usa il presente: non «Proszę, aby pan zaczeka», ma aby pan zaczekał.",
+        "Non mescolare i registri: bo in una lettera ufficiale suona trascurato, iż in chat suona pomposo."
+      ]
+    },
+    {
+      "id": "locuzioni-formali",
+      "title": "Locuzioni formali: w razie, z powodu, w związku z, w celu",
+      "level": "C1",
+      "summary": "Lo scritto formale usa locuzioni preposizionali con nomi d'azione (w razie pożaru, w celu uzyskania informacji); ognuna regge un caso fisso, quasi sempre il genitivo.",
+      "explanation": "Dove il parlato usa una frase con verbo (bo był chory, żeby dostać informacje), lo stile ufficiale preferisce un nome: z powodu choroby, w celu uzyskania informacji. Queste locuzioni reggono quasi tutte il genitivo: w razie (in caso di), w celu (al fine di), z powodu e na skutek (a causa di, in seguito a), w trakcie (durante), za pomocą (per mezzo di). Fanno eccezione w związku z + strumentale (in relazione a, a causa di) e ze względu na + accusativo (in considerazione di, per via di). Il verbo diventa nome d'azione in -anie / -enie: zakończyć → po zakończeniu, uzyskać → w celu uzyskania. È lo stile dei cartelli, delle e-mail di lavoro e dei telegiornali.",
+      "tables": [
+        {
+          "caption": "Locuzioni e casi",
+          "headers": [
+            "locuzione",
+            "caso",
+            "esempio",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "w razie",
+              "genitivo",
+              "w razie pożaru",
+              "in caso di incendio"
+            ],
+            [
+              "w celu",
+              "genitivo",
+              "w celu uzyskania informacji",
+              "al fine di ottenere informazioni"
+            ],
+            [
+              "z powodu",
+              "genitivo",
+              "z powodu choroby",
+              "a causa della malattia"
+            ],
+            [
+              "na skutek",
+              "genitivo",
+              "na skutek wypadku",
+              "in seguito all'incidente"
+            ],
+            [
+              "w trakcie",
+              "genitivo",
+              "w trakcie spotkania",
+              "durante la riunione"
+            ],
+            [
+              "za pomocą",
+              "genitivo",
+              "za pomocą aplikacji",
+              "per mezzo dell'app"
+            ],
+            [
+              "w związku z",
+              "strumentale",
+              "w związku z remontem",
+              "a causa dei lavori"
+            ],
+            [
+              "ze względu na",
+              "accusativo",
+              "ze względu na pogodę",
+              "per via del tempo"
+            ],
+            [
+              "dzięki",
+              "dativo",
+              "dzięki pomocy",
+              "grazie all'aiuto"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "w razie",
+          "keyword": "RAZZO",
+          "stands_for": "in caso di + genitivo"
+        },
+        {
+          "part": "na skutek",
+          "keyword": "SCUDO",
+          "stands_for": "in seguito a + genitivo"
+        },
+        {
+          "part": "z powodu",
+          "keyword": "PROVOLONE",
+          "stands_for": "a causa di + genitivo"
+        }
+      ],
+      "story": "Un RAZZO è pronto al decollo, e un cartello avverte: in caso di esplosione usare lo SCUDO. Il razzo esplode davvero, lo scudo para i pezzi e, in seguito all'urto, rimbalza contro un PROVOLONE gigante che rotola sulla pista. A causa del provolone il volo è annullato, e lo speaker lo annuncia con voce da telegiornale: ogni CAUSA ha la sua formula.",
+      "art_direction": "Space launch pad, mock-serious news style. Beat 1: a rocket on the pad, a sign shows a shield icon 'in case of'. Beat 2: the rocket explodes, a big shield blocks the debris. Beat 3: the shield bounces into a giant provolone cheese rolling across the runway. Punchline: a TV news anchor reads 'flight cancelled due to cheese', ticker with the formal phrases.",
+      "banner": "w razie · z powodu + gen.",
+      "examples": [
+        {
+          "pl": "Z powodu deszczu mecz odwołano.",
+          "it": "A causa della pioggia la partita è stata annullata.",
+          "highlight": "Z powodu deszczu"
+        },
+        {
+          "pl": "W razie pytań proszę o kontakt.",
+          "it": "In caso di domande, vi prego di contattarmi.",
+          "highlight": "W razie pytań"
+        },
+        {
+          "pl": "W związku z remontem biblioteka jest nieczynna.",
+          "it": "Per lavori di ristrutturazione la biblioteca è chiusa.",
+          "highlight": "W związku z remontem"
+        },
+        {
+          "pl": "Ze względu na pogodę wycieczka się nie odbędzie.",
+          "it": "Per via del tempo la gita non si farà.",
+          "highlight": "Ze względu na pogodę"
+        },
+        {
+          "pl": "Na skutek wypadku droga jest zamknięta.",
+          "it": "In seguito a un incidente la strada è chiusa.",
+          "highlight": "Na skutek wypadku"
+        }
+      ],
+      "pitfalls": [
+        "Ze względu na vuole l'accusativo: ze względu na pogodę, non «na pogody».",
+        "W związku z vuole lo strumentale: w związku z tym (perciò, a questo proposito).",
+        "Z powodu si usa per cause negative o neutre; per una causa positiva si preferisce dzięki + dativo: dzięki tobie."
+      ]
+    }
+  ]
+}

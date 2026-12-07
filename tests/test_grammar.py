@@ -181,6 +181,10 @@ def test_page_api_and_lesson_pictures(settings, course):
     with TestClient(create_app(settings, NoAgent()), headers=browser) as client:
         data = client.get("/api/grammar").json()
         assert data["language"] == "Italian" and [s["id"] for s in data["sections"]] == ["casi"]
+        big = SECTIONS[0] | {"lessons": [LESSON | {"id": f"lezione-{n}"} for n in range(40)]}
+        content.load_grammar = lambda *a, **k: [copy.deepcopy(big)]  # (the course fixture restores it)
+        assert client.get("/api/grammar").headers.get("content-encoding") == "gzip"
+        content.load_grammar = lambda *a, **k: copy.deepcopy(SECTIONS)
         first = data["sections"][0]["lessons"][0]
         assert first["chain"][0]["keyword"] == "EMMA" and first["image_url"]
         picture = client.get(first["image_url"])

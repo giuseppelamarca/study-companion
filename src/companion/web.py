@@ -21,6 +21,7 @@ from importlib import resources
 from typing import Any, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, RedirectResponse, Response
 from pydantic import BaseModel, Field
 
@@ -232,6 +233,8 @@ def create_app(
         conn.close()
 
     app = FastAPI(title="Study companion", version=__version__, lifespan=lifespan)
+    # The grammar course is close to a megabyte of JSON; compressed it is a fifth of that.
+    app.add_middleware(GZipMiddleware, minimum_size=20_000)
 
     def token_matches(supplied: str) -> bool:
         return hmac.compare_digest(supplied.encode(), settings.access_token.encode())
