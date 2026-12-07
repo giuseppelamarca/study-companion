@@ -1,0 +1,338 @@
+[
+  {
+    "polish": "gotówka",
+    "translation": "contanti",
+    "part_of_speech": "noun",
+    "level": "B1"
+  },
+  {
+    "polish": "oszczędzać",
+    "translation": "risparmiare",
+    "part_of_speech": "verb",
+    "level": "B1"
+  },
+  {
+    "polish": "wydawać",
+    "translation": "spendere; pubblicare",
+    "part_of_speech": "verb",
+    "level": "B1"
+  },
+  {
+    "polish": "zniżka",
+    "translation": "sconto",
+    "part_of_speech": "noun",
+    "level": "B1"
+  },
+  {
+    "polish": "opłata",
+    "translation": "tariffa, pagamento, tassa",
+    "part_of_speech": "noun",
+    "level": "B1"
+  },
+  {
+    "polish": "przeważnie",
+    "translation": "per lo più, di solito",
+    "part_of_speech": "adverb",
+    "level": "B1"
+  },
+  {
+    "polish": "paragon",
+    "translation": "scontrino",
+    "part_of_speech": "noun",
+    "level": "B1"
+  },
+  {
+    "polish": "wynajmować",
+    "translation": "affittare, prendere in affitto",
+    "part_of_speech": "verb",
+    "level": "B1"
+  },
+  {
+    "polish": "czynsz",
+    "translation": "affitto, canone",
+    "part_of_speech": "noun",
+    "level": "B1"
+  },
+  {
+    "polish": "przepis",
+    "translation": "ricetta; norma, regola",
+    "part_of_speech": "noun",
+    "level": "B1"
+  },
+  {
+    "polish": "pożyczać",
+    "translation": "prestare, prendere in prestito",
+    "part_of_speech": "verb",
+    "level": "B1"
+  },
+  {
+    "polish": "zakładać",
+    "translation": "indossare, mettersi; fondare",
+    "part_of_speech": "verb",
+    "level": "B1"
+  },
+  {
+    "polish": "zdejmować",
+    "translation": "togliere, togliersi",
+    "part_of_speech": "verb",
+    "level": "B1"
+  },
+  {
+    "polish": "rozmiar",
+    "translation": "taglia, misura",
+    "part_of_speech": "noun",
+    "level": "B1"
+  },
+  {
+    "polish": "ciasny",
+    "translation": "stretto, angusto",
+    "part_of_speech": "adjective",
+    "level": "B1"
+  },
+  {
+    "polish": "wydatek",
+    "translation": "spesa, uscita",
+    "part_of_speech": "noun",
+    "level": "B1"
+  },
+  {
+    "polish": "wypłata",
+    "translation": "stipendio, paga; prelievo",
+    "part_of_speech": "noun",
+    "level": "B1"
+  },
+  {
+    "polish": "przesyłka",
+    "translation": "spedizione, pacco",
+    "part_of_speech": "noun",
+    "level": "B1"
+  },
+  {
+    "polish": "dostarczać",
+    "translation": "consegnare, fornire",
+    "part_of_speech": "verb",
+    "level": "B1"
+  },
+  {
+    "polish": "zwracać",
+    "translation": "restituire, rendere",
+    "part_of_speech": "verb",
+    "level": "B1"
+  },
+  {
+    "polish": "wymieniać",
+    "translation": "cambiare, sostituire",
+    "part_of_speech": "verb",
+    "level": "B1"
+  },
+  {
+    "polish": "darmowy",
+    "translation": "gratuito",
+    "part_of_speech": "adjective",
+    "level": "B1"
+  },
+  {
+    "polish": "używany",
+    "translation": "usato, di seconda mano",
+    "part_of_speech": "adjective",
+    "level": "B1"
+  },
+  {
+    "polish": "naprawiać",
+    "translation": "riparare, aggiustare",
+    "part_of_speech": "verb",
+    "level": "B1"
+  },
+  {
+    "polish": "psuć się",
+    "translation": "guastarsi, andare a male",
+    "part_of_speech": "verb",
+    "level": "B1"
+  },
+  {
+    "polish": "usterka",
+    "translation": "guasto, difetto",
+    "part_of_speech": "noun",
+    "level": "B1"
+  },
+  {
+    "polish": "reklamacja",
+    "translation": "reclamo",
+    "part_of_speech": "noun",
+    "level": "B1"
+  },
+  {
+    "polish": "opakowanie",
+    "translation": "confezione, imballaggio",
+    "part_of_speech": "noun",
+    "level": "B1"
+  },
+  {
+    "polish": "przymierzać",
+    "translation": "provare (un vestito)",
+    "part_of_speech": "verb",
+    "level": "B1"
+  },
+  {
+    "polish": "luźny",
+    "translation": "largo, comodo; allentato",
+    "part_of_speech": "adjective",
+    "level": "B1"
+  },
+  {
+    "polish": "guzik",
+    "translation": "bottone",
+    "part_of_speech": "noun",
+    "level": "B1"
+  },
+  {
+    "polish": "surowy",
+    "translation": "crudo; severo",
+    "part_of_speech": "adjective",
+    "level": "B1"
+  },
+  {
+    "polish": "ostry",
+    "translation": "piccante; affilato, tagliente",
+    "part_of_speech": "adjective",
+    "level": "B1"
+  },
+  {
+    "polish": "tłusty",
+    "translation": "grasso, unto",
+    "part_of_speech": "adjective",
+    "level": "B1"
+  },
+  {
+    "polish": "dojrzały",
+    "translation": "maturo",
+    "part_of_speech": "adjective",
+    "level": "B1"
+  },
+  {
+    "polish": "chrupiący",
+    "translation": "croccante",
+    "part_of_speech": "adjective",
+    "level": "B1"
+  },
+  {
+    "polish": "przyprawa",
+    "translation": "spezia, condimento",
+    "part_of_speech": "noun",
+    "level": "B1"
+  },
+  {
+    "polish": "smażyć",
+    "translation": "friggere",
+    "part_of_speech": "verb",
+    "level": "B1"
+  },
+  {
+    "polish": "kroić",
+    "translation": "tagliare, affettare",
+    "part_of_speech": "verb",
+    "level": "B1"
+  },
+  {
+    "polish": "obierać",
+    "translation": "sbucciare, pelare",
+    "part_of_speech": "verb",
+    "level": "B1"
+  },
+  {
+    "polish": "patelnia",
+    "translation": "padella",
+    "part_of_speech": "noun",
+    "level": "B1"
+  },
+  {
+    "polish": "piekarnik",
+    "translation": "forno",
+    "part_of_speech": "noun",
+    "level": "B1"
+  },
+  {
+    "polish": "na wynos",
+    "translation": "da asporto",
+    "part_of_speech": "phrase",
+    "level": "B1"
+  },
+  {
+    "polish": "pranie",
+    "translation": "bucato",
+    "part_of_speech": "noun",
+    "level": "B1"
+  },
+  {
+    "polish": "prasować",
+    "translation": "stirare",
+    "part_of_speech": "verb",
+    "level": "B1"
+  },
+  {
+    "polish": "wycierać",
+    "translation": "asciugare, pulire (con un panno)",
+    "part_of_speech": "verb",
+    "level": "B1"
+  },
+  {
+    "polish": "odkurzacz",
+    "translation": "aspirapolvere",
+    "part_of_speech": "noun",
+    "level": "B1"
+  },
+  {
+    "polish": "pościel",
+    "translation": "biancheria da letto",
+    "part_of_speech": "noun",
+    "level": "B1"
+  },
+  {
+    "polish": "szuflada",
+    "translation": "cassetto",
+    "part_of_speech": "noun",
+    "level": "B1"
+  },
+  {
+    "polish": "kran",
+    "translation": "rubinetto",
+    "part_of_speech": "noun",
+    "level": "B1"
+  },
+  {
+    "polish": "przytulny",
+    "translation": "accogliente, confortevole",
+    "part_of_speech": "adjective",
+    "level": "B1"
+  },
+  {
+    "polish": "remont",
+    "translation": "ristrutturazione, lavori in casa",
+    "part_of_speech": "noun",
+    "level": "B1"
+  },
+  {
+    "polish": "przeprowadzka",
+    "translation": "trasloco",
+    "part_of_speech": "noun",
+    "level": "B1"
+  },
+  {
+    "polish": "kaucja",
+    "translation": "cauzione, deposito",
+    "part_of_speech": "noun",
+    "level": "B1"
+  },
+  {
+    "polish": "przeterminowany",
+    "translation": "scaduto",
+    "part_of_speech": "adjective",
+    "level": "B1"
+  },
+  {
+    "polish": "na raty",
+    "translation": "a rate",
+    "part_of_speech": "phrase",
+    "level": "B1"
+  }
+]
