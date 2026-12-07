@@ -1,0 +1,792 @@
+{
+  "id": "frase",
+  "title": "La frase",
+  "intro": "Come si costruisce una frase polacca: l'ordine delle parole, le domande, le negazioni doppie, le congiunzioni, le subordinate con że, żeby e który, il periodo ipotetico e il discorso indiretto. Qui le parole diventano discorso: è la parte che fa suonare naturale tutto il resto.",
+  "lessons": [
+    {
+      "id": "ordine-tema-rema",
+      "title": "Ordine delle parole: prima il noto, poi il nuovo",
+      "level": "B1",
+      "summary": "L'ordine è libero perché i casi dicono chi fa che cosa, ma non è casuale: all'inizio sta ciò che è già noto (tema), alla fine l'informazione nuova (rema).",
+      "explanation": "In polacco le desinenze mostrano chi è il soggetto e chi l'oggetto: Ewa kocha Adama e Adama kocha Ewa dicono entrambe che Eva ama Adamo. L'ordine neutro è soggetto, verbo, oggetto, ma si sposta per mettere in fondo la parte nuova o importante, quella che risponde alla domanda. Alla domanda Kto kupił chleb? si risponde Chleb kupił Marek, alla domanda Co kupił Marek? si risponde Marek kupił chleb. Siccome il polacco non ha articoli, la posizione fa il lavoro che in italiano fanno un/il: Na stole leży książka (c'è un libro sul tavolo, nuovo) contro Książka leży na stole (il libro, quello noto, è sul tavolo).",
+      "tables": [
+        {
+          "caption": "La risposta mette in fondo ciò che si chiede",
+          "headers": ["domanda", "risposta", "parte nuova"],
+          "rows": [
+            ["Kto kupił chleb?", "Chleb kupił Marek.", "Marek"],
+            ["Co kupił Marek?", "Marek kupił chleb.", "chleb"],
+            ["Co leży na stole?", "Na stole leży książka.", "książka (un libro)"],
+            ["Gdzie leży książka?", "Książka leży na stole.", "na stole"],
+            ["Kogo kocha Ewa?", "Ewa kocha Adama.", "Adama"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "znane", "keyword": "ZANNE", "stands_for": "il già noto (tema): all'inizio" },
+        { "part": "na końcu", "keyword": "CONIGLIO", "stands_for": "alla fine: la novità (rema)" }
+      ],
+      "story": "Sul palco entrano per prime le ZANNE del solito vecchio elefante, che tutti conoscono già: il pubblico sbadiglia. L'elefante attraversa la scena e con le zanne urta il cilindro del mago, che sta proprio in fondo. All'ultimo istante ne salta fuori un CONIGLIO gigante e il teatro esplode: la NOVITÀ arriva sempre alla fine.",
+      "art_direction": "Theatre stage, warm spotlight. Setup: a bored audience yawning. Beat 1: the tusks (ZANNE) of a well-known old elephant enter first, nobody cares. Beat 2: the elephant crosses the stage and its tusks bump a magician's top hat standing at the far end. Beat 3: at the very last moment a giant rabbit (CONIGLIO) pops out. Punchline: the audience cheers wildly, the scene turns into a sentence with the rabbit at its END: the new thing comes last.",
+      "banner": "znane → nowe (na końcu)",
+      "examples": [
+        { "pl": "Na stole leży książka.", "it": "Sul tavolo c'è un libro.", "highlight": "książka" },
+        { "pl": "Książka leży na stole.", "it": "Il libro è sul tavolo.", "highlight": "na stole" },
+        { "pl": "Chleb kupił Marek.", "it": "Il pane l'ha comprato Marek.", "highlight": "Marek" },
+        { "pl": "Adama kocha Ewa.", "it": "Adamo lo ama Eva (è Eva che ama Adamo).", "highlight": "Ewa" },
+        { "pl": "Do Polski przyjechałem w maju.", "it": "In Polonia sono arrivato a maggio.", "highlight": "w maju" }
+      ],
+      "pitfalls": [
+        "Non serve un costrutto come «è Marek che...»: basta spostare Marek in fondo alla frase (Chleb kupił Marek).",
+        "Un nome all'inizio della frase si capisce di solito come già noto («il»), alla fine come nuovo («un»): scegli l'ordine pensando agli articoli italiani.",
+        "L'ordine è libero, ma un ordine strano su una frase neutra suona enfatico o poetico: in caso di dubbio usa soggetto, verbo, oggetto."
+      ]
+    },
+    {
+      "id": "posizione-sie-pronomi-brevi",
+      "title": "Dove vanno się e i pronomi brevi (mi, ci, go, mu)",
+      "level": "A2",
+      "summary": "Się e le forme brevi dei pronomi (mi, ci, go, mu, cię) non stanno mai all'inizio della frase: si appoggiano a una parola che le precede, di solito vicino al verbo.",
+      "explanation": "Le forme brevi sono parole senza accento: się, mi, ci, cię, go, mu. Non possono aprire la frase, quindi si mettono dopo la prima parola accentata o subito dopo il verbo: Jak się nazywasz?, Widziałem go wczoraj, Dam ci to jutro. Spesso scivolano davanti al verbo: Bardzo się cieszę, Nie wiem, czy się zgodzi. Quando ci sono più forme brevi, il pronome viene prima di się: Podoba mi się, Chce mi się pić. Se vuoi mettere il pronome all'inizio o sottolinearlo, usi la forma lunga accentata: Mnie się podoba (a ME piace), Jemu dałem książkę. In una frase cortissima się può stare in fondo: Uczę się, Boję się.",
+      "tables": [
+        {
+          "caption": "Giusto e sbagliato",
+          "headers": ["giusto", "da evitare", "perché"],
+          "rows": [
+            ["Podoba mi się.", "Mi się podoba.", "mi non apre la frase"],
+            ["Nie podoba mi się.", "Nie mi się podoba.", "nie va attaccato al verbo"],
+            ["Widziałem go.", "Go widziałem.", "go non apre la frase"],
+            ["Dałem mu książkę.", "Mu dałem książkę.", "mu non apre la frase"],
+            ["Jemu dałem książkę.", "", "forma lunga: enfasi (a LUI)"],
+            ["Bardzo się cieszę.", "", "się davanti al verbo: normale"]
+          ]
+        },
+        {
+          "caption": "Forma breve e forma lunga",
+          "headers": ["", "breve (atona)", "lunga (enfasi, dopo preposizione)"],
+          "rows": [
+            ["a me", "mi", "mnie"],
+            ["a te", "ci", "tobie"],
+            ["a lui", "mu", "jemu, niemu"],
+            ["te", "cię", "ciebie"],
+            ["lui", "go", "jego, niego"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "się", "keyword": "SCIENZIATO", "stands_for": "si riflessivo: mai al primo posto" },
+        { "part": "mi", "keyword": "MIELE", "stands_for": "a me, forma breve" },
+        { "part": "go", "keyword": "GOMMA", "stands_for": "lo (lui), forma breve" }
+      ],
+      "story": "Uno SCIENZIATO vuole salire per primo sul trenino, ma il capotreno lo spinge giù e lui si aggrappa dietro la locomotiva. Dalla sua tasca cola MIELE appiccicoso, che incolla al vagone una GOMMA da masticare enorme. Il trenino parte: davanti la locomotiva, e i piccoli tutti attaccati DIETRO, mai in testa.",
+      "art_direction": "Toy train station, sunny. Setup: a locomotive ready to leave. Beat 1: a scientist in a lab coat (SCIENZIATO) tries to sit in front, gets pushed off and clings behind the engine. Beat 2: honey (MIELE) drips from his pocket. Beat 3: the honey glues a huge pink chewing gum (GOMMA) to the wagon. Punchline: the train leaves, big locomotive first, the little ones all stuck BEHIND it, never in front.",
+      "banner": "Podoba mi się. (mai 1°)",
+      "examples": [
+        { "pl": "Jak się nazywasz?", "it": "Come ti chiami?", "highlight": "się" },
+        { "pl": "Bardzo mi się podoba.", "it": "Mi piace molto.", "highlight": "mi się" },
+        { "pl": "Nie chce mi się iść.", "it": "Non ho voglia di andare.", "highlight": "mi się" },
+        { "pl": "Widziałem go wczoraj.", "it": "L'ho visto ieri.", "highlight": "go" },
+        { "pl": "Mnie się to nie podoba.", "it": "A me questo non piace.", "highlight": "Mnie" }
+      ],
+      "pitfalls": [
+        "In italiano «mi» e «lo» possono aprire la frase (Mi piace, Lo vedo); in polacco no: Podoba mi się, Widzę go.",
+        "Dopo una preposizione si usa sempre la forma lunga: dla mnie, do niego, z tobą, mai «dla mi».",
+        "«Mi się podoba» si sente nel parlato, ma nella lingua curata si dice Podoba mi się o, con enfasi, Mnie się podoba."
+      ]
+    },
+    {
+      "id": "domande-czy",
+      "title": "Domande sì / no: czy e l'intonazione",
+      "level": "A1",
+      "summary": "Una domanda sì / no si apre con czy oppure si fa solo con la voce che sale alla fine; czy in mezzo a due scelte vuol dire «o».",
+      "explanation": "Il polacco non inverte soggetto e verbo: per trasformare un'affermazione in domanda si mette czy all'inizio (Czy masz czas?) oppure si lascia la frase com'è e si alza la voce sull'ultima parola (Masz czas?), proprio come in italiano. Czy è più chiaro e più cortese, la sola intonazione è tipica del parlato. Nelle domande alternative czy significa «o»: Kawa czy herbata?, Idziesz czy zostajesz? Nella risposta si dice tak (sì) o nie (no) e spesso si ripete il verbo: Masz czas? Tak, mam. Nie, nie mam.",
+      "tables": [
+        {
+          "caption": "Dall'affermazione alla domanda",
+          "headers": ["affermazione", "domanda con czy", "solo intonazione"],
+          "rows": [
+            ["Masz czas.", "Czy masz czas?", "Masz czas? ↗"],
+            ["Pan jest z Polski.", "Czy pan jest z Polski?", "Pan jest z Polski? ↗"],
+            ["Lubisz kawę.", "Czy lubisz kawę?", "Lubisz kawę? ↗"]
+          ]
+        },
+        {
+          "caption": "Domande alternative e risposte",
+          "headers": ["polacco", "italiano"],
+          "rows": [
+            ["Kawa czy herbata?", "Caffè o tè?"],
+            ["Idziesz czy zostajesz?", "Vai o resti?"],
+            ["Tak, mam.", "Sì (ce l'ho)."],
+            ["Nie, nie mam.", "No (non ce l'ho)."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "czy", "keyword": "CILIEGIA", "stands_for": "apre la domanda sì / no" },
+        { "part": "… czy …", "keyword": "CIMICE", "stands_for": "«o» tra due possibilità" },
+        { "part": "tak", "keyword": "TACCO", "stands_for": "sì" }
+      ],
+      "story": "Una CILIEGIA gigante piomba dal cielo con un enorme punto interrogativo attaccato al picciolo e rotola davanti a una CIMICE affamata, che resta paralizzata: la mangio o scappo? Alla fine la cimice batte per terra un TACCO minuscolo e grida felice la risposta: SÌ!",
+      "art_direction": "Garden path, bright summer colours. Setup: a big question mark floating in the sky. Beat 1: a giant cherry (CILIEGIA) falls with the question mark hanging from its stalk. Beat 2: it rolls in front of a hungry bug (CIMICE), who freezes, looking left and right: eat it or run? Beat 3: the bug stamps a tiny high heel (TACCO). Punchline: the bug shouts YES and hugs the cherry: a yes/no question answered.",
+      "banner": "Czy…? · …czy…? · Tak!",
+      "examples": [
+        { "pl": "Czy masz czas?", "it": "Hai tempo?", "highlight": "Czy" },
+        { "pl": "Masz czas?", "it": "Hai tempo? (solo intonazione)", "highlight": "Masz czas?" },
+        { "pl": "Czy pan jest z Polski?", "it": "Lei è polacco?", "highlight": "Czy" },
+        { "pl": "Kawa czy herbata?", "it": "Caffè o tè?", "highlight": "czy" },
+        { "pl": "Idziesz czy zostajesz?", "it": "Vai o resti?", "highlight": "czy" }
+      ],
+      "pitfalls": [
+        "Nelle domande alternative «o» è czy, non lub o albo: Kawa czy herbata?",
+        "Non serve invertire soggetto e verbo come in inglese: basta czy davanti alla frase affermativa, Czy on jest w domu?",
+        "Nella risposta negativa nie compare due volte, una per «no» e una per negare il verbo: Nie, nie mam."
+      ]
+    },
+    {
+      "id": "parole-interrogative",
+      "title": "Le parole interrogative: kto, co, gdzie, kiedy, jak",
+      "level": "A1",
+      "summary": "Le domande aperte cominciano con una parola interrogativa (kto, co, gdzie, kiedy, jak, dlaczego, ile...) e il resto della frase non cambia ordine.",
+      "explanation": "Come in italiano, la parola interrogativa va all'inizio e il resto segue nell'ordine normale: Gdzie mieszkasz?, Kiedy wracasz? La voce scende alla fine, non sale come nelle domande sì / no. Kto (chi) e co (che cosa) si declinano: Kogo widzisz? (chi vedi?), Z kim idziesz? (con chi vai?), O czym myślisz? (a che cosa pensi?). Per il luogo il polacco distingue gdzie (dove si sta), dokąd (dove si va) e skąd (da dove). Jaki chiede le caratteristiche (che tipo di, com'è), który chiede di scegliere tra cose note (quale).",
+      "tables": [
+        {
+          "caption": "Le parole interrogative",
+          "headers": ["polacco", "italiano", "esempio"],
+          "rows": [
+            ["kto?", "chi?", "Kto to jest?"],
+            ["co?", "che cosa?", "Co robisz?"],
+            ["gdzie?", "dove? (stato)", "Gdzie jesteś?"],
+            ["dokąd?", "dove? (moto verso)", "Dokąd idziesz?"],
+            ["skąd?", "da dove?", "Skąd jesteś?"],
+            ["kiedy?", "quando?", "Kiedy wracasz?"],
+            ["jak?", "come?", "Jak się masz?"],
+            ["dlaczego?", "perché?", "Dlaczego płaczesz?"],
+            ["po co?", "a che scopo?", "Po co ci to?"],
+            ["ile?", "quanto?", "Ile to kosztuje?"],
+            ["jaki? jaka? jakie?", "che tipo di? com'è?", "Jaki to film?"],
+            ["który? która? które?", "quale?", "Który dom jest twój?"],
+            ["czyj? czyja? czyje?", "di chi?", "Czyj to telefon?"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "co", "keyword": "ZOCCOLO", "stands_for": "che cosa?" },
+        { "part": "kiedy", "keyword": "CHIESA", "stands_for": "quando?" },
+        { "part": "jak", "keyword": "YAK", "stands_for": "come?" }
+      ],
+      "story": "Uno ZOCCOLO di legno vola giù dalle scale strillando «che cosa succede?» e si schianta contro la campana della CHIESA. La campana impazzita rintocca «quando? quando?» e sveglia un YAK peloso, che esce dal portone a testa in giù chiedendo «come? dove? perché?». Il paese intero resta a bocca aperta, coperto di punti interrogativi: tutte DOMANDE, nessuna risposta.",
+      "art_direction": "Mountain village, cartoon style. Beat 1: a wooden clog (ZOCCOLO) flies down the stairs, bubble 'what?', and smashes into a church bell. Beat 2: the church (CHIESA) bell swings wildly, bubble 'when? when?'. Beat 3: a shaggy yak (YAK) wakes up and stumbles out upside down, bubbles 'how? where? why?'. Punchline: the whole village gapes, raining question marks: only questions, no answers.",
+      "banner": "co? kiedy? jak? gdzie?",
+      "examples": [
+        { "pl": "Co to jest?", "it": "Che cos'è?", "highlight": "Co" },
+        { "pl": "Gdzie mieszkasz?", "it": "Dove abiti?", "highlight": "Gdzie" },
+        { "pl": "Kiedy wracasz?", "it": "Quando torni?", "highlight": "Kiedy" },
+        { "pl": "Skąd jesteś?", "it": "Di dove sei?", "highlight": "Skąd" },
+        { "pl": "Dokąd idziesz?", "it": "Dove vai?", "highlight": "Dokąd" },
+        { "pl": "Ile to kosztuje?", "it": "Quanto costa?", "highlight": "Ile" }
+      ],
+      "pitfalls": [
+        "«Dove vai?» è Dokąd idziesz? (o, nel parlato, Gdzie idziesz?), ma «dove sei?» è sempre Gdzie jesteś?",
+        "Kto vuole il verbo al maschile singolare anche se si pensa a donne: Kto przyszedł?",
+        "Jaki e który non sono uguali: Jaki to samochód? (che macchina è, di che tipo) contro Który samochód jest twój? (quale delle macchine)."
+      ]
+    },
+    {
+      "id": "negazione-multipla",
+      "title": "La negazione doppia: nikt, nic, nigdy, nigdzie, żaden + nie",
+      "level": "A2",
+      "summary": "Con nikt, nic, nigdy, nigdzie e żaden il verbo vuole sempre anche nie, in qualunque posizione si trovino: Nikt nie przyszedł.",
+      "explanation": "In polacco le negazioni si sommano: ogni parola negativa ha bisogno di nie davanti al verbo. L'italiano lo fa solo quando la parola negativa segue il verbo (non vedo niente), mentre dice «nessuno è venuto» senza non; il polacco invece mette nie sempre: Nikt nie przyszedł, Nic nie widzę. Se ne possono mettere più insieme: Nikt nigdy nic nie mówi. Nikt e nic si declinano (nikogo, nikomu, niczego, niczym) e dopo il verbo negato l'oggetto va al genitivo: Nie widzę nikogo, Nie mam żadnych pytań. Żaden (nessuno, nessun) si accorda come un aggettivo: żaden, żadna, żadne.",
+      "tables": [
+        {
+          "caption": "Dal positivo al negativo",
+          "headers": ["positivo", "negativo", "italiano"],
+          "rows": [
+            ["ktoś", "nikt (nie)", "qualcuno / nessuno"],
+            ["coś", "nic (nie)", "qualcosa / niente"],
+            ["kiedyś, zawsze", "nigdy (nie)", "una volta, sempre / mai"],
+            ["gdzieś", "nigdzie (nie)", "da qualche parte / da nessuna parte"],
+            ["jakiś, każdy", "żaden (nie)", "qualche, ogni / nessun"],
+            ["czyjś", "niczyj (nie)", "di qualcuno / di nessuno"]
+          ]
+        },
+        {
+          "caption": "Nikt e nic nei casi",
+          "headers": ["caso", "nikt", "nic"],
+          "rows": [
+            ["nominativo", "nikt", "nic"],
+            ["genitivo", "nikogo", "niczego (nic)"],
+            ["accusativo", "nikogo", "nic"],
+            ["dativo", "nikomu", "niczemu"],
+            ["strumentale", "nikim", "niczym"],
+            ["locativo", "o nikim", "o niczym"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "nikt", "keyword": "NICCHIA", "stands_for": "nessuno" },
+        { "part": "nic", "keyword": "NIZZA", "stands_for": "niente" },
+        { "part": "nie", "keyword": "NEVE", "stands_for": "sempre davanti al verbo" }
+      ],
+      "story": "In una NICCHIA del muro non c'è nessuno: la statua è scappata a NIZZA, dove sulla spiaggia non trova niente, neanche un ombrellone. Allora cade la NEVE, copre la statua, la spiaggia e perfino il verbo, e su tutto compare un doppio cartello rosso: NO e ancora NO.",
+      "art_direction": "Split scene, comic style. Beat 1: an empty niche in an old wall (NICCHIA), only footprints leaving. Beat 2: the runaway statue on an empty beach in Nice (NIZZA), looking around: nothing at all. Beat 3: heavy snow (NEVE) falls and buries everything. Punchline: two big red NO signs pop up over the snow, double negation: nobody, nothing, and still a NO on the verb.",
+      "banner": "Nikt nic nie… · Nigdy nie…",
+      "examples": [
+        { "pl": "Nikt nie przyszedł.", "it": "Non è venuto nessuno.", "highlight": "Nikt nie" },
+        { "pl": "Nic nie widzę.", "it": "Non vedo niente.", "highlight": "Nic nie" },
+        { "pl": "Nigdy nie byłam w Krakowie.", "it": "Non sono mai stata a Cracovia.", "highlight": "Nigdy nie" },
+        { "pl": "Nigdzie nie idę.", "it": "Non vado da nessuna parte.", "highlight": "Nigdzie nie" },
+        { "pl": "Nie mam żadnych pytań.", "it": "Non ho nessuna domanda.", "highlight": "żadnych" },
+        { "pl": "Nikt nigdy nic nie mówi.", "it": "Nessuno dice mai niente.", "highlight": "Nikt nigdy nic nie" }
+      ],
+      "pitfalls": [
+        "«Nessuno è venuto» non si traduce parola per parola: senza nie, «Nikt przyszedł» è un errore. Si dice Nikt nie przyszedł.",
+        "Dopo il verbo negato l'oggetto va al genitivo: Nie znam nikogo, Nie mam żadnego problemu.",
+        "Come risposta breve bastano le parole negative da sole: Kto to zrobił? Nikt. Co robisz? Nic."
+      ]
+    },
+    {
+      "id": "congiunzioni-i-a-ale",
+      "title": "I, a, ale: «e», «e invece», «ma»",
+      "level": "A1",
+      "summary": "I unisce e somma, a collega due cose messe a confronto (e invece), ale oppone con forza (ma).",
+      "explanation": "L'italiano «e» corrisponde a due parole polacche. I somma elementi che vanno nella stessa direzione: Mam brata i siostrę. A collega due frasi che si confrontano o cambia argomento: On pije kawę, a ona herbatę (lui beve caffè, e lei invece tè); per questo «e tu?» si dice A ty? Ale è il vero «ma», una contrapposizione o una sorpresa: Jestem zmęczony, ale szczęśliwy. Davanti ad a e ale si mette sempre la virgola, davanti a un i semplice no.",
+      "tables": [
+        {
+          "caption": "I, a, ale a confronto",
+          "headers": ["congiunzione", "valore", "esempio"],
+          "rows": [
+            ["i", "e (somma)", "Mam brata i siostrę."],
+            ["a", "e invece (confronto)", "On pije kawę, a ona herbatę."],
+            ["a", "e (cambio di argomento)", "Jestem z Włoch, a ty?"],
+            ["ale", "ma (opposizione)", "Jestem zmęczony, ale szczęśliwy."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "i", "keyword": "ISOLA", "stands_for": "e: somma" },
+        { "part": "a", "keyword": "ALBERO", "stands_for": "e invece: confronto" },
+        { "part": "ale", "keyword": "BALENA", "stands_for": "ma: opposizione" }
+      ],
+      "story": "Su un'ISOLA minuscola ci sono una capanna e un'amaca e una noce di cocco, tutte una sopra l'altra. Io dormo all'ombra dell'ALBERO, tu invece nuoti nel mare, finché arriva una BALENA che spalanca la bocca per inghiottirti. MA è troppo grassa e resta incastrata tra gli scogli.",
+      "art_direction": "Tropical sea, bright cartoon. Beat 1: a tiny island (ISOLA) where a hut, a hammock and a coconut pile up one on top of another: adding. Beat 2: one character sleeps under the palm tree (ALBERO), the other swims: a split screen, me versus you. Beat 3: a whale (BALENA) opens its mouth wide. Punchline: BUT the whale is too fat and gets stuck between two rocks, the swimmer waves, saved.",
+      "banner": "i e · a invece · ale ma",
+      "examples": [
+        { "pl": "Jestem z Włoch, a ty?", "it": "Io sono italiano, e tu?", "highlight": "a ty" },
+        { "pl": "Mam brata i siostrę.", "it": "Ho un fratello e una sorella.", "highlight": "brata i siostrę" },
+        { "pl": "On pije kawę, a ona herbatę.", "it": "Lui beve caffè, lei invece tè.", "highlight": "a ona" },
+        { "pl": "Jestem zmęczony, ale szczęśliwy.", "it": "Sono stanco ma felice.", "highlight": "ale" },
+        { "pl": "Chciałem przyjść, ale nie miałem czasu.", "it": "Volevo venire, ma non avevo tempo.", "highlight": "ale" }
+      ],
+      "pitfalls": [
+        "«E tu?» è A ty?; I ty? vuol dire «anche tu?».",
+        "Davanti ad a e ale ci vuole sempre la virgola; davanti a un i singolo no: brat i siostra.",
+        "Dopo una frase negativa la correzione si fa con tylko o lecz: Nie jestem Polakiem, tylko Włochem (non sono polacco, ma italiano)."
+      ]
+    },
+    {
+      "id": "congiunzioni-lub-ani-wiec-czyli",
+      "title": "Lub / albo, ani… ani, więc, czyli",
+      "level": "A2",
+      "summary": "Lub e albo offrono una scelta (o), ani… ani esclude entrambe le cose (né… né), więc introduce la conseguenza (quindi), czyli spiega (cioè).",
+      "explanation": "Lub e albo significano «o»: lub è un po' più formale, albo… albo vuol dire «o… o», una delle due. Nelle domande però «o» si dice czy: Kawa czy herbata? Ani… ani (né… né) va con il verbo negato da nie, e l'oggetto di un verbo negato va al genitivo: Nie piję ani kawy, ani herbaty. Więc presenta la conseguenza (Pada, więc zostaję w domu), come dlatego (perciò). Czyli spiega o riformula ciò che si è appena detto: Wracam pojutrze, czyli w piątek.",
+      "tables": [
+        {
+          "caption": "Scegliere, escludere, concludere, spiegare",
+          "headers": ["congiunzione", "italiano", "esempio"],
+          "rows": [
+            ["lub, albo", "o", "kartą lub gotówką"],
+            ["albo… albo…", "o… o…", "Albo dziś, albo nigdy."],
+            ["ani… ani… (+ nie)", "né… né…", "Nie piję ani kawy, ani herbaty."],
+            ["więc", "quindi, allora", "Pada, więc zostaję w domu."],
+            ["dlatego", "perciò", "Jestem chory, dlatego nie idę."],
+            ["czyli", "cioè", "pojutrze, czyli w piątek"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "lub", "keyword": "LUPO", "stands_for": "o: una scelta" },
+        { "part": "ani", "keyword": "ANITRA", "stands_for": "né… né: niente delle due" },
+        { "part": "więc", "keyword": "VIENNA", "stands_for": "quindi: la conseguenza" },
+        { "part": "czyli", "keyword": "CILIEGIA", "stands_for": "cioè: la spiegazione" }
+      ],
+      "story": "Un LUPO affamato non sa scegliere: la pecora bianca o quella nera? Mentre esita, un'ANITRA gli porta via tutte e due: né bianca né nera. Il lupo, furioso, salta sul treno per VIENNA, e QUINDI finisce in una pasticceria viennese, dove ordina una torta alla CILIEGIA, CIOÈ la sua cena: altro che pecore!",
+      "art_direction": "Countryside, then a Viennese pastry shop. Beat 1: a wolf (LUPO) looks at a white and a black sheep, thought bubble 'this OR that?'. Beat 2: a duck (ANITRA) flies off carrying both sheep: neither one nor the other. Beat 3: the furious wolf boards a train to Vienna (VIENNA), so he ends up in a café. Punchline: he points at a cherry cake (CILIEGIA), a bubble says 'that is, dinner'.",
+      "banner": "lub · ani…ani · więc · czyli",
+      "examples": [
+        { "pl": "Możesz zapłacić kartą lub gotówką.", "it": "Puoi pagare con la carta o in contanti.", "highlight": "lub" },
+        { "pl": "Nie piję ani kawy, ani herbaty.", "it": "Non bevo né caffè né tè.", "highlight": "ani kawy, ani herbaty" },
+        { "pl": "Albo dziś, albo nigdy.", "it": "O oggi o mai.", "highlight": "Albo" },
+        { "pl": "Pada, więc zostaję w domu.", "it": "Piove, quindi resto a casa.", "highlight": "więc" },
+        { "pl": "Wracam pojutrze, czyli w piątek.", "it": "Torno dopodomani, cioè venerdì.", "highlight": "czyli" }
+      ],
+      "pitfalls": [
+        "Con ani… ani il verbo resta negato: Nie mam ani brata, ani siostry, non «Mam ani brata...».",
+        "Nelle domande alternative non si usa lub: Kawa czy herbata?",
+        "Dlatego vuol dire «perciò», non «perché»: Jestem chory, dlatego nie idę."
+      ]
+    },
+    {
+      "id": "subordinate-ze",
+      "title": "Le subordinate con że (che)",
+      "level": "A2",
+      "summary": "Ciò che si dice, si pensa o si sa si introduce con że, sempre dopo una virgola e con il verbo nel tempo normale, mai un congiuntivo.",
+      "explanation": "Że è il «che» dichiarativo italiano: Myślę, że masz rację, Wiem, że jesteś zmęczona, Mówi, że nie ma czasu. In polacco non esiste il congiuntivo: dove l'italiano dice «penso che sia», «spero che venga», «sono contento che tu sia venuto», il polacco usa il normale indicativo, con il tempo che si intende davvero (Mam nadzieję, że przyjdziesz, al futuro). Prima di że ci vuole sempre la virgola. Quando il verbo regge una preposizione, si usa to, że: Chodzi o to, że... (il punto è che), Dziękuję za to, że przyszedłeś.",
+      "tables": [
+        {
+          "caption": "Congiuntivo italiano, indicativo polacco",
+          "headers": ["italiano", "polacco"],
+          "rows": [
+            ["Penso che tu abbia ragione.", "Myślę, że masz rację."],
+            ["Spero che tu venga.", "Mam nadzieję, że przyjdziesz."],
+            ["Sono contento che tu sia venuto.", "Cieszę się, że przyszedłeś."],
+            ["Mi sembra che sia vero.", "Wydaje mi się, że to prawda."],
+            ["Il punto è che non ho tempo.", "Chodzi o to, że nie mam czasu."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "myślę", "keyword": "MISCELA", "stands_for": "penso" },
+        { "part": "że", "keyword": "GELATO", "stands_for": "che: introduce il pensiero" }
+      ],
+      "story": "Una MISCELA di caffè bollente trabocca dalla moka e il vapore forma una nuvoletta di pensiero. Dentro la nuvoletta cade un GELATO che si scioglie e, colando, scrive lettera per lettera una frase intera. Il barista la legge ad alta voce: penso CHE..., e tutto quello che segue è il pensiero.",
+      "art_direction": "Italian café counter, morning. Beat 1: a coffee blend (MISCELA) boils over from a moka pot, its steam becomes a thought bubble. Beat 2: an ice cream cone (GELATO) drops into the bubble and melts, dripping letters that form a sentence. Punchline: the barista reads it, a big comma and 'że' glow before the sentence: what follows is the thought.",
+      "banner": "Myślę, że… · Wiem, że…",
+      "examples": [
+        { "pl": "Myślę, że masz rację.", "it": "Penso che tu abbia ragione.", "highlight": "że" },
+        { "pl": "Wiem, że jesteś zmęczona.", "it": "So che sei stanca.", "highlight": "że" },
+        { "pl": "Mówi, że nie ma czasu.", "it": "Dice che non ha tempo.", "highlight": "że" },
+        { "pl": "Cieszę się, że przyszedłeś.", "it": "Sono contento che tu sia venuto.", "highlight": "że przyszedłeś" },
+        { "pl": "Mam nadzieję, że wszystko będzie dobrze.", "it": "Spero che andrà tutto bene.", "highlight": "że wszystko będzie" }
+      ],
+      "pitfalls": [
+        "Il «che» relativo (il libro che leggo) non è że ma który: książka, którą czytam.",
+        "Non cercare un congiuntivo: dopo myślę, mam nadzieję, cieszę się si usa l'indicativo nel tempo reale (futuro per il futuro).",
+        "La virgola davanti a że è obbligatoria, anche dove l'italiano non la mette."
+      ]
+    },
+    {
+      "id": "subordinate-zeby",
+      "title": "Żeby: volere che qualcuno faccia, e lo scopo",
+      "level": "B1",
+      "summary": "Per volere, chiedere o fare in modo che un altro agisca si usa żeby + forma in -ł (żebyś przyszedł); per lo scopo con lo stesso soggetto żeby + infinito.",
+      "explanation": "Dopo verbi come chcieć, prosić, woleć, powiedzieć (nel senso di ordinare) e per lo scopo, al posto del congiuntivo italiano si usa żeby. Se il soggetto cambia, żeby prende le desinenze personali (żebym, żebyś, żebyśmy, żebyście) e il verbo va nella forma in -ł del passato, che qui non indica il passato: Chcę, żebyś przyszedł (voglio che tu venga). Se il soggetto è lo stesso, per lo scopo si usa żeby + infinito: Uczę się polskiego, żeby pracować w Warszawie; dopo chcieć basta l'infinito: Chcę iść. Al posto di żeby si trovano anche aby (più formale) e by.",
+      "tables": [
+        {
+          "caption": "Żeby con la forma in -ł: przyjść (venire)",
+          "headers": ["", "uomo / maschile", "donna / non maschile"],
+          "rows": [
+            ["ja", "żebym przyszedł", "żebym przyszła"],
+            ["ty", "żebyś przyszedł", "żebyś przyszła"],
+            ["on / ona", "żeby przyszedł", "żeby przyszła"],
+            ["my", "żebyśmy przyszli", "żebyśmy przyszły"],
+            ["wy", "żebyście przyszli", "żebyście przyszły"],
+            ["oni / one", "żeby przyszli", "żeby przyszły"]
+          ]
+        },
+        {
+          "caption": "Stesso soggetto o soggetto diverso",
+          "headers": ["caso", "polacco", "italiano"],
+          "rows": [
+            ["volere, stesso soggetto", "Chcę iść.", "Voglio andare."],
+            ["volere, altro soggetto", "Chcę, żebyś poszedł.", "Voglio che tu vada."],
+            ["scopo, stesso soggetto", "Dzwonię, żeby zapytać.", "Chiamo per chiedere."],
+            ["scopo, altro soggetto", "Mówię wolno, żebyś zrozumiał.", "Parlo piano perché tu capisca."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "żeby", "keyword": "ZEBRA", "stands_for": "che / affinché: volontà e scopo" },
+        { "part": "-ł", "keyword": "UOVO", "stands_for": "forma in -ł: altro soggetto" },
+        { "part": "-ć", "keyword": "CIOCCOLATO", "stands_for": "infinito: stesso soggetto" }
+      ],
+      "story": "Una ZEBRA vuole a tutti i costi che il suo pulcino adottivo nasca subito: si siede su un UOVO enorme e strilla «esci!». L'uovo si spacca e ne esce una tavoletta di CIOCCOLATO, che la zebra divora per avere la forza di covare ancora. Lei ottiene ciò che vuole: lo SCOPO è raggiunto.",
+      "art_direction": "Savannah nest, funny and warm. Setup: an impatient zebra (ZEBRA) tapping its hoof, a bubble 'I want YOU to hatch!'. Beat 1: she sits on a giant egg (UOVO) and yells at it. Beat 2: the egg cracks and a chocolate bar (CIOCCOLATO) pops out. Punchline: the zebra munches it to get energy, flexes, and a target with an arrow in the bullseye appears: wish and purpose achieved.",
+      "banner": "żebyś przyszedł · żeby iść",
+      "examples": [
+        { "pl": "Chcę, żebyś przyszedł.", "it": "Voglio che tu venga.", "highlight": "żebyś przyszedł" },
+        { "pl": "Mama chce, żebym wróciła wcześniej.", "it": "La mamma vuole che io torni prima.", "highlight": "żebym wróciła" },
+        { "pl": "Uczę się polskiego, żeby pracować w Warszawie.", "it": "Studio il polacco per lavorare a Varsavia.", "highlight": "żeby pracować" },
+        { "pl": "Powiedz mu, żeby zadzwonił.", "it": "Digli di chiamare.", "highlight": "żeby zadzwonił" },
+        { "pl": "Mów ciszej, żeby nie obudzić dziecka.", "it": "Parla piano per non svegliare il bambino.", "highlight": "żeby nie obudzić" }
+      ],
+      "pitfalls": [
+        "Con lo stesso soggetto dopo chcieć non si usa żeby: Chcę iść, non «Chcę, żebym poszedł».",
+        "Dopo chcieć, prosić, woleć non va że ma żeby: Chcę, żebyś wiedział (voglio che tu sappia).",
+        "La forma in -ł dopo żeby non è un passato: żebyś przyszedł vuol dire «che tu venga»."
+      ]
+    },
+    {
+      "id": "causali-bo-poniewaz",
+      "title": "Le causali: bo, ponieważ, dlatego że",
+      "level": "A2",
+      "summary": "La causa si introduce con bo (parlato, dopo la principale), ponieważ (neutro, anche a inizio frase) o dlatego że (con enfasi sulla causa).",
+      "explanation": "Bo è il «perché» di tutti i giorni: segue la frase principale (Nie idę, bo jestem chory) e risponde da solo a una domanda (Dlaczego? Bo tak!). Ponieważ è neutro o formale e può aprire la frase, come «poiché»: Ponieważ padało, zostaliśmy w domu. Dlatego że mette in rilievo la causa (proprio perché), gdyż è scritto e formale. Attenzione: dlatego da solo non significa «perché» ma «perciò, per questo», e introduce la conseguenza. Davanti a tutte queste congiunzioni ci vuole la virgola.",
+      "tables": [
+        {
+          "caption": "Causa e conseguenza",
+          "headers": ["parola", "italiano", "dove sta", "registro"],
+          "rows": [
+            ["bo", "perché", "dopo la principale", "parlato"],
+            ["ponieważ", "poiché, perché", "prima o dopo", "neutro, formale"],
+            ["dlatego że", "perché, proprio perché", "dopo la principale", "neutro, enfatico"],
+            ["gdyż", "poiché", "dopo la principale", "scritto, formale"],
+            ["skoro", "dato che, visto che", "di solito prima", "neutro"],
+            ["dlatego", "perciò (conseguenza!)", "nella seconda frase", "neutro"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "bo", "keyword": "BOA", "stands_for": "perché (parlato)" },
+        { "part": "ponieważ", "keyword": "PONY", "stands_for": "poiché (anche a inizio frase)" }
+      ],
+      "story": "Un BOA gonfio come un pallone blocca il sentiero e non si muove di un millimetro. Arriva un PONY al galoppo, frena di colpo e nitrisce furioso: PERCHÉ non ti sposti? Il boa sbuffa e mostra la pancia a forma di anguria: ho mangiato un'anguria intera! Il pony capisce la causa, ride e lo scavalca con un salto.",
+      "art_direction": "Forest path, funny mood. Beat 1: a boa (BOA) swollen like a ball blocks the path, a watermelon shape visible in its belly. Beat 2: a pony (PONY) gallops in, brakes with dust flying, a big 'WHY?' bubble. Punchline: the boa points to its belly, a watermelon icon pops up as the cause, the pony laughs and jumps over: the reason explains everything.",
+      "banner": "bo · ponieważ · dlatego że",
+      "examples": [
+        { "pl": "Nie idę, bo jestem chory.", "it": "Non vado perché sono malato.", "highlight": "bo" },
+        { "pl": "Ponieważ padało, zostaliśmy w domu.", "it": "Poiché pioveva, siamo rimasti a casa.", "highlight": "Ponieważ" },
+        { "pl": "Spóźniłem się, dlatego że był korek.", "it": "Sono arrivato tardi perché c'era traffico.", "highlight": "dlatego że" },
+        { "pl": "Dlaczego nie jesz? Bo nie jestem głodny.", "it": "Perché non mangi? Perché non ho fame.", "highlight": "Bo" },
+        { "pl": "Jestem zmęczony, dlatego idę spać.", "it": "Sono stanco, perciò vado a dormire.", "highlight": "dlatego" }
+      ],
+      "pitfalls": [
+        "Dlatego da solo è «perciò»: Jestem chory, dlatego nie idę. «Perché» è bo o dlatego że.",
+        "Bo non apre una frase scritta che contiene anche la principale: Ponieważ padało, zostaliśmy..., non «Bo padało, zostaliśmy...».",
+        "La domanda «perché?» è dlaczego? (o czemu? nel parlato), mai bo?"
+      ]
+    },
+    {
+      "id": "concessive-chociaz-mimo-ze",
+      "title": "Le concessive: chociaż, choć, mimo że",
+      "level": "B1",
+      "summary": "Chociaż (choć) e mimo że vogliono dire «anche se, benché, nonostante»; reggono l'indicativo, e davanti a un nome si usa la preposizione mimo + genitivo.",
+      "explanation": "Una concessiva dice che qualcosa avviene lo stesso, malgrado un ostacolo. Chociaż e la forma breve choć sono le più comuni, mimo że è un po' più insistente: Chociaż pada, idziemy na spacer; Mimo że był chory, poszedł do pracy. Dove l'italiano chiede il congiuntivo (benché piova), il polacco usa l'indicativo normale. Davanti a un nome si usa la preposizione mimo con il genitivo (mimo deszczu, nonostante la pioggia), e per riprendere una frase già detta si usa a mimo to (eppure, ciononostante).",
+      "tables": [
+        {
+          "caption": "Nonostante, in quattro modi",
+          "headers": ["polacco", "italiano", "seguito da"],
+          "rows": [
+            ["chociaż, choć", "anche se, benché", "una frase (indicativo)"],
+            ["mimo że", "nonostante, sebbene", "una frase (indicativo)"],
+            ["mimo", "nonostante", "un nome al genitivo"],
+            ["a mimo to", "eppure, ciononostante", "la frase principale"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "chociaż", "keyword": "HOCKEY", "stands_for": "anche se, benché" },
+        { "part": "mimo że", "keyword": "MIMO", "stands_for": "nonostante" }
+      ],
+      "story": "Una partita di HOCKEY sotto una bufera di neve: il disco sparisce, i giocatori scivolano, ma si gioca lo stesso. Un MIMO entra in pista senza pattini, cade dieci volte e dieci volte si rialza col suo sorriso dipinto. All'ultimo secondo segna: ANCHE SE tutto era contro di lui.",
+      "art_direction": "Ice rink in a snowstorm, wild and funny. Beat 1: a hockey match (HOCKEY) in a blizzard, players sliding, the puck lost in the snow, yet they keep playing. Beat 2: a white-faced mime (MIMO) steps onto the ice without skates, falls again and again, always gets up smiling. Punchline: he scores at the last second, the crowd roars: it worked EVEN THOUGH everything was against him.",
+      "banner": "chociaż… · mimo że…",
+      "examples": [
+        { "pl": "Chociaż pada, idziemy na spacer.", "it": "Anche se piove, andiamo a fare una passeggiata.", "highlight": "Chociaż" },
+        { "pl": "Mimo że był chory, poszedł do pracy.", "it": "Nonostante fosse malato, è andato al lavoro.", "highlight": "Mimo że" },
+        { "pl": "Kupiłam tę sukienkę, choć była droga.", "it": "Ho comprato quel vestito, benché fosse caro.", "highlight": "choć" },
+        { "pl": "Mimo deszczu gramy w piłkę.", "it": "Nonostante la pioggia giochiamo a calcio.", "highlight": "Mimo deszczu" },
+        { "pl": "Był zmęczony, a mimo to pracował dalej.", "it": "Era stanco, eppure continuava a lavorare.", "highlight": "a mimo to" }
+      ],
+      "pitfalls": [
+        "Niente congiuntivo: «benché piova» è Chociaż pada, con il presente normale.",
+        "Mimo da solo è una preposizione e vuole il genitivo (mimo deszczu, mimo problemów); davanti a una frase serve mimo że.",
+        "Non unire chociaż e ale nella stessa frase come «anche se... però»: Chociaż pada, idziemy, senza ale."
+      ]
+    },
+    {
+      "id": "temporali-kiedy-zanim-dopoki-odkad",
+      "title": "Le temporali: kiedy, zanim, dopóki, odkąd",
+      "level": "B1",
+      "summary": "Kiedy (gdy) dice quando, zanim prima che, dopóki finché, aż fino a quando, odkąd da quando; per un'azione futura si usa il futuro, non il presente.",
+      "explanation": "Kiedy e il più formale gdy significano «quando». Zanim è «prima che / prima di» e di solito vuole un verbo perfettivo: Umyj ręce, zanim zjesz. Dopóki è «finché»: con un verbo affermativo dice quanto dura una situazione (dopóki jesteś młody), con nie dice il limite (Poczekam, dopóki nie skończysz). Aż indica il momento atteso (Czekam, aż przyjdziesz). Odkąd è «da quando». Attenzione al futuro: l'italiano dice «ti chiamo quando torno», il polacco usa il futuro, di solito perfettivo: Zadzwonię, kiedy wrócę.",
+      "tables": [
+        {
+          "caption": "Le congiunzioni di tempo",
+          "headers": ["polacco", "italiano", "esempio"],
+          "rows": [
+            ["kiedy, gdy", "quando", "Kiedy byłem mały, mieszkałem w Rzymie."],
+            ["zanim", "prima che, prima di", "Umyj ręce, zanim zjesz."],
+            ["dopóki", "finché (per tutto il tempo)", "Dopóki jesteś młody, podróżuj."],
+            ["dopóki nie", "finché non", "Poczekam, dopóki nie skończysz."],
+            ["aż", "finché, fino a quando", "Czekam, aż przyjdziesz."],
+            ["odkąd", "da quando", "Odkąd tu mieszkam, jestem szczęśliwy."],
+            ["jak tylko", "non appena", "Jak tylko skończę, zadzwonię."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "kiedy", "keyword": "CHIESA", "stands_for": "quando" },
+        { "part": "zanim", "keyword": "ZANNA", "stands_for": "prima che" },
+        { "part": "dopóki", "keyword": "DOPOBARBA", "stands_for": "finché" },
+        { "part": "odkąd", "keyword": "OTARIA", "stands_for": "da quando" }
+      ],
+      "story": "Quando il campanile della CHIESA batte mezzogiorno, un elefante elegante si lucida la ZANNA prima di uscire per un appuntamento. Poi si spruzza il DOPOBARBA finché la bottiglia non è vuota, e il profumo è così forte che attira un'OTARIA, che da quel giorno lo segue ovunque. Sopra di loro un orologio gigante corre all'impazzata: QUANDO, PRIMA, FINCHÉ, DA QUANDO.",
+      "art_direction": "Seaside town square with a big clock. Beat 1: the church (CHIESA) bell rings noon, clock hands on 12. Beat 2: an elegant elephant polishes his tusk (ZANNA) before going out. Beat 3: he sprays aftershave (DOPOBARBA) until the bottle is empty, a cloud of perfume. Beat 4: a sea lion (OTARIA) sniffs and starts following him. Punchline: a calendar flips pages, the sea lion is still behind him: since that day, always.",
+      "banner": "kiedy zanim dopóki odkąd",
+      "examples": [
+        { "pl": "Kiedy byłem mały, mieszkałem w Rzymie.", "it": "Quando ero piccolo abitavo a Roma.", "highlight": "Kiedy" },
+        { "pl": "Zadzwonię, kiedy wrócę.", "it": "Chiamo quando torno.", "highlight": "kiedy wrócę" },
+        { "pl": "Umyj ręce, zanim zjesz.", "it": "Lavati le mani prima di mangiare.", "highlight": "zanim" },
+        { "pl": "Poczekam, dopóki nie skończysz.", "it": "Aspetto finché non finisci.", "highlight": "dopóki nie skończysz" },
+        { "pl": "Odkąd mieszkam w Polsce, jem więcej pierogów.", "it": "Da quando abito in Polonia mangio più pierogi.", "highlight": "Odkąd" }
+      ],
+      "pitfalls": [
+        "Per il futuro serve il futuro: Zadzwonię, kiedy wrócę, non «kiedy wracam».",
+        "Zanim vuole una frase con un verbo coniugato anche dove l'italiano usa l'infinito: prima di mangiare, zanim zjesz.",
+        "Per una situazione che dura ancora odkąd vuole il presente, come in italiano: Odkąd tu mieszkam; per un evento puntuale il passato: Odkąd przyjechałem."
+      ]
+    },
+    {
+      "id": "relative-ktory",
+      "title": "Le relative con który (che, il quale)",
+      "level": "B1",
+      "summary": "Il «che» relativo è który: prende genere e numero dal nome a cui si riferisce, ma il caso dal ruolo che ha nella relativa.",
+      "explanation": "Który si declina come un aggettivo. Genere e numero vengono dal nome che precede (brat, który...; siostra, która...; dziecko, które...; ludzie, którzy...), il caso dalla funzione nella relativa: soggetto al nominativo, oggetto all'accusativo, dopo una preposizione il caso che quella preposizione regge. Kobieta, którą widzisz: którą è accusativo perché è l'oggetto di widzisz. La preposizione va davanti a który, come «in cui, con il quale»: dom, w którym mieszkam. All'accusativo maschile si distingue animato (pan, którego znam) e inanimato (film, który oglądałem). La relativa sta sempre tra virgole.",
+      "tables": [
+        {
+          "caption": "Który al singolare",
+          "headers": ["caso", "maschile", "femminile", "neutro"],
+          "rows": [
+            ["nominativo", "który", "która", "które"],
+            ["accusativo", "którego (anim.) / który", "którą", "które"],
+            ["genitivo", "którego", "której", "którego"],
+            ["dativo", "któremu", "której", "któremu"],
+            ["strumentale", "(z) którym", "(z) którą", "(z) którym"],
+            ["locativo", "(o) którym", "(o) której", "(o) którym"]
+          ]
+        },
+        {
+          "caption": "Który al plurale",
+          "headers": ["caso", "maschile personale", "altri"],
+          "rows": [
+            ["nominativo", "którzy", "które"],
+            ["accusativo", "których", "które"],
+            ["genitivo", "których", "których"],
+            ["dativo", "którym", "którym"],
+            ["strumentale", "(z) którymi", "(z) którymi"],
+            ["locativo", "(o) których", "(o) których"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "który", "keyword": "TURISTA", "stands_for": "che, il quale: maschile" },
+        { "part": "która", "keyword": "TURACCIOLO", "stands_for": "che, la quale: femminile" }
+      ],
+      "story": "Un TURISTA col cappello di paglia scuote una bottiglia gigante di spumante in mezzo alla piazza. Il TURACCIOLO parte come un razzo, rimbalza su tre teste e torna indietro dritto sul naso del turista: proprio di quello che l'aveva sparato. Una freccia enorme lo indica: IL QUALE, cioè lui.",
+      "art_direction": "Crowded Italian piazza, festive. Beat 1: a tourist (TURISTA) in a straw hat shakes a giant sparkling-wine bottle. Beat 2: the cork (TURACCIOLO) shoots off like a rocket, bounces on three heads. Punchline: the cork boomerangs back onto the tourist's nose; a huge arrow loops back from the cork to the tourist: the relative points back to the noun it belongs to.",
+      "banner": "który/która/które, w którym",
+      "examples": [
+        { "pl": "To jest mój brat, który mieszka w Krakowie.", "it": "Questo è mio fratello, che abita a Cracovia.", "highlight": "który" },
+        { "pl": "Kobieta, którą widzisz, to moja mama.", "it": "La donna che vedi è mia madre.", "highlight": "którą" },
+        { "pl": "Dom, w którym mieszkam, jest stary.", "it": "La casa in cui abito è vecchia.", "highlight": "w którym" },
+        { "pl": "Film, który oglądaliśmy, był nudny.", "it": "Il film che guardavamo era noioso.", "highlight": "który oglądaliśmy" },
+        { "pl": "Ludzie, którzy tu pracują, są bardzo mili.", "it": "Le persone che lavorano qui sono molto gentili.", "highlight": "którzy" },
+        { "pl": "Kolega, z którym gram w tenisa, jest Włochem.", "it": "L'amico con cui gioco a tennis è italiano.", "highlight": "z którym" }
+      ],
+      "pitfalls": [
+        "Il caso non si copia dal nome: Kobieta (nominativo), którą (accusativo) widzisz.",
+        "La preposizione non si lascia in fondo e non si omette: dom, w którym mieszkam, non «dom, który mieszkam w».",
+        "Il «che» relativo non è mai że: książka, którą czytam, non «książka, że czytam».",
+        "Le virgole sono obbligatorie: prima della relativa e, se la frase continua, anche dopo."
+      ]
+    },
+    {
+      "id": "relative-co-kto-gdzie",
+      "title": "Le relative con co, kto, gdzie (ciò che, chi, dove)",
+      "level": "B1",
+      "summary": "Dopo to, wszystko, nic, coś il relativo è co; dopo ten, każdy, nikt, ktoś è kto; per i luoghi si può usare gdzie al posto di w którym.",
+      "explanation": "Quando la relativa non si riferisce a un nome ma a un pronome, il polacco usa co e kto invece di który. To, co mówisz (ciò che dici), wszystko, co mam (tutto quello che ho), ten, kto pyta (colui che chiede), każdy, kto chce (chiunque voglia). Co e kto si declinano secondo il loro ruolo nella relativa: to, czego szukasz (szukać vuole il genitivo), to, o czym mówisz, ktoś, komu ufam. Kto può anche stare da solo, come «chi» italiano: Kto pyta, nie błądzi. Per i luoghi gdzie, skąd e dokąd sostituiscono w którym, z którego, do którego: miasto, gdzie się urodziłem.",
+      "tables": [
+        {
+          "caption": "Quale relativo dopo quale parola",
+          "headers": ["dopo", "relativo", "esempio"],
+          "rows": [
+            ["to, wszystko, nic, coś", "co (czego, czym...)", "wszystko, co mam"],
+            ["to (+ verbo col genitivo)", "czego", "to, czego szukasz"],
+            ["ten, każdy, nikt, ktoś", "kto (kogo, komu...)", "każdy, kto chce"],
+            ["un luogo", "gdzie = w którym", "miasto, gdzie się urodziłem"],
+            ["un luogo (moto)", "dokąd, skąd", "kraj, skąd pochodzę"],
+            ["un nome comune", "który", "człowiek, który pyta"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "co", "keyword": "ZOCCOLO", "stands_for": "ciò che (to, co; wszystko, co)" },
+        { "part": "gdzie", "keyword": "GERANIO", "stands_for": "dove (= w którym)" }
+      ],
+      "story": "Uno ZOCCOLO magico si rovescia e ne esce tutto ciò che c'era dentro: chiavi, monete, un panino, un calzino. L'ultimo oggetto è un GERANIO, che salta fuori, corre per tutta la città e si pianta proprio nel vaso dove era nato. Sopra la scena appaiono due insegne: CIÒ CHE e DOVE.",
+      "art_direction": "Cosy town street, whimsical. Beat 1: a magic wooden clog (ZOCCOLO) tips over and spills everything that was inside: keys, coins, a sandwich, a sock. Beat 2: last of all a geranium (GERANIO) jumps out, runs through town and plants itself back into the exact pot where it was born. Punchline: two neon signs light up, 'what' over the pile, 'where' over the pot.",
+      "banner": "to, co… · ten, kto… · gdzie",
+      "examples": [
+        { "pl": "Wszystko, co mam, jest twoje.", "it": "Tutto quello che ho è tuo.", "highlight": "co" },
+        { "pl": "To, co mówisz, jest bardzo ciekawe.", "it": "Quello che dici è molto interessante.", "highlight": "co mówisz" },
+        { "pl": "Mam to, czego potrzebujesz.", "it": "Ho quello che ti serve.", "highlight": "czego" },
+        { "pl": "Każdy, kto chce, może przyjść.", "it": "Chiunque voglia può venire.", "highlight": "kto" },
+        { "pl": "To jest miasto, gdzie się urodziłem.", "it": "Questa è la città dove sono nato.", "highlight": "gdzie" },
+        { "pl": "Kto pyta, nie błądzi.", "it": "Chi domanda non si perde.", "highlight": "Kto" }
+      ],
+      "pitfalls": [
+        "«Quello che» non è «ten, który» ma to, co: To, co mówisz, non «To, który mówisz».",
+        "Co prende il caso voluto dal verbo della relativa: to, czego szukasz; to, o czym myślę.",
+        "Nel parlato si sente co al posto di który (ten facet, co tu był), ma nella lingua curata dopo un nome si usa który."
+      ]
+    },
+    {
+      "id": "periodo-ipotetico-reale",
+      "title": "Periodo ipotetico reale: jeśli, jeżeli",
+      "level": "A2",
+      "summary": "Per una condizione possibile si usa jeśli (o jeżeli) con l'indicativo: futuro se si parla del futuro, presente per ciò che vale sempre o adesso.",
+      "explanation": "Jeśli e jeżeli (un po' più formale) introducono una condizione reale, che può davvero avverarsi. Se si parla del futuro, il polacco mette il futuro in entrambe le frasi, dove l'italiano usa spesso il presente: Jeśli będzie ładna pogoda, pojedziemy nad morze (se fa bello andiamo al mare). Per ciò che vale in generale o adesso si usa il presente: Jeśli masz pytania, napisz do mnie. La frase principale può cominciare con to (allora), che è facoltativo: Jeśli się pospieszymy, to zdążymy. Nel parlato al posto di jeśli si sente anche jak.",
+      "tables": [
+        {
+          "caption": "Tempo nella condizione reale",
+          "headers": ["quando", "condizione", "conseguenza"],
+          "rows": [
+            ["futuro", "Jeśli będzie padać,", "zostanę w domu."],
+            ["futuro (perfettivo)", "Jeśli skończę wcześniej,", "to do ciebie zadzwonię."],
+            ["adesso, sempre", "Jeśli masz czas,", "chodź z nami."],
+            ["parlato", "Jak nie zdążysz,", "to zadzwoń."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "jeśli", "keyword": "JESOLO", "stands_for": "se (condizione reale)" },
+        { "part": "będzie", "keyword": "BENZINA", "stands_for": "futuro: sarà" },
+        { "part": "to", "keyword": "TOPO", "stands_for": "allora (facoltativo)" }
+      ],
+      "story": "Sulla spiaggia di JESOLO un bambino guarda il cielo e promette: SE domani c'è il sole, andiamo in motoscafo. Il mattino dopo il sole splende davvero, il papà fa il pieno di BENZINA e il motoscafo parte rombando. Al timone però c'è un TOPO con gli occhiali da sole: la condizione si è avverata, e allora si parte.",
+      "art_direction": "Adriatic beach, sunny, cheerful. Setup: a boy on the beach of Jesolo (JESOLO) points at the sky, bubble 'IF the sun shines...'. Beat 1: next morning a big sun rises. Beat 2: dad fills a speedboat with fuel (BENZINA). Beat 3: the boat roars off, steered by a mouse (TOPO) in sunglasses. Punchline: a tick appears next to the 'IF' bubble: the condition came true, so it happens.",
+      "banner": "Jeśli…, (to)… · futuro",
+      "examples": [
+        { "pl": "Jeśli chcesz, pomogę ci.", "it": "Se vuoi, ti aiuto.", "highlight": "Jeśli" },
+        { "pl": "Jeśli będzie ładna pogoda, pojedziemy nad morze.", "it": "Se fa bel tempo, andiamo al mare.", "highlight": "Jeśli będzie" },
+        { "pl": "Jeżeli masz pytania, napisz do mnie.", "it": "Se hai domande, scrivimi.", "highlight": "Jeżeli" },
+        { "pl": "Jeśli się pospieszymy, to zdążymy na pociąg.", "it": "Se ci sbrighiamo, prendiamo il treno.", "highlight": "to zdążymy" }
+      ],
+      "pitfalls": [
+        "Per il futuro serve il futuro: Jeśli będzie padać, non «Jeśli pada» quando parli di domani.",
+        "Il «se» delle domande indirette non è jeśli ma czy: Nie wiem, czy przyjdzie.",
+        "Se la condizione è irreale o solo immaginata si usa gdyby, non jeśli."
+      ]
+    },
+    {
+      "id": "periodo-ipotetico-irreale",
+      "title": "Periodo ipotetico irreale: gdyby",
+      "level": "B1",
+      "summary": "Per un'ipotesi irreale si usa gdyby con le desinenze personali e la forma in -ł (gdybym miał), e nella principale il condizionale (miałbym).",
+      "explanation": "Gdyby introduce un'ipotesi immaginata, contraria ai fatti o poco probabile. Come żeby, prende le desinenze personali (gdybym, gdybyś, gdyby, gdybyśmy, gdybyście) e il verbo va nella forma in -ł; la frase principale va al condizionale: Gdybym miał czas, pojechałbym z tobą. Una sola costruzione copre sia il presente sia il passato irreale, che in italiano sono diversi: gdybym wiedział vuol dire «se sapessi» o «se avessi saputo», e decide il contesto. Gdyby nie + nominativo significa «se non fosse per»: Gdyby nie ty, zgubiłbym się.",
+      "tables": [
+        {
+          "caption": "Gdyby + forma in -ł: mieć (avere)",
+          "headers": ["", "uomo / maschile", "donna / non maschile", "principale"],
+          "rows": [
+            ["ja", "gdybym miał", "gdybym miała", "miałbym / miałabym"],
+            ["ty", "gdybyś miał", "gdybyś miała", "miałbyś / miałabyś"],
+            ["on / ona", "gdyby miał", "gdyby miała", "miałby / miałaby"],
+            ["my", "gdybyśmy mieli", "gdybyśmy miały", "mielibyśmy / miałybyśmy"],
+            ["wy", "gdybyście mieli", "gdybyście miały", "mielibyście / miałybyście"],
+            ["oni / one", "gdyby mieli", "gdyby miały", "mieliby / miałyby"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "gdyby", "keyword": "GHIRO", "stands_for": "se (ipotesi irreale)" },
+        { "part": "-ł", "keyword": "UOVO", "stands_for": "forma in -ł dopo gdyby" },
+        { "part": "by", "keyword": "BIRRA", "stands_for": "condizionale nella principale" }
+      ],
+      "story": "Un GHIRO dorme in letargo nel suo tronco e sogna di essere ricchissimo. Nel sogno cova un UOVO d'oro, l'uovo si schiude e ne esce una BIRRA gigantesca con la schiuma fino al soffitto. Poi la sveglia suona: niente uovo, niente birra, il ghiro è povero come prima. Era tutto un SE.",
+      "art_direction": "Inside a cosy tree trunk, dream bubble in gold and pastel. Setup: a dormouse (GHIRO) snoring in hibernation. Beat 1: in its dream bubble it sits on a golden egg (UOVO). Beat 2: the egg hatches a giant foaming beer (BIRRA). Punchline: an alarm clock rings, the bubble pops, the dormouse wakes up with empty paws: it was only an IF, never real.",
+      "banner": "Gdybym miał…, miałbym…",
+      "examples": [
+        { "pl": "Gdybym miał czas, pojechałbym z tobą.", "it": "Se avessi tempo, verrei con te.", "highlight": "Gdybym miał" },
+        { "pl": "Gdybym była bogata, kupiłabym dom nad morzem.", "it": "Se fossi ricca, comprerei una casa al mare.", "highlight": "Gdybym była" },
+        { "pl": "Co byś zrobił, gdybyś wygrał milion?", "it": "Che cosa faresti se vincessi un milione?", "highlight": "gdybyś wygrał" },
+        { "pl": "Gdybyśmy wyszli wcześniej, zdążylibyśmy na pociąg.", "it": "Se fossimo usciti prima, avremmo preso il treno.", "highlight": "Gdybyśmy wyszli" },
+        { "pl": "Gdyby nie ty, zgubiłbym się.", "it": "Se non fosse per te, mi sarei perso.", "highlight": "Gdyby nie ty" }
+      ],
+      "pitfalls": [
+        "Le desinenze si attaccano a gdyby, non al verbo: gdybym miał, non «gdyby miałbym».",
+        "Lo stesso gdybym wiedział vale per «se sapessi» e «se avessi saputo»: non cercare un trapassato.",
+        "Per un'ipotesi che può davvero avverarsi si usa jeśli: Jeśli będę miał czas, przyjdę."
+      ]
+    },
+    {
+      "id": "discorso-indiretto-tempi",
+      "title": "Discorso indiretto: nessuna concordanza dei tempi",
+      "level": "B1",
+      "summary": "Nel discorso indiretto il polacco lascia il tempo che aveva la frase originale: Powiedział, że jest chory (ha detto che era malato).",
+      "explanation": "In italiano, dopo un verbo al passato, il tempo si sposta: «sono malato» diventa «disse che era malato», «verrò» diventa «disse che sarebbe venuto». Il polacco non conosce questa concordanza: dopo że si mantiene il tempo delle parole originali, cambiando solo la persona. Il presente resta presente (Powiedział, że jest chory), il futuro resta futuro (Powiedziała, że przyjdzie), e il passato indica un fatto avvenuto prima del momento in cui si parlava (Powiedział, że był chory: che era stato malato). Lo stesso vale per pensieri e impressioni: Myślałem, że jesteś w domu (pensavo che fossi a casa).",
+      "tables": [
+        {
+          "caption": "Le parole originali restano nel loro tempo",
+          "headers": ["parole originali", "discorso indiretto", "italiano"],
+          "rows": [
+            ["«Jestem chory.»", "Powiedział, że jest chory.", "Ha detto che era malato."],
+            ["«Byłem chory.»", "Powiedział, że był chory.", "Ha detto che era stato malato."],
+            ["«Przyjdę jutro.»", "Powiedziała, że przyjdzie jutro.", "Ha detto che sarebbe venuta domani."],
+            ["«Mam nowego psa.»", "Napisała, że ma nowego psa.", "Ha scritto che aveva un cane nuovo."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "że", "keyword": "GELATO", "stands_for": "che: introduce le parole riferite" },
+        { "part": "jest", "keyword": "IENA", "stands_for": "il presente resta presente" }
+      ],
+      "story": "Un GELATO sotto il sole d'agosto urla disperato: «sto male, mi sciolgo!». Una IENA lo sente, ride, e corre a ripeterlo a tutta la savana con le stesse parole e lo stesso tempo del verbo: ha detto che sta male. Gli animali arrivano di corsa con un frigorifero: il messaggio RIFERITO è arrivato identico.",
+      "art_direction": "Hot savannah, cartoon heat waves. Beat 1: an ice cream (GELATO) melting under the sun shouts 'I am ill!'. Beat 2: a laughing hyena (IENA) runs from animal to animal repeating the very same words, the speech bubble copied unchanged like a photocopy. Punchline: elephants and giraffes rush in carrying a fridge and save the ice cream: the reported message kept its tense.",
+      "banner": "Powiedział, że jest chory",
+      "examples": [
+        { "pl": "Powiedział, że jest chory.", "it": "Ha detto che era malato.", "highlight": "jest" },
+        { "pl": "Powiedziała, że przyjdzie jutro.", "it": "Ha detto che sarebbe venuta domani.", "highlight": "przyjdzie" },
+        { "pl": "Powiedział, że był chory.", "it": "Ha detto che era stato malato.", "highlight": "był" },
+        { "pl": "Myślałem, że jesteś w domu.", "it": "Pensavo che fossi a casa.", "highlight": "jesteś" },
+        { "pl": "Napisała, że ma nowego psa.", "it": "Ha scritto che aveva un cane nuovo.", "highlight": "ma nowego psa" }
+      ],
+      "pitfalls": [
+        "«Ha detto che era malato» è Powiedział, że jest chory; con był chory capirebbero che era stato malato prima.",
+        "«Ha detto che sarebbe venuto» non vuole il condizionale ma il futuro: Powiedział, że przyjdzie.",
+        "Cambia solo la persona, come in italiano: «Jestem zmęczona» diventa Powiedziała, że jest zmęczona."
+      ]
+    },
+    {
+      "id": "domande-indirette-czy",
+      "title": "Domande e ordini indiretti: czy, gdzie..., żeby",
+      "level": "B1",
+      "summary": "Una domanda sì / no riferita si introduce con czy (se), una domanda aperta con la sua parola interrogativa, un ordine con żeby + forma in -ł.",
+      "explanation": "Per riferire una domanda sì / no si usa czy, che qui corrisponde al «se» italiano: Zapytał, czy mam czas (mi ha chiesto se avevo tempo), Nie wiem, czy on przyjdzie. Le domande aperte conservano la parola interrogativa: Nie wiem, gdzie on mieszka; Zapytała, ile to kosztuje. Un ordine o una richiesta riferita diventa żeby + forma in -ł: «Zadzwoń!» diventa Powiedział, żebym zadzwonił (mi ha detto di chiamare). Come nel discorso indiretto, i tempi non cambiano, e davanti a czy, alla parola interrogativa e a żeby va sempre la virgola.",
+      "tables": [
+        {
+          "caption": "Dal discorso diretto a quello indiretto",
+          "headers": ["diretto", "indiretto", "italiano"],
+          "rows": [
+            ["«Masz czas?»", "Zapytał, czy mam czas.", "Mi ha chiesto se avevo tempo."],
+            ["«Gdzie mieszkasz?»", "Zapytała, gdzie mieszkam.", "Mi ha chiesto dove abitavo."],
+            ["«Ile to kosztuje?»", "Zapytał, ile to kosztuje.", "Ha chiesto quanto costava."],
+            ["«Zadzwoń!»", "Powiedział, żebym zadzwonił.", "Mi ha detto di chiamare."],
+            ["«Bądźcie cicho!»", "Poprosiła, żebyśmy byli cicho.", "Ci ha chiesto di fare silenzio."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "czy", "keyword": "CILIEGIA", "stands_for": "se: domanda sì / no riferita" },
+        { "part": "żeby", "keyword": "ZEBRA", "stands_for": "ordine o richiesta riferita" }
+      ],
+      "story": "Una CILIEGIA chiede a una torta se c'è posto per lei in cima; la torta non risponde, e la domanda passa di bocca in bocca per tutta la pasticceria: chiede se c'è posto, chiede se c'è posto! Alla fine arriva a una ZEBRA col cappello da cuoco, che dice al pasticcere di metterla subito in cima. La domanda e l'ordine, RIFERITI, hanno fatto il giro e funzionato.",
+      "art_direction": "Busy pastry kitchen. Beat 1: a little cherry (CILIEGIA) asks a cake 'is there room for me?', the cake stays silent. Beat 2: the question passes from mouth to mouth along a line of cooks, like a whisper game. Beat 3: it reaches a zebra (ZEBRA) in a chef's hat, who points and orders the baker to put the cherry on top. Punchline: the cherry sits proudly on the cake: question and order passed on.",
+      "banner": "Zapytał, czy… · żebym…",
+      "examples": [
+        { "pl": "Zapytał, czy mam czas.", "it": "Mi ha chiesto se avevo tempo.", "highlight": "czy" },
+        { "pl": "Nie wiem, czy on przyjdzie.", "it": "Non so se verrà.", "highlight": "czy" },
+        { "pl": "Nie wiem, gdzie on mieszka.", "it": "Non so dove abita.", "highlight": "gdzie" },
+        { "pl": "Powiedział, żebym zadzwonił jutro.", "it": "Mi ha detto di chiamare domani.", "highlight": "żebym zadzwonił" },
+        { "pl": "Poprosiła, żebyśmy byli cicho.", "it": "Ci ha chiesto di fare silenzio.", "highlight": "żebyśmy byli" }
+      ],
+      "pitfalls": [
+        "Il «se» delle domande indirette è czy, non jeśli: Nie wiem, czy przyjdzie, non «Nie wiem, jeśli przyjdzie».",
+        "Un ordine riferito non usa że ma żeby: Powiedział, żebym zadzwonił (mi ha detto di chiamare); Powiedział, że zadzwonię significherebbe «ha detto che chiamerò».",
+        "Il tempo non cambia: Zapytał, czy mam czas, anche se in italiano diventa «se avevo tempo»."
+      ]
+    }
+  ]
+}

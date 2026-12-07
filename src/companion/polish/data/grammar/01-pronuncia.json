@@ -1,0 +1,1667 @@
+{
+  "id": "pronuncia",
+  "title": "Alfabeto e pronuncia",
+  "intro": "Il polacco si legge come si scrive: imparate le lettere con i segni, i digrammi e poche regole fisse (accento sulla penultima, sonore che si spengono), puoi pronunciare qualsiasi parola. È anche la base per sentire e ricordare le desinenze di tutta la grammatica.",
+  "lessons": [
+    {
+      "id": "lettere-c-w-j",
+      "title": "Lettere che ingannano: c, w, j",
+      "level": "A1",
+      "summary": "In polacco c si legge sempre «ts» come la z di pizza, w si legge «v» e j è la i breve di ieri.",
+      "explanation": "Il polacco si legge come si scrive: ogni lettera ha un solo suono, ma non sempre quello italiano. La c è sempre «ts», come la z di pizza, anche davanti ad a, o, u: co si legge «zo», noc «noz». La w è la nostra v: woda «voda»; la lettera v in polacco non si usa. La j è una i breve, come in ieri o in mai: ja «ia», mój «mui». Anche g e k sono sempre dure (gitara «ghitara»), la s è sempre sorda come in sole e la z sempre sonora come in rosa.",
+      "tables": [
+        {
+          "caption": "Stessa lettera, altro suono",
+          "headers": [
+            "lettera",
+            "si legge",
+            "esempi",
+            "pronuncia"
+          ],
+          "rows": [
+            [
+              "c",
+              "z di pizza («ts»)",
+              "co, noc, cukier",
+              "«zo», «noz», «zukier»"
+            ],
+            [
+              "w",
+              "v",
+              "woda, wino, kawa",
+              "«voda», «vino», «kava»"
+            ],
+            [
+              "j",
+              "i di ieri",
+              "ja, jeden, mój",
+              "«ia», «ieden», «mui»"
+            ],
+            [
+              "g",
+              "sempre g di gatto",
+              "gitara, geografia",
+              "«ghitara», «gheografia»"
+            ],
+            [
+              "s",
+              "sempre s di sole",
+              "sos, nos",
+              "s sorda, mai come in rosa"
+            ],
+            [
+              "z",
+              "s sonora di rosa",
+              "zupa, koza",
+              "mai «ts» come in italiano"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "c",
+          "keyword": "PIZZA",
+          "stands_for": "sempre «ts», anche in co, noc"
+        },
+        {
+          "part": "w",
+          "keyword": "VESPA",
+          "stands_for": "la v italiana"
+        },
+        {
+          "part": "j",
+          "keyword": "IENA",
+          "stands_for": "la i breve di ieri"
+        }
+      ],
+      "story": "Una PIZZA fumante schizza via dal forno come un frisbee e atterra sul sellino di una VESPA, che parte da sola a tutto gas. La VESPA sgomma dritta dentro la gabbia di una IENA, che divora la pizza e sghignazza a crepapelle. Tre lettere, tre suoni da cambiare: c come la z di pizza, w come la v di vespa, j come la i di iena.",
+      "art_direction": "Italian street, bright colours. Beat 1: a steaming pizza shoots out of an oven like a frisbee. Beat 2: it lands on the seat of a Vespa scooter that roars off by itself. Beat 3: the Vespa skids into a zoo cage where a hyena gulps the pizza and laughs wildly. Punchline: the three letters c, w, j pop up over pizza, Vespa and hyena, each with its new sound.",
+      "banner": "c = ts · w = v · j = i",
+      "examples": [
+        {
+          "pl": "Co to jest?",
+          "it": "Che cos'è?",
+          "highlight": "Co"
+        },
+        {
+          "pl": "Piję wodę i wino.",
+          "it": "Bevo acqua e vino.",
+          "highlight": "wodę i wino"
+        },
+        {
+          "pl": "Ja jem jabłko.",
+          "it": "Io mangio una mela.",
+          "highlight": "Ja jem jabłko"
+        },
+        {
+          "pl": "Cena jest wysoka.",
+          "it": "Il prezzo è alto.",
+          "highlight": "Cena"
+        },
+        {
+          "pl": "To jest moja gitara.",
+          "it": "Questa è la mia chitarra.",
+          "highlight": "gitara"
+        }
+      ],
+      "pitfalls": [
+        "c non è mai «k»: co si legge «zo», noc «noz», cukier «zukier». Il suono «k» si scrive solo con la k.",
+        "Falso amico: cena in polacco significa «prezzo» e si legge «zena»; la cena è kolacja.",
+        "ge e gi sono sempre «ghe», «ghi»: gitara, generał. Per il suono di gelato il polacco usa dż oppure dzi.",
+        "Le coppie sz, cz, rz, ch, dz non sono due lettere da leggere una per una: sono digrammi con un suono proprio, spiegati nelle prossime lezioni."
+      ]
+    },
+    {
+      "id": "vocale-y",
+      "title": "La y: una «i» pigra",
+      "level": "A1",
+      "summary": "La y è una vocale a metà fra i ed e, detta senza sorridere e con la lingua tirata indietro: non è mai la i.",
+      "explanation": "La y polacca non esiste in italiano: è una vocale breve e scura, a metà strada fra i ed e. Per trovarla, di' «i», poi rilassa le labbra e tira un po' indietro la lingua, senza sorridere. La differenza con la i cambia il significato: być è essere, bić è picchiare; my è noi, mi è «a me». Davanti a i la consonante si ammorbidisce, davanti a y resta dura: per questo dopo sz, cz, ż, rz si scrive y e non i (czy, szyja, życie, przy). La y non sta quasi mai all'inizio di una parola.",
+      "tables": [
+        {
+          "caption": "Una lettera cambia la parola",
+          "headers": [
+            "con y",
+            "significa",
+            "con i",
+            "significa"
+          ],
+          "rows": [
+            [
+              "być",
+              "essere",
+              "bić",
+              "picchiare"
+            ],
+            [
+              "my",
+              "noi",
+              "mi",
+              "a me"
+            ],
+            [
+              "był",
+              "era",
+              "bił",
+              "picchiava"
+            ],
+            [
+              "pył",
+              "polvere",
+              "pił",
+              "beveva"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "y",
+          "keyword": "IPPOPOTAMO",
+          "stands_for": "una i scura, detta senza sorriso"
+        }
+      ],
+      "story": "Un IPPOPOTAMO pigrissimo prova a dire «i», ma non ha nessuna voglia di sorridere: la bocca resta molle, la lingua gli scivola indietro e gli esce un suono scuro, «y». Lo ripete sbadigliando, ty, my, syn, e dal fango cento ranocchi lo imitano in coro. La y è proprio questo: una i detta SENZA SORRISO.",
+      "art_direction": "Muddy pond, warm afternoon light. Beat 1: a very lazy hippo tries to say a bright 'i' with a wide smile and fails. Beat 2: its mouth goes slack, the tongue slides back, and a dark dull 'y' floats out as a grey speech bubble. Beat 3: it yawns the sound again and a hundred little frogs copy it in chorus. Punchline: a smiling 'i' crossed out next to a relaxed, unsmiling 'y'.",
+      "banner": "y ≠ i · być ≠ bić",
+      "examples": [
+        {
+          "pl": "To mój syn.",
+          "it": "È mio figlio.",
+          "highlight": "syn"
+        },
+        {
+          "pl": "My mamy dużo czasu.",
+          "it": "Noi abbiamo molto tempo.",
+          "highlight": "My"
+        },
+        {
+          "pl": "On chce być lekarzem.",
+          "it": "Lui vuole fare il medico.",
+          "highlight": "być"
+        },
+        {
+          "pl": "Czy ty lubisz ryby?",
+          "it": "A te piace il pesce?",
+          "highlight": "ryby"
+        }
+      ],
+      "pitfalls": [
+        "Non leggere la y come una i italiana: «mi» al posto di my cambia noi in «a me», e bić al posto di być trasforma essere in picchiare.",
+        "Non è nemmeno una u o una ü: le labbra restano distese e ferme, non si arrotondano.",
+        "Dopo k e g si scrive quasi sempre i, non y: polski, drogi, kino."
+      ]
+    },
+    {
+      "id": "o-accentata-e-l-tagliata",
+      "title": "ó e ł: due modi di dire «u»",
+      "level": "A1",
+      "summary": "ó si legge esattamente come u; ł non è una l, ma la u breve di uomo e di quando.",
+      "explanation": "La ó (o con l'accento) si pronuncia come u, senza alcuna differenza: mój «mui», góra «gura». Qui l'accento non indica la sillaba tonica, è solo ortografia. La ł (l tagliata) è una u semiconsonante, come la u di uomo o la w inglese: mały «mauy», ładny «uadny», stół «stuu». Per sapere se scrivere ó oppure u, cambia forma alla parola: se compare una o, ci vuole ó (stół → na stole, mój → moja, Bóg → Boga).",
+      "tables": [
+        {
+          "caption": "ó e ł a confronto con u e l",
+          "headers": [
+            "lettera",
+            "si legge",
+            "esempi",
+            "pronuncia"
+          ],
+          "rows": [
+            [
+              "ó",
+              "u",
+              "mój, góra, król",
+              "«mui», «gura», «krul»"
+            ],
+            [
+              "u = ó",
+              "stesso suono",
+              "lud (popolo), lód (ghiaccio)",
+              "identici: «lut»"
+            ],
+            [
+              "ł",
+              "u di uomo",
+              "ładny, mały, stół",
+              "«uadny», «mauy», «stuu»"
+            ],
+            [
+              "l",
+              "l italiana",
+              "lato, ale, mali",
+              "«lato», «ale», «mali»"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "ó",
+          "keyword": "UVA",
+          "stands_for": "si legge u"
+        },
+        {
+          "part": "ł",
+          "keyword": "UOVO",
+          "stands_for": "u breve, come in uomo"
+        }
+      ],
+      "story": "Un grappolo d'UVA con un cappellino storto in testa, il suo accento, rotola giù dal tavolo gridando «uuu!» e centra in pieno un UOVO che porta una cintura di traverso. L'UOVO si incrina, e dalla crepa esce lo stesso identico urlo: «u!». Con il cappellino o con la cintura, tutti e due dicono soltanto U.",
+      "art_direction": "Kitchen table, sunny morning. Beat 1: a bunch of grapes wearing a tiny tilted hat (the accent of ó) rolls off the table screaming a long 'uuu'. Beat 2: it smashes into an egg wearing a diagonal belt (the stroke of ł). Beat 3: the egg cracks and the very same 'u!' bursts out of the crack. Punchline: the letters ó and ł stand side by side, each with a speech bubble saying 'u'.",
+      "banner": "ó = u · ł = u di uomo",
+      "examples": [
+        {
+          "pl": "To mój stół.",
+          "it": "Questo è il mio tavolo.",
+          "highlight": "stół"
+        },
+        {
+          "pl": "Mój pokój jest mały.",
+          "it": "La mia stanza è piccola.",
+          "highlight": "mały"
+        },
+        {
+          "pl": "Miło mi.",
+          "it": "Piacere.",
+          "highlight": "Miło"
+        },
+        {
+          "pl": "Łódź to duże miasto.",
+          "it": "Łódź è una grande città.",
+          "highlight": "Łódź"
+        },
+        {
+          "pl": "Ołówek leży na stole.",
+          "it": "La matita è sul tavolo.",
+          "highlight": "Ołówek"
+        }
+      ],
+      "pitfalls": [
+        "ł non è mai una l: mały si legge «mauy», Łukasz «uukasz». La l normale è un'altra lettera: mały è «piccolo», mali è «piccoli» detto di uomini.",
+        "L'accento di ó non è l'accento tonico: in ołówek si accentua «łó» solo perché è la penultima sillaba.",
+        "u e ó suonano uguale, quindi il dubbio è solo nello scritto: i suffissi -ów, -ówka, -ówna si scrivono con ó (Kraków, żarówka), salvo pochissime eccezioni come zasuwka.",
+        "Nomi famosi letti bene: Łódź «uuć», Wrocław «vrotsuaf», Wałęsa «vauensa»."
+      ]
+    },
+    {
+      "id": "nasali-a-e",
+      "title": "Le vocali nasali ą ed ę",
+      "level": "A1",
+      "summary": "La codina sotto la vocale la manda nel naso: ą si legge «on» (non «an»!) ed ę si legge «en».",
+      "explanation": "Le due vocali con la codina (ogonek) sono nasali, come nel francese bon e vin. Attenzione alla trappola: ą si scrive con la a ma è una o nasale, «on»; ę è una e nasale, «en». Davanti a s, z, sz, ż, ś, ź, f, w, ch sono nasali vere, con l'aria che esce dal naso mentre dici la vocale: mąż, wąski, język, często. Per farti capire basta pensare «on» ed «en» con una n leggera. Le nasali non stanno mai all'inizio di una parola.",
+      "tables": [
+        {
+          "caption": "Le due nasali",
+          "headers": [
+            "lettera",
+            "suono",
+            "esempi",
+            "pronuncia approssimata"
+          ],
+          "rows": [
+            [
+              "ą",
+              "o nasale: «on»",
+              "są, mąż, książka",
+              "«son», «mo(n)sz», «ksio(n)szka»"
+            ],
+            [
+              "ę",
+              "e nasale: «en»",
+              "język, mięso, często",
+              "«ie(n)zyk», «mie(n)so», «cze(n)sto»"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "ą",
+          "keyword": "ONDA",
+          "stands_for": "o nasale: «on»"
+        },
+        {
+          "part": "ę",
+          "keyword": "TENDA",
+          "stands_for": "e nasale: «en»"
+        }
+      ],
+      "story": "Una lettera a fa surf su un'ONDA enorme e si tiene in equilibrio con la sua codina: ma l'acqua le entra nel naso e da quel momento sa dire solo «on». L'ONDA si schianta su una TENDA da campeggio dove dormiva una e con la codina, che esce fradicia e raffreddata gridando «en!». Naso tappato per tutte e due: le lettere con la codina parlano col NASO.",
+      "art_direction": "Beach campsite, bright colours. Beat 1: a letter 'a' with a little tail surfs a huge wave; water shoots into its nose and its bubble says 'on'. Beat 2: the wave crashes onto a camping tent. Beat 3: a letter 'e' with a little tail crawls out soaked, nose red and blocked, shouting 'en!'. Punchline: both letters hold their noses, tails dripping: ą and ę speak through the nose.",
+      "banner": "ą = on · ę = en",
+      "examples": [
+        {
+          "pl": "Oni są w domu.",
+          "it": "Loro sono a casa.",
+          "highlight": "są"
+        },
+        {
+          "pl": "Mój mąż często je mięso.",
+          "it": "Mio marito mangia spesso carne.",
+          "highlight": "mąż często je mięso"
+        },
+        {
+          "pl": "Uczę się języka polskiego.",
+          "it": "Studio la lingua polacca.",
+          "highlight": "języka"
+        },
+        {
+          "pl": "Czytam książkę.",
+          "it": "Leggo un libro.",
+          "highlight": "książkę"
+        }
+      ],
+      "pitfalls": [
+        "ą non è una a: są si legge «son», mai «san».",
+        "La codina sta sotto e indica il naso; non c'entra con l'accento tonico né con le vocali accentate dell'italiano.",
+        "In fine di parola ę si pronuncia quasi come una e semplice (proszę «prosze»), mentre ą resta nasale: lo vedi nella prossima lezione.",
+        "Non dire una n piena e lunga davanti a s, z, sz, ż: in mąż e język il naso lavora mentre pronunci la vocale."
+      ]
+    },
+    {
+      "id": "nasali-secondo-posizione",
+      "title": "ą ed ę cambiano secondo la lettera che segue",
+      "level": "A2",
+      "summary": "Davanti a p, b suonano «om, em»; davanti a t, d, c, k, g «on, en»; ę finale è quasi «e»; davanti a l, ł la nasalità sparisce.",
+      "explanation": "La nasale si adatta alla consonante che viene dopo, come in italiano la n di «un bacio» diventa m. Davanti a p, b si sente una m: ząb «zomp», zęby «zemby». Davanti a t, d, c, dz, cz si sente una n: kąt «kont», ręce «rentse»; davanti a ć, dź una ń molle: pięć «pieńć»; davanti a k, g la n di banca: ręka «renka». In fine di parola ę si legge praticamente e (idę «ide», się «sie»), mentre ą resta nasale (idą «idon»). Davanti a l e ł la nasalità cade del tutto: wziął «wzioł», wzięli «wzieli».",
+      "tables": [
+        {
+          "caption": "Come si leggono ą ed ę secondo la posizione",
+          "headers": [
+            "posizione",
+            "ą",
+            "ę",
+            "esempi"
+          ],
+          "rows": [
+            [
+              "davanti a p, b",
+              "om",
+              "em",
+              "ząb «zomp», trąbka «trompka», zęby «zemby»"
+            ],
+            [
+              "davanti a t, d, c, dz, cz",
+              "on",
+              "en",
+              "kąt «kont», piątek, ręce «rentse», więcej"
+            ],
+            [
+              "davanti a ć, dź",
+              "oń",
+              "eń",
+              "wziąć «wziońć», pięć «pieńć», będzie"
+            ],
+            [
+              "davanti a k, g",
+              "on (n di banca)",
+              "en (n di banca)",
+              "mąka, pociąg, ręka «renka»"
+            ],
+            [
+              "davanti a s, z, sz, ż, ś, ź, f, w, ch",
+              "nasale vera",
+              "nasale vera",
+              "mąż, wąski, język, często"
+            ],
+            [
+              "davanti a l, ł",
+              "o",
+              "e",
+              "wziął «wzioł», wzięli «wzieli»"
+            ],
+            [
+              "in fine di parola",
+              "nasale",
+              "quasi e",
+              "idą, są · idę «ide», się «sie»"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "trąbka",
+          "keyword": "TROMBA",
+          "stands_for": "davanti a p, b: «om», «em»"
+        },
+        {
+          "part": "ręka",
+          "keyword": "RENNA",
+          "stands_for": "davanti a t, d, k, g: «on», «en»"
+        },
+        {
+          "part": "się",
+          "keyword": "SIEPE",
+          "stands_for": "ę finale: quasi «e»"
+        }
+      ],
+      "story": "Una TROMBA suona così forte, «tromp!», che dal bosco arriva al galoppo una RENNA terrorizzata, con una mano enorme al posto di uno zoccolo. La RENNA inciampa e si infila di testa dentro una SIEPE: lì in fondo il suo verso si smorza e resta soltanto un piccolo «e». La nasale prende la forma di chi ha davanti, e in fondo alla parola si SPEGNE.",
+      "art_direction": "Forest edge, comic style. Beat 1: a trumpet blasts by itself, the sound drawn as a fat 'tromp!' with a big letter m. Beat 2: a terrified reindeer gallops out of the woods, one front hoof replaced by a giant hand (ręka), bubble 'ren!'. Beat 3: it trips and dives head first into a hedge. Punchline: only its back legs stick out and a tiny, fading 'e' drifts up: at the end of the word the nasal dies away.",
+      "banner": "ąb = om · ęk = en · -ę = e",
+      "examples": [
+        {
+          "pl": "Jak się masz?",
+          "it": "Come stai?",
+          "highlight": "się"
+        },
+        {
+          "pl": "Idę do domu.",
+          "it": "Vado a casa.",
+          "highlight": "Idę"
+        },
+        {
+          "pl": "Bolą mnie zęby.",
+          "it": "Mi fanno male i denti.",
+          "highlight": "zęby"
+        },
+        {
+          "pl": "Ona ma pięć lat.",
+          "it": "Lei ha cinque anni.",
+          "highlight": "pięć"
+        },
+        {
+          "pl": "On wziął książkę, a oni wzięli gazety.",
+          "it": "Lui ha preso il libro e loro hanno preso i giornali.",
+          "highlight": "wziął"
+        },
+        {
+          "pl": "Umyj ręce!",
+          "it": "Lavati le mani!",
+          "highlight": "ręce"
+        }
+      ],
+      "pitfalls": [
+        "Dire «idem», «siem» con una m o n finale suona artificiale: in fine di parola ę è una e semplice, appena nasale solo nel parlato molto curato.",
+        "ą finale invece si sente e distingue le forme: idę «ide» = vado, idą «idon» = vanno.",
+        "Nel passato non c'è nessuna n: zaczął, zaczęła, zaczęli si leggono «zaczoł», «zaczeła», «zaczeli»."
+      ]
+    },
+    {
+      "id": "digrammi-sz-cz",
+      "title": "I digrammi sz e cz",
+      "level": "A1",
+      "summary": "sz è il suono di scena e cz quello di cena, ma più duri e scuri, con la punta della lingua all'insù.",
+      "explanation": "Due lettere, un solo suono. sz si legge come sc in scena, cz come c in cena: szafa, masz, czas, czy. Rispetto all'italiano sono più duri: la punta della lingua si alza verso il palato e le labbra si arrotondano un po'. Non hanno bisogno di una i o di una e dopo: stanno davanti a qualsiasi lettera e anche in fine di parola (szkoła, klucz). Insieme formano il famoso szcz, che è semplicemente sz + cz di fila: jeszcze, deszcz, barszcz.",
+      "tables": [
+        {
+          "caption": "sz, cz e il gruppo szcz",
+          "headers": [
+            "scrittura",
+            "suono",
+            "esempi",
+            "traduzione"
+          ],
+          "rows": [
+            [
+              "sz",
+              "sc di scena, duro",
+              "szkoła, szafa, masz",
+              "scuola, armadio, hai"
+            ],
+            [
+              "cz",
+              "c di cena, duro",
+              "czas, czy, klucz",
+              "tempo, se (apre le domande), chiave"
+            ],
+            [
+              "szcz",
+              "sz + cz di fila",
+              "jeszcze, deszcz, szczęście",
+              "ancora, pioggia, fortuna"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "sz",
+          "keyword": "SCERIFFO",
+          "stands_for": "sc di scena, duro"
+        },
+        {
+          "part": "cz",
+          "keyword": "CERVO",
+          "stands_for": "c di cena, duro"
+        }
+      ],
+      "story": "Uno SCERIFFO in punta di piedi fa «szszsz!» con il dito sulle labbra: vuole catturare di soppiatto un CERVO addormentato. Ma la sua stella luccicante solletica il naso del CERVO, che esplode in uno starnuto, «a-cz!», così forte da far volare via cappello e stivali. Zittire è sz, starnutire è cz: due lettere scritte, UN SOLO SUONO.",
+      "art_direction": "Wild West prairie at dusk. Beat 1: a sheriff tiptoes with a finger on his lips, a long 'szszsz' trailing from his mouth. Beat 2: a sleeping deer; the sheriff's shiny star tickles its nose. Beat 3: the deer explodes in a giant sneeze drawn as 'a-CZ!', blowing the sheriff's hat and boots away. Punchline: sz glows over the hushing sheriff, cz over the sneezing deer: two letters, one sound each.",
+      "banner": "sz = sc(ena) · cz = c(ena)",
+      "examples": [
+        {
+          "pl": "Czy masz czas?",
+          "it": "Hai tempo?",
+          "highlight": "masz czas"
+        },
+        {
+          "pl": "Proszę, to twój klucz.",
+          "it": "Prego, questa è la tua chiave.",
+          "highlight": "klucz"
+        },
+        {
+          "pl": "Jeszcze raz, proszę.",
+          "it": "Ancora una volta, per favore.",
+          "highlight": "Jeszcze"
+        },
+        {
+          "pl": "Cześć! Co słychać?",
+          "it": "Ciao! Come va?",
+          "highlight": "Cześć"
+        },
+        {
+          "pl": "Pada deszcz.",
+          "it": "Piove.",
+          "highlight": "deszcz"
+        }
+      ],
+      "pitfalls": [
+        "La z dei digrammi non si legge: serve solo a cambiare il suono. Da sole, c è «ts» (co) e s è «s» (sos).",
+        "szcz spaventa ma non è un suono nuovo: di' in fretta «pesc' cena», sc + ce, e hai già jeszcze.",
+        "sz e cz sono duri; non confonderli con i molli ś e ć: kasza è un piatto di cereali cotti, Kasia è il diminutivo di Katarzyna.",
+        "In italiano sc davanti ad a, o, u è «sk» (scala): in polacco sz resta sempre lo stesso, szafa, szok, szukać."
+      ]
+    },
+    {
+      "id": "z-puntata-e-rz",
+      "title": "ż e rz: un solo suono",
+      "level": "A1",
+      "summary": "ż e rz si leggono allo stesso modo, come la j francese di jour o la seconda g di garage; dopo p, t, k, ch la rz suona sz.",
+      "explanation": "ż (z con il punto) e il digramma rz sono lo stesso suono: la versione sonora di sz, come la j francese di journal o la seconda g di garage. Per questo morze (mare) e może (forse) si pronunciano uguale. Dopo una consonante sorda, cioè p, t, k, ch, la rz perde la voce e suona sz: przepraszam «pszepraszam», trzy «tszy», krzesło «kszesło». Per scrivere giusto: rz alterna con r (morze → morski) e spesso corrisponde a una r italiana (Rzym, trzy, marzec); ż alterna con g o z (może → mogę, wożę → wozić).",
+      "tables": [
+        {
+          "caption": "Due grafie per lo stesso suono",
+          "headers": [
+            "scrittura",
+            "esempi",
+            "suono"
+          ],
+          "rows": [
+            [
+              "ż",
+              "żona, może, duży",
+              "j francese"
+            ],
+            [
+              "rz",
+              "rzeka, morze, dobrze",
+              "j francese, identico a ż"
+            ],
+            [
+              "rz dopo p, t, k, ch",
+              "przepraszam, trzy, krzesło, chrzan",
+              "sz"
+            ],
+            [
+              "stessa pronuncia",
+              "morze (mare) = może (forse)",
+              "non si distinguono a orecchio"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "ż",
+          "keyword": "GARAGE",
+          "stands_for": "j francese (in polacco: garaż)"
+        },
+        {
+          "part": "rz",
+          "keyword": "ABAT-JOUR",
+          "stands_for": "lo stesso suono di ż, scritto r + z"
+        }
+      ],
+      "story": "In un GARAGE buio un'auto accende i fari e scopre, appeso al soffitto, un enorme ABAT-JOUR con rz ricamato sul paralume. L'auto strombazza, l'ABAT-JOUR oscilla come un pendolo, sbatte sulla saracinesca e la fa ronzare a lungo: «żżż». Garage e abat-jour ronzano allo STESSO modo: ż e rz si scrivono diversi ma si dicono uguali.",
+      "art_direction": "Dark garage, spotlight mood. Beat 1: a small car switches on its headlights; the letter ż glows on the shutter. Beat 2: the beam reveals a huge lampshade lamp hanging from the ceiling, rz embroidered on the shade. Beat 3: the car honks, the lamp swings like a pendulum and bangs the shutter, which buzzes 'żżż'. Punchline: ż and rz buzz side by side on the vibrating shutter with an equals sign between them.",
+      "banner": "ż = rz · prz, trz = sz",
+      "examples": [
+        {
+          "pl": "Bardzo dobrze!",
+          "it": "Molto bene!",
+          "highlight": "dobrze"
+        },
+        {
+          "pl": "Moja żona lubi morze.",
+          "it": "A mia moglie piace il mare.",
+          "highlight": "żona"
+        },
+        {
+          "pl": "Może jutro pojedziemy nad morze.",
+          "it": "Forse domani andremo al mare.",
+          "highlight": "Może"
+        },
+        {
+          "pl": "Przepraszam, która godzina?",
+          "it": "Scusi, che ore sono?",
+          "highlight": "Przepraszam"
+        },
+        {
+          "pl": "Mam trzy krzesła.",
+          "it": "Ho tre sedie.",
+          "highlight": "trzy krzesła"
+        }
+      ],
+      "pitfalls": [
+        "rz non è r + z: la r non si sente affatto. Rzym (Roma) comincia con lo stesso suono di żona.",
+        "Pochissime parole fanno eccezione e si leggono r + z separate: marznąć (gelare), zamarzać, Tarzan.",
+        "ż con il punto è dura; ź con il trattino è un altro suono, molle, che trovi più avanti.",
+        "In fine di parola ż e rz si spengono in sz: też «tesz», lekarz «lekasz» (vedi la desonorizzazione)."
+      ]
+    },
+    {
+      "id": "ch-e-h",
+      "title": "ch e h: l'acca che si sente",
+      "level": "A1",
+      "summary": "ch e h sono lo stesso suono: un'acca forte, come il fiato con cui appanni un vetro; mai «k» e mai muta.",
+      "explanation": "In italiano l'acca è muta e ch vale «k»; in polacco è il contrario: h e ch si pronunciano sempre, e allo stesso modo. È un soffio forte in gola, come la j spagnola di jamón, il ch tedesco di Bach o la c della «hasa» toscana: chleb «hlep», herbata, ucho, dach. Scrivere ch o h è solo ortografia: ch è molto più frequente, h compare soprattutto in parole di origine straniera (hotel, historia, humor). Un aiuto per lo scritto: ch alterna con sz (ucho → uszy, mucha → muszka).",
+      "tables": [
+        {
+          "caption": "Due grafie, un soffio",
+          "headers": [
+            "scrittura",
+            "esempi",
+            "traduzione"
+          ],
+          "rows": [
+            [
+              "ch",
+              "chleb, chory, ucho, dach",
+              "pane, malato, orecchio, tetto"
+            ],
+            [
+              "h",
+              "herbata, hotel, historia",
+              "tè, albergo, storia"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "ch",
+          "keyword": "HAMBURGER",
+          "stands_for": "acca forte, un soffio in gola"
+        },
+        {
+          "part": "h",
+          "keyword": "HOTEL",
+          "stands_for": "lo stesso suono di ch"
+        }
+      ],
+      "story": "Un HAMBURGER bollente scappa dalla griglia e, per raffreddarsi, corre soffiando forte: «hhh! hhh!». Arriva sbuffando contro la porta a vetri di un HOTEL e con un ultimo, lunghissimo «hhhh!» appanna tutta la vetrata, tanto che il portiere non vede più nessuno. Scritto ch o scritto h, è sempre lo stesso SOFFIO, e si sente.",
+      "art_direction": "City street at night, neon lights. Beat 1: a steaming hot hamburger jumps off a grill and runs, puffing visible 'hhh' clouds, the letters ch on its bun. Beat 2: it reaches the glass door of a grand hotel whose sign shows a big letter h. Beat 3: one long 'hhhh' breath fogs the whole glass front; the doorman wipes it, confused. Punchline: ch and h written by a finger on the fogged glass, joined by an equals sign.",
+      "banner": "ch = h · chleb, hotel",
+      "examples": [
+        {
+          "pl": "Poproszę chleb.",
+          "it": "Vorrei del pane.",
+          "highlight": "chleb"
+        },
+        {
+          "pl": "Herbata czy kawa?",
+          "it": "Tè o caffè?",
+          "highlight": "Herbata"
+        },
+        {
+          "pl": "Jestem chory.",
+          "it": "Sono malato.",
+          "highlight": "chory"
+        },
+        {
+          "pl": "Boli mnie ucho.",
+          "it": "Mi fa male l'orecchio.",
+          "highlight": "ucho"
+        },
+        {
+          "pl": "Mieszkam w hotelu.",
+          "it": "Sto in albergo.",
+          "highlight": "hotelu"
+        }
+      ],
+      "pitfalls": [
+        "ch non è mai «k»: chleb non è «kleb». Unica curiosità: Chopin si legge alla francese, «szopen».",
+        "L'acca non è mai muta: herbata, hotel, historia cominciano con un soffio, non con la vocale.",
+        "Nei gruppi si legge lo stesso: chcę (voglio) è «htse», schody (scale) è «s-hody», non «skody» né «scody»."
+      ]
+    },
+    {
+      "id": "digrammi-dz-dz",
+      "title": "dz e dż: le sonore di c e cz",
+      "level": "A1",
+      "summary": "dz è la z sonora di zero e dż è la g di giungla, pronunciata dura: sono le versioni sonore di c e cz.",
+      "explanation": "Anche questi digrammi valgono un solo suono. dz è la z sonora di zero e zanzara: bardzo, dzwon. dż è la g dolce di giungla e gelato, ma dura come cz: dżem, dżinsy, dżungla; è raro, soprattutto nei prestiti, ma c'è anche in qualche parola polacca come jeżdżę (vado in giro) e drożdże (lievito). Sono le compagne sonore di c e cz: c–dz, cz–dż. Attenzione a drz, che non è un digramma: in drzwi e drzewo si leggono d + ż una dopo l'altra.",
+      "tables": [
+        {
+          "caption": "Sorda e sonora a coppie",
+          "headers": [
+            "sorda",
+            "sonora",
+            "esempi",
+            "come in italiano"
+          ],
+          "rows": [
+            [
+              "c",
+              "dz",
+              "bardzo, dzwon, pieniądze",
+              "z di zero, zanzara"
+            ],
+            [
+              "cz",
+              "dż",
+              "dżem, dżinsy, dżungla",
+              "g di giungla, più dura"
+            ],
+            [
+              "ć",
+              "dź",
+              "dźwięk, chodź",
+              "g di giro, più molle (più avanti)"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "dz",
+          "keyword": "ZEBRA",
+          "stands_for": "z sonora di zero"
+        },
+        {
+          "part": "dż",
+          "keyword": "GIUNGLA",
+          "stands_for": "g di giungla, dura"
+        }
+      ],
+      "story": "Una ZEBRA con una campana al collo, «dzyń dzyń!», galoppa a testa bassa e si tuffa dentro una GIUNGLA fittissima. La GIUNGLA la mastica un po' e la risputa fuori vestita di jeans e coperta di marmellata dalla testa agli zoccoli: dżinsy e dżem! Due lettere incollate, UN SOLO SUONO: dz come in zebra, dż come in giungla.",
+      "art_direction": "Savannah meeting a wall of jungle, vivid greens. Beat 1: a zebra with a bell on its neck gallops, the bell ringing 'dzyń dzyń', the letters dz on its flank. Beat 2: it dives head down into a thick jungle marked dż. Beat 3: the jungle chews and spits it out wearing blue jeans and dripping with jam. Punchline: the zebra stands proud in jeans holding a jam jar; dz and dż appear, each fused into one block.",
+      "banner": "dz = z(ero) · dż = g(iungla)",
+      "examples": [
+        {
+          "pl": "Dzwoni telefon.",
+          "it": "Squilla il telefono.",
+          "highlight": "Dzwoni"
+        },
+        {
+          "pl": "Bardzo lubię dżem.",
+          "it": "Mi piace molto la marmellata.",
+          "highlight": "dżem"
+        },
+        {
+          "pl": "Mam nowe dżinsy.",
+          "it": "Ho dei jeans nuovi.",
+          "highlight": "dżinsy"
+        },
+        {
+          "pl": "Nie mam pieniędzy.",
+          "it": "Non ho soldi.",
+          "highlight": "pieniędzy"
+        },
+        {
+          "pl": "Otwórz drzwi!",
+          "it": "Apri la porta!",
+          "highlight": "drzwi"
+        }
+      ],
+      "pitfalls": [
+        "Non leggere d e z staccate: bardzo ha due sillabe, «bar-dzo», con la z di zanzara.",
+        "drz non è dż: in drzwi (porta) e drzewo (albero) si sentono d e ż una dopo l'altra.",
+        "dz davanti a i diventa molle (dzień, dziękuję): è un altro suono, quello di dź.",
+        "Dopo un prefisso d e z restano due suoni separati: nad-zwyczajny, pod-ziemny."
+      ]
+    },
+    {
+      "id": "molli-s-c-n",
+      "title": "Le consonanti molli ś, ć, ń",
+      "level": "A1",
+      "summary": "Il trattino sulla consonante la rende molle: ś è una sc «sorridente», ć una c di cinema più sottile, ń è la gn di gnomo.",
+      "explanation": "Il trattino obliquo (kreska) sopra una consonante dice che è molle: si pronuncia con il dorso della lingua schiacciato contro il palato e le labbra distese, come se dopo ci fosse una piccola i. ś è una sc più chiara e sibilante di sz; ć è una c di cinema più sottile di cz; ń è identica alla gn italiana: koń «kogn». Queste lettere si usano davanti a consonante e in fine di parola: śpi, ćma, gość, słońce. La differenza con le dure cambia il significato: wiesz (sai) e wieś (villaggio), proszę (prego) e prosię (maialino).",
+      "tables": [
+        {
+          "caption": "Le tre molli con il trattino",
+          "headers": [
+            "molle",
+            "dura vicina",
+            "esempi",
+            "come"
+          ],
+          "rows": [
+            [
+              "ś",
+              "sz",
+              "środa, coś, gość",
+              "sc di sci, detta sorridendo"
+            ],
+            [
+              "ć",
+              "cz",
+              "ćma, pić, być",
+              "c di cinema, più sottile"
+            ],
+            [
+              "ń",
+              "n",
+              "koń, dzień, słońce",
+              "gn di gnomo"
+            ]
+          ]
+        },
+        {
+          "caption": "Dura o molle: cambia la parola",
+          "headers": [
+            "dura",
+            "significa",
+            "molle",
+            "significa"
+          ],
+          "rows": [
+            [
+              "wiesz",
+              "sai",
+              "wieś",
+              "villaggio"
+            ],
+            [
+              "proszę",
+              "prego, per favore",
+              "prosię",
+              "maialino"
+            ],
+            [
+              "bicz",
+              "frusta",
+              "bić",
+              "picchiare"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "ś",
+          "keyword": "SCIMMIA",
+          "stands_for": "sc molle, detta sorridendo"
+        },
+        {
+          "part": "ć",
+          "keyword": "CIPOLLA",
+          "stands_for": "c di cinema, più sottile"
+        },
+        {
+          "part": "ń",
+          "keyword": "GNOMO",
+          "stands_for": "gn di gnomo"
+        }
+      ],
+      "story": "Una SCIMMIA dispettosa, con un sorrisone stampato in faccia, sbuccia una CIPOLLA gigante sibilando «ś, ś, ś». La CIPOLLA le schizza negli occhi, le sfugge di mano e rotola addosso a uno GNOMO, che scoppia a piangere «ń, ń, ń» come un neonato. Tutti e tre portano in testa un trattino, leggero come una piuma: con la piuma il suono diventa MOLLE.",
+      "art_direction": "Garden, pastel colours, everything slightly squishy. Beat 1: a grinning monkey with a small feather-like stroke on its head peels a giant onion, hissing a soft 'ś ś ś'. Beat 2: the onion, also wearing a stroke, squirts juice and rolls away. Beat 3: it bumps into a garden gnome with a stroke on his hat, who bursts into tears, 'ń ń ń'. Punchline: the three strokes float up like feathers above ś, ć, ń and everything goes soft and bouncy.",
+      "banner": "ś ć ń = sc, c, gn molli",
+      "examples": [
+        {
+          "pl": "Cześć!",
+          "it": "Ciao!",
+          "highlight": "ść"
+        },
+        {
+          "pl": "Dzień dobry!",
+          "it": "Buongiorno!",
+          "highlight": "Dzień"
+        },
+        {
+          "pl": "Dziś jest środa.",
+          "it": "Oggi è mercoledì.",
+          "highlight": "środa"
+        },
+        {
+          "pl": "Chcę coś zjeść.",
+          "it": "Voglio mangiare qualcosa.",
+          "highlight": "coś zjeść"
+        },
+        {
+          "pl": "Koń pije wodę.",
+          "it": "Il cavallo beve acqua.",
+          "highlight": "Koń"
+        },
+        {
+          "pl": "Świeci słońce.",
+          "it": "C'è il sole.",
+          "highlight": "słońce"
+        }
+      ],
+      "pitfalls": [
+        "ś non è sz: in cześć l'inizio è duro (cz) e la fine molle (ść). Labbra un po' arrotondate all'inizio, sorriso alla fine.",
+        "ń si scrive anche davanti a consonante: słońce, tańczyć, Gdańsk. Pronuncialo gn; nel parlato veloce davanti a s, c, cz si sente piuttosto una i nasale.",
+        "Davanti a una vocale non si scrive il trattino ma una i (siedem, ciocia, nie): vedi la lezione su si, ci, zi, ni, dzi.",
+        "Il trattino su una consonante non ha niente a che vedere con l'accento tonico."
+      ]
+    },
+    {
+      "id": "molli-z-dz",
+      "title": "Le molli sonore ź e dź",
+      "level": "A1",
+      "summary": "ź è la versione sonora di ś, una j francese «sorridente»; dź è la versione sonora di ć, come la g di giro ma più molle.",
+      "explanation": "ź e dź completano la serie delle molli: sono ś e ć pronunciate facendo vibrare la voce. ź somiglia alla j francese di bijou e jour, detta con le labbra distese: źle, późno, groźny. dź è vicina alla g di giro e giraffa, ma più sottile: dźwięk, niedźwiedź. Non confonderle con le dure ż e dż, che si dicono con la lingua all'indietro e le labbra un po' arrotondate. In fine di parola perdono la voce e si sentono ś e ć: weź «weś», chodź «hoć».",
+      "tables": [
+        {
+          "caption": "ź e dź accanto alle loro compagne",
+          "headers": [
+            "molle sonora",
+            "molle sorda",
+            "dura",
+            "esempi"
+          ],
+          "rows": [
+            [
+              "ź",
+              "ś",
+              "ż / rz",
+              "źle, późno, groźny"
+            ],
+            [
+              "dź",
+              "ć",
+              "dż",
+              "dźwięk, niedźwiedź, chodź"
+            ]
+          ]
+        },
+        {
+          "caption": "Le tre serie di sibilanti del polacco",
+          "headers": [
+            "serie",
+            "fricativa sorda",
+            "fricativa sonora",
+            "affricata sorda",
+            "affricata sonora"
+          ],
+          "rows": [
+            [
+              "lingua ai denti",
+              "s",
+              "z",
+              "c",
+              "dz"
+            ],
+            [
+              "dure, lingua indietro",
+              "sz",
+              "ż / rz",
+              "cz",
+              "dż"
+            ],
+            [
+              "molli, lingua sul palato",
+              "ś / si",
+              "ź / zi",
+              "ć / ci",
+              "dź / dzi"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "ź",
+          "keyword": "BIJOU",
+          "stands_for": "j francese molle: ś con la voce"
+        },
+        {
+          "part": "dź",
+          "keyword": "GIRAFFA",
+          "stands_for": "g di giro molle: ć con la voce"
+        }
+      ],
+      "story": "Un BIJOU scintillante salta fuori dal portagioie ronzando «ź, ź, ź» come una zanzara gentile e vola ad agganciarsi al collo lunghissimo di una GIRAFFA. La GIRAFFA, tutta fiera, lo fa tintinnare, «dź, dź, dź», così forte da svegliare un orso, niedźwiedź, che applaude. Stessa bocca sorridente di ś e ć, ma con la VOCE accesa.",
+      "art_direction": "Sunny zoo next to a dressing table. Beat 1: a sparkling jewel marked ź jumps out of a jewellery box, buzzing a gentle 'ź ź ź' like a polite mosquito. Beat 2: it clips itself around the very long neck of a giraffe marked dź. Beat 3: the proud giraffe jingles it, 'dź dź dź', waking a bear who applauds. Punchline: a loudspeaker icon switches on above ź and dź, next to silent ś and ć: same smile, voice on.",
+      "banner": "ź = ś + voce · dź = ć + voce",
+      "examples": [
+        {
+          "pl": "Jest późno.",
+          "it": "È tardi.",
+          "highlight": "późno"
+        },
+        {
+          "pl": "Źle się czuję.",
+          "it": "Mi sento male.",
+          "highlight": "Źle"
+        },
+        {
+          "pl": "Chodź do mnie!",
+          "it": "Vieni da me!",
+          "highlight": "Chodź"
+        },
+        {
+          "pl": "Słyszę dziwny dźwięk.",
+          "it": "Sento uno strano suono.",
+          "highlight": "dźwięk"
+        },
+        {
+          "pl": "Weź parasol!",
+          "it": "Prendi l'ombrello!",
+          "highlight": "Weź"
+        }
+      ],
+      "pitfalls": [
+        "ż con il punto è dura, ź con il trattino è molle: żona e rzeka da una parte, źle e późno dall'altra.",
+        "In fine di parola si sentono sorde: weź «weś», chodź «hoć», Łódź «łuć».",
+        "dź è un suono solo, non d + ź: niedźwiedź ha due sillabe, nie-dźwiedź."
+      ]
+    },
+    {
+      "id": "molli-scritte-con-i",
+      "title": "si, ci, zi, ni, dzi + vocale: la i che ammorbidisce",
+      "level": "A1",
+      "summary": "Davanti a vocale le molli si scrivono si, ci, zi, ni, dzi e la i non si pronuncia: siedem è «śedem», nie è «ńe».",
+      "explanation": "Le molli ś, ć, ź, ń, dź hanno due grafie. Davanti a consonante e in fine di parola portano il trattino (gość, koń). Davanti a una vocale si scrivono con una i, che serve solo ad ammorbidire e non si legge, esattamente come la i italiana di ciao, già, sciarpa: siedem, ciocia, ziemia, nie, dzień. Se dopo non c'è un'altra vocale, la i fa due lavori insieme, ammorbidisce ed è la vocale della sillaba: nic «ńic», cicho, zima, dziś. Quindi si, ci, zi, ni, dzi non si leggono mai «s-i», «ts-i», «dz-i».",
+      "tables": [
+        {
+          "caption": "Tre modi di scrivere la stessa consonante molle",
+          "headers": [
+            "suono",
+            "davanti a consonante o in fine",
+            "davanti a vocale (i muta)",
+            "con la i come vocale"
+          ],
+          "rows": [
+            [
+              "ś",
+              "śpi, coś",
+              "siedem, Kasia",
+              "siła, prosi"
+            ],
+            [
+              "ć",
+              "ćma, pić",
+              "ciocia, ciepło",
+              "cicho, ci"
+            ],
+            [
+              "ź",
+              "źle, weź",
+              "ziemia, zielony",
+              "zima, zimno"
+            ],
+            [
+              "ń",
+              "koń, słońce",
+              "nie, niebo",
+              "nic, oni"
+            ],
+            [
+              "dź",
+              "dźwięk, chodź",
+              "dzień, dziecko",
+              "dziś, dziwny"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "si",
+          "keyword": "SCIARPA",
+          "stands_for": "ś davanti a vocale: sia, sie, sio"
+        },
+        {
+          "part": "ci",
+          "keyword": "CIABATTA",
+          "stands_for": "ć davanti a vocale: cia, cie, cio"
+        },
+        {
+          "part": "ni",
+          "keyword": "GNOCCO",
+          "stands_for": "ń davanti a vocale: nio = «gno»"
+        },
+        {
+          "part": "dzi",
+          "keyword": "GIACCA",
+          "stands_for": "dź davanti a vocale: dzia, dzie"
+        }
+      ],
+      "story": "Una SCIARPA lunghissima si srotola dal balcone e fa lo sgambetto a una CIABATTA che passava di corsa. La CIABATTA vola per aria e si pianta in uno GNOCCO fumante, che schizza sugo dappertutto e rovina una GIACCA bianca appena stirata. In tutte e quattro le parole la i si scrive ma non si sente: è una i MUTA, che serve solo ad ammorbidire.",
+      "art_direction": "Italian courtyard with balconies, lunch time. Beat 1: a very long scarf unrolls from a balcony and trips a running slipper. Beat 2: the slipper flies through the air. Beat 3: it lands in a steaming gnocco on a plate, splashing red sauce. Beat 4: the sauce ruins a freshly ironed white jacket on a hanger. Punchline: over each object the letter i of si, ci, ni, dzi fades to a ghost with a finger on its lips: a silent i.",
+      "banner": "si ci zi ni dzi: i muta",
+      "examples": [
+        {
+          "pl": "Nie, dziękuję.",
+          "it": "No, grazie.",
+          "highlight": "Nie"
+        },
+        {
+          "pl": "Moja ciocia ma siedem kotów.",
+          "it": "Mia zia ha sette gatti.",
+          "highlight": "siedem"
+        },
+        {
+          "pl": "Dzisiaj jest zimno.",
+          "it": "Oggi fa freddo.",
+          "highlight": "Dzisiaj"
+        },
+        {
+          "pl": "Dziecko nic nie je.",
+          "it": "Il bambino non mangia niente.",
+          "highlight": "Dziecko"
+        },
+        {
+          "pl": "Ziemia jest okrągła.",
+          "it": "La Terra è rotonda.",
+          "highlight": "Ziemia"
+        }
+      ],
+      "pitfalls": [
+        "siedem non è «s-iedem»: è ś + edem, due sillabe. Lo stesso per ciocia, che suona come «cio-cia» in italiano, solo più sottile.",
+        "ci non è mai «tsi»: la c da sola è «ts» (co), ma c + i è sempre la molle ć (cicho, ciocia).",
+        "Dopo p, b, m, w, k, g la i davanti a vocale invece si sente, come in piede e miele: pies, biały, miasto, wiem, kiedy.",
+        "Trattino e i non si usano mai insieme: si scrive koń ma konia, gość ma gościa."
+      ]
+    },
+    {
+      "id": "accento-penultima",
+      "title": "L'accento cade sulla penultima sillaba",
+      "level": "A1",
+      "summary": "In polacco l'accento sta quasi sempre sulla penultima sillaba, e si sposta quando la parola si allunga.",
+      "explanation": "Buona notizia: l'accento polacco è fisso. Cade sulla penultima sillaba, come nelle parole piane italiane (casa, amore): KA-wa, ko-BIE-ta, War-SZA-wa. Non esistono parole tronche come città né, di regola, sdrucciole come tavolo. Se la parola prende una desinenza, l'accento si sposta per restare penultimo: te-LE-fon, te-le-FO-nu, te-le-fo-NA-mi. Ogni vocale conta una sillaba, tranne la i davanti a un'altra vocale: ka-WIAR-nia ha tre sillabe. Le vocali non accentate restano chiare e piene, non si riducono.",
+      "tables": [
+        {
+          "caption": "L'accento si sposta con le desinenze",
+          "headers": [
+            "forma",
+            "sillabe",
+            "accento"
+          ],
+          "rows": [
+            [
+              "telefon",
+              "3",
+              "te-LE-fon"
+            ],
+            [
+              "telefonu",
+              "4",
+              "te-le-FO-nu"
+            ],
+            [
+              "telefonami",
+              "5",
+              "te-le-fo-NA-mi"
+            ]
+          ]
+        },
+        {
+          "caption": "Parole simili all'italiano, accento diverso",
+          "headers": [
+            "polacco",
+            "accento",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "hotel",
+              "HO-tel",
+              "hotèl"
+            ],
+            [
+              "student",
+              "STU-dent",
+              "studènte"
+            ],
+            [
+              "problem",
+              "PRO-blem",
+              "problèma"
+            ],
+            [
+              "profesor",
+              "pro-FE-sor",
+              "professóre"
+            ],
+            [
+              "dokument",
+              "do-KU-ment",
+              "documénto"
+            ],
+            [
+              "Kraków",
+              "KRA-ków",
+              "Cracòvia"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "telefon",
+          "keyword": "LETTO",
+          "stands_for": "accento su «le»: te-LE-fon"
+        },
+        {
+          "part": "telefonu",
+          "keyword": "FOCA",
+          "stands_for": "accento su «fo»: te-le-FO-nu"
+        },
+        {
+          "part": "telefonami",
+          "keyword": "NAVE",
+          "stands_for": "accento su «na»: te-le-fo-NA-mi"
+        }
+      ],
+      "story": "La parola telefon è un trenino: sul penultimo vagone, «le», c'è un LETTO e un canguro ci salta sopra, bum! Il treno si allunga in telefonu: il canguro vola un vagone più in là e atterra su una FOCA sdraiata su «fo». Si allunga ancora, telefonami: altro balzo, dritto sul ponte di una NAVE caricata su «na». Il treno cresce, ma il colpo cade sempre sul PENULTIMO vagone.",
+      "art_direction": "Toy train on a track, each wagon labelled with one syllable of the word. Beat 1: train te-le-fon; a kangaroo slams down on a bed on the second-to-last wagon 'le'. Beat 2: a wagon is added (te-le-fo-nu); the kangaroo leaps one wagon on and lands on a seal lying on 'fo'. Beat 3: the train grows again (te-le-fo-na-mi); it lands on a little ship loaded on 'na'. Punchline: the train keeps growing, the kangaroo always stamps the second-to-last wagon, which flashes.",
+      "banner": "te-LE-fon · tele-FO-nu",
+      "examples": [
+        {
+          "pl": "To jest telefon.",
+          "it": "Questo è un telefono. (te-LE-fon)",
+          "highlight": "telefon"
+        },
+        {
+          "pl": "Nie mam telefonu.",
+          "it": "Non ho il telefono. (te-le-FO-nu)",
+          "highlight": "telefonu"
+        },
+        {
+          "pl": "Mieszkam w Warszawie.",
+          "it": "Abito a Varsavia. (War-SZA-wie)",
+          "highlight": "Warszawie"
+        },
+        {
+          "pl": "Student czeka w hotelu.",
+          "it": "Lo studente aspetta in albergo. (STU-dent, ho-TE-lu)",
+          "highlight": "Student"
+        },
+        {
+          "pl": "Kawiarnia jest zamknięta.",
+          "it": "Il caffè è chiuso. (ka-WIAR-nia)",
+          "highlight": "Kawiarnia"
+        }
+      ],
+      "pitfalls": [
+        "Attento alle parole che somigliano all'italiano: HO-tel, STU-dent, PRO-blem, MO-ment, do-KU-ment. Mai l'accento sull'ultima sillaba.",
+        "Nie o una preposizione + una parola di una sola sillaba contano come una parola unica, con l'accento sulla prima: NIE wiem, NIE mam, DO mnie, U nas.",
+        "Una i davanti a vocale di solito non fa sillaba: hi-STO-ria, MA-ria, ka-WIAR-nia.",
+        "Nelle parole polacche au è due sillabe: na-U-ka (scienza). Nei prestiti au ed eu sono dittonghi: AU-to, Eu-RO-pa."
+      ]
+    },
+    {
+      "id": "accento-eccezioni",
+      "title": "Accento: le eccezioni (terzultima sillaba)",
+      "level": "B1",
+      "summary": "Accento sulla terzultima: parole dotte in -yka/-ika, passato in -liśmy/-liście, condizionale con by, numerali in -sta/-set.",
+      "explanation": "In pochi casi l'accento arretra di una sillaba. 1) Parole di origine greca e latina in -yka, -ika: MU-zy-ka, FI-zy-ka, ma-te-MA-ty-ka, proprio come le italiane musica, fisica, matematica. 2) Prima e seconda persona plurale del passato: BY-liś-my, ro-BI-liś-cie; le desinenze -śmy, -ście non contano. 3) Condizionale: by con le sue desinenze non conta, ZRO-bił-bym, e al plurale si arriva alla quartultima, zro-BI-li-byś-my. 4) I numerali CZTE-ry-sta, SIE-dem-set, O-siem-set, DZIE-więć-set. Nel parlato quotidiano molti polacchi accentano anche qui la penultima; la norma curata però è questa.",
+      "tables": [
+        {
+          "caption": "Dove l'accento non è sulla penultima",
+          "headers": [
+            "caso",
+            "esempi",
+            "accento"
+          ],
+          "rows": [
+            [
+              "-yka, -ika (parole dotte)",
+              "muzyka, matematyka, gramatyka",
+              "MU-zy-ka, ma-te-MA-ty-ka, gra-MA-ty-ka"
+            ],
+            [
+              "passato: -liśmy, -liście, -łyśmy, -łyście",
+              "byliśmy, robiliście, czytałyśmy",
+              "BY-liś-my, ro-BI-liś-cie, czy-TA-łyś-my"
+            ],
+            [
+              "condizionale: -bym, -byś, -by",
+              "zrobiłbym, chciałaby, zrobiliby",
+              "ZRO-bił-bym, CHCIA-ła-by, zro-BI-li-by"
+            ],
+            [
+              "condizionale: -byśmy, -byście",
+              "zrobilibyśmy",
+              "zro-BI-li-byś-my (quartultima)"
+            ],
+            [
+              "numerali in -sta, -set",
+              "czterysta, siedemset, osiemset",
+              "CZTE-ry-sta, SIE-dem-set, O-siem-set"
+            ],
+            [
+              "parole singole",
+              "uniwersytet, opera, ryzyko, w ogóle",
+              "u-ni-WER-sy-tet, O-pe-ra, RY-zy-ko, w O-gó-le"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-yka",
+          "keyword": "BASILICA",
+          "stands_for": "parole dotte: MU-zy-ka, come musica"
+        },
+        {
+          "part": "-śmy",
+          "keyword": "SCIMITARRA",
+          "stands_for": "passato plurale: BY-liś-my"
+        },
+        {
+          "part": "by",
+          "keyword": "BICI",
+          "stands_for": "condizionale: ZRO-bił-bym"
+        },
+        {
+          "part": "-set",
+          "keyword": "SETTER",
+          "stands_for": "numerali: SIE-dem-set, CZTE-ry-sta"
+        }
+      ],
+      "story": "In una BASILICA il canguro dell'accento vuole saltare sul penultimo banco, come sempre. Ma dal soffitto piomba una SCIMITARRA che glielo taglia in due; la SCIMITARRA rimbalza e buca la gomma di una BICI di passaggio, e la BICI sbandando finisce addosso a un SETTER, che si mette a ululare. Circondato da quei quattro, il canguro si arrende, fa un salto all'indietro e atterra un banco prima: sulla TERZULTIMA.",
+      "art_direction": "Inside a big basilica, the pews drawn as the syllables of a word. Beat 1: the accent kangaroo aims at the second-to-last pew. Beat 2: a scimitar drops from the ceiling and chops that pew in half. Beat 3: the scimitar bounces and punctures the tyre of a passing bicycle. Beat 4: the wobbling bike crashes into a setter dog that howls. Punchline: surrounded by the four, the kangaroo jumps backwards and lands one pew earlier, third from the end, which lights up.",
+      "banner": "MU-zy-ka · BY-liś-my",
+      "examples": [
+        {
+          "pl": "Lubię muzykę.",
+          "it": "Mi piace la musica. (MU-zy-kę)",
+          "highlight": "muzykę"
+        },
+        {
+          "pl": "Byliśmy w kinie.",
+          "it": "Siamo stati al cinema. (BY-liś-my)",
+          "highlight": "Byliśmy"
+        },
+        {
+          "pl": "Co robiliście wczoraj?",
+          "it": "Che cosa avete fatto ieri? (ro-BI-liś-cie)",
+          "highlight": "robiliście"
+        },
+        {
+          "pl": "Zrobiłbym to inaczej.",
+          "it": "Io lo farei diversamente. (ZRO-bił-bym)",
+          "highlight": "Zrobiłbym"
+        },
+        {
+          "pl": "To kosztuje czterysta złotych.",
+          "it": "Costa quattrocento złoty. (CZTE-ry-sta)",
+          "highlight": "czterysta"
+        },
+        {
+          "pl": "W ogóle nie rozumiem.",
+          "it": "Non capisco per niente. (w O-gó-le)",
+          "highlight": "W ogóle"
+        }
+      ],
+      "pitfalls": [
+        "L'eccezione vale per le parole dotte (muzyka, fizyka, logika), non per tutte quelle che finiscono così: fa-BRY-ka e mo-TY-ka hanno l'accento regolare.",
+        "Quando la forma ha una sillaba in più l'accento torna sulla penultima: MU-zy-ka, MU-zy-ki, ma mu-zy-KA-mi.",
+        "Al singolare del passato tutto è regolare: BY-łem, ro-BI-łam. L'eccezione riguarda solo -liśmy, -liście, -łyśmy, -łyście.",
+        "Se dici by-LIŚ-my o mu-ZY-ka ti capiscono tutti e lo fanno anche molti polacchi; in situazioni formali però la differenza si nota."
+      ]
+    },
+    {
+      "id": "desonorizzazione-finale",
+      "title": "Desonorizzazione in fine di parola",
+      "level": "A2",
+      "summary": "In fine di parola le consonanti sonore perdono la voce: b→p, d→t, g→k, w→f, z→s, ż/rz→sz, ź→ś, dz→c, dź→ć.",
+      "explanation": "In fondo alla parola il polacco non tiene accesa la voce: ogni consonante sonora si pronuncia come la sorda corrispondente. Si scrive chleb ma si dice «hlep», Kraków «krakuf», nóż «nusz», ogród «ogrut», Bóg «buk». L'ortografia non cambia perché nelle altre forme la sonora torna a sentirsi: chleb «hlep», ma chleba con una vera b. Restano come sono le consonanti che non hanno una compagna sorda: m, n, ń, l, ł, r, j. La regola vale anche per i gruppi: mózg (cervello) si legge «musk», zjazd «zjast».",
+      "tables": [
+        {
+          "caption": "Sonora scritta, sorda pronunciata",
+          "headers": [
+            "scritto",
+            "detto",
+            "esempi"
+          ],
+          "rows": [
+            [
+              "b",
+              "p",
+              "chleb «hlep», klub «klup», ząb «zomp»"
+            ],
+            [
+              "d",
+              "t",
+              "ogród «ogrut», obiad «obiat», sąd «sont»"
+            ],
+            [
+              "g",
+              "k",
+              "Bóg «buk», róg «ruk», śnieg «śniek»"
+            ],
+            [
+              "w",
+              "f",
+              "Kraków «krakuf», lew «lef», staw «staf»"
+            ],
+            [
+              "z",
+              "s",
+              "raz «ras», teraz «teras», bez «bes»"
+            ],
+            [
+              "ż, rz",
+              "sz",
+              "nóż «nusz», też «tesz», lekarz «lekasz»"
+            ],
+            [
+              "ź",
+              "ś",
+              "weź «weś», gałąź «gałąś»"
+            ],
+            [
+              "dz",
+              "c",
+              "wódz «wuc», widz «wic»"
+            ],
+            [
+              "dź",
+              "ć",
+              "chodź «hoć», Łódź «łuć»"
+            ],
+            [
+              "dż",
+              "cz",
+              "brydż «brycz»"
+            ]
+          ]
+        },
+        {
+          "caption": "Con una desinenza la sonora ritorna",
+          "headers": [
+            "in fine di parola",
+            "con desinenza"
+          ],
+          "rows": [
+            [
+              "chleb «hlep»",
+              "chleba (la b si sente)"
+            ],
+            [
+              "nóż «nusz»",
+              "noże (la ż si sente)"
+            ],
+            [
+              "Kraków «krakuf»",
+              "w Krakowie (la w si sente)"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "chleb",
+          "keyword": "LEPRE",
+          "stands_for": "b finale = p: «hlep»"
+        },
+        {
+          "part": "Kraków",
+          "keyword": "GUFO",
+          "stands_for": "w finale = f: «krakuf»"
+        },
+        {
+          "part": "nóż",
+          "keyword": "GUSCIO",
+          "stands_for": "ż finale = sz: «nusz»"
+        },
+        {
+          "part": "Bóg",
+          "keyword": "BUCO",
+          "stands_for": "g finale = k: «buk»"
+        }
+      ],
+      "story": "Una LEPRE corre a perdifiato fino in fondo alla strada con una pagnotta in bocca e, ormai senza voce, sbatte contro un GUFO, che sbuffa «uf!» e perde l'equilibrio. Il GUFO cade dentro un GUSCIO di noce che si richiude con un fruscio, «sz», e rotola giù in un BUCO nero e profondo. Laggiù in fondo nessuno riesce più a parlare forte: in fine di parola la voce si SPEGNE.",
+      "art_direction": "A long road ending at a deep dark hole, evening light. Beat 1: a hare sprints to the end of the road with a loaf of bread in its mouth, panting, its voice bubble shrinking. Beat 2: it bumps into an owl that puffs 'uf!' and topples. Beat 3: the owl falls into a walnut shell that snaps shut with a soft 'sz'. Beat 4: the shell rolls down into the black hole. Punchline: from the bottom only tiny whispers rise, and a volume knob turns to zero at the end of the word.",
+      "banner": "chleb → «hlep» · -w → f",
+      "examples": [
+        {
+          "pl": "Gdzie jest chleb?",
+          "it": "Dov'è il pane?",
+          "highlight": "chleb"
+        },
+        {
+          "pl": "Kraków jest piękny.",
+          "it": "Cracovia è bella.",
+          "highlight": "Kraków"
+        },
+        {
+          "pl": "Ten nóż jest ostry.",
+          "it": "Questo coltello è affilato.",
+          "highlight": "nóż"
+        },
+        {
+          "pl": "Ja też.",
+          "it": "Anch'io.",
+          "highlight": "też"
+        },
+        {
+          "pl": "Jeszcze raz!",
+          "it": "Ancora una volta!",
+          "highlight": "raz"
+        },
+        {
+          "pl": "Obiad jest gotowy.",
+          "it": "Il pranzo è pronto.",
+          "highlight": "Obiad"
+        }
+      ],
+      "pitfalls": [
+        "Non «salvare» la sonora aggiungendo una vocalina alla fine: chiudi chleb in modo secco, con una p.",
+        "Con una desinenza la sonora ritorna: chleb «hlep» ma chleba, nóż «nusz» ma noże, Kraków «krakuf» ma w Krakowie.",
+        "Si scrive sempre la sonora: per sapere se ci vuole b o p, d o t, pensa a un'altra forma della parola (ogród → ogrody, ma kot → koty).",
+        "ą ed ę non proteggono la consonante: ząb «zomp», mąż «mąsz», pociąg «pociąk»."
+      ]
+    },
+    {
+      "id": "assimilazione-sonorita",
+      "title": "Sonore e sorde vicine: il gruppo si mette d'accordo",
+      "level": "A2",
+      "summary": "In un gruppo di consonanti tutte sorde o tutte sonore: wódka «wutka», w Polsce «f polsce», prośba «proźba»; w e rz dopo sorda suonano f e sz.",
+      "explanation": "Due consonanti vicine non possono essere una sonora e una sorda: di regola comanda l'ultima. Sonora davanti a sorda si spegne: wódka «wutka», babka «bapka», łóżko «łuszko», wszystko «fszystko». Sorda davanti a sonora prende voce: prośba «proźba», także «tagże», liczba «lidżba». Fanno eccezione w e rz, che si adeguano alla sorda che le precede: kwiat «kfiat», twój «tfuj», przepraszam «pszepraszam», trzy «tszy». Le preposizioni w, z, od, pod, przed si leggono attaccate alla parola seguente e seguono la stessa regola: w Polsce «f polsce», z tobą «s tobą», pod stołem «pot stołem».",
+      "tables": [
+        {
+          "caption": "Come si accordano le consonanti vicine",
+          "headers": [
+            "caso",
+            "scritto",
+            "detto"
+          ],
+          "rows": [
+            [
+              "sonora + sorda",
+              "wódka, babka, łóżko, książka",
+              "«wutka», «bapka», «łuszko», «kśąszka»"
+            ],
+            [
+              "w + sorda",
+              "wtorek, wczoraj, wszystko, zawsze",
+              "«ftorek», «fczoraj», «fszystko», «zafsze»"
+            ],
+            [
+              "sorda + sonora",
+              "prośba, także, liczba, jakby",
+              "«proźba», «tagże», «lidżba», «jagby»"
+            ],
+            [
+              "sorda + w",
+              "kwiat, twój, świat, chwila",
+              "«kfiat», «tfuj», «śfiat», «hfila»"
+            ],
+            [
+              "sorda + rz",
+              "przepraszam, trzy, krzesło, chrzan",
+              "«pszepraszam», «tszy», «kszesło», «hszan»"
+            ],
+            [
+              "preposizione + sorda",
+              "w Polsce, z tobą, pod stołem",
+              "«f polsce», «s tobą», «pot stołem»"
+            ],
+            [
+              "preposizione + sonora o vocale",
+              "w domu, z nami, od rana",
+              "nessun cambiamento"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "zawsze",
+          "keyword": "ZAFFERANO",
+          "stands_for": "w davanti a sorda = f: «zafsze»"
+        },
+        {
+          "part": "kwiat",
+          "keyword": "FIAT",
+          "stands_for": "w dopo sorda = f: «kfiat»"
+        },
+        {
+          "part": "przepraszam",
+          "keyword": "PESCE",
+          "stands_for": "rz dopo p, t, k, ch = sz: «psze-»"
+        }
+      ],
+      "story": "Un sacco di ZAFFERANO scoppia e ricopre di polvere gialla una piccola FIAT, dal cui tettuccio spunta un fiore gigante. La FIAT, accecata, inchioda e schizza il giallo addosso a un PESCE che attraversava sulle strisce: «pszepraszam!», sussurra mortificata. Adesso sono gialli tutti e tre: tra consonanti vicine ci si CONTAGIA, e decide sempre l'ultima della fila.",
+      "art_direction": "City crossroads, everything grey at first. Beat 1: a sack of saffron bursts and a yellow cloud covers a tiny Fiat car with a giant flower growing through its roof. Beat 2: the blinded car brakes hard. Beat 3: yellow splashes onto a fish walking on the zebra crossing; the car whispers 'pszepraszam!'. Punchline: saffron, car and fish are all the same yellow and all whisper: neighbouring consonants catch the same voicing from each other.",
+      "banner": "wódka → «wutka» · w → f",
+      "examples": [
+        {
+          "pl": "Przepraszam!",
+          "it": "Scusi!",
+          "highlight": "Prze"
+        },
+        {
+          "pl": "Zawsze piję kawę rano.",
+          "it": "Bevo sempre il caffè la mattina.",
+          "highlight": "Zawsze"
+        },
+        {
+          "pl": "Wszystko w porządku.",
+          "it": "Tutto a posto.",
+          "highlight": "Wszystko"
+        },
+        {
+          "pl": "Mieszkam w Polsce.",
+          "it": "Abito in Polonia.",
+          "highlight": "w Polsce"
+        },
+        {
+          "pl": "Jaki ładny kwiat!",
+          "it": "Che bel fiore!",
+          "highlight": "kwiat"
+        },
+        {
+          "pl": "Mam do ciebie prośbę.",
+          "it": "Ho un favore da chiederti.",
+          "highlight": "prośbę"
+        }
+      ],
+      "pitfalls": [
+        "Davanti a vocale e a m, n, l, ł, r, j non cambia nulla: w domu, z nami, od rana restano sonore.",
+        "w e rz guardano indietro: dopo una sorda diventano f e sz (kwiat, twój, trzy), ma non rendono sonora la consonante che le precede.",
+        "L'ortografia segue l'origine della parola, non il suono: si scrive wódka perché viene da woda, książka perché viene da księga.",
+        "Pronunciare wódka con una d piena o w Polsce con una v suona subito straniero: lascia che la sorda contagi la vicina."
+      ]
+    }
+  ]
+}

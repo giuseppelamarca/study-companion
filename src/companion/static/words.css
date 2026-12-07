@@ -161,3 +161,4 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .art .draw { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px dashed var(--line); background: var(--surface); color: var(--muted); font-size: 14px; }
 .art .draw:disabled { opacity: 0.6; cursor: default; }
 .examples .gap { grid-row: 1 / span 2; }
+.sounds .chunk b { text-transform: uppercase; }

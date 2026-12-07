@@ -1,0 +1,556 @@
+{
+  "id": "preposizioni-reggenze",
+  "title": "Preposizioni, reggenze e tempo",
+  "intro": "In polacco ogni preposizione regge un caso, e alcune ne reggono due con significati diversi. Qui trovi la tabella completa, le varianti we e ze, i verbi con reggenze che un italiano non si aspetta e tutte le espressioni di tempo: quando, tra, fa, per quanto, da quanto.",
+  "lessons": [
+    {
+      "id": "preposizioni-tabella-casi",
+      "title": "Quale caso dopo quale preposizione: la tabella",
+      "level": "A2",
+      "summary": "Quasi ogni preposizione regge un caso fisso; dieci molto frequenti (w, na, o, po, za, pod, nad, przed, między, z) ne reggono due, e il caso cambia il significato.",
+      "explanation": "In italiano dopo una preposizione il nome non cambia; in polacco ogni preposizione impone un caso, e va imparata insieme al suo caso come un blocco unico: do domu, bez cukru, dzięki tobie, przez park, przy oknie. Il genitivo è il caso più frequente: do, od, z (da), bez, dla, u, obok, koło, podczas, według, zamiast, oprócz, wśród. Poche reggono il dativo (dzięki, wbrew, przeciw, ku); tra quelle di uso comune solo przez vuole sempre l'accusativo e solo przy sempre il locativo. Dieci preposizioni frequenti reggono due casi: w, na, o, po con accusativo o locativo; za, pod, nad, przed, między con accusativo o strumentale; z con genitivo (da) o strumentale (con). Le lezioni che seguono spiegano come scegliere.",
+      "tables": [
+        {
+          "caption": "Preposizioni con un solo caso",
+          "headers": ["caso", "preposizioni", "esempi"],
+          "rows": [
+            ["genitivo", "do, od, z (da), bez, dla, u", "do domu, bez cukru, u lekarza"],
+            ["genitivo", "obok, koło, około, podczas, według", "obok sklepu, podczas obiadu"],
+            ["genitivo", "zamiast, oprócz, wśród, wzdłuż", "zamiast kawy, wzdłuż rzeki"],
+            ["dativo", "dzięki, wbrew, przeciw(ko), ku", "dzięki tobie, wbrew prawu"],
+            ["accusativo", "przez", "przez park, przez telefon"],
+            ["locativo", "przy", "przy oknie, przy stole"]
+          ]
+        },
+        {
+          "caption": "Preposizioni con due casi",
+          "headers": ["preposizione", "primo caso", "secondo caso"],
+          "rows": [
+            ["w", "acc.: w poniedziałek, w góry", "loc.: w domu, w maju"],
+            ["na", "acc.: na pocztę, na tydzień", "loc.: na poczcie, na stole"],
+            ["o", "acc.: pytać o drogę", "loc.: mówić o filmie"],
+            ["po", "acc.: iść po chleb", "loc.: po obiedzie, po parku"],
+            ["za", "acc.: za tydzień, dziękuję za kawę", "strum.: za domem"],
+            ["pod", "acc.: pod stół (moto)", "strum.: pod stołem"],
+            ["nad", "acc.: nad morze (moto)", "strum.: nad morzem"],
+            ["przed", "acc.: wyjść przed dom", "strum.: przed domem, przed obiadem"],
+            ["między", "acc.: między drzewa (moto)", "strum.: między drzewami"],
+            ["z", "gen.: z Polski, z drewna", "strum.: z bratem, z mlekiem"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "do", "keyword": "DONDOLO", "stands_for": "genitivo (come do, od, bez, dla, u)" },
+        { "part": "dzięki", "keyword": "GENGIVA", "stands_for": "dativo (dzięki, wbrew, ku)" },
+        { "part": "przy", "keyword": "PISCINA", "stands_for": "locativo (solo przy)" }
+      ],
+      "story": "Su un DONDOLO un nonno ride così forte che la dentiera gli salta via dalla GENGIVA, vola sopra la siepe e plana nella PISCINA. Dal fondo della piscina riemergono cento dentiere, e ognuna nuota dritta verso la SUA bocca, senza mai sbagliare: come ogni preposizione con il suo caso.",
+      "art_direction": "Sunny garden with a pool, slapstick. Setup: a grandpa roaring with laughter on a rocking swing (DONDOLO). Beat 1: close-up, his dentures pop off his gums (GENGIVA). Beat 2: the dentures fly over the hedge and splash into a pool (PISCINA). Punchline: a hundred dentures labelled do, dzięki, przy swim back, each to a mouth labelled with its case: every preposition has ITS own case.",
+      "banner": "do domu · dzięki tobie",
+      "examples": [
+        { "pl": "Idę do domu.", "it": "Vado a casa.", "highlight": "do domu" },
+        { "pl": "Piję kawę bez cukru.", "it": "Bevo il caffè senza zucchero.", "highlight": "bez cukru" },
+        { "pl": "Dzięki tobie zdałem egzamin.", "it": "Grazie a te ho passato l'esame.", "highlight": "Dzięki tobie" },
+        { "pl": "Szedłem przez park.", "it": "Camminavo attraverso il parco.", "highlight": "przez park" },
+        { "pl": "Siedzę przy oknie.", "it": "Sono seduto vicino alla finestra.", "highlight": "przy oknie" }
+      ],
+      "pitfalls": [
+        "«Grazie a» è dzięki + dativo: dzięki mamie, dzięki tobie. Per «a causa di» si usa invece z powodu + genitivo: z powodu deszczu.",
+        "U + genitivo indica il posto di una persona, come il francese chez: jestem u mamy, sono da mia madre. Per andarci si usa do: idę do mamy.",
+        "Przy + locativo è «vicino, accanto»: przy stole. Non confonderlo con przez + accusativo, «attraverso, per»: przez okno."
+      ]
+    },
+    {
+      "id": "w-na-moto-stato",
+      "title": "W e na: accusativo per la meta, locativo per il luogo",
+      "level": "A1",
+      "summary": "Con w e na il locativo dice dove si è (gdzie?), l'accusativo dove si va (dokąd?): jestem na poczcie, idę na pocztę.",
+      "explanation": "In italiano «in» e «a» servono sia per lo stato sia per il moto: sono in città, vado in città. In polacco con w e na decide il caso: il locativo risponde a gdzie? (dove sei?), l'accusativo a dokąd? (dove vai?). Con na la coppia è regolare: jestem na koncercie, idę na koncert; leżę na plaży, idę na plażę. Con w l'accusativo di moto è raro e limitato ad alcune espressioni (w góry, w prawo, w lewo); per entrare in un edificio o andare in una città si usa invece do + genitivo: jestem w kinie ma idę do kina, mieszkam w Warszawie ma jadę do Warszawy.",
+      "tables": [
+        {
+          "caption": "Stato e moto con w e na",
+          "headers": ["", "gdzie? (stato, locativo)", "dokąd? (moto)"],
+          "rows": [
+            ["na + ufficio, luogo", "na poczcie", "na pocztę"],
+            ["na + evento", "na koncercie", "na koncert"],
+            ["na + superficie", "na plaży", "na plażę"],
+            ["na + isola, regione", "na Sycylii", "na Sycylię"],
+            ["w + montagne", "w górach", "w góry"],
+            ["w + edificio", "w kinie", "do kina"],
+            ["w + città, paese", "w Krakowie, w Polsce", "do Krakowa, do Polski"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "dokąd?", "keyword": "DOCCIA", "stands_for": "moto, dove vai: accusativo (o do + genitivo)" },
+        { "part": "gdzie?", "keyword": "GELATO", "stands_for": "stato, dove sei: locativo" }
+      ],
+      "story": "Una DOCCIA impazzita spara un getto che spinge un pinguino giù per uno scivolo, dritto VERSO il tavolo della cucina. Il pinguino atterra sopra un GELATO gigante e ci resta incollato, FERMO, senza potersi muovere di un millimetro.",
+      "art_direction": "Bathroom then kitchen, frantic then calm. Setup: a shower head (DOCCIA) goes wild. Beat 1: its jet shoots a penguin down a slide, a big arrow shows it moving towards the table. Beat 2: the penguin lands on a giant ice cream (GELATO) and gets stuck. Punchline: split screen, left the flying penguin with an arrow, right the penguin sitting still with a pin on the map: going there versus being there.",
+      "banner": "na pocztę → na poczcie",
+      "examples": [
+        { "pl": "Idę na pocztę.", "it": "Vado alla posta.", "highlight": "na pocztę" },
+        { "pl": "Jestem na poczcie.", "it": "Sono alla posta.", "highlight": "na poczcie" },
+        { "pl": "W sierpniu jedziemy w góry.", "it": "Ad agosto andiamo in montagna.", "highlight": "w góry" },
+        { "pl": "Całe lato byliśmy w górach.", "it": "Siamo stati in montagna tutta l'estate.", "highlight": "w górach" },
+        { "pl": "Wieczorem idziemy do kina.", "it": "Stasera andiamo al cinema.", "highlight": "do kina" }
+      ],
+      "pitfalls": [
+        "Per una città o un paese il moto è do + genitivo, non w: jadę do Krakowa, do Włoch. Lo stato è w + locativo: w Krakowie, we Włoszech.",
+        "Alcuni luoghi vogliono sempre na: na poczcie, na uniwersytecie, na dworcu, na lotnisku, na Węgrzech. Il moto è allora na + accusativo: na pocztę, na dworzec, na Węgry.",
+        "W + accusativo di moto esiste solo in poche espressioni fisse: w góry, w prawo, w lewo, w drogę. Non dire «idę w kino»."
+      ]
+    },
+    {
+      "id": "za-pod-nad-przed-miedzy",
+      "title": "Za, pod, nad, przed, między: accusativo o strumentale",
+      "level": "A2",
+      "summary": "Za, pod, nad, przed e między vogliono lo strumentale per la posizione (gdzie?) e l'accusativo per il movimento verso quella posizione (dokąd?).",
+      "explanation": "Sono le preposizioni della posizione: za (dietro), pod (sotto), nad (sopra, ma anche «in riva a»), przed (davanti), między (tra). Quando qualcosa sta in un posto, il nome va allo strumentale: kot śpi pod stołem, samochód stoi przed domem, wakacje spędzamy nad morzem. Quando qualcosa si muove per finire in quel posto, va all'accusativo: kot wchodzi pod stół, jedziemy nad morze. È la stessa logica di w e na, con lo strumentale al posto del locativo. Le forme di moto si sentono soprattutto con pod, za e nad; con przed e między sono più rare: wyszedł przed dom.",
+      "tables": [
+        {
+          "caption": "Posizione e movimento",
+          "headers": ["", "gdzie? (strumentale)", "dokąd? (accusativo)"],
+          "rows": [
+            ["za (dietro)", "za drzewem", "za drzewo"],
+            ["pod (sotto)", "pod stołem", "pod stół"],
+            ["nad (in riva a)", "nad morzem", "nad morze"],
+            ["nad (in riva a)", "nad jeziorem", "nad jezioro"],
+            ["przed (davanti)", "przed domem", "przed dom"],
+            ["między (tra)", "między drzewami", "między drzewa"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "za", "keyword": "ZAINO", "stands_for": "dietro" },
+        { "part": "pod", "keyword": "PODIO", "stands_for": "sotto" },
+        { "part": "-em", "keyword": "EMMENTAL", "stands_for": "strumentale: la posizione, dove si sta" }
+      ],
+      "story": "Uno ZAINO con le gambe corre a nascondersi dietro un albero, poi rotola via e si infila sotto un PODIO. Lì sotto trova una forma di EMMENTAL che non si è mai mossa: il formaggio sta FERMO al suo posto, lo zaino invece ci è ARRIVATO correndo.",
+      "art_direction": "Sports stadium, playful chase. Setup: a backpack with legs (ZAINO) dashes behind a tree. Beat 1: it rolls out and dives under a winners' podium (PODIO), with a motion arrow. Beat 2: under the podium sits a huge calm wheel of Emmental (EMMENTAL), with a pin. Punchline: the backpack pants beside the cheese; caption arrow pod stół for the backpack, pin pod stołem for the cheese.",
+      "banner": "pod stół → · pod stołem",
+      "examples": [
+        { "pl": "Kot śpi pod stołem.", "it": "Il gatto dorme sotto il tavolo.", "highlight": "pod stołem" },
+        { "pl": "Kot wszedł pod stół.", "it": "Il gatto si è infilato sotto il tavolo.", "highlight": "pod stół" },
+        { "pl": "Jedziemy nad morze.", "it": "Andiamo al mare.", "highlight": "nad morze" },
+        { "pl": "Mieszkamy nad jeziorem.", "it": "Abitiamo in riva al lago.", "highlight": "nad jeziorem" },
+        { "pl": "Czekam na ciebie przed kinem.", "it": "Ti aspetto davanti al cinema.", "highlight": "przed kinem" },
+        { "pl": "Słońce schowało się za chmurę.", "it": "Il sole si è nascosto dietro una nuvola.", "highlight": "za chmurę" }
+      ],
+      "pitfalls": [
+        "«Al mare» è nad morze (moto) e nad morzem (stato), non «na morze»: na morzu vuol dire «in mare aperto», su una nave.",
+        "Przed + strumentale vale anche per il tempo (przed obiadem, prima di pranzo), e za + accusativo vuol dire anche «tra» (za tydzień) e «per» (dziękuję za pomoc).",
+        "Davanti a mną nad, pod e przed prendono una e: nade mną, pode mną, przede mną. Za e między no: za mną, między nami."
+      ]
+    },
+    {
+      "id": "o-po-due-casi",
+      "title": "O e po: due casi, due significati",
+      "level": "B1",
+      "summary": "O + locativo è «di, su» (mówić o filmie), o + accusativo «per, contro» (pytać o drogę); po + locativo è «dopo, per» (po obiedzie), po + accusativo «a prendere» (po chleb).",
+      "explanation": "Qui il caso non distingue stato e moto, ma due significati diversi. O + locativo indica l'argomento, come il nostro «di» o «su»: rozmawiamy o pracy, książka o Polsce; indica anche l'ora: o piątej. O + accusativo segue i verbi di richiesta e di lotta (pytać o, prosić o, walczyć o) e indica un contatto: oprzeć się o ścianę, appoggiarsi al muro. Po + locativo significa «dopo» (po obiedzie, po pracy) o «in giro per» (spacer po parku, chodzić po mieście). Po + accusativo indica la cosa o la persona che si va a prendere: idę po chleb, jadę po dzieci; da qui anche po co? (a che scopo?).",
+      "tables": [
+        {
+          "caption": "O e po con i due casi",
+          "headers": ["", "+ accusativo", "+ locativo"],
+          "rows": [
+            ["o", "pytać o drogę (chiedere la strada)", "mówić o filmie (parlare del film)"],
+            ["o", "oprzeć się o ścianę (appoggiarsi al muro)", "o piątej (alle cinque)"],
+            ["po", "iść po chleb (andare a prendere il pane)", "po obiedzie (dopo pranzo)"],
+            ["po", "jechać po dzieci (andare a prendere i bambini)", "spacer po parku (passeggiata nel parco)"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "o", "keyword": "OCA", "stands_for": "+ loc. «di, su»; + acc. «per, contro»" },
+        { "part": "po", "keyword": "POLLO", "stands_for": "+ loc. «dopo, per»; + acc. «a prendere»" }
+      ],
+      "story": "Un'OCA chiacchiera senza sosta DI un film, finché le amiche, esauste, le chiedono di andare a prendere il pane. Lei si appoggia al muro, sbuffa e ci manda il POLLO, che torna dopo pranzo trascinando una pagnotta più grande di lui: è andato A PRENDERE il pane.",
+      "art_direction": "Farmyard, comic. Setup: a goose (OCA) talks nonstop to exhausted friends, a speech bubble with a film reel. Beat 1: the friends point at an empty bread basket; the goose leans on a wall and huffs. Beat 2: she sends a small chicken (POLLO) off. Punchline: after lunch the chicken drags back a giant loaf, proud and sweaty: he went TO FETCH the bread.",
+      "banner": "po chleb · po obiedzie",
+      "examples": [
+        { "pl": "Idę po chleb.", "it": "Vado a prendere il pane.", "highlight": "po chleb" },
+        { "pl": "Rozmawiamy o pracy.", "it": "Parliamo di lavoro.", "highlight": "o pracy" },
+        { "pl": "Mogę zapytać o drogę?", "it": "Posso chiedere la strada?", "highlight": "o drogę" },
+        { "pl": "Po obiedzie idziemy na spacer.", "it": "Dopo pranzo andiamo a fare una passeggiata.", "highlight": "Po obiedzie" },
+        { "pl": "Kto pojedzie po dzieci do szkoły?", "it": "Chi va a prendere i bambini a scuola?", "highlight": "po dzieci" }
+      ],
+      "pitfalls": [
+        "Per «andare a prendere» qualcuno o qualcosa basta po + accusativo: jadę po mamę na dworzec, vado a prendere la mamma alla stazione.",
+        "Dopo o il locativo è il più frequente, ma i verbi di richiesta vogliono l'accusativo: proszę o rachunek, non «o rachunku».",
+        "Po + locativo con un luogo è «in giro per», non «verso»: chodzić po mieście, girare per la città. Per andare verso un luogo si usano do o na."
+      ]
+    },
+    {
+      "id": "z-genitivo-strumentale",
+      "title": "Z: «da» col genitivo, «con» con lo strumentale",
+      "level": "A1",
+      "summary": "Z + genitivo è «da, fuori da, di (materiale)», z + strumentale è «insieme a, con»: wracam z pracy, kawa z mlekiem.",
+      "explanation": "In italiano «da» e «con» sono due parole diverse; in polacco sono la stessa z, e solo il caso le distingue. Z + genitivo risponde a skąd? (da dove?): provenienza (jestem z Włoch), uscita da un luogo (wychodzę z domu, wracam z pracy), materiale (stół z drewna). È il contrario di do: z domu do szkoły; e per i luoghi con na si esce sempre con z: z poczty, z koncertu. Z + strumentale risponde a z kim? z czym? (con chi? con che cosa?): idę z bratem, kawa z mlekiem, chleb z masłem. Lo strumento con cui si fa qualcosa va invece allo strumentale senza z: piszę długopisem.",
+      "tables": [
+        {
+          "caption": "I due usi di z",
+          "headers": ["", "esempio", "traduzione"],
+          "rows": [
+            ["z + gen.: provenienza", "Jestem z Włoch.", "Vengo dall'Italia."],
+            ["z + gen.: uscita", "wracam z pracy", "torno dal lavoro"],
+            ["z + gen.: materiale", "stół z drewna", "un tavolo di legno"],
+            ["z + strum.: compagnia", "idę z bratem", "vado con mio fratello"],
+            ["z + strum.: aggiunta", "kawa z mlekiem", "caffè con latte"],
+            ["strum. senza z: strumento", "piszę długopisem", "scrivo con la penna"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "skąd?", "keyword": "SCONTRINO", "stands_for": "da dove: z + genitivo" },
+        { "part": "z czym?", "keyword": "SCIMMIA", "stands_for": "con che cosa, con chi: z + strumentale" }
+      ],
+      "story": "Un enorme SCONTRINO esce DA un registratore di cassa e si srotola fuori dal negozio, giù per la strada. Una SCIMMIA lo afferra, se lo avvolge al collo come una sciarpa e se ne va a braccetto CON il cassiere, felicissima.",
+      "art_direction": "Small grocery shop, absurd and cheerful. Setup: a cash register starts printing. Beat 1: an endless receipt (SCONTRINO) pours OUT of the till and out of the door, arrow pointing away. Beat 2: a monkey (SCIMMIA) grabs it and wraps it round her neck like a scarf. Punchline: the monkey walks off arm in arm WITH the cashier, both grinning.",
+      "banner": "z domu · z bratem",
+      "examples": [
+        { "pl": "Kawa z mlekiem, proszę.", "it": "Un caffè con latte, per favore.", "highlight": "z mlekiem" },
+        { "pl": "Jestem z Włoch.", "it": "Vengo dall'Italia.", "highlight": "z Włoch" },
+        { "pl": "Wracam z pracy o szóstej.", "it": "Torno dal lavoro alle sei.", "highlight": "z pracy" },
+        { "pl": "Idę do kina z bratem.", "it": "Vado al cinema con mio fratello.", "highlight": "z bratem" },
+        { "pl": "Ten stół jest z drewna.", "it": "Questo tavolo è di legno.", "highlight": "z drewna" }
+      ],
+      "pitfalls": [
+        "Lo strumento non vuole z: piszę długopisem, jem widelcem. Z + strumentale indica compagnia, «insieme a».",
+        "Per «da una persona» si usa od, non z: wracam od mamy, list od przyjaciela.",
+        "A livello alto: z + accusativo significa «circa» in alcune espressioni colloquiali: czekałem z godzinę, ho aspettato un'oretta."
+      ]
+    },
+    {
+      "id": "varianti-we-ze-ode",
+      "title": "We, ze, ode, nade, przede: la e di appoggio",
+      "level": "A2",
+      "summary": "Davanti a certi gruppi di consonanti le preposizioni prendono una -e per farsi pronunciare: we Wrocławiu, ze szkoły, ze mną, ode mnie, przede wszystkim.",
+      "explanation": "È un'idea simile all'italiano lo davanti a s impura (lo sport, non il sport): conta il suono della parola che segue. W diventa we davanti a w o f seguite da consonante: we Wrocławiu, we Włoszech, we wtorek, we Francji; e anche nell'espressione we czwartek. Z diventa ze davanti a s, z, ś, ź, ż, sz, rz seguite da consonante: ze szkoły, ze Szczecina, ze stołu, ze zdjęcia. Le preposizioni che finiscono in consonante prendono la e davanti alle forme di ja che cominciano con mn- (ma do mnie, u mnie, za mną restano senza): ze mną, we mnie, ode mnie, nade mną, pode mną, przede mną, beze mnie, przeze mnie. Restano poi espressioni fisse: przede wszystkim, nade wszystko, ze względu na.",
+      "tables": [
+        {
+          "caption": "Le forme con la e",
+          "headers": ["preposizione", "con -e", "esempi"],
+          "rows": [
+            ["w", "we", "we Wrocławiu, we Włoszech, we wtorek, we czwartek"],
+            ["z", "ze", "ze szkoły, ze Szczecina, ze stołu, ze mną"],
+            ["od", "ode", "ode mnie"],
+            ["nad", "nade", "nade mną, nade wszystko"],
+            ["pod", "pode", "pode mną"],
+            ["przed", "przede", "przede mną, przede wszystkim"],
+            ["bez", "beze", "beze mnie"],
+            ["przez", "przeze", "przeze mnie"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "we", "keyword": "VELA", "stands_for": "w davanti a w-, f- + consonante" },
+        { "part": "ze", "keyword": "ZEBRA", "stands_for": "z davanti a s-, z-, sz-, ś- + consonante e a mną" }
+      ],
+      "story": "Una VELA gonfia di vento spinge una barca dritta contro un groviglio di consonanti incastrate, w-wr-szcz, che nessuno riesce a pronunciare. Dal groviglio salta fuori una ZEBRA, che ci infila in mezzo una «e» morbida come un cuscino: la barca passa e la frase SCORRE.",
+      "art_direction": "Sea and harbour, cartoonish. Setup: a sailing boat with a bulging sail (VELA) speeds along. Beat 1: it crashes into a jam of tangled giant letters w, wr, szcz blocking the harbour mouth. Beat 2: a zebra (ZEBRA) leaps out and wedges a soft pillow shaped like the letter e between the letters. Punchline: the jam loosens, the boat glides through, a speech bubble says we Wrocławiu smoothly.",
+      "banner": "we Wrocławiu · ze mną",
+      "examples": [
+        { "pl": "Mieszkam we Wrocławiu.", "it": "Abito a Breslavia.", "highlight": "we Wrocławiu" },
+        { "pl": "Chodź ze mną!", "it": "Vieni con me!", "highlight": "ze mną" },
+        { "pl": "We wtorek mam egzamin.", "it": "Martedì ho un esame.", "highlight": "We wtorek" },
+        { "pl": "Wracam ze szkoły.", "it": "Torno da scuola.", "highlight": "ze szkoły" },
+        { "pl": "To prezent ode mnie.", "it": "È un regalo da parte mia.", "highlight": "ode mnie" },
+        { "pl": "Przede wszystkim dziękuję.", "it": "Prima di tutto, grazie.", "highlight": "Przede wszystkim" }
+      ],
+      "pitfalls": [
+        "Davanti a una consonante seguita da vocale la e non serve: w Warszawie, w wodzie, z siostrą, z Sopotu. Conta il gruppo di consonanti, non la lettera iniziale.",
+        "Con gli altri pronomi la e non c'è: z tobą, od ciebie, przed nim. Solo davanti a mnie e mną."
+      ]
+    },
+    {
+      "id": "reggenze-na-o-accusativo",
+      "title": "Czekać na, pytać o, prosić o, dbać o: verbi con accusativo",
+      "level": "A2",
+      "summary": "Molti verbi che in italiano hanno un oggetto diretto vogliono in polacco na oppure o + accusativo: czekać na autobus, pytać o drogę, prosić o pomoc, dbać o zdrowie.",
+      "explanation": "In italiano «aspetto l'autobus» e «chiedo aiuto» hanno un complemento oggetto senza preposizione; in polacco lo stesso significato passa per una preposizione seguita dall'accusativo. Czekać na + accusativo è «aspettare»: czekam na ciebie. Con o + accusativo si chiede qualcosa (pytać o drogę, prosić o rachunek), ci si prende cura (dbać o zdrowie) e ci si preoccupa (martwić się o dzieci). Con na + accusativo si conta su qualcuno (liczyć na przyjaciół), si guarda (patrzeć na morze), ci si arrabbia (złościć się na brata). Impara il verbo insieme alla sua preposizione, come un blocco unico: il caso viene da sé.",
+      "tables": [
+        {
+          "caption": "Verbi con na / o + accusativo",
+          "headers": ["verbo + reggenza", "italiano", "esempio"],
+          "rows": [
+            ["czekać na + acc.", "aspettare", "czekam na autobus"],
+            ["liczyć na + acc.", "contare su", "liczę na ciebie"],
+            ["patrzeć na + acc.", "guardare", "patrzę na morze"],
+            ["złościć się na + acc.", "arrabbiarsi con", "złości się na brata"],
+            ["pytać o + acc.", "chiedere (un'informazione)", "pytam o drogę"],
+            ["prosić o + acc.", "chiedere (una cosa, un favore)", "proszę o rachunek"],
+            ["dbać o + acc.", "avere cura di", "dbam o zdrowie"],
+            ["martwić się o + acc.", "preoccuparsi per", "martwię się o dzieci"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "na", "keyword": "NAVE", "stands_for": "czekać na, liczyć na, patrzeć na + accusativo" },
+        { "part": "o", "keyword": "ORSO", "stands_for": "pytać o, prosić o, dbać o + accusativo" }
+      ],
+      "story": "Sul molo una folla aspetta la NAVE da ore, con gli occhi fissi all'orizzonte e le valigie in mano. Quando finalmente attracca, ne scende soltanto un ORSO, che va dritto al bar, fa un inchino e chiede il conto: tutti aspettavano QUALCOSA, e lui chiede QUALCOSA.",
+      "art_direction": "Harbour pier, comic suspense. Setup: a crowd waits impatiently, staring at the horizon, tapping watches. Beat 1: a big ship (NAVE) finally docks with a horn blast. Beat 2: only a bear (ORSO) walks down the gangway. Punchline: the bear bows at the café counter and holds out a paw for the bill; arrows from the crowd to the ship and from the bear to the bill: waiting FOR something, asking FOR something.",
+      "banner": "czekać na co? · prosić o co?",
+      "examples": [
+        { "pl": "Czekam na autobus.", "it": "Aspetto l'autobus.", "highlight": "na autobus" },
+        { "pl": "Turysta pyta o drogę.", "it": "Il turista chiede la strada.", "highlight": "o drogę" },
+        { "pl": "Proszę o rachunek.", "it": "Il conto, per favore.", "highlight": "o rachunek" },
+        { "pl": "Trzeba dbać o zdrowie.", "it": "Bisogna avere cura della salute.", "highlight": "o zdrowie" },
+        { "pl": "Zawsze możesz na mnie liczyć.", "it": "Puoi sempre contare su di me.", "highlight": "na mnie" }
+      ],
+      "pitfalls": [
+        "Senza na la frase è sbagliata: czekam na autobus, non «czekam autobus».",
+        "Pytać o è chiedere un'informazione, prosić o è chiedere una cosa o un favore: pytam o cenę, proszę o kawę. La persona a cui chiedi va all'accusativo senza preposizione: pytam mamę, proszę kolegę o pomoc.",
+        "Martwić się o + accusativo («preoccuparsi per») non è myśleć o + locativo («pensare a»): martwię się o syna, ma myślę o synu."
+      ]
+    },
+    {
+      "id": "reggenze-o-locativo",
+      "title": "Myśleć o, marzyć o, mówić o: verbi con o + locativo",
+      "level": "A2",
+      "summary": "I verbi del pensare, del parlare e del sognare reggono o + locativo: myślę o tobie, marzę o domu nad morzem, mówimy o pracy.",
+      "explanation": "Dove l'italiano dice «pensare a», «sognare di», «parlare di», il polacco usa sempre o + locativo: o indica l'argomento, la cosa che occupa la mente o la conversazione. Così myśleć o (pensare a), marzyć o (sognare di, desiderare), mówić o e rozmawiać o (parlare di), pamiętać o (ricordarsi di), zapomnieć o (dimenticarsi di), opowiadać o (raccontare di). Anche i nomi seguono la stessa reggenza: książka o wojnie, film o miłości. L'italiano cambia preposizione da un verbo all'altro («a», «di», «su»), il polacco usa sempre o.",
+      "tables": [
+        {
+          "caption": "Verbi con o + locativo",
+          "headers": ["verbo", "italiano", "esempio"],
+          "rows": [
+            ["myśleć o", "pensare a", "myślę o tobie"],
+            ["marzyć o", "sognare di", "marzę o wakacjach"],
+            ["mówić o", "parlare di", "mówimy o pracy"],
+            ["rozmawiać o", "conversare di", "rozmawiamy o filmie"],
+            ["pamiętać o", "ricordarsi di", "pamiętaj o kluczach"],
+            ["zapomnieć o", "dimenticarsi di", "zapomniałem o spotkaniu"],
+            ["opowiadać o", "raccontare di", "opowiada o Polsce"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "myśleć", "keyword": "MISCELA", "stands_for": "pensare (e anche marzyć, mówić)" },
+        { "part": "o", "keyword": "OLIVA", "stands_for": "o + locativo: l'argomento" }
+      ],
+      "story": "Il barista versa una MISCELA di caffè così forte che sopra la testa del cliente si gonfia una nuvoletta di pensiero. Dentro la nuvoletta galleggia un'OLIVA gigante: il cliente non riesce a pensare ad altro e ne parla con chiunque entri. Pensa e parla sempre DI lei.",
+      "art_direction": "Italian coffee bar, surreal humour. Setup: a barista pours a steaming dark coffee blend (MISCELA). Beat 1: the customer sips and a big thought bubble pops above his head. Beat 2: a giant olive (OLIVA) floats inside the bubble. Punchline: the customer grabs every new customer by the sleeve, speech bubbles full of olives: thinking and talking ABOUT something.",
+      "banner": "o kim? o czym? + loc.",
+      "examples": [
+        { "pl": "Myślę o tobie.", "it": "Penso a te.", "highlight": "o tobie" },
+        { "pl": "Marzę o domu nad morzem.", "it": "Sogno una casa al mare.", "highlight": "o domu" },
+        { "pl": "O czym rozmawiacie?", "it": "Di che cosa parlate?", "highlight": "O czym" },
+        { "pl": "Pamiętaj o kluczach!", "it": "Ricordati delle chiavi!", "highlight": "o kluczach" },
+        { "pl": "To jest film o miłości.", "it": "È un film sull'amore.", "highlight": "o miłości" }
+      ],
+      "pitfalls": [
+        "«Pensare a» è sempre myśleć o + locativo: myślę o mamie, non «myślę do mamy» né «myślę na mamę».",
+        "Marzyć è desiderare a occhi aperti: marzę o podróży do Japonii. Il sogno della notte è śnić się: śniłeś mi się, ti ho sognato.",
+        "Non confondere o + locativo (argomento) con o + accusativo (richiesta, cura): mówię o pracy, ma proszę o pracę."
+      ]
+    },
+    {
+      "id": "reggenze-genitivo-strumentale",
+      "title": "Bać się, cieszyć się z, dzwonić do, tęsknić za: altre reggenze",
+      "level": "B1",
+      "summary": "Bać się vuole il genitivo senza preposizione; cieszyć się z, dzwonić do e zależeć od il genitivo con preposizione; tęsknić za lo strumentale.",
+      "explanation": "Alcuni verbi frequenti hanno una reggenza che un italiano non indovinerebbe. Bać się regge il genitivo senza preposizione: boję się psów, ho paura dei cani. Cieszyć się z + genitivo è «essere contento di» qualcosa che c'è già (cieszę się z prezentu), mentre cieszyć się na + accusativo è «non vedere l'ora di» (cieszę się na wakacje). Dzwonić do + genitivo è telefonare a qualcuno: la persona è vista come una meta, e non va al dativo (dzwonię do mamy). Zależeć od + genitivo è «dipendere da»: to zależy od pogody. Tęsknić za + strumentale è «sentire la mancanza di»: tęsknię za tobą, tęsknię za domem.",
+      "tables": [
+        {
+          "caption": "Reggenze con genitivo e strumentale",
+          "headers": ["verbo + reggenza", "italiano", "esempio"],
+          "rows": [
+            ["bać się + gen.", "avere paura di", "boję się psów"],
+            ["bać się o + acc.", "temere per", "boję się o ciebie"],
+            ["cieszyć się z + gen.", "essere contento di", "cieszę się z prezentu"],
+            ["cieszyć się na + acc.", "non vedere l'ora di", "cieszę się na wakacje"],
+            ["dzwonić do + gen.", "telefonare a", "dzwonię do mamy"],
+            ["zależeć od + gen.", "dipendere da", "to zależy od pogody"],
+            ["tęsknić za + strum.", "sentire la mancanza di", "tęsknię za tobą"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "bać się", "keyword": "BACIO", "stands_for": "avere paura di: + genitivo" },
+        { "part": "cieszyć się z", "keyword": "CESTO", "stands_for": "essere contento di: + genitivo" },
+        { "part": "tęsknić za", "keyword": "TENDA", "stands_for": "sentire la mancanza di: + strumentale" }
+      ],
+      "story": "Un BACIO enorme e appiccicoso vola verso un timido cavaliere, che scappa terrorizzato e si tuffa in un CESTO pieno di regali, dove ride felice come un bambino. Il cesto rotola fino a una TENDA in mezzo al deserto: lì il cavaliere, solo, stringe la foto di casa e piange di nostalgia. Paura, gioia, nostalgia: ogni SENTIMENTO ha la sua reggenza.",
+      "art_direction": "Fairy-tale slapstick. Setup: a giant sticky lipstick kiss (BACIO) flies towards a shy knight, who runs away screaming. Beat 1: he dives into a basket (CESTO) full of presents and laughs happily. Beat 2: the basket rolls across dunes to a lonely tent (TENDA). Punchline: inside the tent the knight hugs a photo of home, crying big tears; three emoji above him: fear, joy, longing.",
+      "banner": "bać się czego? · za kim?",
+      "examples": [
+        { "pl": "Tęsknię za tobą.", "it": "Mi manchi.", "highlight": "za tobą" },
+        { "pl": "Boję się psów.", "it": "Ho paura dei cani.", "highlight": "psów" },
+        { "pl": "Cieszę się z prezentu.", "it": "Sono contento del regalo.", "highlight": "z prezentu" },
+        { "pl": "Zadzwoń do mnie jutro.", "it": "Chiamami domani.", "highlight": "do mnie" },
+        { "pl": "To zależy od pogody.", "it": "Dipende dal tempo.", "highlight": "od pogody" }
+      ],
+      "pitfalls": [
+        "«Mi manchi» si capovolge: il soggetto è chi soffre la mancanza, tęsknię za tobą, e chi manca va allo strumentale dopo za.",
+        "Dzwonić vuole do + genitivo: dzwonię do brata, non «dzwonię bratu» al dativo.",
+        "Zależeć od + genitivo è «dipendere da»; zależy mi na + locativo è «ci tengo a»: zależy mi na tej pracy.",
+        "Bać się + genitivo è avere paura di qualcosa (boję się burzy); bać się o + accusativo è temere per qualcuno (boję się o ciebie)."
+      ]
+    },
+    {
+      "id": "tempo-giorni-mesi-date",
+      "title": "Quando? Giorni, mesi, anni e date",
+      "level": "A1",
+      "summary": "Il giorno vuole w + accusativo (w piątek), il mese e l'anno w + locativo (w maju, w tym roku), la data il genitivo senza preposizione (piątego maja).",
+      "explanation": "In italiano diciamo «venerdì», «a maggio», «il 5 maggio»; il polacco ha tre schemi fissi. Per i giorni della settimana si usa w + accusativo: w poniedziałek, we wtorek, w środę, we czwartek, w sobotę, w niedzielę. Per mesi, anni e settimane si usa w + locativo: w maju, w styczniu, w tym roku, w zeszłym tygodniu, w 2020 roku (w dwa tysiące dwudziestym roku). La data invece è un genitivo senza preposizione, con l'ordinale e il mese al genitivo: piątego maja, pierwszego stycznia. Le stagioni si dicono con lo strumentale senza preposizione: wiosną, latem, jesienią, zimą.",
+      "tables": [
+        {
+          "caption": "Quando?",
+          "headers": ["", "schema", "esempi"],
+          "rows": [
+            ["giorno della settimana", "w + accusativo", "w poniedziałek, we wtorek, w środę, w sobotę"],
+            ["mese", "w + locativo", "w styczniu, w maju, w sierpniu, w grudniu"],
+            ["anno", "w + locativo", "w tym roku, w zeszłym roku, w 1989 roku"],
+            ["settimana", "w + locativo", "w tym tygodniu, w przyszłym tygodniu"],
+            ["data", "genitivo senza preposizione", "pierwszego stycznia, piątego maja"],
+            ["stagione", "strumentale senza preposizione", "wiosną, latem, jesienią, zimą"],
+            ["parte del giorno", "forme fisse", "rano, po południu, wieczorem, w nocy"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "w piątek", "keyword": "PIANTA", "stands_for": "giorno: w + accusativo" },
+        { "part": "w maju", "keyword": "MAIALE", "stands_for": "mese e anno: w + locativo" },
+        { "part": "-ego", "keyword": "LEGO", "stands_for": "data: ordinale al genitivo (piątego maja)" }
+      ],
+      "story": "Venerdì mattina una PIANTA rampicante esplode dal vaso e solleva fino al soffitto un MAIALE con la coroncina di fiori di maggio. Il maiale precipita su una torre di LEGO alta come un calendario e la sbriciola: su ogni mattoncino c'è scritto un giorno del mese. Il maiale ne alza uno, il 5 maggio, e tutti sanno finalmente QUANDO è successo.",
+      "art_direction": "Living room with a huge wall calendar, slapstick. Setup: a Friday page on the calendar. Beat 1: a climbing plant (PIANTA) bursts out of its pot. Beat 2: it lifts a pig (MAIALE) wearing a May flower crown up to the ceiling. Beat 3: the pig falls onto a tower of Lego bricks (LEGO), each brick printed with a date. Punchline: the pig proudly holds up the brick 5 maja: WHEN it happened.",
+      "banner": "w piątek · w maju · 5 maja",
+      "examples": [
+        { "pl": "Do zobaczenia w piątek!", "it": "Ci vediamo venerdì!", "highlight": "w piątek" },
+        { "pl": "Urodziłem się w maju.", "it": "Sono nato a maggio.", "highlight": "w maju" },
+        { "pl": "W tym roku jedziemy do Polski.", "it": "Quest'anno andiamo in Polonia.", "highlight": "W tym roku" },
+        { "pl": "Wracam piątego maja.", "it": "Torno il cinque maggio.", "highlight": "piątego maja" },
+        { "pl": "Zimą jest tu bardzo zimno.", "it": "D'inverno qui fa molto freddo.", "highlight": "Zimą" }
+      ],
+      "pitfalls": [
+        "Il giorno è accusativo, non locativo: w środę, w sobotę, w niedzielę (con -ę), non «w środzie».",
+        "Per la data non serve preposizione: pierwszego maja, non «w pierwszym maju». Per dire che giorno è oggi l'ordinale va al nominativo e il mese resta al genitivo: dziś jest pierwszy maja.",
+        "Al genitivo molti mesi cambiano forma: styczeń → stycznia, luty → lutego, kwiecień → kwietnia, lipiec → lipca, grudzień → grudnia."
+      ]
+    },
+    {
+      "id": "tempo-za-temu-przed-po",
+      "title": "Tra, fa, prima, dopo: za, temu, przed, po",
+      "level": "A2",
+      "summary": "Za + accusativo è «tra» (za tydzień), temu segue l'accusativo ed è «fa» (tydzień temu); przed + strumentale è «prima di», po + locativo «dopo».",
+      "explanation": "Per collocare un fatto rispetto a oggi si usa za + accusativo per il futuro (za tydzień, za dwa dni, za godzinę: tra una settimana, tra due giorni, tra un'ora) e temu per il passato. Temu è come l'italiano «fa»: viene dopo l'espressione di tempo, che resta all'accusativo: tydzień temu, rok temu, dwa lata temu, pięć minut temu. Per collocare un fatto rispetto a un altro evento si usano przed + strumentale (przed obiadem, przed wojną, przed świętami: prima di pranzo, prima della guerra, prima delle feste) e po + locativo (po obiedzie, po pracy, po wojnie: dopo pranzo, dopo il lavoro, dopo la guerra).",
+      "tables": [
+        {
+          "caption": "Prima e dopo",
+          "headers": ["", "polacco", "italiano"],
+          "rows": [
+            ["futuro, da oggi", "za tydzień, za godzinę", "tra una settimana, tra un'ora"],
+            ["passato, da oggi", "tydzień temu, rok temu", "una settimana fa, un anno fa"],
+            ["con un numero", "za pięć minut, pięć minut temu", "tra cinque minuti, cinque minuti fa"],
+            ["prima di un evento", "przed obiadem, przed wojną", "prima di pranzo, prima della guerra"],
+            ["dopo un evento", "po obiedzie, po pracy", "dopo pranzo, dopo il lavoro"],
+            ["con l'ora", "przed piątą, po piątej", "prima delle cinque, dopo le cinque"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "za", "keyword": "ZATTERA", "stands_for": "tra (futuro): za + accusativo" },
+        { "part": "temu", "keyword": "TEMOLO", "stands_for": "fa (passato): dopo l'accusativo" },
+        { "part": "po", "keyword": "POSTINO", "stands_for": "dopo: po + locativo (prima: przed + strum.)" }
+      ],
+      "story": "Una ZATTERA sfreccia sul fiume verso il futuro, con un cartello che dice «tra una settimana». La sua onda scaraventa all'indietro un TEMOLO, che vola nel passato, «una settimana fa», e atterra tra le braccia del POSTINO. Il postino lo consegna dopo pranzo, puntualissimo: ogni cosa al suo posto, PRIMA o DOPO.",
+      "art_direction": "River drawn as a timeline with 'past' on the left and 'future' on the right. Setup: a giant arrow of time along the bank. Beat 1: a raft (ZATTERA) zooms right towards the future, sign 'za tydzień'. Beat 2: its wave flings a trout-like grayling (TEMOLO) left into the past, sign 'tydzień temu'. Beat 3: a postman (POSTINO) catches it. Punchline: the postman delivers the fish next to a clock showing just after lunch: BEFORE and AFTER.",
+      "banner": "za tydzień · tydzień temu",
+      "examples": [
+        { "pl": "Wracam za tydzień.", "it": "Torno tra una settimana.", "highlight": "za tydzień" },
+        { "pl": "Byłem tam rok temu.", "it": "Ci sono stato un anno fa.", "highlight": "rok temu" },
+        { "pl": "Zadzwonię za pięć minut.", "it": "Chiamo tra cinque minuti.", "highlight": "za pięć minut" },
+        { "pl": "Myję ręce przed obiadem.", "it": "Mi lavo le mani prima di pranzo.", "highlight": "przed obiadem" },
+        { "pl": "Po pracy idę na siłownię.", "it": "Dopo il lavoro vado in palestra.", "highlight": "Po pracy" }
+      ],
+      "pitfalls": [
+        "Za tydzień è «tra una settimana», non «per una settimana»: la durata si dice con przez tydzień o na tydzień.",
+        "Temu va sempre dopo: dwa dni temu, mai «temu dwa dni». Il numero segue le regole dei numerali: pięć lat temu.",
+        "Per «prima di fare qualcosa» si usa przed + nome (przed wyjazdem) oppure la congiunzione zanim: zanim wyjdę, zadzwonię."
+      ]
+    },
+    {
+      "id": "durata-przez-na",
+      "title": "Per quanto tempo: przez, na e w (jak długo? na jak długo?)",
+      "level": "B1",
+      "summary": "Jak długo? chiede quanto dura un'azione: przez + accusativo o il solo accusativo (przez godzinę); na jak długo? chiede la durata prevista: na + accusativo (na tydzień).",
+      "explanation": "L'italiano usa «per» in tutti e due i casi: ho lavorato per un'ora, vado in Polonia per una settimana. Il polacco distingue. Jak długo? (quanto?) chiede la durata reale di un'azione, e si risponde con przez + accusativo o con il solo accusativo: pracowałem przez godzinę, czekałem godzinę, spałem całą noc. Na jak długo? (per quanto tempo?) chiede la durata prevista di uno stato che comincia dopo l'azione, e si risponde con na + accusativo: jadę do Polski na tydzień, pożyczę ci książkę na dwa dni, wyszła na chwilę. Infine w + accusativo dice in quanto tempo si porta a termine qualcosa, con un verbo perfettivo: przeczytałem książkę w dwa dni.",
+      "tables": [
+        {
+          "caption": "Tre domande sulla durata",
+          "headers": ["domanda", "risposta", "esempio"],
+          "rows": [
+            ["jak długo? (durata dell'azione)", "przez + acc. o solo acc.", "Czekałem (przez) godzinę."],
+            ["na jak długo? (durata prevista)", "na + acc.", "Jadę do Polski na tydzień."],
+            ["w jakim czasie? (tempo impiegato)", "w + acc.", "Zrobiłem to w godzinę."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "jak długo?", "keyword": "YAK", "stands_for": "quanto dura l'azione" },
+        { "part": "przez", "keyword": "PESCE", "stands_for": "przez + accusativo: per tutta la durata" },
+        { "part": "na", "keyword": "NASTRO", "stands_for": "na + accusativo: durata prevista, dopo" }
+      ],
+      "story": "Uno YAK resta in equilibrio su una zampa per un'ora intera, stringendo tra i denti un PESCE che si dimena senza sosta. Alla fine lo yak lega al pesce un NASTRO rosso con un cartellino, «in prestito per una settimana», e lo spedisce a un amico. Quanto è DURATO lo sforzo, e quanto DURERÀ il prestito.",
+      "art_direction": "Mountain meadow with a big clock, comic endurance. Setup: a yak (YAK) balancing on one hoof while the clock hands spin round a full hour. Beat 1: in its teeth a fish (PESCE) wriggles the whole time. Beat 2: the yak ties a red ribbon (NASTRO) with a tag 'na tydzień' to the fish. Punchline: the fish is mailed off in a parcel, a calendar shows seven days ahead: how long it LASTED versus how long it WILL last.",
+      "banner": "przez godzinę · na tydzień",
+      "examples": [
+        { "pl": "Jadę do Polski na tydzień.", "it": "Vado in Polonia per una settimana.", "highlight": "na tydzień" },
+        { "pl": "Czekałem na ciebie przez godzinę.", "it": "Ti ho aspettato per un'ora.", "highlight": "przez godzinę" },
+        { "pl": "Spałem całą noc.", "it": "Ho dormito tutta la notte.", "highlight": "całą noc" },
+        { "pl": "Wyszła na chwilę.", "it": "È uscita per un momento.", "highlight": "na chwilę" },
+        { "pl": "Na jak długo przyjechałeś?", "it": "Per quanto tempo sei venuto?", "highlight": "Na jak długo" },
+        { "pl": "Przeczytałem tę książkę w dwa dni.", "it": "Ho letto questo libro in due giorni.", "highlight": "w dwa dni" }
+      ],
+      "pitfalls": [
+        "Na + accusativo guarda avanti, al periodo che segue l'azione: przyjechał na miesiąc vuol dire che conta di restare un mese, anche se è arrivato ieri.",
+        "Przez + accusativo va di solito con i verbi imperfettivi, perché descrive un'azione che dura (przez godzinę czytałem); w + accusativo va con i perfettivi, perché misura un lavoro finito (przeczytałem to w godzinę).",
+        "Non usare dla per la durata: dla vuol dire «per» solo nel senso di destinatario (dla ciebie), mai «dla tygodnia»."
+      ]
+    },
+    {
+      "id": "da-quanto-tempo-od",
+      "title": "Da quanto tempo: od + genitivo, już + presente",
+      "level": "A2",
+      "summary": "Per un'azione cominciata nel passato e ancora in corso si usa il presente con od + genitivo (od roku, od wczoraj) o con już + accusativo (już dwa lata).",
+      "explanation": "Qui il polacco funziona come l'italiano e non come l'inglese: se l'azione continua ancora oggi, il verbo resta al presente. Uczę się polskiego od roku: studio polacco da un anno. Od + genitivo indica il punto di partenza o il periodo trascorso: od wczoraj, od poniedziałku, od 2015 roku, od dawna, od dziecka, od dwóch lat. In alternativa si mette la durata all'accusativo con już (già): mieszkam tu już dwa lata, czekam już godzinę. Le domande sono od kiedy? (da quando?) e od jak dawna? (da quanto tempo?). Od si combina con do + genitivo per un intervallo: od poniedziałku do piątku, od rana do wieczora, od ósmej do szesnastej.",
+      "tables": [
+        {
+          "caption": "Da quando, da quanto, fino a quando",
+          "headers": ["", "polacco", "italiano"],
+          "rows": [
+            ["punto di partenza", "od wczoraj, od poniedziałku, od 2015 roku", "da ieri, da lunedì, dal 2015"],
+            ["periodo trascorso", "od roku, od dwóch lat, od godziny", "da un anno, da due anni, da un'ora"],
+            ["już + accusativo", "już rok, już dwa lata, już godzinę", "da un anno, da due anni, da un'ora"],
+            ["intervallo", "od poniedziałku do piątku", "dal lunedì al venerdì"],
+            ["intervallo", "od rana do wieczora", "dalla mattina alla sera"],
+            ["domande", "Od kiedy? Od jak dawna?", "Da quando? Da quanto tempo?"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "od", "keyword": "OTARIA", "stands_for": "od + genitivo: da quando, da quanto" },
+        { "part": "już", "keyword": "YUCCA", "stands_for": "già: durata + presente" },
+        { "part": "do", "keyword": "DOLCE", "stands_for": "do + genitivo: fino a" }
+      ],
+      "story": "Un'OTARIA tiene in equilibrio sul naso un vaso di YUCCA da un anno intero, e la pianta le cresce sopra la testa sempre più alta. Il guardiano le promette un DOLCE se resiste fino a venerdì. L'otaria non si muove di un millimetro: era lì ieri, ed è ANCORA lì oggi.",
+      "art_direction": "Zoo pool, deadpan comedy. Setup: calendar pages fly off a wall for a whole year. Beat 1: a sea lion (OTARIA) balances on its nose. Beat 2: on its nose sits a potted yucca (YUCCA) that keeps growing taller and taller. Beat 3: a keeper waves a big cake (DOLCE) with the sign 'do piątku'. Punchline: same sea lion, same pose, yesterday and today side by side, the yucca now touching the clouds: it STILL goes on.",
+      "banner": "mieszkam tu od roku",
+      "examples": [
+        { "pl": "Mieszkam tu od roku.", "it": "Abito qui da un anno.", "highlight": "od roku" },
+        { "pl": "Uczę się polskiego już dwa lata.", "it": "Studio polacco da due anni.", "highlight": "już dwa lata" },
+        { "pl": "Pada od wczoraj.", "it": "Piove da ieri.", "highlight": "od wczoraj" },
+        { "pl": "Od kiedy tu pracujesz?", "it": "Da quando lavori qui?", "highlight": "Od kiedy" },
+        { "pl": "Sklep jest otwarty od poniedziałku do soboty.", "it": "Il negozio è aperto dal lunedì al sabato.", "highlight": "od poniedziałku do soboty" }
+      ],
+      "pitfalls": [
+        "Se l'azione continua, il verbo va al presente come in italiano: mieszkam tu od roku. Non tradurre l'inglese «I have lived» con un passato.",
+        "Od + genitivo vuole il numerale al genitivo: od dwóch lat, od pięciu miesięcy. Con już la durata resta all'accusativo: już dwa lata, już pięć miesięcy.",
+        "Il «da» temporale è od, non z: od rana, od wczoraj. Z + genitivo indica da dove si viene: wracam z pracy."
+      ]
+    }
+  ]
+}

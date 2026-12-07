@@ -1,0 +1,1981 @@
+{
+  "id": "genitivo",
+  "title": "Genitivo (dopełniacz)",
+  "intro": "Il genitivo (kogo? czego?) è il caso più usato del polacco: fa il lavoro del «di» italiano, sostituisce l'accusativo dopo un verbo negato e serve dopo le quantità, i numeri da cinque in su, moltissime preposizioni e alcuni verbi. Senza genitivo non si dice nemmeno «non ho tempo».",
+  "lessons": [
+    {
+      "id": "dopelniacz-singolare",
+      "title": "Genitivo singolare: le desinenze (dopełniacz)",
+      "level": "A1",
+      "summary": "Al genitivo singolare il maschile prende -a o -u, il neutro -a, il femminile -y oppure -i.",
+      "explanation": "Il genitivo risponde alle domande kogo? (di chi?) e czego? (di che cosa?) e corrisponde spesso al «di» italiano, ma serve anche dopo la negazione, le quantità e molte preposizioni. Il maschile prende -a (quasi sempre per persone e animali) oppure -u (molti oggetti e concetti): brata, domu. Il neutro prende -a: okno → okna, mleko → mleka (i neutri in -um, come muzeum, restano invariati). Il femminile in -a prende -y, che diventa -i dopo k, g e dopo j, l e le consonanti molli: kawa → kawy, matka → matki, lekcja → lekcji. Anche i femminili in consonante prendono -y o -i (noc → nocy, miłość → miłości) e i maschili in -a si declinano come i femminili (kolega → kolegi). Non ci sono articoli: kawy vale «del caffè», «di caffè», «di un caffè».",
+      "tables": [
+        {
+          "caption": "Genitivo singolare dei nomi",
+          "headers": [
+            "",
+            "nominativo",
+            "genitivo",
+            "significato"
+          ],
+          "rows": [
+            [
+              "maschile, persona",
+              "brat",
+              "brata",
+              "fratello"
+            ],
+            [
+              "maschile, animale",
+              "kot",
+              "kota",
+              "gatto"
+            ],
+            [
+              "maschile, cosa",
+              "dom",
+              "domu",
+              "casa"
+            ],
+            [
+              "maschile in -a",
+              "kolega",
+              "kolegi",
+              "collega"
+            ],
+            [
+              "neutro in -o",
+              "okno",
+              "okna",
+              "finestra"
+            ],
+            [
+              "neutro in -e",
+              "morze",
+              "morza",
+              "mare"
+            ],
+            [
+              "neutro in -cie",
+              "zdjęcie",
+              "zdjęcia",
+              "foto"
+            ],
+            [
+              "femminile",
+              "kawa",
+              "kawy",
+              "caffè"
+            ],
+            [
+              "femminile in -ka, -ga",
+              "matka",
+              "matki",
+              "madre"
+            ],
+            [
+              "femminile in -ja, -ia",
+              "lekcja",
+              "lekcji",
+              "lezione"
+            ],
+            [
+              "femminile in -ca",
+              "ulica",
+              "ulicy",
+              "via"
+            ],
+            [
+              "femminile in consonante",
+              "noc",
+              "nocy",
+              "notte"
+            ],
+            [
+              "femminile in -ść",
+              "miłość",
+              "miłości",
+              "amore"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-a",
+          "keyword": "ANATRA",
+          "stands_for": "maschile (persone, animali, molte cose) e neutro"
+        },
+        {
+          "part": "-u",
+          "keyword": "UVA",
+          "stands_for": "molti maschili di cosa o concetto"
+        },
+        {
+          "part": "-y/-i",
+          "keyword": "ISOLA",
+          "stands_for": "femminile (-i dopo k, g, j, l e molli)"
+        }
+      ],
+      "story": "Un'ANATRA ingorda entra nella vigna del contadino, strappa con il becco il grappolo d'UVA più grosso e vola via verso un'ISOLA in mezzo al lago, inseguita da un barchino. Il contadino resta davanti al palo vuoto e urla: «Quell'uva era DI mio nonno!».",
+      "art_direction": "Sunny vineyard by a lake, cheerful colours. Setup: a farmer proudly polishes his biggest bunch of grapes. Beat 1: a greedy duck (ANATRA) waddles in. Beat 2: it rips off the huge bunch of grapes (UVA) with its beak. Beat 3: it flies off to a small island (ISOLA) in the lake, a tiny boat chasing it. Punchline: the farmer points at the empty post, a label hanging from it with an arrow 'of grandpa': something OF someone, now taken.",
+      "banner": "kogo? czego? -a · -u · -y",
+      "examples": [
+        {
+          "pl": "Filiżanka kawy, proszę.",
+          "it": "Una tazza di caffè, per favore.",
+          "highlight": "kawy"
+        },
+        {
+          "pl": "To jest samochód brata.",
+          "it": "È la macchina di mio fratello.",
+          "highlight": "brata"
+        },
+        {
+          "pl": "Nie mam czasu.",
+          "it": "Non ho tempo.",
+          "highlight": "czasu"
+        },
+        {
+          "pl": "Chcesz kawałek ciasta?",
+          "it": "Vuoi un pezzo di torta?",
+          "highlight": "ciasta"
+        },
+        {
+          "pl": "Wracam z pracy.",
+          "it": "Torno dal lavoro.",
+          "highlight": "pracy"
+        },
+        {
+          "pl": "Gdzie jest pokój matki?",
+          "it": "Dov'è la stanza della madre?",
+          "highlight": "matki"
+        }
+      ],
+      "pitfalls": [
+        "Dopo c, cz, sz, rz, ż, dz si scrive sempre -y, mai -i: ulica → ulicy, noc → nocy, róża → róży.",
+        "In molti femminili il genitivo singolare è uguale al nominativo plurale: kawy può essere «del caffè» o «caffè» al plurale. Decide il contesto.",
+        "I neutri in -um non cambiano al singolare: muzeum, centrum (w centrum miasta, do muzeum).",
+        "Ricorda la e mobile: pies → psa, ojciec → ojca, Marek → Marka."
+      ]
+    },
+    {
+      "id": "maschile-a-oppure-u",
+      "title": "Maschile singolare: -a oppure -u?",
+      "level": "A2",
+      "summary": "Persone e animali prendono -a; tra le cose vanno in -a oggetti piccoli, mesi e città polacche, in -u astratti, sostanze, edifici e mezzi.",
+      "explanation": "Il maschile ha due desinenze di genitivo singolare. Persone e animali prendono -a (con rarissime eccezioni come wół → wołu): studenta, psa, kota. Gli inanimati si dividono: vanno in -a molti oggetti concreti e maneggevoli (klucza, ołówka, noża, komputera), le parti del corpo (nosa, zęba), i mesi (marca, maja, grudnia), le unità di misura e le monete (kilograma, dolara), le città polacche (Krakowa, Gdańska) e alcuni cibi (chleba, sera, pomidora). Vanno in -u i nomi astratti (czasu, sportu), le sostanze e i fenomeni naturali (cukru, deszczu, piasku), gli edifici e i luoghi (domu, sklepu, parku), i mezzi di trasporto (samochodu, pociągu) e i giorni della settimana (poniedziałku). Sono tendenze, non leggi: conviene imparare ogni maschile insieme al suo genitivo, come in italiano si impara un plurale irregolare.",
+      "tables": [
+        {
+          "caption": "Genitivo in -a e in -u",
+          "headers": [
+            "gruppo",
+            "nominativo",
+            "genitivo"
+          ],
+          "rows": [
+            [
+              "persona",
+              "student",
+              "studenta"
+            ],
+            [
+              "animale",
+              "pies",
+              "psa"
+            ],
+            [
+              "oggetto",
+              "klucz",
+              "klucza"
+            ],
+            [
+              "oggetto",
+              "ołówek",
+              "ołówka"
+            ],
+            [
+              "mese",
+              "marzec",
+              "marca"
+            ],
+            [
+              "città polacca",
+              "Kraków",
+              "Krakowa"
+            ],
+            [
+              "cibo",
+              "chleb",
+              "chleba"
+            ],
+            [
+              "cibo",
+              "ser",
+              "sera"
+            ],
+            [
+              "edificio",
+              "dom",
+              "domu"
+            ],
+            [
+              "sostanza",
+              "cukier",
+              "cukru"
+            ],
+            [
+              "astratto",
+              "czas",
+              "czasu"
+            ],
+            [
+              "mezzo di trasporto",
+              "samochód",
+              "samochodu"
+            ],
+            [
+              "fenomeno naturale",
+              "deszcz",
+              "deszczu"
+            ],
+            [
+              "giorno",
+              "poniedziałek",
+              "poniedziałku"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-a",
+          "keyword": "ASINO",
+          "stands_for": "esseri viventi, oggetti, mesi, città polacche"
+        },
+        {
+          "part": "-u",
+          "keyword": "UNGHIA",
+          "stands_for": "astratti, sostanze, edifici, mezzi"
+        }
+      ],
+      "story": "Un ASINO raglia una «A» così gigantesca che il contadino, spaventato, si schiaccia il dito nel cancello e un'UNGHIA gli vola via disegnando una «U» nel cielo. Il contadino mette ogni vocale al suo posto: la A all'asino, che è vivo, la U al cancello, che è solo una cosa: il raglio DELL'asino, il cancello DELLA casa.",
+      "art_direction": "Farmyard, cartoon style. Setup: a farmer leaning on a wooden gate. Beat 1: a donkey (ASINO) brays so loud a giant letter A bursts from its mouth. Beat 2: the startled farmer slams his finger in the gate and a fingernail (UNGHIA) flies off, tracing a big U in the sky. Punchline: the farmer hangs the A on the living donkey (caption psa) and the U on the gate of the house (caption domu).",
+      "banner": "psa · klucza · domu · czasu",
+      "examples": [
+        {
+          "pl": "Nie mam klucza.",
+          "it": "Non ho la chiave.",
+          "highlight": "klucza"
+        },
+        {
+          "pl": "Jadę do Krakowa.",
+          "it": "Vado a Cracovia.",
+          "highlight": "Krakowa"
+        },
+        {
+          "pl": "Nie ma cukru.",
+          "it": "Non c'è zucchero.",
+          "highlight": "cukru"
+        },
+        {
+          "pl": "Kawałek chleba, proszę.",
+          "it": "Un pezzo di pane, per favore.",
+          "highlight": "chleba"
+        },
+        {
+          "pl": "Czekam na niego od marca.",
+          "it": "Lo aspetto da marzo.",
+          "highlight": "marca"
+        }
+      ],
+      "pitfalls": [
+        "Alcuni edifici vanno in -a: kościół → kościoła, szpital → szpitala; ma hotel → hotelu, sklep → sklepu.",
+        "Il tempo è misto: dzień → dnia, tydzień → tygodnia, miesiąc → miesiąca, ma rok → roku e i giorni della settimana in -u: wtorku, piątku.",
+        "Le città straniere oscillano: Paryż → Paryża, Berlin → Berlina, ma Rzym → Rzymu, Londyn → Londynu.",
+        "Luty (febbraio) si declina come un aggettivo: do lutego."
+      ]
+    },
+    {
+      "id": "aggettivi-ego-ej",
+      "title": "Aggettivi e dimostrativi al genitivo: -ego, -ej",
+      "level": "A1",
+      "summary": "Al genitivo singolare l'aggettivo maschile e neutro finisce in -ego, il femminile in -ej; al plurale -ych o -ich.",
+      "explanation": "Aggettivi, dimostrativi e possessivi concordano con il nome e hanno desinenze proprie, più regolari di quelle dei nomi. Al maschile e al neutro singolare la desinenza è -ego: dobry, dobre → dobrego; ten, to → tego; mój → mojego. Al femminile singolare è -ej: dobra → dobrej, ta → tej, moja → mojej. Gli aggettivi in -ki e -gi tengono la i: polski → polskiego, polska → polskiej. Al plurale, per tutti i generi, la desinenza è -ych (dobrych, tych) e dopo k e g -ich (polskich, drogich); i possessivi fanno moich, twoich, naszych.",
+      "tables": [
+        {
+          "caption": "Aggettivi e dimostrativi al genitivo",
+          "headers": [
+            "",
+            "nominativo",
+            "genitivo"
+          ],
+          "rows": [
+            [
+              "aggettivo m./n.",
+              "dobry / dobre",
+              "dobrego"
+            ],
+            [
+              "aggettivo m./n. in -ki",
+              "polski / polskie",
+              "polskiego"
+            ],
+            [
+              "dimostrativo m./n.",
+              "ten / to",
+              "tego"
+            ],
+            [
+              "possessivo m./n.",
+              "mój / moje",
+              "mojego"
+            ],
+            [
+              "aggettivo f.",
+              "dobra",
+              "dobrej"
+            ],
+            [
+              "aggettivo f. in -ka",
+              "polska",
+              "polskiej"
+            ],
+            [
+              "dimostrativo f.",
+              "ta",
+              "tej"
+            ],
+            [
+              "possessivo f.",
+              "moja",
+              "mojej"
+            ],
+            [
+              "aggettivo plurale",
+              "dobrzy / dobre",
+              "dobrych"
+            ],
+            [
+              "plurale in -kie",
+              "polskie",
+              "polskich"
+            ],
+            [
+              "dimostrativo plurale",
+              "ci / te",
+              "tych"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-ego",
+          "keyword": "TEGOLA",
+          "stands_for": "maschile e neutro singolare"
+        },
+        {
+          "part": "-ej",
+          "keyword": "SEICENTO",
+          "stands_for": "femminile singolare"
+        }
+      ],
+      "story": "Una TEGOLA rossa scivola dal tetto del vecchio pittore, rimbalza sulla grondaia e piomba con un BONK sul cofano della SEICENTO gialla della vicina, che esce urlando. Il pittore, rosso di vergogna, indica i due pezzi: la tegola DEL mio tetto, l'ammaccatura sulla macchina DELLA mia vicina!",
+      "art_direction": "Narrow Italian street, warm colours. Setup: an old painter at his window. Beat 1: a red roof tile (TEGOLA) slides off his roof and bounces on the gutter. Beat 2: it lands with a BONK on the bonnet of the neighbour's tiny yellow Fiat 600 (SEICENTO). Punchline: the furious neighbour and the embarrassed painter point at the two things; label 'mojego dachu' over the tile, 'mojej sąsiadki' over the dented car: OF my roof, OF my neighbour.",
+      "banner": "tego dobrego · tej dobrej",
+      "examples": [
+        {
+          "pl": "Szklanka zimnej wody.",
+          "it": "Un bicchiere d'acqua fredda.",
+          "highlight": "zimnej wody"
+        },
+        {
+          "pl": "To jest dom mojego brata.",
+          "it": "È la casa di mio fratello.",
+          "highlight": "mojego brata"
+        },
+        {
+          "pl": "Nie znam tego pana.",
+          "it": "Non conosco quel signore.",
+          "highlight": "tego pana"
+        },
+        {
+          "pl": "Uczę się języka polskiego.",
+          "it": "Studio la lingua polacca.",
+          "highlight": "języka polskiego"
+        },
+        {
+          "pl": "Szukam tej ulicy.",
+          "it": "Cerco questa via.",
+          "highlight": "tej ulicy"
+        }
+      ],
+      "pitfalls": [
+        "-ego si legge con la g dura, «ego», non «egio»; l'accento cade sulla penultima: dobrego = do-BRE-go.",
+        "jego, jej, ich (di lui, di lei, di loro) non si declinano: dom jego brata, bez jej siostry.",
+        "La forma femminile in -ej è la stessa in genitivo, dativo e locativo: dobrej vale per tre casi."
+      ]
+    },
+    {
+      "id": "genitivo-plurale-maschile",
+      "title": "Genitivo plurale maschile: -ów, -y, -i",
+      "level": "A2",
+      "summary": "Al genitivo plurale il maschile prende -ów dopo consonante dura, -i dopo consonante molle, -y dopo cz, sz, rz, ż.",
+      "explanation": "Il genitivo plurale serve ogni volta che si parla di «tanti» o di «nessuno»: dużo domów, nie ma studentów. Per i maschili la desinenza più comune è -ów, dopo consonante dura, k, g, c e di solito j: studentów, domów, Polaków, chłopców, krajów. Dopo consonante molle (ń, ś, ć, l) la desinenza è di solito -i: koni, gości, nauczycieli, hoteli. Dopo cz, sz, rz, ż, che un tempo erano molli, è -y: kluczy, lekarzy, noży. Anche i maschili in -a prendono di solito -ów (kolegów, turystów), tranne mężczyzna → mężczyzn. Gli aggettivi plurali, per tutti i generi, vanno in -ych o -ich: dobrych studentów, polskich miast.",
+      "tables": [
+        {
+          "caption": "Genitivo plurale maschile",
+          "headers": [
+            "nominativo singolare",
+            "genitivo plurale",
+            "significato"
+          ],
+          "rows": [
+            [
+              "student",
+              "studentów",
+              "studente"
+            ],
+            [
+              "dom",
+              "domów",
+              "casa"
+            ],
+            [
+              "Polak",
+              "Polaków",
+              "polacco"
+            ],
+            [
+              "chłopiec",
+              "chłopców",
+              "ragazzo"
+            ],
+            [
+              "kraj",
+              "krajów",
+              "paese"
+            ],
+            [
+              "kolega",
+              "kolegów",
+              "collega"
+            ],
+            [
+              "nauczyciel",
+              "nauczycieli",
+              "insegnante"
+            ],
+            [
+              "hotel",
+              "hoteli",
+              "albergo"
+            ],
+            [
+              "koń",
+              "koni",
+              "cavallo"
+            ],
+            [
+              "gość",
+              "gości",
+              "ospite"
+            ],
+            [
+              "lekarz",
+              "lekarzy",
+              "medico"
+            ],
+            [
+              "klucz",
+              "kluczy",
+              "chiave"
+            ],
+            [
+              "dzień",
+              "dni",
+              "giorno"
+            ],
+            [
+              "człowiek (pl. ludzie)",
+              "ludzi",
+              "persona"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-ów",
+          "keyword": "UFO",
+          "stands_for": "maschile plurale dopo consonante dura"
+        },
+        {
+          "part": "-y/-i",
+          "keyword": "ISTRICE",
+          "stands_for": "maschile plurale dopo consonante molle o cz, sz, rz, ż"
+        }
+      ],
+      "story": "Un UFO ronzante si ferma sopra la fattoria e risucchia mucche, maiali e galline uno dopo l'altro, finché il raggio non tira su anche un ISTRICE furioso. Gli aculei bucano il disco volante, che sputa fuori tutti gli animali in una montagna altissima. Il contadino guarda il mucchio: sono TANTI, troppi per contarli.",
+      "art_direction": "Night farm, green tractor beam, comic mood. Setup: a quiet farm. Beat 1: a humming UFO sucks up cows, pigs and hens one by one. Beat 2: the beam lifts an angry porcupine (ISTRICE) whose quills pop the saucer like a balloon. Punchline: all the animals rain down into one gigantic pile and the farmer, mouth open, gives up counting: so MANY.",
+      "banner": "domów · kluczy · koni",
+      "examples": [
+        {
+          "pl": "Nie lubię komarów.",
+          "it": "Non mi piacciono le zanzare.",
+          "highlight": "komarów"
+        },
+        {
+          "pl": "W Krakowie jest dużo turystów.",
+          "it": "A Cracovia ci sono molti turisti.",
+          "highlight": "turystów"
+        },
+        {
+          "pl": "Szukam moich kluczy.",
+          "it": "Cerco le mie chiavi.",
+          "highlight": "moich kluczy"
+        },
+        {
+          "pl": "Nie znam nauczycieli mojego syna.",
+          "it": "Non conosco gli insegnanti di mio figlio.",
+          "highlight": "nauczycieli"
+        },
+        {
+          "pl": "W tym mieście jest wiele hoteli.",
+          "it": "In questa città ci sono molti alberghi.",
+          "highlight": "hoteli"
+        }
+      ],
+      "pitfalls": [
+        "La ó di -ów si legge u e la w finale si assorda: domów suona «DO-muf».",
+        "Da imparare a memoria: ludzie → ludzi, dzień → dni, tydzień → tygodni, pieniądze → pieniędzy, brat → braci, uczeń → uczniów, miesiąc → miesięcy.",
+        "mężczyzna fa mężczyzn senza desinenza, ma kolega e turysta fanno kolegów e turystów."
+      ]
+    },
+    {
+      "id": "genitivo-plurale-femminile-neutro",
+      "title": "Genitivo plurale femminile e neutro: desinenza zero",
+      "level": "A2",
+      "summary": "Femminili in -a e neutri perdono la desinenza al genitivo plurale: kobieta → kobiet, książka → książek, szkoła → szkół.",
+      "explanation": "I femminili in -a e i neutri in -o, -e al genitivo plurale perdono la vocale finale e resta il tema nudo, come se in italiano si dicesse «tante donn»: kobieta → kobiet, miasto → miast, ulica → ulic. Se alla fine resta un gruppo di consonanti difficile, compare una e mobile: książka → książek, jabłko → jabłek, okno → okien. Se l'ultima sillaba si chiude, una o diventa spesso ó: szkoła → szkół, noga → nóg, morze → mórz. I neutri in -nie e -cie finiscono in -ń e -ć: pytanie → pytań, zdjęcie → zdjęć. I femminili in -ja, -ia e quelli in consonante prendono invece -i o -y: lekcji, historii, nocy, rzeczy, kości.",
+      "tables": [
+        {
+          "caption": "Genitivo plurale femminile e neutro",
+          "headers": [
+            "nominativo singolare",
+            "genitivo plurale",
+            "significato"
+          ],
+          "rows": [
+            [
+              "kobieta",
+              "kobiet",
+              "donna"
+            ],
+            [
+              "ulica",
+              "ulic",
+              "via"
+            ],
+            [
+              "książka",
+              "książek",
+              "libro"
+            ],
+            [
+              "matka",
+              "matek",
+              "madre"
+            ],
+            [
+              "szkoła",
+              "szkół",
+              "scuola"
+            ],
+            [
+              "noga",
+              "nóg",
+              "gamba"
+            ],
+            [
+              "lekcja",
+              "lekcji",
+              "lezione"
+            ],
+            [
+              "noc",
+              "nocy",
+              "notte"
+            ],
+            [
+              "miasto",
+              "miast",
+              "città"
+            ],
+            [
+              "okno",
+              "okien",
+              "finestra"
+            ],
+            [
+              "jabłko",
+              "jabłek",
+              "mela"
+            ],
+            [
+              "morze",
+              "mórz",
+              "mare"
+            ],
+            [
+              "pytanie",
+              "pytań",
+              "domanda"
+            ],
+            [
+              "zdjęcie",
+              "zdjęć",
+              "foto"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-ek",
+          "keyword": "SECCHIO",
+          "stands_for": "e mobile: książka → książek"
+        },
+        {
+          "part": "ó",
+          "keyword": "URNA",
+          "stands_for": "o che diventa ó: szkoła → szkół"
+        },
+        {
+          "part": "-ń",
+          "keyword": "GNOMO",
+          "stands_for": "neutri in -nie: pytanie → pytań"
+        }
+      ],
+      "story": "Un SECCHIO pieno zeppo di libri rotola giù per le scale della biblioteca e si rovescia dentro un'URNA antica, che si spacca in mille pezzi. Dalla polvere spunta un GNOMO bibliotecario, sepolto fino al naso sotto TANTI libri che non riesce più a contarli.",
+      "art_direction": "Old library staircase, dusty light. Setup: a bucket (SECCHIO) overflowing with books teeters on the top step. Beat 1: it tumbles down the stairs spilling books. Beat 2: it crashes into an ancient urn (URNA), which shatters. Beat 3: a little gnome librarian (GNOMO) pops out of the dust. Punchline: the gnome is buried up to his nose in a mountain of books, trying to count them on his fingers: so MANY.",
+      "banner": "książek · szkół · pytań",
+      "examples": [
+        {
+          "pl": "Mam dużo książek.",
+          "it": "Ho molti libri.",
+          "highlight": "książek"
+        },
+        {
+          "pl": "Nie mam pytań.",
+          "it": "Non ho domande.",
+          "highlight": "pytań"
+        },
+        {
+          "pl": "Kilo jabłek, proszę.",
+          "it": "Un chilo di mele, per favore.",
+          "highlight": "jabłek"
+        },
+        {
+          "pl": "W Warszawie jest wiele szkół.",
+          "it": "A Varsavia ci sono molte scuole.",
+          "highlight": "szkół"
+        },
+        {
+          "pl": "Ile masz dzisiaj lekcji?",
+          "it": "Quante lezioni hai oggi?",
+          "highlight": "lekcji"
+        }
+      ],
+      "pitfalls": [
+        "Non aggiungere -ów ai femminili: tante donne = dużo kobiet, non «kobietów».",
+        "Forme da imparare: dziecko → dzieci, ręka → rąk, osoba → osób, muzeum → muzeów.",
+        "Non ogni gruppo di consonanti si spezza: siostra → sióstr, miasto → miast restano senza e."
+      ]
+    },
+    {
+      "id": "possesso-specificazione",
+      "title": "Possesso e specificazione: dom brata",
+      "level": "A1",
+      "summary": "Il possessore va al genitivo, di solito dopo la cosa posseduta, senza preposizione né articolo: dom brata = la casa del fratello.",
+      "explanation": "Il genitivo fa il lavoro della preposizione italiana «di» quando indica appartenenza o specificazione: dom brata è la casa del fratello, centrum miasta il centro della città, koniec tygodnia la fine della settimana. Non servono né preposizioni né articoli: basta mettere il possessore al genitivo, di solito dopo la cosa posseduta, come in italiano. Si possono incatenare più genitivi: samochód żony brata, la macchina della moglie del fratello. Alla domanda czyj? (di chi?) si risponde con il genitivo: Czyj to samochód? Taty. Anche i nomi propri si declinano: Anna → Anny, Piotr → Piotra, Ania → Ani.",
+      "tables": [
+        {
+          "caption": "Il «di» italiano diventa genitivo",
+          "headers": [
+            "italiano",
+            "polacco"
+          ],
+          "rows": [
+            [
+              "la casa di mio fratello",
+              "dom mojego brata"
+            ],
+            [
+              "la macchina di papà",
+              "samochód taty"
+            ],
+            [
+              "il centro della città",
+              "centrum miasta"
+            ],
+            [
+              "la fine della settimana",
+              "koniec tygodnia"
+            ],
+            [
+              "la capitale della Polonia",
+              "stolica Polski"
+            ],
+            [
+              "il nome della via",
+              "nazwa ulicy"
+            ],
+            [
+              "il compleanno di Anna",
+              "urodziny Anny"
+            ],
+            [
+              "la macchina della moglie di Piotr",
+              "samochód żony Piotra"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "czyj?",
+          "keyword": "CIGNO",
+          "stands_for": "di chi è? Si risponde col genitivo"
+        }
+      ],
+      "story": "Un CIGNO prepotente esce dal laghetto del parco e si prende tutto: il cappello della nonna, il panino del bambino, la bici del postino. Tutti gli corrono dietro urlando «È DI nonna! È DEL bambino!», e il cigno, confuso, restituisce ogni cosa al suo padrone.",
+      "art_direction": "City park with a pond, bright colours. Setup: people relaxing on benches. Beat 1: a bossy swan (CIGNO) waddles out of the pond and grabs a grandma's hat, a boy's sandwich and the postman's bike, piling them on its back. Punchline: everyone chases it shouting, and the swan, embarrassed, hands each object back to its owner; arrows connect each thing to its owner: OF whom.",
+      "banner": "czyj? dom brata",
+      "examples": [
+        {
+          "pl": "To jest dom brata.",
+          "it": "È la casa di mio fratello.",
+          "highlight": "brata"
+        },
+        {
+          "pl": "Gdzie są klucze taty?",
+          "it": "Dove sono le chiavi di papà?",
+          "highlight": "taty"
+        },
+        {
+          "pl": "Mieszkam w centrum miasta.",
+          "it": "Abito in centro città.",
+          "highlight": "miasta"
+        },
+        {
+          "pl": "Warszawa jest stolicą Polski.",
+          "it": "Varsavia è la capitale della Polonia.",
+          "highlight": "Polski"
+        },
+        {
+          "pl": "Czyj to samochód? Mojej siostry.",
+          "it": "Di chi è questa macchina? Di mia sorella.",
+          "highlight": "Mojej siostry"
+        },
+        {
+          "pl": "Jutro są urodziny Anny.",
+          "it": "Domani è il compleanno di Anna.",
+          "highlight": "Anny"
+        }
+      ],
+      "pitfalls": [
+        "Non tradurre «di» con una preposizione: dom brata, non «dom od brata» né «dom z brata».",
+        "Per la materia l'italiano usa «di», il polacco un aggettivo o z + genitivo: stół drewniany o stół z drewna (tavolo di legno), non «stół drewna».",
+        "Per «mio, tuo» si usano i possessivi (mój dom), non il genitivo del pronome; jego, jej, ich invece sono genitivi e non cambiano."
+      ]
+    },
+    {
+      "id": "genitivo-negazione",
+      "title": "Il genitivo della negazione: nie mam czasu",
+      "level": "A1",
+      "summary": "Quando il verbo è negato, il complemento oggetto passa dall'accusativo al genitivo: mam czas → nie mam czasu.",
+      "explanation": "In italiano la negazione non tocca l'oggetto (ho tempo, non ho tempo); in polacco sì: il complemento oggetto, che con il verbo affermativo è all'accusativo, passa al genitivo appena il verbo è negato con nie. Mam czas → Nie mam czasu, Lubię kawę → Nie lubię kawy, Piję mleko → Nie piję mleka. Vale anche per l'oggetto di un infinito retto da un verbo negato: Nie mogę znaleźć kluczy. Cambia solo l'accusativo: gli altri casi restano come sono (Nie pomagam mamie, Nie interesuję się sportem) e con być non c'è oggetto, quindi Nie jestem studentem resta allo strumentale.",
+      "tables": [
+        {
+          "caption": "L'accusativo diventa genitivo",
+          "headers": [
+            "affermativo (accusativo)",
+            "negativo (genitivo)"
+          ],
+          "rows": [
+            [
+              "Mam czas.",
+              "Nie mam czasu."
+            ],
+            [
+              "Lubię kawę.",
+              "Nie lubię kawy."
+            ],
+            [
+              "Piję mleko.",
+              "Nie piję mleka."
+            ],
+            [
+              "Widzę Annę.",
+              "Nie widzę Anny."
+            ],
+            [
+              "Kupiłem chleb.",
+              "Nie kupiłem chleba."
+            ],
+            [
+              "Oglądam telewizję.",
+              "Nie oglądam telewizji."
+            ],
+            [
+              "Mam brata.",
+              "Nie mam brata."
+            ]
+          ]
+        },
+        {
+          "caption": "Gli altri casi non cambiano",
+          "headers": [
+            "affermativo",
+            "negativo"
+          ],
+          "rows": [
+            [
+              "Jestem studentem.",
+              "Nie jestem studentem."
+            ],
+            [
+              "Pomagam mamie.",
+              "Nie pomagam mamie."
+            ],
+            [
+              "Interesuję się sportem.",
+              "Nie interesuję się sportem."
+            ],
+            [
+              "Myślę o pracy.",
+              "Nie myślę o pracy."
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "nie",
+          "keyword": "PANIERE",
+          "stands_for": "la negazione"
+        },
+        {
+          "part": "mam",
+          "keyword": "MAMMA",
+          "stands_for": "ho"
+        },
+        {
+          "part": "czasu",
+          "keyword": "CIABATTA",
+          "stands_for": "tempo, al genitivo perché manca"
+        }
+      ],
+      "story": "Un PANIERE da picnic sfugge di mano e rotola giù dalla collina, travolgendo la MAMMA che stava risalendo di corsa. Lei lo insegue saltellando con una CIABATTA sola, lo raggiunge in fondo al prato, lo apre: è vuoto. NON c'è niente da mangiare, e ormai NON c'è più nemmeno il tempo.",
+      "art_direction": "Green hill, picnic day, slapstick. Setup: a family on top of a hill. Beat 1: a wicker picnic basket (PANIERE) slips and rolls down. Beat 2: it knocks over a mother (MAMMA) running up. Beat 3: she chases it hopping on one slipper (CIABATTA), the other flying off. Punchline: she opens the basket at the bottom: completely empty, a single moth flies out, and a clock above her rings: no food, NO time.",
+      "banner": "nie mam czasu!",
+      "examples": [
+        {
+          "pl": "Nie mam czasu.",
+          "it": "Non ho tempo.",
+          "highlight": "czasu"
+        },
+        {
+          "pl": "Nie lubię kawy.",
+          "it": "Non mi piace il caffè.",
+          "highlight": "kawy"
+        },
+        {
+          "pl": "Nie piję mleka.",
+          "it": "Non bevo latte.",
+          "highlight": "mleka"
+        },
+        {
+          "pl": "Nie mogę znaleźć kluczy.",
+          "it": "Non riesco a trovare le chiavi.",
+          "highlight": "kluczy"
+        },
+        {
+          "pl": "Dzisiaj nie oglądam telewizji.",
+          "it": "Oggi non guardo la televisione.",
+          "highlight": "telewizji"
+        }
+      ],
+      "pitfalls": [
+        "Errore tipico: tenere l'accusativo. Si dice Nie lubię kawy, non «Nie lubię kawę».",
+        "Con i maschili animati genitivo e accusativo coincidono (Mam brata / Nie mam brata): il cambio si vede con femminili, neutri e cose.",
+        "Con być la negazione non porta il genitivo: Nie jestem lekarzem. «Non c'è» invece si dice nie ma + genitivo."
+      ]
+    },
+    {
+      "id": "nie-ma",
+      "title": "Non c'è, non ci sono: nie ma + genitivo",
+      "level": "A1",
+      "summary": "Per dire che qualcosa o qualcuno non c'è si usa nie ma con il genitivo; al passato nie było, al futuro nie będzie.",
+      "explanation": "Per dire che qualcosa o qualcuno non c'è, il polacco usa l'espressione impersonale nie ma, sempre uguale, e mette al genitivo quello che manca: Jest mleko → Nie ma mleka, Marek jest w domu → Marka nie ma w domu. Vale per il singolare e per il plurale: nie ma biletów, non ci sono biglietti. Al passato si dice nie było e al futuro nie będzie, sempre al neutro singolare qualunque sia il genere della cosa che manca: nie było kawy, nie będzie lekcji. Attenzione alla differenza con «non è»: To nie jest problem (non è un problema) ma Nie ma problemu (non c'è problema).",
+      "tables": [
+        {
+          "caption": "C'è / non c'è",
+          "headers": [
+            "",
+            "affermativo",
+            "negativo"
+          ],
+          "rows": [
+            [
+              "presente",
+              "Jest mleko.",
+              "Nie ma mleka."
+            ],
+            [
+              "presente, persona",
+              "Marek jest w domu.",
+              "Marka nie ma w domu."
+            ],
+            [
+              "presente, plurale",
+              "Są bilety.",
+              "Nie ma biletów."
+            ],
+            [
+              "passato, maschile",
+              "Był chleb.",
+              "Nie było chleba."
+            ],
+            [
+              "passato, femminile",
+              "Była kawa.",
+              "Nie było kawy."
+            ],
+            [
+              "futuro",
+              "Będzie czas.",
+              "Nie będzie czasu."
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "nie ma",
+          "keyword": "NEMO",
+          "stands_for": "non c'è, non ci sono"
+        },
+        {
+          "part": "nie będzie",
+          "keyword": "BENDA",
+          "stands_for": "non ci sarà"
+        }
+      ],
+      "story": "Un pesce pagliaccio cerca il piccolo NEMO in tutto l'acquario: dietro il castello, dentro la conchiglia, sotto il sasso. NON C'È. Disperato, sbatte la testa contro il vetro e si ritrova con una BENDA sulla fronte. Guarda la tana vuota: il figlio NON C'È, e domani nemmeno.",
+      "art_direction": "Home aquarium, blue and orange. Setup: a worried clownfish dad. Beat 1: he searches everywhere for his little son (NEMO): castle, shell, under a rock, each spot empty with a question mark. Beat 2: he bonks into the glass and ends up with a big bandage (BENDA) on his forehead. Punchline: he stares at the empty little nest with a small name sign: NOT there, MISSING.",
+      "banner": "nie ma mleka!",
+      "examples": [
+        {
+          "pl": "Nie ma mleka.",
+          "it": "Non c'è latte.",
+          "highlight": "mleka"
+        },
+        {
+          "pl": "Marka nie ma w domu.",
+          "it": "Marek non è in casa.",
+          "highlight": "Marka"
+        },
+        {
+          "pl": "Nie było biletów.",
+          "it": "Non c'erano biglietti.",
+          "highlight": "biletów"
+        },
+        {
+          "pl": "Jutro nie będzie lekcji.",
+          "it": "Domani non ci sarà lezione.",
+          "highlight": "lekcji"
+        },
+        {
+          "pl": "Nie ma problemu!",
+          "it": "Nessun problema!",
+          "highlight": "problemu"
+        }
+      ],
+      "pitfalls": [
+        "Nie ma non cambia con il plurale: nie ma biletów, mai «nie są bilety».",
+        "Al passato sempre nie było, anche con il femminile: nie było kawy, non «nie była kawy».",
+        "Non confondere nie ma (non c'è) con nie jest (non è): Nie ma Anny (Anna non c'è), To nie jest Anna (non è Anna)."
+      ]
+    },
+    {
+      "id": "genitivo-quantita",
+      "title": "Genitivo di quantità: dużo, mało, trochę, butelka wody",
+      "level": "A1",
+      "summary": "Dopo le parole di quantità, ile? e i nomi di contenitori e misure il nome va al genitivo: dużo wody, butelka wody.",
+      "explanation": "Dopo dużo (molto), mało (poco), trochę (un po'), wiele (molti), sporo (parecchio), za dużo (troppo), więcej (di più) e dopo la domanda ile? (quanto, quanti?) il nome va al genitivo: al singolare se non si conta (dużo wody, trochę czasu), al plurale se si conta (dużo ludzi, mało pieniędzy). Lo stesso vale per contenitori e misure, dove l'italiano usa «di»: butelka wody, szklanka mleka, kilo jabłek, kawałek chleba. Quando l'espressione fa da soggetto, il verbo va alla terza persona singolare e al passato al neutro: Przyszło dużo ludzi.",
+      "tables": [
+        {
+          "caption": "Parole di quantità",
+          "headers": [
+            "parola",
+            "significato",
+            "esempio"
+          ],
+          "rows": [
+            [
+              "dużo",
+              "molto, tanto",
+              "dużo pracy, dużo ludzi"
+            ],
+            [
+              "mało",
+              "poco",
+              "mało czasu, mało pieniędzy"
+            ],
+            [
+              "trochę",
+              "un po'",
+              "trochę wody"
+            ],
+            [
+              "wiele",
+              "molti, molte",
+              "wiele książek"
+            ],
+            [
+              "sporo",
+              "parecchio",
+              "sporo turystów"
+            ],
+            [
+              "za dużo",
+              "troppo",
+              "za dużo soli"
+            ],
+            [
+              "więcej",
+              "di più",
+              "więcej czasu"
+            ],
+            [
+              "ile?",
+              "quanto? quanti?",
+              "ile cukru? ile osób?"
+            ]
+          ]
+        },
+        {
+          "caption": "Contenitori e misure",
+          "headers": [
+            "polacco",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "butelka wody",
+              "una bottiglia d'acqua"
+            ],
+            [
+              "szklanka mleka",
+              "un bicchiere di latte"
+            ],
+            [
+              "filiżanka kawy",
+              "una tazza di caffè"
+            ],
+            [
+              "kilo jabłek",
+              "un chilo di mele"
+            ],
+            [
+              "pół kilo sera",
+              "mezzo chilo di formaggio"
+            ],
+            [
+              "kawałek chleba",
+              "un pezzo di pane"
+            ],
+            [
+              "puszka piwa",
+              "una lattina di birra"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "dużo",
+          "keyword": "DUOMO",
+          "stands_for": "molto"
+        },
+        {
+          "part": "mało",
+          "keyword": "MAURO",
+          "stands_for": "poco"
+        },
+        {
+          "part": "trochę",
+          "keyword": "TROTA",
+          "stands_for": "un po'"
+        }
+      ],
+      "story": "Dal tetto del DUOMO precipita una valanga di spaghetti al sugo che riempie tutta la piazza. Sotto c'è MAURO con un piattino minuscolo: ne raccoglie pochissimi e il resto lo travolge. Dal sugo salta fuori una TROTA che ne assaggia un po'. Molto, poco, un po': è tutta una questione di QUANTITÀ.",
+      "art_direction": "Italian cathedral square, food-comedy. Setup: tourists in the square. Beat 1: an avalanche of spaghetti pours from the cathedral (DUOMO) roof: A LOT. Beat 2: a skinny man (MAURO) holds out a tiny saucer, catches three strands: A LITTLE, then gets buried. Beat 3: a trout (TROTA) jumps out of the sauce and nibbles a bit: SOME. Punchline: three labelled heaps: dużo, mało, trochę.",
+      "banner": "dużo · mało · trochę",
+      "examples": [
+        {
+          "pl": "Mam mało czasu.",
+          "it": "Ho poco tempo.",
+          "highlight": "czasu"
+        },
+        {
+          "pl": "Poproszę butelkę wody.",
+          "it": "Vorrei una bottiglia d'acqua.",
+          "highlight": "wody"
+        },
+        {
+          "pl": "Ile kosztuje kilo jabłek?",
+          "it": "Quanto costa un chilo di mele?",
+          "highlight": "jabłek"
+        },
+        {
+          "pl": "W Krakowie jest dużo turystów.",
+          "it": "A Cracovia ci sono molti turisti.",
+          "highlight": "turystów"
+        },
+        {
+          "pl": "Daj mi trochę chleba.",
+          "it": "Dammi un po' di pane.",
+          "highlight": "chleba"
+        },
+        {
+          "pl": "Masz za dużo pracy.",
+          "it": "Hai troppo lavoro.",
+          "highlight": "pracy"
+        }
+      ],
+      "pitfalls": [
+        "Il contenitore si declina come richiede la frase, il contenuto resta al genitivo: Poproszę butelkę wody (accusativo + genitivo).",
+        "Il verbo resta al singolare: Dużo ludzi czeka, Przyszło dużo ludzi, non «czekają», «przyszli».",
+        "wiele si usa soprattutto con cose contabili (wiele książek); dużo va bene con tutto (dużo wody, dużo książek)."
+      ]
+    },
+    {
+      "id": "numeri-cinque-kilka",
+      "title": "Numeri da cinque in su, kilka e ile: pięć kotów",
+      "level": "A2",
+      "summary": "Dopo 2, 3, 4 il nome va al nominativo plurale, ma da 5 in su e dopo kilka e ile va al genitivo plurale: pięć kotów.",
+      "explanation": "Con i numeri il polacco ha due regimi. Dopo 2, 3, 4 e dopo i composti che finiscono in 2, 3, 4 (22, 33, 104) il nome sta al nominativo plurale: dwa koty, trzy książki. Da 5 in su, e anche con 11-19, con le decine tonde e con i composti in 1 e da 5 a 9 (21, 25), il nome va al genitivo plurale: pięć kotów, dwanaście książek, dwadzieścia jeden lat. Lo stesso dopo kilka (alcuni), kilkanaście (tra undici e diciannove) e ile? (quanti?): kilka jabłek, ile osób? Il gruppo «numero + genitivo» fa da soggetto neutro singolare: Pięć kotów śpi, Pięć kotów spało.",
+      "tables": [
+        {
+          "caption": "Numero e caso del nome",
+          "headers": [
+            "numero",
+            "polacco",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "1",
+              "jeden kot",
+              "un gatto"
+            ],
+            [
+              "2, 3, 4",
+              "dwa koty, trzy książki",
+              "due gatti, tre libri"
+            ],
+            [
+              "5 e oltre",
+              "pięć kotów, sześć książek",
+              "cinque gatti, sei libri"
+            ],
+            [
+              "11-19",
+              "dwanaście jabłek",
+              "dodici mele"
+            ],
+            [
+              "20",
+              "dwadzieścia złotych",
+              "venti złoty"
+            ],
+            [
+              "21",
+              "dwadzieścia jeden lat",
+              "ventun anni"
+            ],
+            [
+              "22, 23, 24",
+              "dwadzieścia dwa koty",
+              "ventidue gatti"
+            ],
+            [
+              "kilka",
+              "kilka minut",
+              "alcuni minuti"
+            ],
+            [
+              "ile?",
+              "ile osób?",
+              "quante persone?"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "kilka",
+          "keyword": "CHILI",
+          "stands_for": "alcuni, qualche: genitivo plurale"
+        },
+        {
+          "part": "pięć",
+          "keyword": "PIENZA",
+          "stands_for": "da cinque in su: genitivo plurale"
+        }
+      ],
+      "story": "Un peperoncino CHILI piccantissimo cade dentro una forma di pecorino, che starnutisce così forte da rotolare giù dalla collina fino a PIENZA. In piazza travolge uno, due, tre, quattro turisti, che il vigile conta uno per uno; dal quinto in poi sono TANTI e il vigile rinuncia a contarli.",
+      "art_direction": "Tuscan hill town, golden light. Setup: a wheel of pecorino cheese on a table. Beat 1: a red-hot chili pepper (CHILI) drops into it; the cheese sneezes fire. Beat 2: it rolls down the hill into the square of Pienza (PIENZA, sign at the gate). Punchline: it knocks over tourists while a traffic warden counts 1, 2, 3, 4 on his fingers; at five a whole crowd falls and he throws his notebook away: too MANY.",
+      "banner": "dwa koty · pięć kotów",
+      "examples": [
+        {
+          "pl": "Mam pięć kotów.",
+          "it": "Ho cinque gatti.",
+          "highlight": "pięć kotów"
+        },
+        {
+          "pl": "To kosztuje dwadzieścia złotych.",
+          "it": "Costa venti złoty.",
+          "highlight": "złotych"
+        },
+        {
+          "pl": "Mam trzydzieści lat.",
+          "it": "Ho trent'anni.",
+          "highlight": "lat"
+        },
+        {
+          "pl": "Czekam już dziesięć minut.",
+          "it": "Aspetto già da dieci minuti.",
+          "highlight": "dziesięć minut"
+        },
+        {
+          "pl": "Kupiłam kilka jabłek.",
+          "it": "Ho comprato alcune mele.",
+          "highlight": "kilka jabłek"
+        }
+      ],
+      "pitfalls": [
+        "rok al plurale dopo i numeri diventa lat: dwa lata, ma pięć lat, dwadzieścia jeden lat.",
+        "złoty è un aggettivo: dwa złote, ma pięć złotych.",
+        "Con i maschili personali il numero cambia forma: pięciu studentów, dwóch braci. Si vede nella sezione Numerali.",
+        "Il verbo va al singolare: Pięć osób czeka, non «czekają»."
+      ]
+    },
+    {
+      "id": "preposizioni-do-od-z",
+      "title": "Andare e venire: do, od, z con il genitivo",
+      "level": "A1",
+      "summary": "Do indica dove si va o fino a quando, z da dove si esce o si viene, od da chi viene qualcosa o da quando.",
+      "explanation": "L'«a» e il «da» di moto italiani si dividono in polacco in più preposizioni, tutte con il genitivo. Do indica il moto verso un luogo o una persona (do domu, do Polski, do lekarza) e il limite «fino a» (do piątku). Z (ze davanti a gruppi difficili: ze szkoły) indica l'uscita da un luogo e la provenienza: z domu, z pracy, z Polski, z Włoch; è il contrario sia di do sia di na: idę na pocztę → wracam z poczty. Od indica da chi viene qualcosa (list od mamy) e il punto di partenza nel tempo: od poniedziałku, od rana do wieczora.",
+      "tables": [
+        {
+          "caption": "do, od, z + genitivo",
+          "headers": [
+            "preposizione",
+            "significato",
+            "esempio"
+          ],
+          "rows": [
+            [
+              "do",
+              "a, in (moto verso un luogo)",
+              "do domu, do Polski, do kina"
+            ],
+            [
+              "do",
+              "da (moto verso una persona)",
+              "do lekarza, do babci"
+            ],
+            [
+              "do",
+              "fino a (tempo)",
+              "do piątku, do jutra"
+            ],
+            [
+              "do",
+              "per (uso)",
+              "szczoteczka do zębów"
+            ],
+            [
+              "z",
+              "da (uscita, provenienza)",
+              "z domu, z pracy, z Włoch"
+            ],
+            [
+              "z",
+              "di (materia)",
+              "z drewna"
+            ],
+            [
+              "od",
+              "da (una persona)",
+              "list od mamy"
+            ],
+            [
+              "od",
+              "da (tempo), da quando",
+              "od poniedziałku, od rana"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "do",
+          "keyword": "DOCCIA",
+          "stands_for": "verso, fino a"
+        },
+        {
+          "part": "od",
+          "keyword": "OTRE",
+          "stands_for": "da qualcuno, da quando"
+        },
+        {
+          "part": "z",
+          "keyword": "ZEBRA",
+          "stands_for": "fuori da, provenienza"
+        }
+      ],
+      "story": "Dalla DOCCIA esce un getto così potente che spara un vecchio OTRE di vino fuori dalla finestra. L'otre atterra in groppa a una ZEBRA, che parte al galoppo: DA casa VERSO la città, e poi di nuovo DALLA città VERSO casa, avanti e indietro senza fermarsi.",
+      "art_direction": "Bathroom then street, energetic. Setup: someone turns on the shower. Beat 1: the shower (DOCCIA) blasts a jet like a fire hose. Beat 2: the jet shoots an old leather wine skin (OTRE) out of the window. Beat 3: it lands on a zebra (ZEBRA) that gallops off. Punchline: the zebra runs between a house and a city skyline with big arrows: FROM home TO town, FROM town TO home.",
+      "banner": "do domu · z pracy · od mamy",
+      "examples": [
+        {
+          "pl": "Idę do domu.",
+          "it": "Vado a casa.",
+          "highlight": "do domu"
+        },
+        {
+          "pl": "Jestem z Włoch.",
+          "it": "Sono italiano (vengo dall'Italia).",
+          "highlight": "z Włoch"
+        },
+        {
+          "pl": "Wracam z pracy o piątej.",
+          "it": "Torno dal lavoro alle cinque.",
+          "highlight": "z pracy"
+        },
+        {
+          "pl": "To prezent od mamy.",
+          "it": "È un regalo della mamma.",
+          "highlight": "od mamy"
+        },
+        {
+          "pl": "Pracuję od poniedziałku do piątku.",
+          "it": "Lavoro dal lunedì al venerdì.",
+          "highlight": "od poniedziałku do piątku"
+        },
+        {
+          "pl": "Idę do lekarza.",
+          "it": "Vado dal medico.",
+          "highlight": "do lekarza"
+        }
+      ],
+      "pitfalls": [
+        "«Vado dal medico» è Idę do lekarza; da una persona si riceve con od: list od mamy, non «list z mamy».",
+        "z + genitivo vuol dire «da», z + strumentale vuol dire «con»: z domu (da casa), z bratem (con il fratello).",
+        "Dove si va con na, si torna con z: idę na pocztę → wracam z poczty; idę do szkoły → wracam ze szkoły.",
+        "Włochy (Italia) è plurale: do Włoch, z Włoch, we Włoszech."
+      ]
+    },
+    {
+      "id": "preposizioni-bez-dla-u",
+      "title": "Senza, per, presso: bez, dla, u",
+      "level": "A1",
+      "summary": "Bez significa senza, dla per (a favore di qualcuno), u da o presso qualcuno; tutte e tre vogliono il genitivo.",
+      "explanation": "Bez significa «senza»: kawa bez cukru, bez problemu. Dla significa «per» nel senso di destinatario o beneficiario: prezent dla mamy, film dla dzieci, książka dla studentów. U significa «da, presso, a casa di» una persona e indica dove si sta, non dove si va: Jestem u babci (sono dalla nonna), Byłem u lekarza (sono stato dal medico). Con le persone le tre preposizioni del genitivo formano un trio utile: idę do babci (vado), jestem u babci (sto), wracam od babci (torno).",
+      "tables": [
+        {
+          "caption": "bez, dla, u + genitivo",
+          "headers": [
+            "preposizione",
+            "significato",
+            "esempio"
+          ],
+          "rows": [
+            [
+              "bez",
+              "senza",
+              "kawa bez cukru, bez pracy"
+            ],
+            [
+              "dla",
+              "per (destinatario)",
+              "prezent dla mamy, film dla dzieci"
+            ],
+            [
+              "u",
+              "da, presso, a casa di",
+              "u babci, u lekarza, u fryzjera"
+            ]
+          ]
+        },
+        {
+          "caption": "Andare, stare, tornare da una persona",
+          "headers": [
+            "",
+            "polacco",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "moto verso",
+              "Idę do babci.",
+              "Vado dalla nonna."
+            ],
+            [
+              "stato",
+              "Jestem u babci.",
+              "Sono dalla nonna."
+            ],
+            [
+              "provenienza",
+              "Wracam od babci.",
+              "Torno dalla nonna."
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "bez",
+          "keyword": "BESTIA",
+          "stands_for": "senza"
+        },
+        {
+          "part": "dla",
+          "keyword": "DALIA",
+          "stands_for": "per qualcuno"
+        },
+        {
+          "part": "u",
+          "keyword": "UOVO",
+          "stands_for": "da, presso, a casa di"
+        }
+      ],
+      "story": "Una BESTIA pelosa, SENZA scarpe e SENZA cappello, strappa una DALIA gigante dal giardino del sindaco: è PER la nonna. Corre fino a casa della nonna e la trova seduta su un UOVO enorme a covarlo; la bestia si accoccola accanto a lei e resta lì, DA lei, tutta la sera.",
+      "art_direction": "Village garden, soft colours. Setup: a shaggy barefoot hatless beast. Beat 1: the beast (BESTIA) tiptoes, no shoes, no hat: WITHOUT. Beat 2: it yanks a giant dahlia (DALIA) and holds it out with a heart: FOR grandma. Beat 3: at grandma's cottage she sits on a huge egg (UOVO) like a hen. Punchline: the beast cuddles up beside her by the fire: AT grandma's.",
+      "banner": "bez cukru · u babci",
+      "examples": [
+        {
+          "pl": "Kawa bez cukru.",
+          "it": "Caffè senza zucchero.",
+          "highlight": "bez cukru"
+        },
+        {
+          "pl": "To prezent dla mamy.",
+          "it": "È un regalo per la mamma.",
+          "highlight": "dla mamy"
+        },
+        {
+          "pl": "Jestem u babci.",
+          "it": "Sono dalla nonna.",
+          "highlight": "u babci"
+        },
+        {
+          "pl": "Wczoraj byłem u lekarza.",
+          "it": "Ieri sono stato dal medico.",
+          "highlight": "u lekarza"
+        },
+        {
+          "pl": "Nie mogę żyć bez kawy.",
+          "it": "Non posso vivere senza caffè.",
+          "highlight": "bez kawy"
+        },
+        {
+          "pl": "Ten film nie jest dla dzieci.",
+          "it": "Questo film non è per bambini.",
+          "highlight": "dla dzieci"
+        }
+      ],
+      "pitfalls": [
+        "«Per» non è sempre dla: una tazza per il tè è filiżanka do herbaty (uso), per due giorni è na dwa dni o przez dwa dni (tempo).",
+        "u indica stato, non moto: Jestem u lekarza, ma Idę do lekarza.",
+        "Dopo bez il genitivo c'è sempre, anche senza negazione: kawa bez cukru, herbata bez mleka, non «bez cukier»."
+      ]
+    },
+    {
+      "id": "preposizioni-obok-kolo-podczas",
+      "title": "Accanto, vicino, durante: obok, koło, podczas",
+      "level": "A2",
+      "summary": "Obok (accanto a), koło (vicino a, verso) e podczas (durante) vogliono il genitivo, come molte altre preposizioni di luogo.",
+      "explanation": "Molte preposizioni di luogo vogliono il genitivo. Obok significa «accanto a»: obok kina, obok sklepu. Koło significa «vicino a» ed è un po' più colloquiale: koło dworca; con le ore vuol dire «verso, circa»: koło piątej. Allo stesso gruppo appartengono naprzeciwko (di fronte a), blisko e niedaleko (vicino, non lontano da), wokół (intorno a) e wzdłuż (lungo). Podczas significa «durante» e si usa solo con un nome: podczas lekcji, podczas wakacji, podczas obiadu. Per «mentre» davanti a un verbo si usa invece kiedy o gdy.",
+      "tables": [
+        {
+          "caption": "Preposizioni di luogo e di tempo con il genitivo",
+          "headers": [
+            "preposizione",
+            "significato",
+            "esempio"
+          ],
+          "rows": [
+            [
+              "obok",
+              "accanto a",
+              "obok kina"
+            ],
+            [
+              "koło",
+              "vicino a",
+              "koło dworca"
+            ],
+            [
+              "koło",
+              "verso, circa (ore)",
+              "koło piątej"
+            ],
+            [
+              "naprzeciwko",
+              "di fronte a",
+              "naprzeciwko szkoły"
+            ],
+            [
+              "blisko",
+              "vicino a",
+              "blisko domu"
+            ],
+            [
+              "niedaleko",
+              "non lontano da",
+              "niedaleko centrum"
+            ],
+            [
+              "wokół",
+              "intorno a",
+              "wokół stołu"
+            ],
+            [
+              "wzdłuż",
+              "lungo",
+              "wzdłuż rzeki"
+            ],
+            [
+              "podczas",
+              "durante",
+              "podczas lekcji, podczas wakacji"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "obok",
+          "keyword": "OBOE",
+          "stands_for": "accanto a"
+        },
+        {
+          "part": "koło",
+          "keyword": "COVO",
+          "stands_for": "vicino a; verso (ore)"
+        },
+        {
+          "part": "podczas",
+          "keyword": "PODIO",
+          "stands_for": "durante"
+        }
+      ],
+      "story": "Un musicista suona l'OBOE stonato proprio accanto al COVO di un orso, che si sveglia furioso e lo insegue per tutto il bosco. Il musicista si rifugia sul PODIO del concerto all'aperto; l'orso lo raggiunge, ma DURANTE il concerto si siede tranquillo ACCANTO a lui e ascolta commosso.",
+      "art_direction": "Forest then open-air stage, comic chase. Setup: a musician playing a squeaky oboe (OBOE) right next to a cave. Beat 1: a bear wakes up in its den (COVO), furious, and chases him. Beat 2: he leaps onto the conductor's podium (PODIO) of an outdoor concert. Punchline: the bear sits calmly NEXT TO him DURING the concert, wiping a tear, a clock showing the concert time.",
+      "banner": "obok · koło · podczas",
+      "examples": [
+        {
+          "pl": "Mieszkam obok kina.",
+          "it": "Abito accanto al cinema.",
+          "highlight": "obok kina"
+        },
+        {
+          "pl": "Czekam koło dworca.",
+          "it": "Aspetto vicino alla stazione.",
+          "highlight": "koło dworca"
+        },
+        {
+          "pl": "Spotkajmy się koło szóstej.",
+          "it": "Vediamoci verso le sei.",
+          "highlight": "koło szóstej"
+        },
+        {
+          "pl": "Nie rozmawiaj podczas lekcji!",
+          "it": "Non parlare durante la lezione!",
+          "highlight": "podczas lekcji"
+        },
+        {
+          "pl": "Sklep jest naprzeciwko szkoły.",
+          "it": "Il negozio è di fronte alla scuola.",
+          "highlight": "naprzeciwko szkoły"
+        }
+      ],
+      "pitfalls": [
+        "«Durante due ore» non è podczas: per una durata si usa przez + accusativo (przez dwie godziny).",
+        "podczas vuole un nome; davanti a un verbo «mentre» è kiedy o gdy: Kiedy jem, nie rozmawiam.",
+        "koło è anche un nome (ruota, cerchio): na kole, kołem. Come preposizione non cambia mai."
+      ]
+    },
+    {
+      "id": "preposizioni-wedlug-oprocz-zamiast",
+      "title": "Secondo, tranne, invece di: według, oprócz, zamiast",
+      "level": "B1",
+      "summary": "Według (secondo), oprócz (tranne, oltre a) e zamiast (invece di) vogliono il genitivo.",
+      "explanation": "Według significa «secondo» e introduce una fonte o un'opinione: według lekarza, według prognozy, według mnie. Oprócz ha due valori come l'italiano «a parte»: esclude (Wszyscy przyszli oprócz Marka, tutti tranne Marek) oppure aggiunge (Oprócz polskiego znam angielski, oltre al polacco). Zamiast significa «invece di» e regge il genitivo di un nome (zamiast kawy) oppure un infinito (zamiast pracować). Con il genitivo vanno anche wśród (tra, in mezzo a), z powodu (a causa di) e mimo (nonostante).",
+      "tables": [
+        {
+          "caption": "Altre preposizioni con il genitivo",
+          "headers": [
+            "preposizione",
+            "significato",
+            "esempio"
+          ],
+          "rows": [
+            [
+              "według",
+              "secondo",
+              "według lekarza, według mapy"
+            ],
+            [
+              "oprócz",
+              "tranne",
+              "wszyscy oprócz Marka"
+            ],
+            [
+              "oprócz",
+              "oltre a",
+              "oprócz polskiego"
+            ],
+            [
+              "zamiast",
+              "invece di",
+              "zamiast kawy, zamiast pracować"
+            ],
+            [
+              "wśród",
+              "tra, in mezzo a",
+              "wśród przyjaciół"
+            ],
+            [
+              "z powodu",
+              "a causa di",
+              "z powodu deszczu"
+            ],
+            [
+              "mimo",
+              "nonostante",
+              "mimo deszczu"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "według",
+          "keyword": "VEDOVA",
+          "stands_for": "secondo"
+        },
+        {
+          "part": "oprócz",
+          "keyword": "PRUGNA",
+          "stands_for": "tranne, oltre a"
+        },
+        {
+          "part": "zamiast",
+          "keyword": "ZAMPA",
+          "stands_for": "invece di"
+        }
+      ],
+      "story": "SECONDO la VEDOVA del paese, al mercato si trova tutto: lei compra frutta di ogni tipo, TRANNE una PRUGNA rugosa che le salta in faccia per protesta. Arriva un cane e, INVECE DELLA prugna, le porge la ZAMPA; lei la stringe e torna a casa con un cane al posto della frutta.",
+      "art_direction": "Village market, warm colours. Setup: an old widow (VEDOVA) in black confidently lecturing the stall keeper, finger raised: ACCORDING TO her. Beat 1: she fills her basket with every fruit EXCEPT one wrinkled plum (PRUGNA), which leaps up and bops her nose. Beat 2: a dog offers her its paw (ZAMPA) INSTEAD. Punchline: she walks home holding the dog's paw, the empty fruit basket on its head.",
+      "banner": "według · oprócz · zamiast",
+      "examples": [
+        {
+          "pl": "Zamiast kawy piję herbatę.",
+          "it": "Invece del caffè bevo tè.",
+          "highlight": "Zamiast kawy"
+        },
+        {
+          "pl": "Według prognozy jutro będzie padać.",
+          "it": "Secondo le previsioni domani pioverà.",
+          "highlight": "Według prognozy"
+        },
+        {
+          "pl": "Wszyscy przyszli oprócz Marka.",
+          "it": "Sono venuti tutti tranne Marek.",
+          "highlight": "oprócz Marka"
+        },
+        {
+          "pl": "Oprócz polskiego znam angielski.",
+          "it": "Oltre al polacco so l'inglese.",
+          "highlight": "Oprócz polskiego"
+        },
+        {
+          "pl": "Z powodu deszczu zostaliśmy w domu.",
+          "it": "A causa della pioggia siamo rimasti a casa.",
+          "highlight": "Z powodu deszczu"
+        }
+      ],
+      "pitfalls": [
+        "oprócz può voler dire sia «tranne» sia «oltre a»: decide il contesto.",
+        "zamiast regge anche un infinito: Zamiast pracować, oglądam filmy. In italiano «invece di lavorare».",
+        "«Secondo me» si dice według mnie o, più spesso, moim zdaniem."
+      ]
+    },
+    {
+      "id": "verbi-szukac-potrzebowac-uzywac",
+      "title": "Verbi con il genitivo: szukać, potrzebować, używać",
+      "level": "A2",
+      "summary": "Alcuni verbi che in italiano hanno un oggetto diretto vogliono il genitivo: szukam kluczy, potrzebuję pomocy, używam komputera.",
+      "explanation": "Un gruppo di verbi polacchi non regge l'accusativo ma il genitivo, anche quando il verbo italiano corrispondente ha un normale complemento oggetto: szukać (cercare), potrzebować (aver bisogno di), używać (usare), unikać (evitare), pilnować (sorvegliare, badare a), próbować nel senso di «assaggiare» e l'impersonale brakować (mancare). Per questi verbi il genitivo c'è sempre, con o senza negazione: Szukam pracy, Nie szukam pracy. Anche il perfettivo poszukać vuole il genitivo; znaleźć (trovare), che non è il suo perfettivo ma il verbo del risultato, vuole invece l'accusativo: szukam kluczy, ma znalazłem klucze.",
+      "tables": [
+        {
+          "caption": "Verbi che reggono il genitivo",
+          "headers": [
+            "verbo",
+            "significato",
+            "esempio"
+          ],
+          "rows": [
+            [
+              "szukać",
+              "cercare",
+              "szukam pracy"
+            ],
+            [
+              "potrzebować",
+              "aver bisogno di",
+              "potrzebuję pomocy"
+            ],
+            [
+              "używać",
+              "usare",
+              "używam komputera"
+            ],
+            [
+              "unikać",
+              "evitare",
+              "unikam cukru"
+            ],
+            [
+              "pilnować",
+              "badare a, sorvegliare",
+              "pilnuję dziecka"
+            ],
+            [
+              "spróbować",
+              "assaggiare",
+              "spróbuj tego ciasta"
+            ],
+            [
+              "brakować",
+              "mancare (impersonale)",
+              "brakuje mi czasu"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "szukać",
+          "keyword": "ASCIUGAMANO",
+          "stands_for": "cercare"
+        },
+        {
+          "part": "potrzebować",
+          "keyword": "POZZO",
+          "stands_for": "aver bisogno di"
+        },
+        {
+          "part": "używać",
+          "keyword": "PUGILE",
+          "stands_for": "usare"
+        }
+      ],
+      "story": "Un nuotatore bagnato fradicio CERCA il suo ASCIUGAMANO dappertutto: il vento lo ha buttato in fondo a un POZZO. Ne ha un BISOGNO disperato, ma la corda è troppo corta. Arriva un PUGILE muscoloso, tira su l'asciugamano a forza di braccia e poi lo USA lui, per asciugarsi il sudore.",
+      "art_direction": "Seaside village, windy, slapstick. Setup: a dripping, shivering swimmer. Beat 1: he SEARCHES everywhere for his towel (ASCIUGAMANO) and sees the wind blow it into a well (POZZO). Beat 2: he leans over the well, desperate: he NEEDS it, teeth chattering. Beat 3: a muscular boxer (PUGILE) hauls the rope up with huge biceps. Punchline: the boxer USES the towel to wipe his own sweat while the swimmer stares, still dripping.",
+      "banner": "szukam kluczy!",
+      "examples": [
+        {
+          "pl": "Szukam kluczy.",
+          "it": "Cerco le chiavi.",
+          "highlight": "kluczy"
+        },
+        {
+          "pl": "Potrzebuję pomocy.",
+          "it": "Ho bisogno di aiuto.",
+          "highlight": "pomocy"
+        },
+        {
+          "pl": "Czy używasz słownika?",
+          "it": "Usi il dizionario?",
+          "highlight": "słownika"
+        },
+        {
+          "pl": "Szukamy mieszkania w centrum.",
+          "it": "Cerchiamo un appartamento in centro.",
+          "highlight": "mieszkania"
+        },
+        {
+          "pl": "Spróbuj tego ciasta!",
+          "it": "Assaggia questa torta!",
+          "highlight": "tego ciasta"
+        },
+        {
+          "pl": "Brakuje mi czasu.",
+          "it": "Mi manca il tempo.",
+          "highlight": "czasu"
+        }
+      ],
+      "pitfalls": [
+        "Errore tipico: Szukam klucze. Si dice Szukam kluczy, perché szukać vuole sempre il genitivo.",
+        "znaleźć (trovare) vuole l'accusativo: Szukałem kluczy i znalazłem je w kuchni.",
+        "potrzebować si coniuga potrzebuję, potrzebujesz, potrzebuje: -ować diventa -uję."
+      ]
+    },
+    {
+      "id": "verbi-bac-sie-sluchac-zyczyc",
+      "title": "Verbi con il genitivo: bać się, słuchać, uczyć się, życzyć",
+      "level": "A2",
+      "summary": "Bać się (temere), słuchać (ascoltare), uczyć się (imparare) e życzyć (augurare) vogliono il genitivo della cosa.",
+      "explanation": "Anche questi verbi d'uso quotidiano reggono il genitivo. Bać się significa «aver paura di»: boję się psów, boję się ciemności. Słuchać significa «ascoltare» e anche «ubbidire»: słucham muzyki, słuchaj mamy! Uczyć się significa «imparare, studiare» una materia: uczę się polskiego; uczyć (insegnare) vuole la persona all'accusativo e la materia al genitivo: uczę dzieci angielskiego. Życzyć (augurare) vuole il dativo della persona e il genitivo della cosa: życzę ci zdrowia. Per questo molti auguri polacchi sono genitivi anche senza verbo: Wszystkiego najlepszego!, Smacznego!, Dobrej nocy!",
+      "tables": [
+        {
+          "caption": "Altri verbi con il genitivo",
+          "headers": [
+            "verbo",
+            "significato",
+            "esempio"
+          ],
+          "rows": [
+            [
+              "bać się",
+              "aver paura di",
+              "boję się psów"
+            ],
+            [
+              "słuchać",
+              "ascoltare, ubbidire",
+              "słucham muzyki"
+            ],
+            [
+              "uczyć się",
+              "imparare, studiare",
+              "uczę się polskiego"
+            ],
+            [
+              "uczyć",
+              "insegnare (a qualcuno)",
+              "uczę dzieci angielskiego"
+            ],
+            [
+              "życzyć",
+              "augurare (a qualcuno)",
+              "życzę ci szczęścia"
+            ]
+          ]
+        },
+        {
+          "caption": "Auguri al genitivo",
+          "headers": [
+            "polacco",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "Wszystkiego najlepszego!",
+              "Tanti auguri!"
+            ],
+            [
+              "Smacznego!",
+              "Buon appetito!"
+            ],
+            [
+              "Dobrej nocy!",
+              "Buona notte!"
+            ],
+            [
+              "Powodzenia!",
+              "Buona fortuna!"
+            ],
+            [
+              "Wesołych Świąt!",
+              "Buone feste!"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "bać się",
+          "keyword": "BACINELLA",
+          "stands_for": "aver paura di"
+        },
+        {
+          "part": "słuchać",
+          "keyword": "SUCCO",
+          "stands_for": "ascoltare"
+        },
+        {
+          "part": "uczyć się",
+          "keyword": "UCCELLO",
+          "stands_for": "imparare"
+        },
+        {
+          "part": "życzyć",
+          "keyword": "GIRASOLE",
+          "stands_for": "augurare"
+        }
+      ],
+      "story": "Un gatto ha PAURA di una BACINELLA d'acqua e, saltando all'indietro, rovescia un bicchiere di SUCCO d'arancia su un UCCELLO, che resta in ascolto del gocciolio e ne impara la melodia. Poi vola in cima a un GIRASOLE e la canta al giardino intero: AUGURI a tutti!",
+      "art_direction": "Sunny kitchen garden, musical. Setup: a cat freezes in terror before a basin of water (BACINELLA): FEAR. Beat 1: it leaps back and knocks over a glass of orange juice (SUCCO). Beat 2: the juice soaks a little bird (UCCELLO) that LISTENS to the dripping as music notes form, and LEARNS the tune. Beat 3: it flies to the top of a sunflower (GIRASOLE). Punchline: it sings to the whole garden under a banner of good wishes: WISHING everyone well.",
+      "banner": "boję się psów!",
+      "examples": [
+        {
+          "pl": "Boję się psów.",
+          "it": "Ho paura dei cani.",
+          "highlight": "psów"
+        },
+        {
+          "pl": "Lubię słuchać muzyki.",
+          "it": "Mi piace ascoltare musica.",
+          "highlight": "muzyki"
+        },
+        {
+          "pl": "Uczę się języka polskiego.",
+          "it": "Studio la lingua polacca.",
+          "highlight": "języka polskiego"
+        },
+        {
+          "pl": "Życzę ci szczęścia!",
+          "it": "Ti auguro tanta felicità!",
+          "highlight": "szczęścia"
+        },
+        {
+          "pl": "Słuchaj mamy!",
+          "it": "Dai retta alla mamma!",
+          "highlight": "mamy"
+        },
+        {
+          "pl": "Wszystkiego najlepszego!",
+          "it": "Tanti auguri!",
+          "highlight": "Wszystkiego najlepszego"
+        }
+      ],
+      "pitfalls": [
+        "słuchać (ascoltare) vuole il genitivo, słyszeć (sentire) l'accusativo: słucham radia, ma słyszę muzykę.",
+        "«Studiare» all'università è studiować + accusativo: studiuję medycynę; uczę się vuole il genitivo: uczę się matematyki.",
+        "bać się si coniuga boję się, boisz się, boi się: la a diventa o.",
+        "Con życzyć la persona va al dativo e la cosa al genitivo: Życzę mamie zdrowia."
+      ]
+    }
+  ]
+}

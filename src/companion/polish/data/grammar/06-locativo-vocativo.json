@@ -1,0 +1,472 @@
+{
+  "id": "locativo-vocativo",
+  "title": "Locativo e vocativo",
+  "intro": "Il locativo (miejscownik) dice dove si sta e di che cosa si parla: compare solo dopo w, na, o, po, przy. Il vocativo (wołacz) serve a chiamare qualcuno: Mamo! Panie Profesorze! Dove l'italiano usa sempre «a» o «in», il polacco cambia desinenza e distingue lo stare dall'andare.",
+  "lessons": [
+    {
+      "id": "miejscownik-temi-duri",
+      "title": "Locativo singolare dei temi duri: -e (miejscownik)",
+      "level": "A1",
+      "summary": "Dopo una consonante dura il locativo prende -e e ammorbidisce la consonante: stół → na stole, miasto → w mieście, kobieta → o kobiecie, Polska → w Polsce.",
+      "explanation": "Il locativo risponde a gdzie? (dove?) e o kim? o czym? (di chi? di che cosa?) e non compare mai da solo: sempre dopo w, na, o, po, przy. Maschili, neutri e femminili con tema duro prendono -e, ma la consonante prima si ammorbidisce: t → cie, d → dzie, r → rze, ł → le, st → ście; dopo n, s, z, p, b, m, w, f si scrive -ie (okno → w oknie, sklep → w sklepie). Solo al femminile (e nei maschili in -a) k, g, ch diventano c, dz, sz: Polska → w Polsce, noga → na nodze, mucha → o musze; maschili e neutri in k, g, ch prendono invece -u (lezione seguente). Spesso cambia anche la vocale della radice: a → e (las → w lesie, miasto → w mieście), ó → o (stół → na stole, Kraków → w Krakowie).",
+      "tables": [
+        {
+          "caption": "Locativo singolare: -e con alternanza",
+          "headers": ["alternanza", "nominativo", "locativo"],
+          "rows": [
+            ["t → cie", "kobieta", "o kobiecie"],
+            ["st → ście, a → e", "miasto", "w mieście"],
+            ["d → dzie, ó → o", "samochód", "w samochodzie"],
+            ["r → rze", "teatr", "w teatrze"],
+            ["r → rze", "siostra", "o siostrze"],
+            ["ł → le, ó → o", "stół", "na stole"],
+            ["ł → le", "szkoła", "w szkole"],
+            ["n → nie", "okno", "w oknie"],
+            ["s → sie, a → e", "las", "w lesie"],
+            ["p → pie", "sklep", "w sklepie"],
+            ["w → wie, ó → o", "Kraków", "w Krakowie"],
+            ["k → ce (femminile)", "Polska", "w Polsce"],
+            ["g → dze (femminile)", "noga", "na nodze"],
+            ["ch → sze (femminile)", "mucha", "o musze"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-e", "keyword": "ELEFANTE", "stands_for": "desinenza del locativo dei temi duri" },
+        { "part": "-cie", "keyword": "CIELO", "stands_for": "t e st si ammorbidiscono: kobiecie, mieście" },
+        { "part": "-ce", "keyword": "ZECCA", "stands_for": "femminile in -ka: Polska → w Polsce" }
+      ],
+      "story": "Un ELEFANTE starnutisce così forte che schizza su nel CIELO e resta incastrato in una nuvola. Dalla nuvola precipita una minuscola ZECCA, che rotola dritta nell'orecchio dell'elefante. La zecca ci sistema un divano e una lampada e sospira felice: ora abita lì dentro, IN quel posto, e non se ne va più.",
+      "art_direction": "Sunny savanna, slapstick. Setup: an elephant (ELEFANTE) winds up a gigantic sneeze. Beat 1: the sneeze launches him up into the sky (CIELO), where he gets stuck in a fluffy cloud. Beat 2: a tiny tick (ZECCA) tumbles out of the cloud and rolls into the elephant's ear. Punchline: inside the ear the tick unpacks a sofa and a lamp, puts on slippers and waves from its new home: being IN a place.",
+      "banner": "gdzie? -e · -cie · -ce",
+      "examples": [
+        { "pl": "Mieszkam w Polsce.", "it": "Abito in Polonia.", "highlight": "w Polsce" },
+        { "pl": "Kot śpi na stole.", "it": "Il gatto dorme sul tavolo.", "highlight": "na stole" },
+        { "pl": "Pracuję w Krakowie.", "it": "Lavoro a Cracovia.", "highlight": "w Krakowie" },
+        { "pl": "Czekam w samochodzie.", "it": "Aspetto in macchina.", "highlight": "w samochodzie" },
+        { "pl": "Rozmawiamy o siostrze.", "it": "Parliamo di mia sorella.", "highlight": "o siostrze" }
+      ],
+      "pitfalls": [
+        "L'alternanza k → c, g → dz, ch → sz vale solo per il femminile e i maschili in -a: w Polsce, na nodze, ma w parku, na brzegu, na dachu (maschili in -u).",
+        "Non dimenticare la vocale che cambia: w mieście (non «w miaście»), w lesie (non «w lasie»), na stole (non «na stóle»).",
+        "Il locativo coincide spesso con il dativo femminile: o kobiecie / kobiecie (a una donna), w Polsce / Polsce. Non è un errore: è la stessa forma."
+      ]
+    },
+    {
+      "id": "miejscownik-u",
+      "title": "Locativo in -u: maschile e neutro molli e in k, g, ch",
+      "level": "A1",
+      "summary": "Maschili e neutri con tema molle o in k, g, ch prendono -u al locativo: w pokoju, w parku, w morzu; e anche tre nomi duri: w domu, o synu, o panu.",
+      "explanation": "Quando il tema del maschile o del neutro finisce in consonante molle (ń, ś, ć, ź, j, l) o in c, cz, sz, ż, rz, dz, il locativo prende -u invece di -e: pokój → w pokoju, hotel → w hotelu, kraj → w kraju, koc → na kocu, talerz → na talerzu, morze → w morzu, mieszkanie → w mieszkaniu. Lo stesso vale per i temi in k, g, ch, che al maschile e al neutro non alternano: park → w parku, brzeg → na brzegu, dach → na dachu, łóżko → w łóżku. Tre nomi duri molto frequenti prendono -u anch'essi e vanno imparati a memoria: dom → w domu, syn → o synu, pan → o panu.",
+      "tables": [
+        {
+          "caption": "Locativo singolare in -u",
+          "headers": ["tipo", "nominativo", "locativo"],
+          "rows": [
+            ["maschile in j", "pokój", "w pokoju"],
+            ["maschile in l", "hotel", "w hotelu"],
+            ["maschile in j", "kraj", "w kraju"],
+            ["maschile in rz", "talerz", "na talerzu"],
+            ["maschile in k", "park", "w parku"],
+            ["maschile in g", "brzeg", "na brzegu"],
+            ["maschile in ch", "dach", "na dachu"],
+            ["neutro in -e", "morze", "w morzu"],
+            ["neutro in -nie", "mieszkanie", "w mieszkaniu"],
+            ["neutro in -cie", "zdjęcie", "na zdjęciu"],
+            ["neutro in -ko", "łóżko", "w łóżku"],
+            ["eccezione", "dom", "w domu"],
+            ["eccezione", "syn", "o synu"],
+            ["eccezione", "pan", "o panu"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-u", "keyword": "UFO", "stands_for": "maschile e neutro molli e in k, g, ch" },
+        { "part": "domu", "keyword": "DOMINO", "stands_for": "eccezioni dure: w domu, o synu, o panu" }
+      ],
+      "story": "Un UFO atterra in un parco, si apre e ne escono tre alieni che trascinano un'enorme scatola di DOMINO. Le tessere cadono una sull'altra per tutto il parco, fin dentro il portone di una casa. Gli alieni le inseguono, entrano, chiudono la porta e si siedono sul divano: ora sono IN casa, e lì restano.",
+      "art_direction": "Park at dusk, comic sci-fi. Setup: a UFO lands on the grass of a park. Beat 1: three little aliens climb out of the UFO dragging a giant box of dominoes. Beat 2: the DOMINO tiles topple one after another across the park and through the open door of a house. Punchline: the aliens follow, slam the door, and sit on the sofa inside, cosy and still: being IN the house.",
+      "banner": "w domu · w parku · -u",
+      "examples": [
+        { "pl": "Jestem w domu.", "it": "Sono a casa.", "highlight": "w domu" },
+        { "pl": "Dzieci bawią się w parku.", "it": "I bambini giocano nel parco.", "highlight": "w parku" },
+        { "pl": "Mieszkamy w hotelu.", "it": "Abitiamo in albergo.", "highlight": "w hotelu" },
+        { "pl": "Na zdjęciu jest moja rodzina.", "it": "Nella foto c'è la mia famiglia.", "highlight": "Na zdjęciu" },
+        { "pl": "Często myślę o synu.", "it": "Penso spesso a mio figlio.", "highlight": "o synu" }
+      ],
+      "pitfalls": [
+        "Si dice w domu, mai «w domie»: dom, syn e pan sono duri ma prendono -u.",
+        "Al maschile e al neutro k, g, ch non alternano: w parku, w łóżku, na dachu. L'alternanza (w Polsce, na nodze) è solo del femminile.",
+        "Attento a pokój: la ó diventa o in tutte le altre forme, w pokoju.",
+        "Non confondere o panu (locativo: «del signore») con Panie! (vocativo: «Signore!»)."
+      ]
+    },
+    {
+      "id": "miejscownik-femminile-molle",
+      "title": "Locativo femminile molle: -i / -y",
+      "level": "A2",
+      "summary": "I femminili con tema molle e quelli che finiscono in consonante prendono -i al locativo, ma -y dopo c, cz, sz, ż, rz: w kuchni, na lekcji, na ulicy, w nocy.",
+      "explanation": "Il femminile in -ia, -ja, -ni, -ca, -sza, -ża e quello che finisce in consonante (jesień, noc, rzecz, miłość) non prendono -e: prendono -i, la stessa forma del genitivo e del dativo. Dopo una consonante molle si scrive -i: kuchnia → w kuchni, ziemia → na ziemi, jesień → na jesieni, miłość → o miłości. I nomi in -ja e i nomi stranieri in -ia scrivono -ji / -ii: lekcja → na lekcji, restauracja → w restauracji, Hiszpania → w Hiszpanii. Dopo c, cz, sz, ż, rz, dz la i diventa -y: ulica → na ulicy, praca → w pracy, plaża → na plaży, noc → w nocy, rzecz → o rzeczy.",
+      "tables": [
+        {
+          "caption": "Locativo singolare femminile in -i / -y",
+          "headers": ["tipo", "nominativo", "locativo"],
+          "rows": [
+            ["-nia", "kuchnia", "w kuchni"],
+            ["-mia", "ziemia", "na ziemi"],
+            ["-ja", "lekcja", "na lekcji"],
+            ["-ja", "restauracja", "w restauracji"],
+            ["-ia straniero", "Hiszpania", "w Hiszpanii"],
+            ["consonante molle", "jesień", "na jesieni"],
+            ["-ść", "miłość", "o miłości"],
+            ["-ca", "ulica", "na ulicy"],
+            ["-ca", "praca", "w pracy"],
+            ["-ża", "plaża", "na plaży"],
+            ["-c", "noc", "w nocy"],
+            ["-cz", "rzecz", "o rzeczy"],
+            ["-i", "pani", "o pani"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-i", "keyword": "ISOLA", "stands_for": "femminile molle: w kuchni, na lekcji" },
+        { "part": "-cy", "keyword": "ZIO", "stands_for": "dopo c, cz, sz, ż, rz si scrive -y: na ulicy" }
+      ],
+      "story": "Una minuscola ISOLA galleggia nella vasca di una cucina e sopra c'è uno ZIO in costume che prende il sole. Qualcuno apre il rubinetto, l'onda rovescia l'isola e lo zio vola fuori, atterrando a pancia in giù sul tavolo. Si guarda intorno, si sistema il cappello e decide di restare: ora vive IN cucina.",
+      "art_direction": "Kitchen, bright and silly. Setup: a tiny palm-tree island (ISOLA) floats in the kitchen sink. Beat 1: on it a chubby uncle (ZIO) in a striped swimsuit sunbathes. Beat 2: someone opens the tap, a wave flips the island, the uncle flies out and belly-flops onto the kitchen table. Punchline: he straightens his straw hat, unrolls his towel on the table and settles in: living IN the kitchen.",
+      "banner": "-i · -y: w kuchni, na ulicy",
+      "examples": [
+        { "pl": "Mama jest w kuchni.", "it": "La mamma è in cucina.", "highlight": "w kuchni" },
+        { "pl": "Jestem w pracy.", "it": "Sono al lavoro.", "highlight": "w pracy" },
+        { "pl": "Na ulicy jest dużo ludzi.", "it": "Per strada c'è molta gente.", "highlight": "Na ulicy" },
+        { "pl": "Spotkamy się w restauracji.", "it": "Ci vediamo al ristorante.", "highlight": "w restauracji" },
+        { "pl": "Rozmawiamy o miłości.", "it": "Parliamo d'amore.", "highlight": "o miłości" }
+      ],
+      "pitfalls": [
+        "Mai -e dopo un tema molle: w kuchni, non «w kuchnie»; na ulicy, non «na ulice».",
+        "I nomi di paese in -ia raddoppiano la i: w Hiszpanii, w Anglii, we Francji (-ja → -ji).",
+        "Il femminile molle ha la stessa forma a genitivo, dativo e locativo: kuchni, ulicy, nocy. Il caso lo capisci dalla preposizione o dal verbo."
+      ]
+    },
+    {
+      "id": "miejscownik-aggettivi",
+      "title": "Aggettivi al locativo singolare: -ym / -im, -ej",
+      "level": "A2",
+      "summary": "Al locativo singolare l'aggettivo maschile e neutro finisce in -ym (-im dopo k, g e temi molli), il femminile in -ej: w dużym domu, w polskim mieście, w dużej kuchni.",
+      "explanation": "L'aggettivo concorda con il nome e al locativo ha solo due desinenze. Maschile e neutro prendono -ym: w dużym domu, w nowym mieście; dopo k, g e dopo un tema molle si scrive -im: w polskim mieście, na długim stole, w tanim hotelu, w ostatnim pokoju. È la stessa forma dello strumentale maschile e neutro. Il femminile prende -ej in ogni caso: w dużej kuchni, w polskiej szkole, na ostatniej lekcji. Possessivi e dimostrativi seguono lo stesso schema: w tym, w moim, w naszym; w tej, w mojej, w naszej.",
+      "tables": [
+        {
+          "caption": "Aggettivi, possessivi e dimostrativi al locativo singolare",
+          "headers": ["", "maschile / neutro", "femminile"],
+          "rows": [
+            ["aggettivo duro", "w dużym domu", "w dużej kuchni"],
+            ["aggettivo in k, g", "w polskim mieście", "w polskiej szkole"],
+            ["aggettivo molle", "w tanim hotelu", "na ostatniej lekcji"],
+            ["dimostrativo", "w tym parku", "w tej restauracji"],
+            ["possessivo", "w moim pokoju", "w mojej pracy"],
+            ["possessivo", "w naszym mieszkaniu", "w naszej firmie"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-ym", "keyword": "IMBUTO", "stands_for": "maschile e neutro (-im dopo k, g)" },
+        { "part": "-ej", "keyword": "EIFFEL", "stands_for": "femminile" }
+      ],
+      "story": "Un IMBUTO gigante risucchia un piccione e lo spara in aria come un cannone. Il piccione vola sopra Parigi e si schianta contro la Torre EIFFEL, scivola giù per la punta e si incastra in cima. Sbuffa, si sistema le piume e decide che lì si sta benissimo: è IN cima alla torre e non scende più.",
+      "art_direction": "Paris skyline, cartoon physics. Setup: a giant funnel (IMBUTO) on a rooftop sucks up a startled pigeon. Beat 1: the funnel shoots the pigeon into the sky like a cannon. Beat 2: the pigeon smashes into the Eiffel Tower (EIFFEL), slides down the tip and gets wedged at the top. Punchline: it fluffs its feathers, puts out a tiny deckchair and settles in: being IN a place, up there for good.",
+      "banner": "w dużym · w dużej",
+      "examples": [
+        { "pl": "Mieszkam w dużym mieście.", "it": "Abito in una grande città.", "highlight": "w dużym mieście" },
+        { "pl": "Pracuję w polskiej firmie.", "it": "Lavoro in un'azienda polacca.", "highlight": "w polskiej firmie" },
+        { "pl": "Byliśmy w tanim hotelu.", "it": "Siamo stati in un albergo economico.", "highlight": "w tanim hotelu" },
+        { "pl": "Klucze są w mojej torbie.", "it": "Le chiavi sono nella mia borsa.", "highlight": "w mojej torbie" },
+        { "pl": "Rozmawiamy o tym filmie.", "it": "Parliamo di quel film.", "highlight": "o tym filmie" }
+      ],
+      "pitfalls": [
+        "Dopo k e g si scrive -im, mai «-ym»: w polskim, na długim, w drogim.",
+        "Il femminile è sempre -ej, anche se il nome prende -e, -i o -y: w dużej szkole, w dużej kuchni, na dużej ulicy.",
+        "Il maschile del locativo e dello strumentale coincidono (dużym), ma il femminile no: locativo w dużej, strumentale z dużą."
+      ]
+    },
+    {
+      "id": "miejscownik-plurale",
+      "title": "Locativo plurale: -ach, aggettivi -ych / -ich",
+      "level": "A2",
+      "summary": "Al plurale il locativo è uguale per tutti i generi: il nome prende -ach, l'aggettivo -ych (-ich dopo k, g e temi molli): w polskich miastach.",
+      "explanation": "Il locativo plurale è il caso più facile: ogni nome, maschile, femminile o neutro, duro o molle, prende -ach: sklep → w sklepach, miasto → w miastach, kobieta → o kobietach, ulica → na ulicach, rzecz → o rzeczach. Anche i nomi che esistono solo al plurale fanno così (drzwi → w drzwiach, Mazury → na Mazurach), e pure i plurali irregolari: ludzie → o ludziach, dzieci → o dzieciach. L'aggettivo prende -ych, oppure -ich dopo k, g e temi molli: w dużych miastach, w polskich szkołach, w tanich hotelach; i dimostrativi e possessivi fanno w tych, w moich, w naszych. Tre nomi di paese hanno una vecchia desinenza -ech: Niemcy → w Niemczech, Włochy → we Włoszech, Węgry → na Węgrzech.",
+      "tables": [
+        {
+          "caption": "Locativo plurale",
+          "headers": ["", "nominativo plurale", "locativo plurale"],
+          "rows": [
+            ["maschile", "sklepy", "w sklepach"],
+            ["maschile", "hotele", "w hotelach"],
+            ["neutro", "miasta", "w miastach"],
+            ["femminile", "kobiety", "o kobietach"],
+            ["femminile", "ulice", "na ulicach"],
+            ["femminile in consonante", "rzeczy", "o rzeczach"],
+            ["solo plurale", "drzwi", "w drzwiach"],
+            ["plurale irregolare", "ludzie, dzieci", "o ludziach, o dzieciach"],
+            ["aggettivo", "duże", "w dużych"],
+            ["aggettivo in k, g", "polskie", "w polskich"],
+            ["dimostrativo, possessivo", "te, moje", "w tych, w moich"],
+            ["eccezione", "Niemcy", "w Niemczech"],
+            ["eccezione", "Włochy", "we Włoszech"],
+            ["eccezione", "Węgry", "na Węgrzech"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-ach", "keyword": "ACHILLE", "stands_for": "nome plurale, tutti i generi" },
+        { "part": "-ych / -ich", "keyword": "ISCHIA", "stands_for": "aggettivo plurale (-ich dopo k, g)" }
+      ],
+      "story": "ACHILLE corre sulla spiaggia, pesta un granchio con il tallone e salta così in alto che vola sopra il mare fino a ISCHIA. Atterra di testa in un albergo, rimbalza in un ristorante, poi in una piscina, poi in un altro albergo ancora. Alla fine c'è un Achille IN ogni posto dell'isola, e tutti salutano.",
+      "art_direction": "Mediterranean summer, slapstick. Setup: a muscular Greek hero (ACHILLE) jogs on a beach. Beat 1: a crab pinches his heel, he leaps high into the sky over the sea. Beat 2: he lands on the island of ISCHIA, bouncing from a hotel roof to a restaurant to a swimming pool to another hotel. Punchline: wide shot of the island with a little Achilles waving from every building at once: being IN many places.",
+      "banner": "w/na + -ach · -ych / -ich",
+      "examples": [
+        { "pl": "Lubię chodzić po górach.", "it": "Mi piace camminare in montagna.", "highlight": "po górach" },
+        { "pl": "Mieszkałem we Włoszech.", "it": "Ho abitato in Italia.", "highlight": "we Włoszech" },
+        { "pl": "W polskich miastach jest dużo parków.", "it": "Nelle città polacche ci sono molti parchi.", "highlight": "W polskich miastach" },
+        { "pl": "Rozmawiamy o dzieciach.", "it": "Parliamo dei bambini.", "highlight": "o dzieciach" },
+        { "pl": "Na ulicach są korki.", "it": "Per le strade ci sono ingorghi.", "highlight": "Na ulicach" }
+      ],
+      "pitfalls": [
+        "Italia è Włochy, un plurale: «in Italia» si dice we Włoszech, non «w Włochach» né «w Italii».",
+        "Davanti a una parola che comincia per w o f più consonante, w diventa we: we Włoszech, we Francji, we Wrocławiu.",
+        "Dopo k e g l'aggettivo scrive -ich: w polskich, w drogich, w długich."
+      ]
+    },
+    {
+      "id": "miejscownik-preposizioni",
+      "title": "Preposizioni con il locativo: w, na, o, po, przy",
+      "level": "A1",
+      "summary": "Il locativo si usa solo dopo cinque preposizioni: w (in), na (su, a), o (di, a proposito di), po (dopo, in giro per), przy (presso, accanto a).",
+      "explanation": "Il locativo è l'unico caso polacco che non si usa mai senza preposizione: il suo nome viene da miejsce, luogo. W vuol dire «in, dentro»: w domu, w Polsce, e con i mesi w maju (a maggio). Na vuol dire «su» o «a» per superfici, eventi e alcuni luoghi: na stole, na koncercie. O vuol dire «di, su, a proposito di» con i verbi di dire e pensare: mówić o filmie, myśleć o tobie; e con le ore dice «alle»: o piątej (alle cinque). Po vuol dire «dopo» (po obiedzie, po pracy) oppure «in giro per, su e giù per» (spacerować po parku, po mieście). Przy vuol dire «presso, accanto a, vicino» e anche «durante»: przy oknie, przy stole, przy kawie.",
+      "tables": [
+        {
+          "caption": "Le cinque preposizioni del locativo",
+          "headers": ["preposizione", "significato", "esempi"],
+          "rows": [
+            ["w", "in, dentro; con i mesi", "w domu, w Polsce, w maju"],
+            ["na", "su; a (eventi, alcuni luoghi)", "na stole, na koncercie, na poczcie"],
+            ["o", "di, a proposito di; alle (ore)", "o filmie, o tobie, o piątej"],
+            ["po", "dopo", "po obiedzie, po lekcji"],
+            ["po", "in giro per, su e giù per", "po mieście, po parku"],
+            ["przy", "presso, accanto a, durante", "przy oknie, przy stole, przy kawie"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "w", "keyword": "VASO", "stands_for": "in, dentro" },
+        { "part": "na", "keyword": "NANO", "stands_for": "su, a (superfici, eventi)" },
+        { "part": "o", "keyword": "OCA", "stands_for": "di, a proposito di" },
+        { "part": "po", "keyword": "POLPO", "stands_for": "dopo; in giro per" }
+      ],
+      "story": "Un VASO di fiori cade dal balcone e si pianta in testa a un NANO, che barcolla accecato e rotola addosso a un'OCA. L'oca starnazza, spicca il volo e atterra tra i tentacoli di un POLPO, che la abbraccia stretta. Alla fine il polpo sta nel vaso, il nano sta sopra l'oca, e tutta la piazza parla di loro: ognuno è fermo IN un posto.",
+      "art_direction": "Village square, chain-reaction slapstick. Setup: a flowerpot (VASO) wobbles on a balcony. Beat 1: it falls and lands on the head of a dwarf (NANO). Beat 2: the blinded dwarf staggers and crashes into a goose (OCA). Beat 3: the goose flaps up and lands in the arms of an octopus (POLPO) in a fountain. Punchline: everyone frozen in place, octopus IN the pot, dwarf ON the goose, while villagers point and gossip ABOUT them.",
+      "banner": "w, na, o, po, przy + loc.",
+      "examples": [
+        { "pl": "Myślę o tobie.", "it": "Penso a te.", "highlight": "o tobie" },
+        { "pl": "Klucze są na stole.", "it": "Le chiavi sono sul tavolo.", "highlight": "na stole" },
+        { "pl": "Spotkamy się po lekcji.", "it": "Ci vediamo dopo la lezione.", "highlight": "po lekcji" },
+        { "pl": "Spacerujemy po parku.", "it": "Passeggiamo per il parco.", "highlight": "po parku" },
+        { "pl": "Siedzę przy oknie.", "it": "Sono seduto vicino alla finestra.", "highlight": "przy oknie" }
+      ],
+      "pitfalls": [
+        "«Parlare di» è mówić o + locativo: mówimy o filmie. Non tradurre «di» con il genitivo: non «mówimy filmu».",
+        "Po polsku (in polacco) è un avverbio, non un locativo: non ha niente a che fare con po mieście.",
+        "W e na reggono anche l'accusativo quando c'è movimento (na koncert, w góry): con il locativo indicano solo il luogo dove si sta.",
+        "«Penso a te» è myślę o tobie: qui l'italiano «a» diventa o. E «alle cinque» è o piątej, ancora o + locativo."
+      ]
+    },
+    {
+      "id": "w-czy-na",
+      "title": "W oppure na? Luoghi, eventi e paesi",
+      "level": "A2",
+      "summary": "W si usa per gli spazi chiusi, le città e la maggior parte dei paesi; na per superfici, spazi aperti, eventi, alcune istituzioni, isole e alcune regioni: w szkole, na poczcie.",
+      "explanation": "In italiano diciamo «a scuola», «in banca», «alla posta» senza una regola chiara; in polacco la scelta è tra w e na. W si usa per i luoghi chiusi e delimitati: w szkole, w biurze, w sklepie, w kinie, w szpitalu, per le città (w Warszawie, w Rzymie) e per quasi tutti i paesi (w Polsce, we Włoszech). Na si usa per le superfici e gli spazi aperti (na ulicy, na plaży, na rynku, na wsi), per gli eventi e le attività (na koncercie, na lekcji, na weselu), per alcune istituzioni (na uniwersytecie, na poczcie, na dworcu, na lotnisku, na stacji), per le isole (na Sycylii, na Sardynii), per alcune regioni (na Mazurach, na Śląsku) e alcuni paesi vicini (na Węgrzech, na Litwie, na Słowacji, na Ukrainie). Molti casi vanno imparati in coppia con il nome.",
+      "tables": [
+        {
+          "caption": "W o na: coppie da imparare",
+          "headers": ["w (dentro)", "na (su, presso, a un evento)"],
+          "rows": [
+            ["w szkole", "na uniwersytecie"],
+            ["w biurze", "na poczcie"],
+            ["w sklepie", "na dworcu"],
+            ["w kinie", "na koncercie"],
+            ["w szpitalu", "na lekcji"],
+            ["w parku", "na ulicy"],
+            ["w lesie", "na plaży"],
+            ["w mieście", "na wsi"],
+            ["w Rzymie", "na Sycylii"],
+            ["w Polsce", "na Litwie"],
+            ["we Włoszech", "na Węgrzech"],
+            ["w górach", "na Mazurach"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "w", "keyword": "VASCA", "stands_for": "dentro: luoghi chiusi, città, quasi tutti i paesi" },
+        { "part": "na", "keyword": "NAVE", "stands_for": "su: superfici, eventi, isole, alcune istituzioni" }
+      ],
+      "story": "Un ippopotamo fa il bagno beato dentro una VASCA piena di schiuma. La vasca scivola giù per la collina, salta dal molo e piomba sul ponte di una NAVE, schizzando schiuma sui marinai. L'ippopotamo non si scompone: prima era DENTRO la vasca, ora è SOPRA la nave, e saluta tutti col cappellino.",
+      "art_direction": "Harbour town, bright and bubbly. Setup: a hippo relaxes in a foamy bathtub (VASCA) on a hilltop, rubber duck included. Beat 1: the tub slides down the hill and launches off the pier. Beat 2: it crashes onto the deck of a ship (NAVE), splashing foam on sailors. Punchline: split pose, the hippo still INSIDE the tub, the tub ON the deck, waving a tiny captain's hat: in versus on.",
+      "banner": "w szkole · na poczcie",
+      "examples": [
+        { "pl": "Jestem na poczcie.", "it": "Sono alla posta.", "highlight": "na poczcie" },
+        { "pl": "Mój brat studiuje na uniwersytecie.", "it": "Mio fratello studia all'università.", "highlight": "na uniwersytecie" },
+        { "pl": "Dzieci są w szkole.", "it": "I bambini sono a scuola.", "highlight": "w szkole" },
+        { "pl": "Latem byliśmy na Sycylii.", "it": "D'estate siamo stati in Sicilia.", "highlight": "na Sycylii" },
+        { "pl": "Moi dziadkowie mieszkają na wsi.", "it": "I miei nonni abitano in campagna.", "highlight": "na wsi" }
+      ],
+      "pitfalls": [
+        "Na Ukrainie era la forma tradizionale; oggi si usa e si accetta anche w Ukrainie. Per gli altri paesi vale la forma della tabella.",
+        "Le isole vogliono na: na Sycylii, na Sardynii, na Malcie. Ma le città, anche quelle sulle isole, vogliono w: na Sycylii, ma w Katanii; na Sardynii, ma w Cagliari.",
+        "L'università e la posta vogliono na, la scuola e la banca w: non c'è logica italiana che aiuti, impara le coppie.",
+        "La scelta tra w e na resta la stessa quando ti muovi: w → do (do szkoły), na → na + accusativo (na pocztę)."
+      ]
+    },
+    {
+      "id": "stato-moto",
+      "title": "Stato o moto: gdzie? contro dokąd?",
+      "level": "A2",
+      "summary": "Dove si sta (gdzie?) vuole w/na + locativo; dove si va (dokąd?) vuole do + genitivo al posto di w, e na + accusativo: jestem w szkole → idę do szkoły, jestem na poczcie → idę na pocztę.",
+      "explanation": "L'italiano usa la stessa preposizione per lo stato e per il moto: sono a scuola, vado a scuola. Il polacco no. Per lo stato in luogo (gdzie?, dove?) si usa w o na con il locativo. Per il moto a luogo (dokąd?, verso dove?) quello che allo stato vuole w passa a do + genitivo: w szkole → do szkoły, w Polsce → do Polski, w kinie → do kina. Quello che allo stato vuole na resta na ma prende l'accusativo: na poczcie → na pocztę, na koncercie → na koncert, na Litwie → na Litwę. Qualche espressione usa w + accusativo: w górach → w góry. Con le persone si dice u + genitivo per lo stato e do + genitivo per il moto: jestem u lekarza, idę do lekarza.",
+      "tables": [
+        {
+          "caption": "Stato e moto",
+          "headers": ["", "gdzie? (stato)", "dokąd? (moto)"],
+          "rows": [
+            ["scuola", "w szkole", "do szkoły"],
+            ["cinema", "w kinie", "do kina"],
+            ["casa", "w domu", "do domu"],
+            ["Polonia", "w Polsce", "do Polski"],
+            ["Varsavia", "w Warszawie", "do Warszawy"],
+            ["posta", "na poczcie", "na pocztę"],
+            ["concerto", "na koncercie", "na koncert"],
+            ["università", "na uniwersytecie", "na uniwersytet"],
+            ["Lituania", "na Litwie", "na Litwę"],
+            ["montagna", "w górach", "w góry"],
+            ["dal medico", "u lekarza", "do lekarza"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "do", "keyword": "DOMATORE", "stands_for": "verso un luogo con w: do + genitivo" },
+        { "part": "na", "keyword": "NASTRO", "stands_for": "verso un luogo con na: na + accusativo" }
+      ],
+      "story": "Un DOMATORE corre VERSO il circo trascinando un leone legato a un lunghissimo NASTRO rosa. Il nastro si impiglia nel palo del tendone, il leone gira come una trottola e il domatore viene catapultato dritto nella gabbia. La porta si chiude con un clic: finita la corsa, ora è IN gabbia, seduto e immobile.",
+      "art_direction": "Circus at night, fast and funny. Setup: a lion tamer (DOMATORE) sprints toward the big top, arrows of motion lines behind him. Beat 1: he drags a lion tied to a very long pink ribbon (NASTRO). Beat 2: the ribbon snags on the tent pole, the lion spins like a top and flings the tamer through the air. Punchline: he lands inside the cage, the door clicks shut, he sits still with a dazed smile: motion over, now IN a place.",
+      "banner": "w szkole → do szkoły",
+      "examples": [
+        { "pl": "Jadę do Polski.", "it": "Vado in Polonia.", "highlight": "do Polski" },
+        { "pl": "Jestem w Polsce.", "it": "Sono in Polonia.", "highlight": "w Polsce" },
+        { "pl": "Idziemy na koncert.", "it": "Andiamo al concerto.", "highlight": "na koncert" },
+        { "pl": "Byliśmy na koncercie.", "it": "Siamo stati al concerto.", "highlight": "na koncercie" },
+        { "pl": "W sobotę jedziemy w góry.", "it": "Sabato andiamo in montagna.", "highlight": "w góry" }
+      ],
+      "pitfalls": [
+        "«Vado a casa» è idę do domu, non «idę w domu»: w domu vuol dire che a casa ci sei già.",
+        "Non usare w + locativo dopo un verbo di moto: jadę do Warszawy, non «jadę w Warszawie».",
+        "Dal medico, dalla nonna: per le persone si usa u + genitivo (jestem u babci) e do + genitivo (idę do babci), mai w.",
+        "Na resta na: idę na pocztę, na uniwersytet, na dworzec; cambia solo il caso, dal locativo all'accusativo."
+      ]
+    },
+    {
+      "id": "wolacz-forme",
+      "title": "Vocativo: le forme (wołacz)",
+      "level": "A2",
+      "summary": "Il vocativo chiama una persona: il femminile in -a prende -o (mamo), i diminutivi in -ia -u (Aniu), il maschile come il locativo: -e (profesorze, Janie) o -u (Marku); ma pan → panie.",
+      "explanation": "Il vocativo è il caso con cui ci si rivolge direttamente a qualcuno; in italiano c'è solo l'intonazione. Il femminile in -a prende -o: mama → mamo, Anna → Anno, i maschili in -a pure: tata → tato, kolega → kolego. I diminutivi in -sia, -nia, -cia, -la prendono -u: Ania → Aniu, Kasia → Kasiu, babcia → babciu, Ola → Olu (ma Maria → Mario, Julia → Julio). Al maschile il vocativo è quasi sempre uguale al locativo: -e con alternanza per i temi duri (Jan → Janie, profesor → profesorze, Piotr → Piotrze, Paweł → Pawle), -u per i molli e per k, g, ch (Tomasz → Tomaszu, Marek → Marku, dziadek → dziadku) e per syn → synu. Eccezioni: pan → panie (locativo panu), ojciec → ojcze, chłopiec → chłopcze, Bóg → Boże. Neutro e plurale hanno la forma del nominativo.",
+      "tables": [
+        {
+          "caption": "Vocativo singolare",
+          "headers": ["tipo", "nominativo", "vocativo"],
+          "rows": [
+            ["femminile in -a: -o", "mama", "mamo!"],
+            ["femminile in -a: -o", "Anna", "Anno!"],
+            ["maschile in -a: -o", "tata", "tato!"],
+            ["diminutivo molle: -u", "Ania", "Aniu!"],
+            ["diminutivo molle: -u", "babcia", "babciu!"],
+            ["eccezione", "pan", "panie!"],
+            ["maschile duro: -ie", "Jan", "Janie!"],
+            ["maschile duro: -rze", "profesor", "profesorze!"],
+            ["maschile duro: -le", "Paweł", "Pawle!"],
+            ["maschile molle: -u", "Tomasz", "Tomaszu!"],
+            ["maschile in k: -u", "Marek", "Marku!"],
+            ["eccezione", "ojciec", "ojcze!"],
+            ["eccezione", "Bóg", "Boże!"],
+            ["femminile in -i", "pani", "pani!"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-o", "keyword": "ORSO", "stands_for": "femminile e maschile in -a: mamo! tato!" },
+        { "part": "-u", "keyword": "UOVO", "stands_for": "diminutivi e maschili molli o in k: Aniu! Marku!" },
+        { "part": "-e", "keyword": "ELMO", "stands_for": "maschile duro come il locativo: profesorze!" },
+        { "part": "-ie", "keyword": "IENA", "stands_for": "dopo n, m, p, b, w: panie! Janie!" }
+      ],
+      "story": "Un ORSO lancia un UOVO per gioco; l'uovo rimbalza su un ELMO di ferro con un gran «dong» e si spiaccica sul muso di una IENA. La iena, tutta gialla d'uovo, smette di ridere e urla il nome dell'orso a squarciagola. L'orso si gira di scatto: lo hanno CHIAMATO, e adesso deve rispondere.",
+      "art_direction": "Forest clearing, comic timing. Setup: a bear (ORSO) playfully tosses an egg (UOVO). Beat 1: the egg flies and bounces off a shiny knight's helmet (ELMO) with a loud dong. Beat 2: it splats on the face of a laughing hyena (IENA). Punchline: the egg-covered hyena stops laughing and shouts the bear's name with a huge speech balloon; the bear freezes and turns around, caught: being CALLED by name.",
+      "banner": "Mamo! Aniu! Panie Janie!",
+      "examples": [
+        { "pl": "Mamo, gdzie jesteś?", "it": "Mamma, dove sei?", "highlight": "Mamo" },
+        { "pl": "Aniu, chodź tutaj!", "it": "Ania, vieni qui!", "highlight": "Aniu" },
+        { "pl": "Tato, pomóż mi!", "it": "Papà, aiutami!", "highlight": "Tato" },
+        { "pl": "Dziękuję, Marku!", "it": "Grazie, Marek!", "highlight": "Marku" },
+        { "pl": "Dzień dobry, Panie Profesorze!", "it": "Buongiorno, professore!", "highlight": "Panie Profesorze" }
+      ],
+      "pitfalls": [
+        "Pan fa panie al vocativo ma panu al locativo: Panie Janie! ma rozmawiamy o panu.",
+        "Pani non cambia mai: Pani Anno! (Anna cambia, pani no).",
+        "La e mobile cade anche qui: Marek → Marku, dziadek → dziadku, Paweł → Pawle.",
+        "Il vocativo plurale è uguale al nominativo: Dzieci! Kochani! Drodzy studenci!"
+      ]
+    },
+    {
+      "id": "wolacz-uso",
+      "title": "Vocativo: quando si usa davvero",
+      "level": "B1",
+      "summary": "Il vocativo è d'obbligo con pan e i titoli e nelle lettere (Panie Profesorze, Drogi Tomku), normale in famiglia (mamo, babciu); tra amici spesso basta il nominativo.",
+      "explanation": "Nella lingua di tutti i giorni il vocativo vive soprattutto in tre situazioni. Con la cortesia: pan e il titolo vanno al vocativo, Panie Profesorze!, Panie Doktorze!, Panie Dyrektorze!, oppure pan con il nome, Panie Tomaszu!; al femminile si declina il nome ma non il titolo: Pani Anno!, Pani Profesor!. Nelle lettere e nelle email: Szanowny Panie, Szanowna Pani, Drogi Tomku, Kochana Mamo (l'aggettivo resta al nominativo). In famiglia e con i diminutivi: mamo, tato, babciu, dziadku, Kasiu, Tomku. Tra amici, nel parlato informale, il nominativo è normale, soprattutto con le forme familiari (Anka, chodź! Tomek, słuchaj!), mentre Anno! o Tomaszu! suonano seri o solenni. Per attirare l'attenzione di uno sconosciuto si usa proszę pana, proszę pani (genitivo), non il vocativo nudo.",
+      "tables": [
+        {
+          "caption": "Formule con il vocativo",
+          "headers": ["situazione", "polacco", "italiano"],
+          "rows": [
+            ["un professore", "Panie Profesorze!", "Professore!"],
+            ["una professoressa", "Pani Profesor!", "Professoressa!"],
+            ["un medico", "Panie Doktorze!", "Dottore!"],
+            ["un signore, per nome", "Panie Tomaszu!", "Signor Tommaso!"],
+            ["una signora, per nome", "Pani Anno!", "Signora Anna!"],
+            ["lettera formale", "Szanowny Panie,", "Egregio Signore,"],
+            ["lettera formale", "Szanowna Pani,", "Gentile Signora,"],
+            ["lettera a un amico", "Drogi Tomku,", "Caro Tomek,"],
+            ["famiglia", "Mamo! Tato! Babciu!", "Mamma! Papà! Nonna!"],
+            ["uno sconosciuto", "Proszę pana!", "Scusi, signore!"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "Panie", "keyword": "PANIERE", "stands_for": "rivolgersi a un signore (Panie Profesorze!)" },
+        { "part": "Pani", "keyword": "PANINO", "stands_for": "rivolgersi a una signora: pani non cambia" }
+      ],
+      "story": "In un'aula solenne un PANIERE di vimini si apre da solo e ne salta fuori un PANINO al prosciutto con gli occhiali. Il panino si arrampica sulla cattedra, si inchina al vecchio professore e gli strilla in faccia, rispettosissimo, «Panie Profesorze!». Il professore lascia cadere il gesso: è stato CHIAMATO, e tutta la classe si gira verso di lui.",
+      "art_direction": "Old university lecture hall, wood panels, comic. Setup: a grey-bearded professor writes on the blackboard. Beat 1: a wicker basket (PANIERE) on the front desk pops open by itself. Beat 2: a ham sandwich (PANINO) wearing tiny glasses jumps out, climbs the desk and bows. Punchline: the sandwich shouts politely at the professor, who drops his chalk; the whole class turns toward him: someone has been ADDRESSED directly.",
+      "banner": "Panie Profesorze! Pani Anno!",
+      "examples": [
+        { "pl": "Panie Profesorze, mam pytanie.", "it": "Professore, ho una domanda.", "highlight": "Panie Profesorze" },
+        { "pl": "Pani Profesor, dziękuję za pomoc.", "it": "Professoressa, grazie dell'aiuto.", "highlight": "Pani Profesor" },
+        { "pl": "Szanowny Panie, piszę w sprawie mieszkania.", "it": "Egregio Signore, Le scrivo riguardo all'appartamento.", "highlight": "Szanowny Panie" },
+        { "pl": "Drogi Tomku, dziękuję za list.", "it": "Caro Tomek, grazie della lettera.", "highlight": "Drogi Tomku" },
+        { "pl": "Babciu, kocham cię!", "it": "Nonna, ti voglio bene!", "highlight": "Babciu" }
+      ],
+      "pitfalls": [
+        "«Panie!» da solo, o Panie + cognome (Panie Kowalski), suona brusco: usa un titolo, il nome (Panie Tomaszu) o proszę pana.",
+        "Al femminile il titolo non si declina: Pani Profesor, Pani Doktor, Pani Dyrektor. Si declina solo il nome: Pani Anno, Pani Kasiu.",
+        "Nelle lettere l'aggettivo resta al nominativo e solo il nome va al vocativo: Drogi Tomku, Szanowny Panie Dyrektorze.",
+        "Non chiamare un amico con il nome intero al vocativo (Tomaszu!) se non vuoi sembrare solenne: tra amici si usa il diminutivo, Tomku!, o il nominativo."
+      ]
+    }
+  ]
+}

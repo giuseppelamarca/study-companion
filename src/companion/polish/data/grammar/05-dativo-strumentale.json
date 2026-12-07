@@ -1,0 +1,473 @@
+{
+  "id": "dativo-strumentale",
+  "title": "Dativo e strumentale",
+  "intro": "Il dativo (celownik) dice a chi si dà, si dice o si fa qualcosa, e regge frasi come jest mi zimno o podoba mi się. Lo strumentale (narzędnik) dice con chi o con che cosa, che cosa si è di mestiere e dove si sta: sotto, sopra, dietro. Dove l'italiano usa «a» e «con», il polacco cambia la desinenza.",
+  "lessons": [
+    {
+      "id": "celownik-maschile-neutro",
+      "title": "Dativo singolare maschile e neutro (celownik)",
+      "level": "A1",
+      "summary": "Al dativo il maschile prende -owi (pochi nomi frequenti -u: bratu, ojcu, panu, psu, kotu), il neutro -u, l'aggettivo -emu.",
+      "explanation": "Il dativo risponde a komu? (a chi?) e sostituisce la preposizione italiana «a» davanti alla persona che riceve: daję bratu prezent, do un regalo a mio fratello. Il maschile prende di regola -owi: student → studentowi, syn → synowi, Marek → Markowi. Un piccolo gruppo di nomi molto usati prende invece -u: brat → bratu, ojciec → ojcu, pan → panu, pies → psu, kot → kotu, chłopiec → chłopcu, Bóg → Bogu. Il neutro prende -u: dziecko → dziecku, okno → oknu, zwierzę → zwierzęciu. Aggettivi, possessivi e dimostrativi maschili e neutri finiscono in -emu: dobremu, mojemu, temu, e dopo k e g -iemu: polskiemu, drogiemu.",
+      "tables": [
+        {
+          "caption": "Dativo singolare maschile e neutro",
+          "headers": ["", "nominativo", "dativo"],
+          "rows": [
+            ["maschile -owi", "student", "studentowi"],
+            ["maschile -owi", "syn", "synowi"],
+            ["maschile -owi", "Marek", "Markowi"],
+            ["maschile -u", "brat", "bratu"],
+            ["maschile -u", "ojciec", "ojcu"],
+            ["maschile -u", "pan", "panu"],
+            ["maschile -u", "pies", "psu"],
+            ["maschile -u", "kot", "kotu"],
+            ["neutro -u", "dziecko", "dziecku"],
+            ["neutro -u", "zwierzę", "zwierzęciu"],
+            ["aggettivo", "dobry", "dobremu"],
+            ["aggettivo in k, g", "polski", "polskiemu"],
+            ["possessivo, dimostrativo", "mój, ten", "mojemu, temu"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-owi", "keyword": "OVILE", "stands_for": "maschile (studentowi, synowi)" },
+        { "part": "-u", "keyword": "UVA", "stands_for": "bratu, ojcu, panu, psu, kotu e il neutro" },
+        { "part": "-emu", "keyword": "EMU", "stands_for": "aggettivo maschile e neutro" }
+      ],
+      "story": "Un pastore spalanca l'OVILE e ne schizza fuori una pecora con un grappolo d'UVA enorme in bocca. La pecora inciampa e il grappolo vola dritto sul becco di un EMU, che resta a bocca aperta. L'emu, commosso, corre da un bambino e gli porge l'uva: un regalo dato A qualcuno.",
+      "art_direction": "Green hillside, cheerful slapstick. Setup: a shepherd throws open a sheepfold gate (OVILE). Beat 1: a sheep bursts out with a huge bunch of grapes (UVA) in its mouth. Beat 2: it trips, the grapes fly and land on the beak of a startled emu (EMU). Punchline: the emu runs to a little boy and hands him the grapes with a bow; a big arrow points from the emu to the boy: giving TO someone.",
+      "banner": "komu? -owi · -u · -emu",
+      "examples": [
+        { "pl": "Daję bratu prezent.", "it": "Do un regalo a mio fratello.", "highlight": "bratu" },
+        { "pl": "Kupiłem synowi rower.", "it": "Ho comprato una bici a mio figlio.", "highlight": "synowi" },
+        { "pl": "Daj psu wodę.", "it": "Dai l'acqua al cane.", "highlight": "psu" },
+        { "pl": "Czytam dziecku bajkę.", "it": "Leggo una fiaba al bambino.", "highlight": "dziecku" },
+        { "pl": "Mojemu ojcu smakuje polska kuchnia.", "it": "A mio padre piace la cucina polacca.", "highlight": "Mojemu ojcu" }
+      ],
+      "pitfalls": [
+        "Non c'è nessuna preposizione: «a mio fratello» è solo bratu, mai «do brata» (do vuol dire «verso, fino a» un luogo).",
+        "I nomi in -u sono pochi e vanno imparati a memoria: brat, ojciec, pan, pies, kot, chłopiec, Bóg, świat, ksiądz (księdzu). Tutti gli altri maschili prendono -owi.",
+        "I maschili in -a si declinano come i femminili: kolega → koledze, mężczyzna → mężczyźnie, tata → tacie.",
+        "Nel dativo spesso cade la e mobile del nominativo: pies → psu, ojciec → ojcu, Marek → Markowi."
+      ]
+    },
+    {
+      "id": "celownik-femminile",
+      "title": "Dativo singolare femminile (celownik)",
+      "level": "A2",
+      "summary": "Al dativo il femminile prende -e con alternanza della consonante (mamie, siostrze, córce), oppure -i/-y; l'aggettivo prende -ej.",
+      "explanation": "Dopo una consonante dura il femminile prende -e e la consonante si ammorbidisce: mama → mamie, kobieta → kobiecie, woda → wodzie, siostra → siostrze, córka → córce, noga → nodze, szkoła → szkole. Dopo una consonante molle prende -i: pani → pani, Ania → Ani, ziemia → ziemi, kość → kości. Dopo c, cz, sz, ż, rz prende -y: ulica → ulicy, praca → pracy, noc → nocy, rzecz → rzeczy. Aggettivi, possessivi e dimostrativi femminili finiscono in -ej: dobrej, polskiej, mojej, tej. Buona notizia: queste forme sono identiche a quelle del locativo, che vedrai più avanti.",
+      "tables": [
+        {
+          "caption": "Dativo femminile: -e con alternanza",
+          "headers": ["alternanza", "nominativo", "dativo"],
+          "rows": [
+            ["m → mi", "mama", "mamie"],
+            ["t → ci", "kobieta", "kobiecie"],
+            ["d → dzi", "woda", "wodzie"],
+            ["r → rz", "siostra", "siostrze"],
+            ["k → c", "córka", "córce"],
+            ["g → dz", "noga", "nodze"],
+            ["ł → l", "szkoła", "szkole"],
+            ["n → ni", "żona", "żonie"]
+          ]
+        },
+        {
+          "caption": "Dativo femminile: -i, -y e aggettivi",
+          "headers": ["", "nominativo", "dativo"],
+          "rows": [
+            ["consonante molle: -i", "pani", "pani"],
+            ["consonante molle: -i", "Ania", "Ani"],
+            ["consonante molle: -i", "kość", "kości"],
+            ["c, cz, sz, ż, rz: -y", "ulica", "ulicy"],
+            ["c, cz, sz, ż, rz: -y", "noc", "nocy"],
+            ["aggettivo: -ej", "dobra", "dobrej"],
+            ["aggettivo in k, g: -iej", "polska", "polskiej"],
+            ["possessivo, dimostrativo", "moja, ta", "mojej, tej"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-e", "keyword": "ELMO", "stands_for": "femminile duro, con alternanza (mamie, córce)" },
+        { "part": "-i", "keyword": "ISOLA", "stands_for": "femminile molle, o -y dopo c, cz, sz, rz" },
+        { "part": "-ej", "keyword": "GEISHA", "stands_for": "aggettivo femminile (dobrej, mojej)" }
+      ],
+      "story": "Un ELMO da cavaliere cade da una nave, rimbalza sulle onde e si schianta su un'ISOLA deserta. Il botto sveglia una GEISHA che dormiva sulla spiaggia: lei raccoglie l'elmo, lo lucida e corre a regalarlo alla sorella, che salta di gioia. Un dono dato A qualcuno.",
+      "art_direction": "Tropical sea, comic adventure. Setup: a ship sails by. Beat 1: a knight's helmet (ELMO) falls overboard and skips across the waves. Beat 2: it crashes onto a tiny desert island (ISOLA) with a palm tree. Beat 3: the noise wakes a geisha (GEISHA) napping on the sand; she polishes the helmet. Punchline: she hands it to her little sister, who jumps for joy; an arrow from giver to receiver: giving TO someone.",
+      "banner": "komu? mamie · pani · -ej",
+      "examples": [
+        { "pl": "Daję mamie kwiaty.", "it": "Do dei fiori alla mamma.", "highlight": "mamie" },
+        { "pl": "Pomagam siostrze.", "it": "Aiuto mia sorella.", "highlight": "siostrze" },
+        { "pl": "Kupiłem córce książkę.", "it": "Ho comprato un libro a mia figlia.", "highlight": "córce" },
+        { "pl": "Dziękuję pani.", "it": "La ringrazio, signora.", "highlight": "pani" },
+        { "pl": "Mojej żonie smakuje pizza.", "it": "A mia moglie piace la pizza.", "highlight": "Mojej żonie" }
+      ],
+      "pitfalls": [
+        "L'alternanza è obbligatoria anche nella scrittura: córce, non «córke»; Polsce, non «Polske»; nodze, non «noge».",
+        "Pani al dativo resta pani; panią è l'accusativo e lo strumentale: dziękuję pani, ma znam panią.",
+        "-ej vale per tutti i femminili, qualunque sia la desinenza del nome: mojej mamie, tej pani, dobrej koleżance.",
+        "I nomi in -ia dopo consonante prendono -ii: historia → historii, Italia → Italii, Maria → Marii. Non «Italie»."
+      ]
+    },
+    {
+      "id": "celownik-plurale",
+      "title": "Dativo plurale: -om (celownik)",
+      "level": "A2",
+      "summary": "Al dativo plurale tutti i nomi, di ogni genere, prendono -om; gli aggettivi -ym, o -im dopo k, g e consonante molle.",
+      "explanation": "Il dativo plurale è la forma più regolare del polacco: ogni nome, maschile, femminile o neutro, prende -om. Studenci → studentom, kobiety → kobietom, dzieci → dzieciom, rodzice → rodzicom. Alcuni plurali irregolari partono dal loro tema: ludzie → ludziom, przyjaciele → przyjaciołom, bracia → braciom. Aggettivi, possessivi e dimostrativi finiscono in -ym, oppure in -im dopo k, g e consonante molle: dobrym, polskim, moim, tym. In italiano si dice «ai ragazzi, alle ragazze»: in polacco una sola desinenza fa il lavoro di tutte queste preposizioni articolate.",
+      "tables": [
+        {
+          "caption": "Dativo plurale",
+          "headers": ["", "nominativo plurale", "dativo plurale"],
+          "rows": [
+            ["maschile", "studenci", "studentom"],
+            ["maschile", "koty", "kotom"],
+            ["femminile", "kobiety", "kobietom"],
+            ["femminile", "koleżanki", "koleżankom"],
+            ["neutro", "dzieci", "dzieciom"],
+            ["irregolare", "ludzie", "ludziom"],
+            ["irregolare", "przyjaciele", "przyjaciołom"],
+            ["irregolare", "bracia", "braciom"],
+            ["aggettivo", "dobrzy, dobre", "dobrym"],
+            ["aggettivo in k, g", "polscy, polskie", "polskim"],
+            ["possessivo, dimostrativo", "moi, moje, ci, te", "moim, tym"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-om", "keyword": "OMBRELLONE", "stands_for": "dativo plurale di tutti i generi" },
+        { "part": "-ym", "keyword": "IMBUTO", "stands_for": "aggettivo al dativo plurale (-im dopo k, g)" }
+      ],
+      "story": "Un OMBRELLONE da spiaggia si stacca col vento, gira come un'elica e atterra a testa in giù dentro un IMBUTO gigante. Dall'imbuto escono a pioggia ghiaccioli colorati, che cadono uno per uno nelle mani di tutti i bambini della spiaggia: un regalo dato A tutti quanti.",
+      "art_direction": "Crowded beach, summer, joyful chaos. Setup: kids playing in the sand. Beat 1: a gust rips a beach umbrella (OMBRELLONE) out of the sand; it spins like a propeller. Beat 2: it lands upside down inside a giant funnel (IMBUTO). Punchline: from the funnel's spout ice lollies rain down, one into each child's hand; many arrows point to many kids: giving TO many people.",
+      "banner": "komu? -om · -ym / -im",
+      "examples": [
+        { "pl": "Daję dzieciom cukierki.", "it": "Do le caramelle ai bambini.", "highlight": "dzieciom" },
+        { "pl": "Pomagamy naszym rodzicom.", "it": "Aiutiamo i nostri genitori.", "highlight": "naszym rodzicom" },
+        { "pl": "Ta muzyka podoba się młodym ludziom.", "it": "Questa musica piace ai giovani.", "highlight": "młodym ludziom" },
+        { "pl": "Pokazuję przyjaciołom zdjęcia.", "it": "Mostro le foto agli amici.", "highlight": "przyjaciołom" }
+      ],
+      "pitfalls": [
+        "Przyjaciele fa przyjaciołom al dativo, ma przyjaciółmi allo strumentale: la ó compare solo nel secondo.",
+        "Non serve distinguere maschile personale e non personale: al dativo plurale tutti hanno -om e -ym/-im."
+      ]
+    },
+    {
+      "id": "celownik-verbi",
+      "title": "Verbi che reggono il dativo",
+      "level": "A2",
+      "summary": "Il dativo indica chi riceve o chi è coinvolto: dawać, pomagać, dziękować, ufać, wierzyć, podobać się, smakować vogliono komu?",
+      "explanation": "Il dativo è il caso di chi riceve qualcosa o di chi trae vantaggio o danno da un'azione: dawać (dare), mówić (dire), pokazywać (mostrare), kupować (comprare per qualcuno) hanno un oggetto all'accusativo e una persona al dativo: daję mamie kwiaty. Attenzione ai verbi che in italiano hanno un complemento diretto ma in polacco vogliono il dativo: pomagać (aiutare), dziękować (ringraziare), przeszkadzać (disturbare), ufać (fidarsi di), wierzyć (credere a). Con podobać się (piacere, per l'aspetto) e smakować (piacere, del cibo) la persona va al dativo come in italiano: podoba mi się, smakuje mi.",
+      "tables": [
+        {
+          "caption": "Verbi con il dativo",
+          "headers": ["verbo", "italiano", "esempio"],
+          "rows": [
+            ["dawać / dać", "dare a qualcuno", "daję bratu książkę"],
+            ["pomagać / pomóc", "aiutare qualcuno", "pomagam mamie"],
+            ["dziękować / podziękować", "ringraziare qualcuno", "dziękuję panu"],
+            ["przeszkadzać", "disturbare qualcuno", "nie przeszkadzaj ojcu"],
+            ["ufać", "fidarsi di qualcuno", "ufam przyjacielowi"],
+            ["wierzyć", "credere a qualcuno", "wierzę ci"],
+            ["podobać się", "piacere (aspetto)", "Kraków podoba się turystom"],
+            ["smakować", "piacere (cibo)", "zupa smakuje dzieciom"],
+            ["życzyć", "augurare a qualcuno", "życzę ci szczęścia"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "komu?", "keyword": "COMÒ", "stands_for": "a chi? la domanda del dativo" },
+        { "part": "pomagać", "keyword": "POMATA", "stands_for": "aiutare qualcuno: col dativo" },
+        { "part": "ufać", "keyword": "UFO", "stands_for": "fidarsi di qualcuno: col dativo" }
+      ],
+      "story": "Un vecchio COMÒ apre di scatto un cassetto e spara fuori un tubetto di POMATA, che vola in cielo e si spiaccica su un UFO di passaggio. L'alieno atterra, raccoglie la pomata e la spalma sulla schiena dolorante di una nonna. Aiuto e regalo vanno dritti A lei, che lo stritola in un abbraccio.",
+      "art_direction": "Night garden, absurd and warm. Setup: an old chest of drawers (COMÒ) stands alone on the lawn. Beat 1: a drawer springs open and fires a tube of ointment (POMATA) into the sky. Beat 2: the tube splats on a passing flying saucer (UFO). Punchline: the green alien lands and rubs the ointment on a grandma's aching back; she hugs him tight; a big arrow from alien to grandma: help and gifts go TO someone.",
+      "banner": "pomagam komu? bratu",
+      "examples": [
+        { "pl": "Pomagam mamie.", "it": "Aiuto la mamma.", "highlight": "mamie" },
+        { "pl": "Dziękuję panu za pomoc.", "it": "La ringrazio per l'aiuto.", "highlight": "panu" },
+        { "pl": "Nie ufam mu.", "it": "Non mi fido di lui.", "highlight": "mu" },
+        { "pl": "Wierzę ci.", "it": "Ti credo.", "highlight": "ci" },
+        { "pl": "Smakuje ci zupa?", "it": "Ti piace la zuppa?", "highlight": "ci" }
+      ],
+      "pitfalls": [
+        "Aiutare, ringraziare e disturbare in italiano hanno l'oggetto diretto, in polacco il dativo: pomagam bratu, non «pomagam brata»; dziękuję mamie, non «dziękuję mamę».",
+        "Dziękuję ci = ti ringrazio (dativo); dziękuję za kawę = grazie per il caffè (za + accusativo per la cosa).",
+        "Lubić vuole l'accusativo e il soggetto è chi ama: lubię zupę. Con smakować il soggetto è il cibo e la persona va al dativo: smakuje mi ta zupa, mi piace il suo sapore."
+      ]
+    },
+    {
+      "id": "celownik-costruzioni",
+      "title": "Jest mi zimno, chce mi się: costruzioni col dativo",
+      "level": "A2",
+      "summary": "Chi prova una sensazione va al dativo, come in «mi piace»: jest mi zimno, chce mi się spać, podoba mi się, wydaje mi się.",
+      "explanation": "Molte sensazioni in polacco non hanno un soggetto: la persona che le prova va al dativo, proprio come in italiano «mi piace, mi sembra». Jest mi zimno (ho freddo), było mi smutno (ero triste), jest nam gorąco (abbiamo caldo): un avverbio in -o più il dativo. Chce mi się pić significa «ho voglia di bere», nie chce mi się «non ne ho voglia»; il verbo resta alla terza persona singolare. Podoba mi się (mi piace, per l'aspetto) concorda con la cosa che piace: podobają mi się te buty. Wydaje mi się, że... vuol dire «mi sembra che...». Per farle servono i pronomi al dativo: mi, ci, mu, jej, nam, wam, im.",
+      "tables": [
+        {
+          "caption": "Pronomi personali al dativo",
+          "headers": ["nominativo", "dativo", "dativo tonico"],
+          "rows": [
+            ["ja", "mi", "mnie"],
+            ["ty", "ci", "tobie"],
+            ["on, ono", "mu", "jemu"],
+            ["ona", "jej", "jej"],
+            ["my", "nam", "nam"],
+            ["wy", "wam", "wam"],
+            ["oni, one", "im", "im"]
+          ]
+        },
+        {
+          "caption": "Costruzioni col dativo",
+          "headers": ["polacco", "italiano"],
+          "rows": [
+            ["jest mi zimno / ciepło", "ho freddo / caldo"],
+            ["jest mi smutno / wesoło", "sono triste / allegro"],
+            ["jest mi niedobrze", "mi sento male, ho la nausea"],
+            ["chce mi się pić / spać", "ho sete / sonno, ho voglia di bere / dormire"],
+            ["nie chce mi się", "non ne ho voglia"],
+            ["podoba mi się", "mi piace (per l'aspetto)"],
+            ["wydaje mi się, że...", "mi sembra che..."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "mi", "keyword": "MIELE", "stands_for": "a me (pronome al dativo)" },
+        { "part": "się", "keyword": "SCIENZIATO", "stands_for": "chce mi się, podoba mi się, wydaje mi się" }
+      ],
+      "story": "Un vasetto di MIELE scivola da una mensola e si rovescia tutto addosso a uno SCIENZIATO che esplora il Polo Nord. Incollato al ghiaccio, lui non può fare niente: batte i denti e gli spuntano ghiaccioli sul naso. Non è lui che agisce: il freddo e la voglia di una coperta arrivano A lui.",
+      "art_direction": "Polar station, comic. Setup: a scientist in a lab coat studies ice at the North Pole. Beat 1: a honey jar (MIELE) slides off a shelf and pours all over him. Beat 2: the sticky scientist (SCIENZIATO) is glued to the ice, teeth chattering, icicles on his nose. Punchline: a thermometer points AT him with an arrow and a big shiver cloud: the cold happens TO me.",
+      "banner": "jest mi zimno · chce mi się",
+      "examples": [
+        { "pl": "Jest mi zimno.", "it": "Ho freddo.", "highlight": "mi zimno" },
+        { "pl": "Chce mi się pić.", "it": "Ho sete.", "highlight": "Chce mi się" },
+        { "pl": "Nie chce mi się iść do pracy.", "it": "Non ho voglia di andare al lavoro.", "highlight": "Nie chce mi się" },
+        { "pl": "Podoba mi się to miasto.", "it": "Mi piace questa città.", "highlight": "Podoba mi się" },
+        { "pl": "Wydaje mi się, że pada deszcz.", "it": "Mi sembra che piova.", "highlight": "Wydaje mi się" },
+        { "pl": "Czy jest ci gorąco?", "it": "Hai caldo?", "highlight": "ci gorąco" }
+      ],
+      "pitfalls": [
+        "«Ho freddo» non è «mam zimno» né «jestem zimny» (che vuol dire «sono freddo», al tatto o di carattere): si dice jest mi zimno o zimno mi.",
+        "Chcę pić = voglio bere (una decisione); chce mi się pić = ho voglia di bere (una sensazione). Nota la ę di chcę e la e di chce.",
+        "Mi, ci, mu non stanno mai a inizio frase né sotto accento: per contrasto si usano mnie, tobie, jemu: Mnie się to podoba, a tobie?"
+      ]
+    },
+    {
+      "id": "narzednik-singolare",
+      "title": "Strumentale singolare (narzędnik)",
+      "level": "A1",
+      "summary": "Lo strumentale dice con chi o con che cosa: maschile e neutro prendono -em, il femminile -ą; aggettivi -ym/-im e -ą.",
+      "explanation": "Lo strumentale risponde a z kim? (con chi?) e czym? (con che cosa?). Maschile e neutro prendono -em: brat → bratem, okno → oknem; dopo k e g la desinenza è -iem: Polak → Polakiem, mleko → mlekiem. Il femminile, sia in -a sia in consonante, prende -ą: siostra → siostrą, kawa → kawą, noc → nocą, miłość → miłością. Anche i maschili in -a prendono -ą: kolega → kolegą, tata → tatą. Gli aggettivi maschili e neutri finiscono in -ym, o -im dopo k, g e consonante molle (dobrym, polskim, tanim); i femminili in -ą (dobrą, polską).",
+      "tables": [
+        {
+          "caption": "Strumentale singolare",
+          "headers": ["", "nominativo", "strumentale"],
+          "rows": [
+            ["maschile", "brat", "z bratem"],
+            ["maschile in k, g", "Polak", "z Polakiem"],
+            ["maschile con e mobile", "pies", "z psem"],
+            ["maschile in -a", "kolega", "z kolegą"],
+            ["neutro", "okno", "oknem"],
+            ["neutro in k, g", "mleko", "z mlekiem"],
+            ["femminile in -a", "siostra", "z siostrą"],
+            ["femminile in consonante", "miłość", "z miłością"],
+            ["femminile in -i", "pani", "z panią"],
+            ["aggettivo m./n.", "dobry, dobre", "z dobrym"],
+            ["aggettivo in k, g", "polski", "z polskim"],
+            ["aggettivo f.", "dobra", "z dobrą"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "z", "keyword": "ZAINO", "stands_for": "la preposizione «con»" },
+        { "part": "-em", "keyword": "EMMA", "stands_for": "maschile e neutro" },
+        { "part": "-ą", "keyword": "ONDA", "stands_for": "femminile (ą si legge «on» nasale)" }
+      ],
+      "story": "Un enorme ZAINO non parte mai da solo: si carica in spalla EMMA, che scalcia e protesta, e CON lei si tuffa dentro un'ONDA gigantesca. Con chi viaggia? Con che cosa? Lo zaino fa tutto in compagnia.",
+      "art_direction": "Beach, bright colours. Beat 1: a giant backpack with legs marches in. Beat 2: it scoops up a kicking girl (EMMA). Beat 3: both dive into a huge wave (ONDA). Punchline: backpack and girl surf together, arm in arm, thumbs up: always WITH someone.",
+      "banner": "z kim? z czym? -em · -ą",
+      "examples": [
+        { "pl": "Idę z bratem.", "it": "Vado con mio fratello.", "highlight": "z bratem" },
+        { "pl": "Piję kawę z mlekiem.", "it": "Bevo il caffè con il latte.", "highlight": "z mlekiem" },
+        { "pl": "Mieszkam z siostrą.", "it": "Abito con mia sorella.", "highlight": "z siostrą" },
+        { "pl": "Rozmawiam z panią Kowalską.", "it": "Parlo con la signora Kowalska.", "highlight": "z panią Kowalską" },
+        { "pl": "Spaceruję z moim psem.", "it": "Passeggio con il mio cane.", "highlight": "z moim psem" }
+      ],
+      "pitfalls": [
+        "Dopo k e g la desinenza è -iem: z Polakiem, z Bogiem, z mlekiem.",
+        "L'aggettivo femminile ha -ą sia all'accusativo sia allo strumentale; cambia il nome: piję dobrą kawę (accusativo), ma idę z dobrą koleżanką (strumentale).",
+        "La ą finale nel parlato suona quasi «on» e talvolta quasi «o»: si scrive sempre z siostrą, mai «z siostro»."
+      ]
+    },
+    {
+      "id": "narzednik-plurale",
+      "title": "Strumentale plurale: -ami e -mi (narzędnik)",
+      "level": "A2",
+      "summary": "Allo strumentale plurale quasi tutti i nomi prendono -ami, alcuni -mi (ludźmi, dziećmi); gli aggettivi -ymi/-imi.",
+      "explanation": "Lo strumentale plurale ha una desinenza unica per tutti i generi: -ami. Studenci → studentami, książki → książkami, okna → oknami, rodzice → rodzicami. Un gruppo di nomi frequenti, quasi tutti con tema molle, prende -mi: ludzie → ludźmi, dzieci → dziećmi, przyjaciele → przyjaciółmi, bracia → braćmi, goście → gośćmi, pieniądze → pieniędzmi, konie → końmi. Gli aggettivi, i possessivi e i dimostrativi finiscono in -ymi, o -imi dopo k, g e consonante molle: dobrymi, polskimi, moimi, tymi.",
+      "tables": [
+        {
+          "caption": "Strumentale plurale",
+          "headers": ["", "nominativo plurale", "strumentale plurale"],
+          "rows": [
+            ["-ami", "studenci", "ze studentami"],
+            ["-ami", "koleżanki", "z koleżankami"],
+            ["-ami", "okna", "oknami"],
+            ["-ami", "rodzice", "z rodzicami"],
+            ["-mi", "ludzie", "z ludźmi"],
+            ["-mi", "dzieci", "z dziećmi"],
+            ["-mi", "przyjaciele", "z przyjaciółmi"],
+            ["-mi", "bracia", "z braćmi"],
+            ["-mi", "pieniądze", "z pieniędzmi"],
+            ["aggettivo", "dobrzy, dobre", "z dobrymi"],
+            ["aggettivo in k, g", "polscy, polskie", "z polskimi"],
+            ["possessivo, dimostrativo", "moi, moje, ci, te", "z moimi, z tymi"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-ami", "keyword": "AMICO", "stands_for": "strumentale plurale di quasi tutti i nomi" },
+        { "part": "-mi", "keyword": "MIMO", "stands_for": "ludźmi, dziećmi, przyjaciółmi" }
+      ],
+      "story": "Un AMICO grande e grosso si butta di peso su un'amaca, che si spezza e catapulta in aria un MIMO tutto bianco. Il mimo atterra in mezzo a una festa di paese e, senza dire una parola, trascina tutti in un trenino gigante: balla CON i bambini, CON i nonni, CON tutti insieme.",
+      "art_direction": "Village square, festive and loud. Setup: a hammock between two palm trees. Beat 1: a huge cheerful friend (AMICO) belly-flops onto it. Beat 2: the hammock snaps and launches a white-faced mime (MIMO) into a village party. Punchline: silently, he pulls everyone into a huge conga line, kids, grandparents, friends: WITH many people at once.",
+      "banner": "z kim? -ami · -mi · -ymi",
+      "examples": [
+        { "pl": "Idę z przyjaciółmi.", "it": "Vado con gli amici.", "highlight": "z przyjaciółmi" },
+        { "pl": "Mieszkam z rodzicami.", "it": "Abito con i miei genitori.", "highlight": "z rodzicami" },
+        { "pl": "Bawię się z dziećmi.", "it": "Gioco con i bambini.", "highlight": "z dziećmi" },
+        { "pl": "Lubię naleśniki z jabłkami.", "it": "Mi piacciono le crêpe con le mele.", "highlight": "z jabłkami" },
+        { "pl": "Rozmawiam z nowymi kolegami.", "it": "Parlo con i nuovi colleghi.", "highlight": "z nowymi kolegami" }
+      ],
+      "pitfalls": [
+        "Ludzie e dzieci hanno -mi con la consonante ammorbidita: ludźmi, dziećmi, non «ludziami» né «dzieciami».",
+        "Przyjaciele → przyjaciółmi con la ó; bracia → braćmi con la ć.",
+        "Davanti a gruppi di consonanti difficili z diventa ze: ze studentami, ze mną, ze szkołą."
+      ]
+    },
+    {
+      "id": "narzednik-z-mezzo",
+      "title": "Con chi e con che cosa: z + strumentale e il mezzo",
+      "level": "A1",
+      "summary": "La compagnia vuole z + strumentale (z bratem); lo strumento e il mezzo di trasporto vanno allo strumentale senza preposizione (piszę długopisem).",
+      "explanation": "L'italiano usa «con» per due cose diverse, il polacco no. Per la compagnia e per ciò che accompagna si usa z + strumentale: idę z mamą, kawa z mlekiem, chleb z masłem. Per lo strumento con cui si fa qualcosa basta lo strumentale, senza preposizione: piszę długopisem, jem łyżką, kroję chleb nożem. Allo stesso modo il mezzo di trasporto: jadę autobusem, pociągiem, samochodem; lecę samolotem. Lo strumentale senza preposizione indica anche alcuni momenti del giorno e stagioni: wieczorem (di sera), nocą (di notte), latem (d'estate), zimą (d'inverno); rano (di mattina) invece è un avverbio, non uno strumentale.",
+      "tables": [
+        {
+          "caption": "z + strumentale o strumentale semplice",
+          "headers": ["funzione", "domanda", "esempio"],
+          "rows": [
+            ["compagnia", "z kim?", "idę do kina z mamą"],
+            ["ciò che accompagna", "z czym?", "kawa z mlekiem, chleb z masłem"],
+            ["strumento", "czym?", "piszę długopisem, jem łyżką"],
+            ["mezzo di trasporto", "czym?", "jadę autobusem, lecę samolotem"],
+            ["tempo", "kiedy?", "wieczorem, nocą, latem, zimą"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "z", "keyword": "ZANZARA", "stands_for": "insieme a qualcuno: z + strumentale" },
+        { "part": "-em", "keyword": "EMMENTAL", "stands_for": "lo strumento o il mezzo, senza preposizione" }
+      ],
+      "story": "Una ZANZARA enorme ronza intorno a un cuoco e gli punge il naso. Il cuoco, furioso, afferra una forma di EMMENTAL e la usa come racchetta: la zanzara schizza via insieme al formaggio, attaccata ai suoi buchi. Il cuoco ha colpito CON il formaggio; la zanzara se ne vola via CON il formaggio.",
+      "art_direction": "Restaurant kitchen, slapstick. Setup: a chef stirring a pot. Beat 1: a giant buzzing mosquito (ZANZARA) bites his nose. Beat 2: furious, he grabs a big wheel of Emmental (EMMENTAL) and swings it like a tennis racket. Punchline: split screen: the chef hitting WITH the cheese (tool), and the mosquito flying off stuck to the cheese, together WITH it (company).",
+      "banner": "z bratem · długopisem",
+      "examples": [
+        { "pl": "Piszę długopisem.", "it": "Scrivo con la penna.", "highlight": "długopisem" },
+        { "pl": "Jadę do pracy autobusem.", "it": "Vado al lavoro in autobus.", "highlight": "autobusem" },
+        { "pl": "Jem zupę łyżką.", "it": "Mangio la zuppa col cucchiaio.", "highlight": "łyżką" },
+        { "pl": "Kroję chleb nożem.", "it": "Taglio il pane col coltello.", "highlight": "nożem" },
+        { "pl": "Idę na spacer z mamą.", "it": "Vado a fare una passeggiata con la mamma.", "highlight": "z mamą" },
+        { "pl": "Wieczorem czytam książki.", "it": "La sera leggo libri.", "highlight": "Wieczorem" }
+      ],
+      "pitfalls": [
+        "Per lo strumento non si mette z: piszę długopisem, non «piszę z długopisem», che farebbe pensare a qualcuno che scrive in compagnia della penna.",
+        "«In autobus» si dice jadę autobusem, allo strumentale semplice. W autobusie vuol dire «dentro l'autobus»: jestem w autobusie, sono sull'autobus.",
+        "Z con il genitivo ha un altro significato, «da, fuori da»: wracam z pracy (torno dal lavoro). Z con lo strumentale significa sempre «con»."
+      ]
+    },
+    {
+      "id": "narzednik-byc-zostac",
+      "title": "Być e zostać + strumentale; interesować się, zajmować się",
+      "level": "A1",
+      "summary": "Dopo być e zostać il nome che dice che cosa si è va allo strumentale (jestem lekarzem); così anche interesować się e zajmować się.",
+      "explanation": "Quando dici che cosa è una persona, il suo mestiere, la nazionalità o il ruolo, dopo być il nome va allo strumentale: jestem studentem, ona jest nauczycielką, on jest Polakiem. Vale anche con un aggettivo davanti: to jest dobry lekarz ma on jest dobrym lekarzem. Lo stesso dopo zostać (diventare): chcę zostać aktorem. Invece l'aggettivo da solo resta al nominativo: jestem zmęczony. Con la struttura to jest... il nome resta al nominativo: to jest mój brat. Due verbi riflessivi molto usati vogliono lo strumentale: interesować się (interessarsi di) e zajmować się (occuparsi di): interesuję się muzyką, czym się zajmujesz?",
+      "tables": [
+        {
+          "caption": "Nominativo o strumentale dopo być",
+          "headers": ["struttura", "caso", "esempio"],
+          "rows": [
+            ["być + nome", "strumentale", "Jestem lekarzem."],
+            ["być + aggettivo + nome", "strumentale", "Jest dobrym lekarzem."],
+            ["zostać + nome", "strumentale", "Został lekarzem."],
+            ["być + solo aggettivo", "nominativo", "Jestem zmęczony."],
+            ["to jest + nome", "nominativo", "To jest lekarz."],
+            ["być + nome proprio", "nominativo", "Jestem Marek."],
+            ["interesować się", "strumentale", "Interesuję się sportem."],
+            ["zajmować się", "strumentale", "Zajmuję się dziećmi."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "kim?", "keyword": "CHIMICO", "stands_for": "chi sei? il mestiere, allo strumentale" },
+        { "part": "czym?", "keyword": "CIMICE", "stands_for": "di che cosa ti occupi, ti interessi?" }
+      ],
+      "story": "Un CHIMICO pasticcione rovescia una provetta fumante su una CIMICE che passeggiava sul bancone. La cimice si gonfia, si infila un camice minuscolo, inforca gli occhiali e comincia a mescolare pozioni: è DIVENTATA chimico anche lei, e adesso tutti sanno che mestiere fa.",
+      "art_direction": "Messy laboratory, green smoke, comic. Setup: a clumsy chemist (CHIMICO) with frizzy hair. Beat 1: he spills a smoking test tube onto a small bug (CIMICE) on the bench. Beat 2: the bug swells, puts on a tiny lab coat and glasses. Punchline: the bug proudly mixes potions next to the chemist, with a name badge reading its job title: what someone IS or BECOMES.",
+      "banner": "kim jesteś? lekarzem",
+      "examples": [
+        { "pl": "Jestem studentem.", "it": "Sono studente.", "highlight": "studentem" },
+        { "pl": "Moja mama jest nauczycielką.", "it": "Mia madre è insegnante.", "highlight": "nauczycielką" },
+        { "pl": "Chcę zostać lekarzem.", "it": "Voglio diventare medico.", "highlight": "zostać lekarzem" },
+        { "pl": "Interesuję się historią.", "it": "Mi interesso di storia.", "highlight": "historią" },
+        { "pl": "Czym się zajmujesz?", "it": "Di che cosa ti occupi?", "highlight": "Czym" }
+      ],
+      "pitfalls": [
+        "Con być la professione va allo strumentale: jestem lekarzem, non «jestem lekarz».",
+        "Ma dopo to jest resta il nominativo: to jest lekarz (questo è un medico) ma on jest lekarzem (lui è medico).",
+        "L'aggettivo da solo non cambia: jestem zmęczony, ona jest zadowolona. Lo strumentale serve quando c'è un nome.",
+        "Interesuję się muzyką: niente preposizione, al posto dell'italiano «di»."
+      ]
+    },
+    {
+      "id": "narzednik-preposizioni-luogo",
+      "title": "Nad, pod, przed, za, między: stato e moto",
+      "level": "A2",
+      "summary": "Nad, pod, przed, za, między vogliono lo strumentale quando si sta in un posto (gdzie?) e l'accusativo quando ci si va (dokąd?).",
+      "explanation": "Cinque preposizioni di luogo cambiano caso secondo il senso. Quando una cosa sta ferma in un posto (gdzie?, dove?) vogliono lo strumentale: nad (sopra, senza toccare), pod (sotto), przed (davanti), za (dietro), między (tra): kot śpi pod stołem. Quando c'è un movimento verso quel posto (dokąd?, verso dove?) nad, pod, przed, za e między vogliono l'accusativo: kot wchodzi pod stół. In italiano la differenza tra «sotto il tavolo» fermo e in movimento non si vede; in polacco è nella desinenza. Nad indica anche la riva: nad morzem, nad jeziorem (al mare, al lago). Przed e za hanno anche usi di tempo, che trovi nella sezione sulle preposizioni.",
+      "tables": [
+        {
+          "caption": "Stato (strumentale) e moto (accusativo)",
+          "headers": ["preposizione", "italiano", "gdzie? strumentale", "dokąd? accusativo"],
+          "rows": [
+            ["nad", "sopra, sulla riva di", "nad morzem", "nad morze"],
+            ["pod", "sotto", "pod stołem", "pod stół"],
+            ["przed", "davanti a", "przed domem", "przed dom"],
+            ["za", "dietro", "za szafą", "za szafę"],
+            ["między", "tra", "między drzewami", "między drzewa"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "pod", "keyword": "PODIO", "stands_for": "sotto" },
+        { "part": "za", "keyword": "ZAINO", "stands_for": "dietro" },
+        { "part": "nad", "keyword": "NADIA", "stands_for": "sopra" }
+      ],
+      "story": "Un PODIO traballante crolla con un gran tonfo e schiaccia lo ZAINO nascosto dietro di lui. Lo zaino scoppia come un petardo e spara in aria NADIA, che resta sospesa sopra il podio, a mezz'aria. Per un attimo tutto si blocca, come in una foto: ognuno è FERMO al suo posto, sotto, dietro e sopra.",
+      "art_direction": "Sports stadium, cartoon freeze-frame. Setup: a wobbly winners' podium (PODIO). Beat 1: it collapses onto a backpack (ZAINO) hidden behind it. Beat 2: the backpack pops like a firecracker and launches a girl athlete (NADIA) up into the air. Punchline: everything freezes like a photo, with labels: something under, something behind, Nadia hanging above: things standing STILL in a place, no motion lines.",
+      "banner": "pod stołem ≠ pod stół",
+      "examples": [
+        { "pl": "Kot śpi pod stołem.", "it": "Il gatto dorme sotto il tavolo.", "highlight": "pod stołem" },
+        { "pl": "Kot wchodzi pod stół.", "it": "Il gatto si infila sotto il tavolo.", "highlight": "pod stół" },
+        { "pl": "Mieszkamy nad morzem.", "it": "Abitiamo al mare.", "highlight": "nad morzem" },
+        { "pl": "Czekam przed kinem.", "it": "Aspetto davanti al cinema.", "highlight": "przed kinem" },
+        { "pl": "Samochód stoi za domem.", "it": "La macchina è dietro la casa.", "highlight": "za domem" },
+        { "pl": "Między oknem a drzwiami stoi szafa.", "it": "Tra la finestra e la porta c'è un armadio.", "highlight": "Między oknem a drzwiami" }
+      ],
+      "pitfalls": [
+        "Mieszkam nad morzem ma jadę nad morze: al mare ci stai con lo strumentale, ci vai con l'accusativo.",
+        "Nad morzem non vuol dire «sopra il mare» ma «al mare, sulla costa»; per «sopra» qualcosa che tocca si usa na: na stole.",
+        "Tra due cose si dice di solito między X a Y: między oknem a drzwiami. Anche między oknem i drzwiami è accettato, ma con a è la forma più curata."
+      ]
+    }
+  ]
+}

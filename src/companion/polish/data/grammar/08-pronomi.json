@@ -1,0 +1,1818 @@
+{
+  "id": "pronomi",
+  "title": "Pronomi",
+  "intro": "I pronomi polacchi si declinano come i nomi: «lo», «gli», «con lui» diventano go, mu, z nim. Qui trovi i personali e le forme di cortesia, i possessivi e swój, il riflessivo się, i dimostrativi, gli interrogativi e relativi, gli indefiniti e i negativi.",
+  "lessons": [
+    {
+      "id": "pronomi-personali-soggetto",
+      "title": "Pronomi personali soggetto: ja, ty, on, ona...",
+      "level": "A1",
+      "summary": "I pronomi soggetto sono ja, ty, on, ona, ono, my, wy, oni, one, ma di solito si omettono perché la desinenza del verbo dice già chi agisce.",
+      "explanation": "Come in italiano, il verbo polacco ha una desinenza per ogni persona, quindi il pronome soggetto di solito non si dice: mówię po polsku, parlo polacco. Si usa per contrasto o enfasi (ja pracuję, a ty śpisz) o quando il verbo da solo non basta a capire chi agisce. Alla terza persona singolare ci sono tre generi: on (lui), ona (lei) e ono (per i neutri come dziecko). Al plurale oni vale per gruppi con almeno un uomo (maschile personale), one per tutto il resto: donne, bambini, animali, cose. Per gli oggetti si usa il pronome del genere grammaticale polacco: stół (m.) è on, książka (f.) è ona, okno (n.) è ono.",
+      "tables": [
+        {
+          "caption": "Pronomi personali al nominativo",
+          "headers": [
+            "persona",
+            "singolare",
+            "plurale"
+          ],
+          "rows": [
+            [
+              "1ª",
+              "ja (io)",
+              "my (noi)"
+            ],
+            [
+              "2ª",
+              "ty (tu)",
+              "wy (voi)"
+            ],
+            [
+              "3ª maschile",
+              "on (lui)",
+              "oni (loro, con almeno un uomo)"
+            ],
+            [
+              "3ª femminile",
+              "ona (lei)",
+              "one (loro, senza uomini)"
+            ],
+            [
+              "3ª neutro",
+              "ono (esso)",
+              "one (loro)"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "ja",
+          "keyword": "YAK",
+          "stands_for": "io"
+        },
+        {
+          "part": "ty",
+          "keyword": "TIGRE",
+          "stands_for": "tu"
+        },
+        {
+          "part": "on",
+          "keyword": "ONDA",
+          "stands_for": "lui (ona: lei)"
+        },
+        {
+          "part": "my",
+          "keyword": "MIRTILLO",
+          "stands_for": "noi"
+        }
+      ],
+      "story": "Uno YAK e una TIGRE litigano urlando davanti a una coppa di gelato vuota: chi se l'è mangiato? Un'ONDA enorme li travolge entrambi e porta a riva un MIRTILLO gigante con la bocca tutta blu di gelato. Il mirtillo non ha bisogno di dire «io»: la bocca blu lo dice già, come la desinenza del verbo.",
+      "art_direction": "Seaside ice-cream stand, comic quarrel. Setup: a yak and a tiger shout at each other over an empty ice-cream cup. Beat 1: the yak (YAK) points at the tiger. Beat 2: the tiger (TIGRE) points back. Beat 3: a huge wave (ONDA) sweeps both away. Beat 4: it leaves on the shore a giant blueberry (MIRTILLO) with a blue-smeared mouth. Punchline: everyone stares at the blue mouth; the blueberry shrugs without speaking: the ending already says who did it.",
+      "banner": "ja ty on/ona/ono my wy oni",
+      "examples": [
+        {
+          "pl": "Ja jestem Marek, a ty?",
+          "it": "Io sono Marek, e tu?",
+          "highlight": "a ty?"
+        },
+        {
+          "pl": "Mówię po polsku.",
+          "it": "Parlo polacco.",
+          "highlight": "Mówię"
+        },
+        {
+          "pl": "Ja pracuję, a ty śpisz!",
+          "it": "Io lavoro e tu dormi!",
+          "highlight": "Ja pracuję"
+        },
+        {
+          "pl": "To jest mój samochód. On jest bardzo stary.",
+          "it": "Questa è la mia macchina. È molto vecchia.",
+          "highlight": "On jest"
+        },
+        {
+          "pl": "Oni pracują, a one odpoczywają.",
+          "it": "Loro (uomini) lavorano e loro (donne) riposano.",
+          "highlight": "Oni pracują"
+        }
+      ],
+      "pitfalls": [
+        "Non mettere sempre il pronome: «ja mam», «ja jestem» in ogni frase suona insistente, proprio come dire «io» in ogni frase italiana.",
+        "Un gruppo misto è oni anche se c'è un solo uomo fra dieci donne; one è solo per gruppi senza uomini, di bambini, animali o cose.",
+        "Per gli oggetti conta il genere polacco, non quello italiano: samochód (la macchina) è maschile, quindi on; okno (la finestra) è neutro, quindi ono."
+      ]
+    },
+    {
+      "id": "forme-di-cortesia",
+      "title": "Forme di cortesia: pan, pani, państwo",
+      "level": "A1",
+      "summary": "Per dare del Lei si usa pan (a un uomo), pani (a una donna), państwo (a un gruppo misto o a una coppia) con il verbo alla terza persona.",
+      "explanation": "Il polacco non ha un pronome come il Lei italiano: si usano i nomi pan (signore), pani (signora) e al plurale panowie (signori), panie (signore) e państwo (signore e signori insieme). Il verbo va alla terza persona: Czy pan mówi po angielsku? (Lei parla inglese?). Panowie, panie e państwo vogliono la terza plurale: Czy państwo są z Polski? Pan, pani e państwo si declinano come nomi: Dziękuję panu, Mogę pani pomóc?, Zapraszam państwa. Spesso si aggiunge il nome di battesimo: pan Marek, pani Ania. Passare al tu si dice przejść na ty.",
+      "tables": [
+        {
+          "caption": "Pan, pani, państwo nei casi",
+          "headers": [
+            "caso",
+            "pan",
+            "pani",
+            "państwo"
+          ],
+          "rows": [
+            [
+              "nominativo",
+              "pan",
+              "pani",
+              "państwo"
+            ],
+            [
+              "genitivo",
+              "pana",
+              "pani",
+              "państwa"
+            ],
+            [
+              "dativo",
+              "panu",
+              "pani",
+              "państwu"
+            ],
+            [
+              "accusativo",
+              "pana",
+              "panią",
+              "państwa"
+            ],
+            [
+              "strumentale",
+              "panem",
+              "panią",
+              "państwem"
+            ],
+            [
+              "locativo",
+              "panu",
+              "pani",
+              "państwu"
+            ],
+            [
+              "vocativo",
+              "panie",
+              "pani",
+              "państwo"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "pan",
+          "keyword": "PANE",
+          "stands_for": "Lei a un uomo"
+        },
+        {
+          "part": "pani",
+          "keyword": "PANINO",
+          "stands_for": "Lei a una donna"
+        },
+        {
+          "part": "państwo",
+          "keyword": "PAGNOTTA",
+          "stands_for": "Loro: uomini e donne insieme"
+        }
+      ],
+      "story": "Un PANE coi baffi e la bombetta si toglie il cappello davanti a un PANINO col rossetto e la borsetta. Il panino arrossisce e insieme si inchinano fino a terra davanti a una PAGNOTTA enorme, una coppia di sposi abbracciati. Nessuno osa dire «tu»: si parlano tutti in terza persona, con il LEI.",
+      "art_direction": "Elegant old bakery, polite comedy. Beat 1: a loaf of bread (PANE) with a moustache and bowler hat lifts his hat. Beat 2: a bread roll (PANINO) with lipstick and handbag blushes and curtsies. Beat 3: both bow deeply to a huge round loaf (PAGNOTTA) shaped like a married couple hugging. Punchline: speech bubbles show only polite third-person forms, a crossed-out «tu» falls to the floor: formal address.",
+      "banner": "pan · pani · państwo + 3ª p.",
+      "examples": [
+        {
+          "pl": "Czy pan jest z Warszawy?",
+          "it": "Lei è di Varsavia?",
+          "highlight": "pan jest"
+        },
+        {
+          "pl": "Co pani poleca?",
+          "it": "Che cosa consiglia, signora?",
+          "highlight": "pani poleca"
+        },
+        {
+          "pl": "Czy państwo mają rezerwację?",
+          "it": "Avete una prenotazione, signori?",
+          "highlight": "państwo mają"
+        },
+        {
+          "pl": "Dziękuję panu bardzo.",
+          "it": "La ringrazio molto.",
+          "highlight": "panu"
+        },
+        {
+          "pl": "Przejdźmy na ty!",
+          "it": "Diamoci del tu!",
+          "highlight": "na ty"
+        }
+      ],
+      "pitfalls": [
+        "Non usare wy per dare del Voi a una sola persona: con uno sconosciuto si dice pan o pani, mai ty o wy.",
+        "Con państwo il verbo è plurale anche se si parla a una coppia: państwo są, państwo mają.",
+        "Per chiamare qualcuno si dice proszę pana! o proszę pani! (mi scusi!), non «pan!» da solo.",
+        "Pan e pani si scrivono con la minuscola; la maiuscola (Pan, Pani) si usa solo nelle lettere e nelle email, per cortesia."
+      ]
+    },
+    {
+      "id": "declinazione-ja-ty-my-wy",
+      "title": "Pronomi personali nei casi: ja, ty, my, wy",
+      "level": "A2",
+      "summary": "Ja e ty cambiano forma nei casi (mnie, mi, mną; ciebie, cię, tobie, ci, tobą); my e wy hanno nas, nam, nami e was, wam, wami.",
+      "explanation": "Il pronome personale si declina come un nome e prende il caso richiesto dal verbo o dalla preposizione: kocham cię (ti amo, accusativo), daj mi (dammi, dativo), chodź ze mną (vieni con me, strumentale). Per ja una sola forma, mnie, serve a genitivo, accusativo, locativo e dativo tonico; mi è il dativo atono. Ty ha forme lunghe (ciebie, tobie) e brevi (cię, ci): le brevi sono le normali dopo il verbo, le lunghe servono per l'enfasi e dopo le preposizioni. My e wy sono più semplici: nas e was per genitivo, accusativo e locativo, nam e wam per il dativo, nami e wami per lo strumentale. Così i pronomi italiani mi, ti, ci, vi corrispondono a più forme polacche, secondo il caso.",
+      "tables": [
+        {
+          "caption": "Ja, ty, my, wy nei casi",
+          "headers": [
+            "caso",
+            "ja",
+            "ty",
+            "my",
+            "wy"
+          ],
+          "rows": [
+            [
+              "nominativo",
+              "ja",
+              "ty",
+              "my",
+              "wy"
+            ],
+            [
+              "genitivo",
+              "mnie",
+              "ciebie, cię",
+              "nas",
+              "was"
+            ],
+            [
+              "dativo",
+              "mnie, mi",
+              "tobie, ci",
+              "nam",
+              "wam"
+            ],
+            [
+              "accusativo",
+              "mnie",
+              "ciebie, cię",
+              "nas",
+              "was"
+            ],
+            [
+              "strumentale",
+              "mną",
+              "tobą",
+              "nami",
+              "wami"
+            ],
+            [
+              "locativo",
+              "mnie",
+              "tobie",
+              "nas",
+              "was"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "mi",
+          "keyword": "MIMOSA",
+          "stands_for": "a me (dativo breve)"
+        },
+        {
+          "part": "cię",
+          "keyword": "CERVO",
+          "stands_for": "te (accusativo breve)"
+        },
+        {
+          "part": "nas",
+          "keyword": "NASO",
+          "stands_for": "noi, ci"
+        },
+        {
+          "part": "was",
+          "keyword": "VASO",
+          "stands_for": "voi, vi"
+        }
+      ],
+      "story": "Una MIMOSA in fiore spara una nuvola di polline dritta sul muso di un CERVO, che starnutisce così forte da sbattere il NASO contro un VASO di cristallo. Il vaso esplode e i cocci piovono addosso a tutti: a ME, a TE, a NOI, a VOI, nessuno escluso.",
+      "art_direction": "Living room, slapstick chain reaction. Beat 1: a blooming mimosa (MIMOSA) puffs a yellow pollen cloud. Beat 2: a deer (CERVO) sneezes violently. Beat 3: its nose (NASO) slams into a crystal vase (VASO). Beat 4: the vase explodes. Punchline: shards rain on a crowd; four arrows point at me, you, us, you all: the pronoun marks who receives the action.",
+      "banner": "mnie mi · cię ci · nas · was",
+      "examples": [
+        {
+          "pl": "Kocham cię.",
+          "it": "Ti amo.",
+          "highlight": "cię"
+        },
+        {
+          "pl": "Daj mi chwilę.",
+          "it": "Dammi un attimo.",
+          "highlight": "mi"
+        },
+        {
+          "pl": "Chodź ze mną!",
+          "it": "Vieni con me!",
+          "highlight": "ze mną"
+        },
+        {
+          "pl": "To dla ciebie.",
+          "it": "È per te.",
+          "highlight": "dla ciebie"
+        },
+        {
+          "pl": "Czekają na nas.",
+          "it": "Ci aspettano.",
+          "highlight": "na nas"
+        },
+        {
+          "pl": "Pomóż nam!",
+          "it": "Aiutaci!",
+          "highlight": "nam"
+        }
+      ],
+      "pitfalls": [
+        "Davanti a mnie e mną alcune preposizioni prendono una -e: ze mną, beze mnie, przeze mnie, ode mnie, nade mną, przede mną, we mnie.",
+        "Dove l'italiano dice sempre «ti», il polacco distingue: ti vedo = widzę cię (accusativo), ti do = daję ci (dativo), ti aiuto = pomagam ci (pomagać vuole il dativo).",
+        "Mi atono non va mai all'inizio della frase: non «Mi się podoba», ma Podoba mi się oppure, con enfasi, Mnie się podoba."
+      ]
+    },
+    {
+      "id": "declinazione-terza-persona",
+      "title": "Pronomi di terza persona nei casi: on, ona, ono, oni, one",
+      "level": "A2",
+      "summary": "On e ono fanno jego/go e jemu/mu, ona fa jej, ją, nią; oni e one fanno ich e im; all'accusativo ono e one hanno je.",
+      "explanation": "I pronomi di terza persona sostituiscono un nome già detto, come lo, la, gli, le, loro in italiano. Maschile e neutro hanno genitivo jego/go e dativo jemu/mu; all'accusativo il maschile ha jego/go (widzę go, lo vedo), il neutro je (widzę je). Il femminile ha jej al genitivo e al dativo, ją all'accusativo, nią allo strumentale e niej al locativo. Al plurale ich vale per il genitivo e per l'accusativo maschile personale (widzę ich, li vedo), je per l'accusativo di one (widzę je, le vedo), im per il dativo. Strumentale e locativo si usano solo con preposizioni, quindi hanno sempre la n-: z nim, o niej, z nimi, o nich.",
+      "tables": [
+        {
+          "caption": "On, ono, ona, oni, one nei casi (dopo preposizione: forme in n-)",
+          "headers": [
+            "caso",
+            "on",
+            "ono",
+            "ona",
+            "oni",
+            "one"
+          ],
+          "rows": [
+            [
+              "nominativo",
+              "on",
+              "ono",
+              "ona",
+              "oni",
+              "one"
+            ],
+            [
+              "genitivo",
+              "jego, go, niego",
+              "jego, go, niego",
+              "jej, niej",
+              "ich, nich",
+              "ich, nich"
+            ],
+            [
+              "dativo",
+              "jemu, mu, niemu",
+              "jemu, mu, niemu",
+              "jej, niej",
+              "im, nim",
+              "im, nim"
+            ],
+            [
+              "accusativo",
+              "jego, go, niego",
+              "je, nie",
+              "ją, nią",
+              "ich, nich",
+              "je, nie"
+            ],
+            [
+              "strumentale",
+              "nim",
+              "nim",
+              "nią",
+              "nimi",
+              "nimi"
+            ],
+            [
+              "locativo",
+              "nim",
+              "nim",
+              "niej",
+              "nich",
+              "nich"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "go",
+          "keyword": "GOMITOLO",
+          "stands_for": "lo (accusativo maschile)"
+        },
+        {
+          "part": "mu",
+          "keyword": "MUCCA",
+          "stands_for": "gli (dativo maschile)"
+        },
+        {
+          "part": "ją",
+          "keyword": "IONIO",
+          "stands_for": "la (accusativo femminile)"
+        },
+        {
+          "part": "im",
+          "keyword": "IMBUTO",
+          "stands_for": "a loro (dativo plurale)"
+        }
+      ],
+      "story": "Un GOMITOLO di lana rotola giù dalla collina e si infila fra le zampe di una MUCCA, che inciampa e vola fino al mar IONIO. Lì viene risucchiata, muggendo disperata, da un IMBUTO gigante piantato in mezzo alle onde. Il pescatore che guarda non ripete «la mucca, la mucca»: gli basta indicarla e dire LA vedo!",
+      "art_direction": "Hill above a blue sea, slapstick. Beat 1: a ball of wool (GOMITOLO) rolls downhill. Beat 2: it tangles the legs of a cow (MUCCA), which flips into the air. Beat 3: the cow lands in the Ionian Sea (IONIO), a sign reads «Ionio». Beat 4: a giant funnel (IMBUTO) sucks her down, spinning. Punchline: a fisherman just points at the cow and says one short word instead of her name: the pronoun replaces the noun.",
+      "banner": "go · mu · ją · jej · ich",
+      "examples": [
+        {
+          "pl": "Znam go.",
+          "it": "Lo conosco.",
+          "highlight": "go"
+        },
+        {
+          "pl": "Widzę ją codziennie.",
+          "it": "La vedo ogni giorno.",
+          "highlight": "ją"
+        },
+        {
+          "pl": "Powiedz mu prawdę.",
+          "it": "Digli la verità.",
+          "highlight": "mu"
+        },
+        {
+          "pl": "Daj jej spokój.",
+          "it": "Lasciala in pace.",
+          "highlight": "jej"
+        },
+        {
+          "pl": "Zadzwonię do nich jutro.",
+          "it": "Li chiamo domani.",
+          "highlight": "do nich"
+        },
+        {
+          "pl": "Te kwiaty są piękne, kupię je.",
+          "it": "Questi fiori sono belli, li compro.",
+          "highlight": "je"
+        }
+      ],
+      "pitfalls": [
+        "All'accusativo il femminile è ją, non jej: widzę ją (la vedo), ma daję jej (le do).",
+        "Per gruppi senza uomini l'accusativo è je, non ich: widzę dziewczyny, widzę je; con almeno un uomo widzę ich.",
+        "Dopo un verbo negato l'accusativo diventa genitivo: widzę ją, ma nie widzę jej; kupię je, ma nie kupię ich.",
+        "Ich è anche il possessivo «loro»: ich dom (la loro casa); non confonderlo con znam ich (li conosco)."
+      ]
+    },
+    {
+      "id": "forme-lunghe-e-brevi",
+      "title": "Forme lunghe e brevi: jego o go, mnie o mi?",
+      "level": "B1",
+      "summary": "La forma breve (mi, cię, ci, go, mu) è atona e segue il verbo; la lunga (mnie, ciebie, tobie, jego, jemu) è accentata e serve per enfasi, contrasto e inizio frase.",
+      "explanation": "Le forme brevi sono come i pronomi atoni italiani mi, ti, lo, gli: non portano accento e si appoggiano alle parole vicine, quindi non possono stare all'inizio della frase né portare enfasi: Widzę go, Daj mi. Le forme lunghe sono toniche come me, te, lui: si usano quando il pronome è contrapposto a un altro o messo in risalto (Jego znam, ale jej nie), all'inizio della frase e da sole in una risposta (Komu to dać? – Jemu). Dopo una preposizione si usa sempre la forma lunga: dla ciebie, do niego. Per ja la coppia è mnie/mi solo al dativo, altrove mnie è l'unica forma. Il femminile e il plurale (jej, ją, ich, im) hanno una sola forma, che vale per tutti gli usi.",
+      "tables": [
+        {
+          "caption": "Forme brevi e lunghe",
+          "headers": [
+            "pronome e caso",
+            "breve (atona)",
+            "lunga (tonica)"
+          ],
+          "rows": [
+            [
+              "ja, dativo",
+              "mi",
+              "mnie"
+            ],
+            [
+              "ty, genitivo e accusativo",
+              "cię",
+              "ciebie"
+            ],
+            [
+              "ty, dativo",
+              "ci",
+              "tobie"
+            ],
+            [
+              "on, genitivo e accusativo",
+              "go",
+              "jego"
+            ],
+            [
+              "on e ono, dativo",
+              "mu",
+              "jemu"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "tobie",
+          "keyword": "TOBIA",
+          "stands_for": "forma lunga: accentata, in risalto"
+        },
+        {
+          "part": "ci",
+          "keyword": "CIGNO",
+          "stands_for": "forma breve: atona, nell'ombra"
+        },
+        {
+          "part": "jemu",
+          "keyword": "EMU",
+          "stands_for": "forma lunga: enfasi, inizio frase"
+        },
+        {
+          "part": "mu",
+          "keyword": "MUCCA",
+          "stands_for": "forma breve: dopo il verbo"
+        }
+      ],
+      "story": "TOBIA, sotto un riflettore accecante, lancia una torta alla panna verso un CIGNO che scivola via nell'ombra senza che nessuno lo noti. La torta lo manca e centra in pieno un EMU illuminato dal faro, che strilla davanti a tutti, mentre dietro di lui una MUCCA rumina tranquilla al buio. Chi sta sotto la luce è la forma lunga, ACCENTATA; chi resta nell'ombra è quella breve.",
+      "art_direction": "Theatre stage with one spotlight, slapstick. Beat 1: a boy (TOBIA) in the spotlight throws a cream pie. Beat 2: a swan (CIGNO) glides away unnoticed in the dark. Beat 3: the pie hits an emu (EMU) standing in the light, which screams theatrically. Beat 4: behind it a cow (MUCCA) chews calmly in the shadow. Punchline: the spotlight shows the long, stressed forms; the short ones stay in the dark.",
+      "banner": "tobie/ci · jemu/mu",
+      "examples": [
+        {
+          "pl": "Ciebie kocham, nie jego.",
+          "it": "È te che amo, non lui.",
+          "highlight": "Ciebie"
+        },
+        {
+          "pl": "Widzę go codziennie.",
+          "it": "Lo vedo ogni giorno.",
+          "highlight": "go"
+        },
+        {
+          "pl": "Jego znam, ale jej nie.",
+          "it": "Lui lo conosco, lei no.",
+          "highlight": "Jego"
+        },
+        {
+          "pl": "Komu to dać? – Jemu.",
+          "it": "A chi darlo? – A lui.",
+          "highlight": "Jemu"
+        },
+        {
+          "pl": "Podoba mi się ten film.",
+          "it": "Questo film mi piace.",
+          "highlight": "mi"
+        },
+        {
+          "pl": "Mnie się podoba, a tobie?",
+          "it": "A me piace, e a te?",
+          "highlight": "Mnie"
+        }
+      ],
+      "pitfalls": [
+        "Mai una forma breve all'inizio: «Go widzę» o «Mi się podoba» sono sbagliati; si dice Widzę go, Podoba mi się.",
+        "Mai una forma breve dopo preposizione: dla ciebie, do niego, non «dla cię» o «do go».",
+        "La forma breve tende a stare presto nella frase, vicino al verbo: Dałem mu wczoraj książkę suona più naturale di «Dałem wczoraj książkę mu»."
+      ]
+    },
+    {
+      "id": "pronomi-dopo-preposizione",
+      "title": "Pronomi dopo preposizione: dla niego, z nią, o nich",
+      "level": "A2",
+      "summary": "Dopo una preposizione i pronomi di terza persona prendono una n- iniziale: jego → dla niego, ją → na nią, ich → o nich, im → dzięki nim.",
+      "explanation": "Quando seguono una preposizione, i pronomi on, ona, ono, oni, one cominciano con n-: dla niego (per lui), z nią (con lei), o nich (di loro), u niej (da lei). Dopo preposizione si usa sempre la forma lunga: niego, niemu, mai go o mu. Per questo strumentale e locativo, che compaiono solo con preposizioni, hanno soltanto le forme in n-: nim, nią, nimi, niej, nich. Le forme lunghe sono toniche; con un pronome di una sillaba preposizione e pronome si pronunciano come una parola sola e l'accento cade spesso sulla preposizione: dla mnie, do nas, przy nim. Ja, ty, my, wy non prendono mai la n-: dla mnie, z tobą, o nas.",
+      "tables": [
+        {
+          "caption": "Terza persona senza e con preposizione",
+          "headers": [
+            "pronome e caso",
+            "senza preposizione",
+            "con preposizione"
+          ],
+          "rows": [
+            [
+              "on, genitivo",
+              "jego, go",
+              "dla niego"
+            ],
+            [
+              "on, dativo",
+              "jemu, mu",
+              "dzięki niemu"
+            ],
+            [
+              "on, accusativo",
+              "jego, go",
+              "na niego"
+            ],
+            [
+              "on, strumentale",
+              "—",
+              "z nim"
+            ],
+            [
+              "ona, genitivo",
+              "jej",
+              "u niej"
+            ],
+            [
+              "ona, accusativo",
+              "ją",
+              "na nią"
+            ],
+            [
+              "ona, strumentale",
+              "—",
+              "z nią"
+            ],
+            [
+              "oni, genitivo",
+              "ich",
+              "dla nich"
+            ],
+            [
+              "oni, dativo",
+              "im",
+              "dzięki nim"
+            ],
+            [
+              "oni, strumentale",
+              "—",
+              "z nimi"
+            ],
+            [
+              "one, accusativo",
+              "je",
+              "na nie"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "niego",
+          "keyword": "NEGOZIO",
+          "stands_for": "lui dopo preposizione"
+        },
+        {
+          "part": "nią",
+          "keyword": "GNOMO",
+          "stands_for": "lei dopo preposizione"
+        },
+        {
+          "part": "nich",
+          "keyword": "NICCHIA",
+          "stands_for": "loro dopo preposizione"
+        }
+      ],
+      "story": "Sulla porta di un NEGOZIO c'è un'insegna con scritto «dla», e chiunque ci passa sotto si ritrova una enorme lettera n appiccicata sulla fronte. Entra uno GNOMO, e paf: la n gli si incolla in testa. Lo gnomo scappa urlando a nascondersi in una NICCHIA del muro, ma la n non si stacca più: dopo la preposizione, il pronome resta con la n.",
+      "art_direction": "Quaint shop street, absurd comedy. Setup: a shop (NEGOZIO) door with a sign reading «dla»; every customer walking under it gets a big letter n stuck on the forehead. Beat 1: a gnome (GNOMO) enters, pop, an n sticks on his head. Beat 2: he runs screaming and hides in a wall niche (NICCHIA). Punchline: he peeks out, the n still glued on: after a preposition the pronoun keeps its n.",
+      "banner": "dla niego · z nią · o nich",
+      "examples": [
+        {
+          "pl": "To prezent dla niego.",
+          "it": "È un regalo per lui.",
+          "highlight": "dla niego"
+        },
+        {
+          "pl": "Idę z nią do kina.",
+          "it": "Vado al cinema con lei.",
+          "highlight": "z nią"
+        },
+        {
+          "pl": "Często myślę o nich.",
+          "it": "Penso spesso a loro.",
+          "highlight": "o nich"
+        },
+        {
+          "pl": "Mieszkam u niej.",
+          "it": "Abito da lei.",
+          "highlight": "u niej"
+        },
+        {
+          "pl": "Czekam na nie.",
+          "it": "Le aspetto.",
+          "highlight": "na nie"
+        }
+      ],
+      "pitfalls": [
+        "La n- è solo per il pronome personale, non per il possessivo: dla niego (per lui) ma dla jego brata (per suo fratello); z nią (con lei) ma z jej mamą (con sua madre).",
+        "Ja, ty, my, wy e il riflessivo non prendono la n-: dla mnie, do ciebie, o nas, u was, dla siebie.",
+        "Na nie (le, loro: accusativo di one) si scrive come la negazione nie, ma è un'altra parola: Czekam na nie = le aspetto."
+      ]
+    },
+    {
+      "id": "possessivi",
+      "title": "Possessivi: mój, twój, nasz, wasz; jego, jej, ich",
+      "level": "A1",
+      "summary": "Mój, twój, nasz, wasz si accordano col nome posseduto come aggettivi; jego (di lui), jej (di lei) e ich (di loro) non cambiano mai.",
+      "explanation": "In polacco non c'è l'articolo: «il mio libro» è semplicemente moja książka. Mój, twój, nasz e wasz si comportano come aggettivi e si accordano in genere, numero e caso col nome posseduto: mój brat, moja siostra, moje dziecko, moi rodzice, z moim bratem. Alla terza persona invece la forma dice chi è il possessore: jego se è un uomo, jej se è una donna, ich se sono più persone, e queste forme non cambiano mai: jego siostra, z jego siostrą, jej brat, ich dom. Così sparisce l'ambiguità dell'italiano «suo». Per il Lei si usa il genitivo pana, pani, państwa: Czy to pana płaszcz?",
+      "tables": [
+        {
+          "caption": "Possessivi variabili al nominativo",
+          "headers": [
+            "",
+            "m.",
+            "f.",
+            "n.",
+            "pl. maschile personale",
+            "pl. altri"
+          ],
+          "rows": [
+            [
+              "mio",
+              "mój",
+              "moja",
+              "moje",
+              "moi",
+              "moje"
+            ],
+            [
+              "tuo",
+              "twój",
+              "twoja",
+              "twoje",
+              "twoi",
+              "twoje"
+            ],
+            [
+              "nostro",
+              "nasz",
+              "nasza",
+              "nasze",
+              "nasi",
+              "nasze"
+            ],
+            [
+              "vostro",
+              "wasz",
+              "wasza",
+              "wasze",
+              "wasi",
+              "wasze"
+            ]
+          ]
+        },
+        {
+          "caption": "Mój nei casi singolari (twój, nasz, wasz allo stesso modo)",
+          "headers": [
+            "caso",
+            "maschile e neutro",
+            "femminile"
+          ],
+          "rows": [
+            [
+              "genitivo",
+              "mojego",
+              "mojej"
+            ],
+            [
+              "dativo",
+              "mojemu",
+              "mojej"
+            ],
+            [
+              "accusativo",
+              "mój, mojego (animato); moje (n.)",
+              "moją"
+            ],
+            [
+              "strumentale",
+              "moim",
+              "moją"
+            ],
+            [
+              "locativo",
+              "moim",
+              "mojej"
+            ]
+          ]
+        },
+        {
+          "caption": "Possessivi invariabili",
+          "headers": [
+            "possessore",
+            "forma",
+            "esempi"
+          ],
+          "rows": [
+            [
+              "lui",
+              "jego",
+              "jego brat, jego siostra"
+            ],
+            [
+              "lei",
+              "jej",
+              "jej brat, jej dom"
+            ],
+            [
+              "loro",
+              "ich",
+              "ich dzieci, ich samochód"
+            ],
+            [
+              "Lei (a un uomo)",
+              "pana",
+              "pana płaszcz"
+            ],
+            [
+              "Lei (a una donna)",
+              "pani",
+              "pani torebka"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "mój",
+          "keyword": "MULO",
+          "stands_for": "mio"
+        },
+        {
+          "part": "twój",
+          "keyword": "TUFFATORE",
+          "stands_for": "tuo"
+        },
+        {
+          "part": "wasz",
+          "keyword": "VASCELLO",
+          "stands_for": "vostro (nasz: nostro)"
+        }
+      ],
+      "story": "Un MULO stracarico di valigie scivola su una banchina bagnata e travolge un TUFFATORE in costume, che vola in aria con tutti i bagagli e atterra sul ponte di un VASCELLO pirata. I pirati si gettano sulle valigie e ognuno ne stringe una al petto, gridando: «È MIA! È MIO!»",
+      "art_direction": "Harbour, pirate slapstick. Beat 1: a mule (MULO) loaded with suitcases slips on a wet quay. Beat 2: it knocks over a diver (TUFFATORE) in swimsuit, who flies up with all the luggage. Beat 3: everything crashes onto the deck of a pirate ship (VASCELLO). Punchline: every pirate hugs one suitcase, each with a name tag, shouting «mine!»: possession.",
+      "banner": "mój twój nasz · jego jej ich",
+      "examples": [
+        {
+          "pl": "To jest mój brat.",
+          "it": "Questo è mio fratello.",
+          "highlight": "mój"
+        },
+        {
+          "pl": "Gdzie jest twoja torba?",
+          "it": "Dov'è la tua borsa?",
+          "highlight": "twoja"
+        },
+        {
+          "pl": "Nasi przyjaciele mieszkają w Krakowie.",
+          "it": "I nostri amici abitano a Cracovia.",
+          "highlight": "Nasi"
+        },
+        {
+          "pl": "Znam jego siostrę.",
+          "it": "Conosco sua sorella (di lui).",
+          "highlight": "jego siostrę"
+        },
+        {
+          "pl": "Jej brat jest lekarzem.",
+          "it": "Suo fratello (di lei) è medico.",
+          "highlight": "Jej"
+        }
+      ],
+      "pitfalls": [
+        "Niente articolo: «il mio» è solo mój; e spesso il possessivo si omette quando è ovvio: Dzwonię do mamy, chiamo mia madre.",
+        "Jego o jej dipende dal possessore, non dalla cosa posseduta: «sua madre» è jego matka se è la madre di lui, jej matka se è la madre di lei.",
+        "Moi, twoi, nasi, wasi sono solo per gruppi con almeno un uomo: moi rodzice, nasi koledzy; per il resto moje, nasze: moje koleżanki."
+      ]
+    },
+    {
+      "id": "possessivo-swoj",
+      "title": "Il possessivo riflessivo swój",
+      "level": "B1",
+      "summary": "Swój significa «il proprio» e rimanda al soggetto: alla terza persona, se il possessore è il soggetto, è obbligatorio, perché jego, jej, ich indicherebbero un'altra persona.",
+      "explanation": "Swój si declina come mój (swój, swoja, swoje, swoi) e rimanda sempre al soggetto della stessa frase. Alla terza persona la scelta cambia il senso: Marek czyta swoją książkę (legge il proprio libro), Marek czyta jego książkę (legge il libro di un altro uomo). Con ja, ty, my, wy si può usare sia swój sia mój, twój, nasz, wasz, ma swój è molto frequente: Biorę swoją torbę oppure Biorę moją torbę. Swój non può far parte del soggetto: si dice Jego brat mieszka w Rzymie, mai «Swój brat». In una frase subordinata swój si riferisce al soggetto di quella frase.",
+      "tables": [
+        {
+          "caption": "Swój o jego, jej, ich?",
+          "headers": [
+            "frase",
+            "significato"
+          ],
+          "rows": [
+            [
+              "Ania dzwoni do swojej mamy.",
+              "Ania chiama sua madre (la madre di Ania)."
+            ],
+            [
+              "Ania dzwoni do jej mamy.",
+              "Ania chiama la madre di un'altra donna."
+            ],
+            [
+              "Oni sprzedali swój dom.",
+              "Hanno venduto la loro casa (la propria)."
+            ],
+            [
+              "Oni sprzedali ich dom.",
+              "Hanno venduto la casa di altre persone."
+            ],
+            [
+              "Jego brat mieszka w Rzymie.",
+              "Suo fratello abita a Roma (nel soggetto swój è impossibile)."
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "swój",
+          "keyword": "SFOGLIATELLA",
+          "stands_for": "il proprio, del soggetto"
+        },
+        {
+          "part": "jego",
+          "keyword": "IENA",
+          "stands_for": "di un altro uomo"
+        }
+      ],
+      "story": "Un signore panciuto stringe al petto la sua SFOGLIATELLA, la propria, e la difende con le unghie e coi denti. Arriva una IENA ghignante, ma non osa toccarla: ruba invece quella del vicino, che scoppia a piangere. Una sfogliatella è la PROPRIA del soggetto, l'altra è di un altro.",
+      "art_direction": "Neapolitan pastry shop, comic tension. Setup: a chubby man hugs his own pastry (SFOGLIATELLA), a glowing arrow from the pastry back to him. Beat 1: a grinning hyena (IENA) sneaks in, sniffs his pastry, backs off. Beat 2: it snatches the neighbour's pastry instead; the neighbour bursts into tears. Punchline: two arrows: one loops back to the man (his own), one points to the other person: own versus someone else's.",
+      "banner": "swój = del soggetto",
+      "examples": [
+        {
+          "pl": "Piotr kocha swoją żonę.",
+          "it": "Piotr ama sua moglie.",
+          "highlight": "swoją żonę"
+        },
+        {
+          "pl": "Każdy ma swoje problemy.",
+          "it": "Ognuno ha i suoi problemi.",
+          "highlight": "swoje"
+        },
+        {
+          "pl": "Wziąłem swój parasol.",
+          "it": "Ho preso il mio ombrello.",
+          "highlight": "swój parasol"
+        },
+        {
+          "pl": "Dzieci bawią się swoimi zabawkami.",
+          "it": "I bambini giocano con i loro giocattoli.",
+          "highlight": "swoimi zabawkami"
+        },
+        {
+          "pl": "Ewa rozmawia z jej mężem.",
+          "it": "Ewa parla con il marito di lei (di un'altra donna).",
+          "highlight": "jej mężem"
+        }
+      ],
+      "pitfalls": [
+        "L'italiano dice «suo» in tutti e due i casi; in polacco Paweł myje swój samochód e Paweł myje jego samochód sono due fatti diversi: nel secondo lava l'auto di un altro.",
+        "Swój non sta mai nel soggetto: «Swoja mama dzwoni» è sbagliato, si dice Jego mama dzwoni.",
+        "Espressioni fisse: mieć swoje zdanie (avere la propria opinione), postawić na swoim (spuntarla), robić swoje (badare alle proprie cose)."
+      ]
+    },
+    {
+      "id": "riflessivo-sie-siebie",
+      "title": "Il riflessivo: się, siebie, sobie, sobą",
+      "level": "A2",
+      "summary": "Il riflessivo è uguale per tutte le persone: się o siebie all'accusativo, siebie al genitivo, sobie al dativo e al locativo, sobą allo strumentale.",
+      "explanation": "In italiano il riflessivo cambia con la persona (mi lavo, ti lavi, si lava); in polacco è sempre lo stesso: myję się, myjesz się, myje się. Się è la forma breve e atona dell'accusativo, siebie quella tonica, usata per enfasi e dopo preposizione: Widzę siebie w lustrze, Kupiłem to dla siebie. Il dativo è sobie (Kupiłem sobie kawę, mi sono comprato un caffè), lo strumentale sobą (Rozmawiamy ze sobą), il locativo sobie (Mówi tylko o sobie). Il riflessivo non ha nominativo e può avere anche valore reciproco: Znamy się, ci conosciamo; Pomagamy sobie, ci aiutiamo a vicenda.",
+      "tables": [
+        {
+          "caption": "Il pronome riflessivo nei casi",
+          "headers": [
+            "caso",
+            "forma",
+            "esempio"
+          ],
+          "rows": [
+            [
+              "genitivo",
+              "siebie",
+              "Jest z siebie zadowolony."
+            ],
+            [
+              "dativo",
+              "sobie",
+              "Kupiłam sobie sukienkę."
+            ],
+            [
+              "accusativo",
+              "się, siebie",
+              "Myję się. Widzę siebie w lustrze."
+            ],
+            [
+              "strumentale",
+              "sobą",
+              "Rozmawiamy ze sobą."
+            ],
+            [
+              "locativo",
+              "sobie",
+              "Mówi tylko o sobie."
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "się",
+          "keyword": "SCENA",
+          "stands_for": "sé, forma breve (accusativo)"
+        },
+        {
+          "part": "siebie",
+          "keyword": "SCERIFFO",
+          "stands_for": "sé, forma tonica e dopo preposizione"
+        },
+        {
+          "part": "sobie",
+          "keyword": "SORBETTO",
+          "stands_for": "a sé (dativo) e in sé (locativo)"
+        }
+      ],
+      "story": "Sulla SCENA di un teatro western, uno SCERIFFO tutto solo davanti a uno specchio si pettina i baffi, si fa l'occhiolino e si punta contro la pistola, terrorizzato da sé stesso. Poi si calma, si offre un SORBETTO gigante, se lo porge con un inchino e lo mangia sorridendo al proprio riflesso: tutto torna a SÉ STESSO.",
+      "art_direction": "Western theatre stage, solo slapstick. Beat 1: an empty stage (SCENA) with a big mirror. Beat 2: a sheriff (SCERIFFO) combs his moustache, winks at himself, then points his gun at his own reflection and jumps in fright. Beat 3: he hands himself a giant sorbet (SORBETTO) with a bow and eats it. Punchline: a looping arrow goes from the sheriff back to himself: the action returns to the subject.",
+      "banner": "się · siebie · sobie · sobą",
+      "examples": [
+        {
+          "pl": "Myję się.",
+          "it": "Mi lavo.",
+          "highlight": "się"
+        },
+        {
+          "pl": "Kupiłem sobie nowy telefon.",
+          "it": "Mi sono comprato un telefono nuovo.",
+          "highlight": "sobie"
+        },
+        {
+          "pl": "On myśli tylko o sobie.",
+          "it": "Lui pensa solo a sé.",
+          "highlight": "o sobie"
+        },
+        {
+          "pl": "Weź parasol ze sobą.",
+          "it": "Porta l'ombrello con te.",
+          "highlight": "ze sobą"
+        },
+        {
+          "pl": "Znamy się od lat.",
+          "it": "Ci conosciamo da anni.",
+          "highlight": "się"
+        },
+        {
+          "pl": "Jesteś z siebie dumna?",
+          "it": "Sei fiera di te?",
+          "highlight": "z siebie"
+        }
+      ],
+      "pitfalls": [
+        "Con i verbi riflessivi si usa sempre się, anche alla prima e alla seconda persona: myję się (mi lavo), non «myję mnie».",
+        "Się non va all'inizio della frase e sta vicino al verbo: Nazywam się Anna; Jak się nazywasz?",
+        "Sobie ha anche un uso colloquiale di piacere o calma: Siedzę sobie w ogrodzie, me ne sto seduto in giardino.",
+        "Ze sobą vuol dire anche «con sé, addosso»: Masz ze sobą dokumenty? (Hai con te i documenti?)."
+      ]
+    },
+    {
+      "id": "dimostrativi",
+      "title": "Dimostrativi: ten, ta, to, ci, te e tamten",
+      "level": "A1",
+      "summary": "«Questo» si dice ten (m.), ta (f.), to (n.), ci (pl. maschile personale), te (altri plurali); l'accusativo femminile è tę; «quello là» è tamten.",
+      "explanation": "Ten, ta, to indicano qualcosa di vicino o già nominato e si accordano col nome: ten dom, ta kobieta, to okno, ci ludzie, te książki. Si declinano come aggettivi: tego, temu, tym al maschile e neutro; tej, tę, tą al femminile; tych, tym, tymi al plurale. L'accusativo femminile corretto è tę (Znam tę kobietę); nel parlato si sente spesso tą, ma nella lingua curata si usa tę. Tamten (tamta, tamto, tamci, tamte) indica ciò che è lontano o l'altro di due: ten czy tamten? Poiché non esistono articoli, ten fa spesso le veci dell'articolo determinativo: Ten film był świetny, il film (di cui parlavamo) era fantastico.",
+      "tables": [
+        {
+          "caption": "Ten al nominativo e all'accusativo; tamten",
+          "headers": [
+            "",
+            "m.",
+            "f.",
+            "n.",
+            "pl. maschile personale",
+            "pl. altri"
+          ],
+          "rows": [
+            [
+              "nominativo",
+              "ten",
+              "ta",
+              "to",
+              "ci",
+              "te"
+            ],
+            [
+              "accusativo",
+              "ten, tego (animato)",
+              "tę",
+              "to",
+              "tych",
+              "te"
+            ],
+            [
+              "lontano (nom.)",
+              "tamten",
+              "tamta",
+              "tamto",
+              "tamci",
+              "tamte"
+            ]
+          ]
+        },
+        {
+          "caption": "Ten negli altri casi",
+          "headers": [
+            "caso",
+            "m. e n.",
+            "f.",
+            "plurale"
+          ],
+          "rows": [
+            [
+              "genitivo",
+              "tego",
+              "tej",
+              "tych"
+            ],
+            [
+              "dativo",
+              "temu",
+              "tej",
+              "tym"
+            ],
+            [
+              "strumentale",
+              "tym",
+              "tą",
+              "tymi"
+            ],
+            [
+              "locativo",
+              "tym",
+              "tej",
+              "tych"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "ten",
+          "keyword": "TENDA",
+          "stands_for": "questo (maschile)"
+        },
+        {
+          "part": "ta",
+          "keyword": "TAZZA",
+          "stands_for": "questa (femminile)"
+        },
+        {
+          "part": "to",
+          "keyword": "TOPO",
+          "stands_for": "questo (neutro)"
+        },
+        {
+          "part": "tę",
+          "keyword": "TEIERA",
+          "stands_for": "questa (accusativo femminile)"
+        }
+      ],
+      "story": "Da una TENDA da campeggio rotola fuori una TAZZA di tè bollente, che si rovescia dritta in testa a un TOPO. Il topo, fumante di rabbia, afferra una TEIERA dal tavolo, la solleva in alto e punta il dito: «Voglio QUESTA, non quella là!»",
+      "art_direction": "Campsite, cartoon chaos. Beat 1: a tent (TENDA) shakes. Beat 2: a steaming cup (TAZZA) rolls out of it. Beat 3: it spills onto a mouse (TOPO), steam from its ears. Beat 4: the furious mouse grabs a teapot (TEIERA) and lifts it high. Punchline: the mouse points hard with its finger at the teapot in its hands, then waves away another far one: THIS one, not that one.",
+      "banner": "ten · ta · to · ci · te · tę",
+      "examples": [
+        {
+          "pl": "Poproszę tę bluzkę.",
+          "it": "Vorrei questa camicetta.",
+          "highlight": "tę bluzkę"
+        },
+        {
+          "pl": "Ten pan jest moim szefem.",
+          "it": "Questo signore è il mio capo.",
+          "highlight": "Ten pan"
+        },
+        {
+          "pl": "Kim są ci ludzie?",
+          "it": "Chi sono queste persone?",
+          "highlight": "ci ludzie"
+        },
+        {
+          "pl": "Te buty są wygodne.",
+          "it": "Queste scarpe sono comode.",
+          "highlight": "Te buty"
+        },
+        {
+          "pl": "Nie ten, tamten!",
+          "it": "Non questo, quello là!",
+          "highlight": "tamten"
+        },
+        {
+          "pl": "To jest moja siostra.",
+          "it": "Questa è mia sorella.",
+          "highlight": "To jest"
+        }
+      ],
+      "pitfalls": [
+        "Tę (accusativo) e tą (strumentale) si confondono anche tra polacchi: Lubię tę piosenkę, ma Idę z tą dziewczyną.",
+        "To jest / To są presentano qualcosa e non cambiano col genere: To jest moja siostra, To są moi rodzice, non «Ta jest moja siostra».",
+        "Ci è solo per gruppi di persone con almeno un uomo: ci studenci, ma te studentki, te psy."
+      ]
+    },
+    {
+      "id": "kto-co",
+      "title": "Kto e co: chi e che cosa nei casi",
+      "level": "A2",
+      "summary": "Kto (chi) e co (che cosa) si declinano: kogo, komu, kim per le persone, czego, czemu, czym per le cose; la domanda prende il caso della risposta.",
+      "explanation": "In polacco la parola interrogativa si declina e prende lo stesso caso che avrà la risposta, scelto dal verbo o dalla preposizione: Kogo widzisz? (accusativo), Komu dajesz prezent? (dativo), Z kim idziesz? (strumentale), O czym myślisz? (locativo). Kto vuole il verbo alla terza persona singolare e al passato il maschile, anche quando la risposta è una donna: Kto przyszedł? – Ania. Co vuole il verbo al neutro: Co się stało? All'accusativo co resta co (Co robisz?), ma con un verbo negato o che regge il genitivo diventa czego: Czego szukasz? Kto e co fanno anche da relativi dopo ten, ktoś, wszystko: Ten, kto pyta, nie błądzi; Wszystko, co mam.",
+      "tables": [
+        {
+          "caption": "Kto e co nei casi",
+          "headers": [
+            "caso",
+            "kto",
+            "co"
+          ],
+          "rows": [
+            [
+              "nominativo",
+              "kto",
+              "co"
+            ],
+            [
+              "genitivo",
+              "kogo",
+              "czego"
+            ],
+            [
+              "dativo",
+              "komu",
+              "czemu"
+            ],
+            [
+              "accusativo",
+              "kogo",
+              "co"
+            ],
+            [
+              "strumentale",
+              "kim (z kim)",
+              "czym (z czym)"
+            ],
+            [
+              "locativo (solo con preposizione)",
+              "o kim",
+              "o czym"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "komu",
+          "keyword": "COMÒ",
+          "stands_for": "a chi? (dativo)"
+        },
+        {
+          "part": "kim",
+          "keyword": "KIMONO",
+          "stands_for": "con chi? di chi parli? (strumentale, locativo)"
+        },
+        {
+          "part": "czym",
+          "keyword": "CIMICE",
+          "stands_for": "con che cosa? (strumentale)"
+        }
+      ],
+      "story": "Un vecchio COMÒ spalanca di colpo tutti i cassetti e sputa fuori un KIMONO di seta, che svolazza per la stanza come un fantasma e si posa su una CIMICE gigante. La cimice, intrappolata sotto la stoffa, si dimena e strilla domande a raffica: A CHI? Con CHI? Con che COSA?",
+      "art_direction": "Old bedroom at night, spooky comedy. Beat 1: an antique chest of drawers (COMÒ) bursts all its drawers open. Beat 2: a silk kimono (KIMONO) flies out and floats like a ghost. Beat 3: it lands on a giant bedbug (CIMICE). Punchline: the trapped bug wriggles under the silk, speech bubbles full of question marks with different case endings: question words that change case.",
+      "banner": "kogo? komu? z kim? czym?",
+      "examples": [
+        {
+          "pl": "Z kim rozmawiasz?",
+          "it": "Con chi parli?",
+          "highlight": "Z kim"
+        },
+        {
+          "pl": "Kogo szukasz?",
+          "it": "Chi cerchi?",
+          "highlight": "Kogo"
+        },
+        {
+          "pl": "Czego się boisz?",
+          "it": "Di che cosa hai paura?",
+          "highlight": "Czego"
+        },
+        {
+          "pl": "Komu to dajesz?",
+          "it": "A chi lo dai?",
+          "highlight": "Komu"
+        },
+        {
+          "pl": "O czym myślisz?",
+          "it": "A che cosa pensi?",
+          "highlight": "O czym"
+        },
+        {
+          "pl": "Kto to zrobił?",
+          "it": "Chi l'ha fatto?",
+          "highlight": "Kto"
+        }
+      ],
+      "pitfalls": [
+        "Kto vuole il verbo al singolare maschile anche se la risposta è una donna o un gruppo: Kto przyszedł? – Ania i Ewa.",
+        "Con i verbi che reggono il genitivo la domanda è czego, non co: Czego szukasz?, Czego potrzebujesz?, Czego nie rozumiesz?",
+        "«Pensare a» si dice myśleć o + locativo: O czym myślisz?, O kim myślisz?",
+        "Nel parlato czemu significa anche «perché?», come dlaczego: Czemu płaczesz?"
+      ]
+    },
+    {
+      "id": "ktory-jaki-czyj",
+      "title": "Który, jaki, czyj: quale, che tipo, di chi",
+      "level": "A2",
+      "summary": "Który chiede quale fra più cose e fa da relativo «che, il quale»; jaki chiede com'è, di che tipo; czyj chiede di chi è. Si declinano come aggettivi.",
+      "explanation": "Który si usa quando si sceglie fra elementi noti: Który autobus jedzie do centrum? Jaki chiede la qualità: Jaki jest twój nowy szef? (com'è?), Jaki to samochód? (che macchina è?). Czyj chiede il possessore e si accorda con la cosa posseduta: czyj (m.), czyja (f.), czyje (n. e plurale), czyi (plurale maschile personale). Który è anche il pronome relativo principale, il «che» italiano: prende genere e numero dal nome a cui si riferisce, ma il caso dalla propria frase: kobieta, którą kocham (accusativo); dom, w którym mieszkam (locativo). Davanti alla frase relativa c'è sempre la virgola.",
+      "tables": [
+        {
+          "caption": "Który nei casi (jaki uguale: jakiego, jakim...; ma pl. m. pers. jacy)",
+          "headers": [
+            "caso",
+            "m.",
+            "f.",
+            "n.",
+            "plurale"
+          ],
+          "rows": [
+            [
+              "nominativo",
+              "który",
+              "która",
+              "które",
+              "którzy (m. pers.), które"
+            ],
+            [
+              "genitivo",
+              "którego",
+              "której",
+              "którego",
+              "których"
+            ],
+            [
+              "dativo",
+              "któremu",
+              "której",
+              "któremu",
+              "którym"
+            ],
+            [
+              "accusativo",
+              "który, którego (animato)",
+              "którą",
+              "które",
+              "których (m. pers.), które"
+            ],
+            [
+              "strumentale",
+              "którym",
+              "którą",
+              "którym",
+              "którymi"
+            ],
+            [
+              "locativo",
+              "którym",
+              "której",
+              "którym",
+              "których"
+            ]
+          ]
+        },
+        {
+          "caption": "Czyj al nominativo",
+          "headers": [
+            "m.",
+            "f.",
+            "n.",
+            "pl. maschile personale",
+            "pl. altri"
+          ],
+          "rows": [
+            [
+              "czyj",
+              "czyja",
+              "czyje",
+              "czyi",
+              "czyje"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "który",
+          "keyword": "TURISTA",
+          "stands_for": "quale? e il relativo «che»"
+        },
+        {
+          "part": "jaki",
+          "keyword": "YAK",
+          "stands_for": "che tipo? com'è?"
+        },
+        {
+          "part": "czyj",
+          "keyword": "CIPOLLA",
+          "stands_for": "di chi?"
+        }
+      ],
+      "story": "Un TURISTA con il naso nella cartina sbaglia strada e finisce in groppa a uno YAK peloso, che parte al galoppo in mezzo al mercato e travolge una CIPOLLA gigante grossa come una botte. Il fruttivendolo, furioso, urla tre domande: QUALE turista? Che TIPO di bestia? DI CHI è questa cipolla?",
+      "art_direction": "Busy outdoor market, chase comedy. Beat 1: a tourist (TURISTA) with camera and map, lost. Beat 2: he lands on the back of a shaggy yak (YAK), which gallops through the stalls. Beat 3: they smash into a giant barrel-sized onion (CIPOLLA). Punchline: the greengrocer shouts three questions, with three big signs: which one? what kind? whose?",
+      "banner": "który? jaki? czyj?",
+      "examples": [
+        {
+          "pl": "Czyj to telefon?",
+          "it": "Di chi è questo telefono?",
+          "highlight": "Czyj"
+        },
+        {
+          "pl": "Który pokój jest mój?",
+          "it": "Quale stanza è la mia?",
+          "highlight": "Który"
+        },
+        {
+          "pl": "Jaka jest pogoda?",
+          "it": "Che tempo fa?",
+          "highlight": "Jaka"
+        },
+        {
+          "pl": "To jest kobieta, którą kocham.",
+          "it": "Questa è la donna che amo.",
+          "highlight": "którą"
+        },
+        {
+          "pl": "Dom, w którym mieszkam, jest stary.",
+          "it": "La casa in cui abito è vecchia.",
+          "highlight": "w którym"
+        }
+      ],
+      "pitfalls": [
+        "Il «che» relativo italiano è który, declinato: film, który widziałem (il film che ho visto); co relativo si usa soprattutto dopo to, coś, nic, wszystko: wszystko, co mam.",
+        "Davanti a który ci vuole sempre la virgola, anche dove in italiano non si mette.",
+        "Jaki samochód masz? chiede che tipo o che marca; Który samochód jest twój? chiede quale fra quelli che vediamo.",
+        "Al plurale maschile personale: którzy, jacy, czyi: ludzie, którzy tu pracują; jacy oni są?"
+      ]
+    },
+    {
+      "id": "indefiniti-ktos-cos",
+      "title": "Indefiniti: ktoś, coś, jakiś, gdzieś",
+      "level": "A2",
+      "summary": "Aggiungendo -ś a una parola interrogativa si ottiene un indefinito: kto → ktoś (qualcuno), co → coś (qualcosa), jaki → jakiś (un qualche), gdzie → gdzieś.",
+      "explanation": "Il suffisso -ś trasforma la domanda in un «qualche...» non meglio precisato: ktoś, coś, jakiś, czyjś, gdzieś, kiedyś, jakoś. Si declinano come kto, co, jaki con la -ś in fondo: kogoś, komuś, kimś; czegoś, czymś; jakiegoś, jakąś, jacyś. Dopo coś l'aggettivo va al genitivo, come il «di» italiano: coś dobrego, coś nowego (qualcosa di buono, di nuovo); dopo ktoś resta invece al nominativo: ktoś nowy. Con -kolwiek si ottiene «qualsiasi»: ktokolwiek, cokolwiek, jakikolwiek, gdziekolwiek; nel parlato si usa anche byle: byle co, una cosa qualunque.",
+      "tables": [
+        {
+          "caption": "Dalla domanda all'indefinito",
+          "headers": [
+            "domanda",
+            "indefinito",
+            "significato"
+          ],
+          "rows": [
+            [
+              "kto",
+              "ktoś",
+              "qualcuno"
+            ],
+            [
+              "co",
+              "coś",
+              "qualcosa"
+            ],
+            [
+              "jaki",
+              "jakiś",
+              "un qualche, un certo"
+            ],
+            [
+              "czyj",
+              "czyjś",
+              "di qualcuno"
+            ],
+            [
+              "gdzie",
+              "gdzieś",
+              "da qualche parte"
+            ],
+            [
+              "kiedy",
+              "kiedyś",
+              "una volta, un giorno"
+            ],
+            [
+              "jak",
+              "jakoś",
+              "in qualche modo"
+            ]
+          ]
+        },
+        {
+          "caption": "Ktoś e coś nei casi",
+          "headers": [
+            "caso",
+            "ktoś",
+            "coś"
+          ],
+          "rows": [
+            [
+              "genitivo",
+              "kogoś",
+              "czegoś"
+            ],
+            [
+              "dativo",
+              "komuś",
+              "czemuś"
+            ],
+            [
+              "accusativo",
+              "kogoś",
+              "coś"
+            ],
+            [
+              "strumentale",
+              "kimś",
+              "czymś"
+            ],
+            [
+              "locativo",
+              "kimś",
+              "czymś"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-ś",
+          "keyword": "SCIARPA",
+          "stands_for": "qualche: non si sa chi o che cosa"
+        },
+        {
+          "part": "coś",
+          "keyword": "ZOCCOLO",
+          "stands_for": "qualcosa (ktoś: qualcuno)"
+        }
+      ],
+      "story": "Una SCIARPA rossa vola giù da un balcone, trascinata dal vento, e si arrotola attorno a uno ZOCCOLO abbandonato in mezzo alla strada. Tutto il quartiere si ferma a fissarli: di chi saranno? QUALCUNO li ha persi, chissà chi, chissà dove, chissà quando.",
+      "art_direction": "Windy old-town street, mysterious and funny. Beat 1: a red scarf (SCIARPA) flies off a balcony. Beat 2: it wraps itself around a lone wooden clog (ZOCCOLO) in the middle of the road. Punchline: neighbours lean out of every window scratching their heads; a silhouette with a question mark in place of a face appears above the clog: someone, nobody knows who.",
+      "banner": "kto→ktoś · co→coś · -ś",
+      "examples": [
+        {
+          "pl": "Ktoś puka.",
+          "it": "Qualcuno bussa.",
+          "highlight": "Ktoś"
+        },
+        {
+          "pl": "Chcesz coś do picia?",
+          "it": "Vuoi qualcosa da bere?",
+          "highlight": "coś"
+        },
+        {
+          "pl": "Szukam kogoś, kto mówi po włosku.",
+          "it": "Cerco qualcuno che parli italiano.",
+          "highlight": "kogoś"
+        },
+        {
+          "pl": "Zjedzmy coś dobrego.",
+          "it": "Mangiamo qualcosa di buono.",
+          "highlight": "coś dobrego"
+        },
+        {
+          "pl": "Jakiś pan czeka na ciebie.",
+          "it": "Un signore ti aspetta.",
+          "highlight": "Jakiś pan"
+        },
+        {
+          "pl": "Byłeś kiedyś w Polsce?",
+          "it": "Sei mai stato in Polonia?",
+          "highlight": "kiedyś"
+        }
+      ],
+      "pitfalls": [
+        "L'aggettivo dopo coś va al genitivo: coś ciekawego, coś słodkiego, non «coś ciekawe».",
+        "Kiedyś vale sia per il passato (una volta, un tempo) sia per il futuro (un giorno): Kiedyś tu mieszkałem; Kiedyś pojadę do Japonii.",
+        "Jakiś davanti a un nome corrisponde spesso all'articolo indeterminativo italiano: Dzwonił jakiś pan, ha chiamato un signore."
+      ]
+    },
+    {
+      "id": "negativi-nikt-nic",
+      "title": "Negativi: nikt, nic, żaden e la doppia negazione",
+      "level": "A2",
+      "summary": "Nikt (nessuno), nic (niente), żaden (nessun), nigdy (mai) e nigdzie vogliono anche nie davanti al verbo: Nikt nie przyszedł.",
+      "explanation": "In polacco la negazione si accumula: ogni parola negativa si aggiunge a nie, che deve stare davanti al verbo anche quando la parola negativa viene prima: Nikt nie dzwonił (nessuno ha chiamato, in italiano senza «non»). Più negativi possono stare insieme: Nikt nigdy nic nie mówi. Nikt si declina come kto (nikogo, nikomu, nikim), nic come co (niczego, niczemu, niczym); dopo il verbo negato l'oggetto va al genitivo (Nie znam nikogo, Nie potrzebuję niczego), ma al posto di niczego si usa molto spesso nic: Nic nie widzę. Żaden (żadna, żadne, żadni) si accorda col nome come un aggettivo: Nie mam żadnego pomysłu. Nelle risposte senza verbo nikt e nic stanno da soli: Kto tam? – Nikt.",
+      "tables": [
+        {
+          "caption": "Dal positivo al negativo",
+          "headers": [
+            "positivo",
+            "negativo",
+            "altri casi del negativo"
+          ],
+          "rows": [
+            [
+              "ktoś (qualcuno)",
+              "nikt (nessuno)",
+              "nikogo, nikomu, nikim"
+            ],
+            [
+              "coś (qualcosa)",
+              "nic (niente)",
+              "niczego, niczemu, niczym"
+            ],
+            [
+              "jakiś (un qualche)",
+              "żaden (nessun)",
+              "żadnego, żadnej, żadnych"
+            ],
+            [
+              "gdzieś (da qualche parte)",
+              "nigdzie (da nessuna parte)",
+              "—"
+            ],
+            [
+              "kiedyś (una volta)",
+              "nigdy (mai)",
+              "—"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "ni-",
+          "keyword": "NIDO",
+          "stands_for": "nessuno, niente, mai, da nessuna parte"
+        },
+        {
+          "part": "żaden",
+          "keyword": "GIADA",
+          "stands_for": "nessun, nessuna + nome"
+        },
+        {
+          "part": "nie",
+          "keyword": "NEVE",
+          "stands_for": "sempre davanti al verbo"
+        }
+      ],
+      "story": "Un'aquila torna in volo al suo NIDO e lo trova vuoto: sparita la GIADA preziosa che teneva nascosta sotto le piume. Cerca disperata ovunque, ma la NEVE ha coperto tutto e cancellato ogni impronta. Non c'è NIENTE, non c'è NESSUNO, da nessuna parte.",
+      "art_direction": "Snowy mountain peak, dramatic and funny. Beat 1: an eagle lands on its nest (NIDO), finds it empty, jaw drops. Beat 2: a ghostly outline shows where a green jade stone (GIADA) used to be. Beat 3: heavy snow (NEVE) falls and buries all footprints. Punchline: the eagle searches with a magnifying glass in an endless white landscape: nothing, nobody, nowhere.",
+      "banner": "nikt · nic · żaden + nie",
+      "examples": [
+        {
+          "pl": "Nikt nie wie.",
+          "it": "Nessuno lo sa.",
+          "highlight": "Nikt nie"
+        },
+        {
+          "pl": "Nic nie rozumiem.",
+          "it": "Non capisco niente.",
+          "highlight": "Nic nie"
+        },
+        {
+          "pl": "Nigdy nie byłem w Rzymie.",
+          "it": "Non sono mai stato a Roma.",
+          "highlight": "Nigdy nie"
+        },
+        {
+          "pl": "Nie mam żadnych pytań.",
+          "it": "Non ho nessuna domanda.",
+          "highlight": "żadnych"
+        },
+        {
+          "pl": "Nie znam tu nikogo.",
+          "it": "Qui non conosco nessuno.",
+          "highlight": "nikogo"
+        },
+        {
+          "pl": "Nikt nigdy nic mi nie mówi!",
+          "it": "Nessuno mi dice mai niente!",
+          "highlight": "Nikt nigdy nic"
+        }
+      ],
+      "pitfalls": [
+        "Il nie non si toglie mai: «Nikt przyszedł» è sbagliato, anche se in italiano si dice «Nessuno è venuto» senza «non».",
+        "Nikt vuole il verbo al singolare maschile anche quando si parla di donne: Nikt nie przyszedł.",
+        "Con i verbi che reggono il genitivo la forma curata è niczego: Niczego nie potrzebuję, Niczego się nie boję (nel parlato si sente anche nic).",
+        "Żaden accompagna un nome, nikt sta da solo: żaden student (nessuno studente), ma nikt (nessuno)."
+      ]
+    },
+    {
+      "id": "kazdy-wszyscy",
+      "title": "Każdy, wszyscy, wszystkie, wszystko",
+      "level": "A2",
+      "summary": "Każdy (ogni, ognuno) è singolare; «tutti» è wszyscy per persone con almeno un uomo e wszystkie per il resto; «tutto» è wszystko.",
+      "explanation": "Każdy, każda, każde significa ogni o ognuno, vuole il verbo al singolare e si declina come un aggettivo: Każdy to wie, ognuno lo sa; każdego dnia, ogni giorno. Wszyscy e wszystkie sono plurali e significano tutti, tutte: wszyscy vale per gruppi di persone con almeno un uomo (wszyscy studenci, wszyscy przyszli), wszystkie per donne, bambini, animali e cose (wszystkie dzieci, wszystkie książki). Wszystko è neutro singolare e significa tutto: Wszystko w porządku? Si declinano come aggettivi: wszystkich, wszystkim, wszystkimi; wszystkiego, wszystkiemu. Per «tutto intero» si usa invece cały: cały dzień, tutto il giorno.",
+      "tables": [
+        {
+          "caption": "Wszyscy, wszystkie, wszystko nei casi",
+          "headers": [
+            "caso",
+            "wszyscy (m. pers.)",
+            "wszystkie",
+            "wszystko"
+          ],
+          "rows": [
+            [
+              "nominativo",
+              "wszyscy",
+              "wszystkie",
+              "wszystko"
+            ],
+            [
+              "genitivo",
+              "wszystkich",
+              "wszystkich",
+              "wszystkiego"
+            ],
+            [
+              "dativo",
+              "wszystkim",
+              "wszystkim",
+              "wszystkiemu"
+            ],
+            [
+              "accusativo",
+              "wszystkich",
+              "wszystkie",
+              "wszystko"
+            ],
+            [
+              "strumentale",
+              "wszystkimi",
+              "wszystkimi",
+              "wszystkim"
+            ],
+            [
+              "locativo",
+              "wszystkich",
+              "wszystkich",
+              "wszystkim"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "każdy",
+          "keyword": "CASA",
+          "stands_for": "ogni, ognuno (singolare)"
+        },
+        {
+          "part": "-cy",
+          "keyword": "ZIO",
+          "stands_for": "wszyscy: tutti, con almeno un uomo"
+        },
+        {
+          "part": "-kie",
+          "keyword": "CHIESA",
+          "stands_for": "wszystkie: tutte, tutti gli altri"
+        }
+      ],
+      "story": "La campana suona all'impazzata e da ogni CASA del paese esce di corsa uno ZIO coi baffi, seguito da zie, nonne, gatti e perfino sedie con le gambe. Si accalcano tutti davanti alla CHIESA e ci entrano spingendosi: fuori non resta nessuno, TUTTI dentro!",
+      "art_direction": "Italian village square, bell ringing, joyful chaos. Beat 1: every house (CASA) door flies open at once. Beat 2: a moustached uncle (ZIO) runs out of each house. Beat 3: aunts, grannies, cats and walking chairs follow. Beat 4: everyone squeezes into the church (CHIESA). Punchline: the square is empty, one leaf blows by; inside the packed church everyone cheers: all of them, nobody left out.",
+      "banner": "każdy · wszyscy · wszystkie",
+      "examples": [
+        {
+          "pl": "Wszyscy są zmęczeni.",
+          "it": "Sono tutti stanchi.",
+          "highlight": "Wszyscy"
+        },
+        {
+          "pl": "Każdy ma telefon.",
+          "it": "Ognuno ha un telefono.",
+          "highlight": "Każdy"
+        },
+        {
+          "pl": "Wszystkie sklepy są zamknięte.",
+          "it": "Tutti i negozi sono chiusi.",
+          "highlight": "Wszystkie"
+        },
+        {
+          "pl": "Wszystko w porządku?",
+          "it": "Tutto a posto?",
+          "highlight": "Wszystko"
+        },
+        {
+          "pl": "Wszystkiego najlepszego!",
+          "it": "Tanti auguri!",
+          "highlight": "Wszystkiego"
+        },
+        {
+          "pl": "Pracuję cały dzień.",
+          "it": "Lavoro tutto il giorno.",
+          "highlight": "cały dzień"
+        }
+      ],
+      "pitfalls": [
+        "Wszyscy è solo per persone con almeno un uomo; per un gruppo di donne, di animali o di cose si dice wszystkie: wszystkie koleżanki, wszystkie książki.",
+        "Wszyscy vuole il verbo al plurale, każdy al singolare: Wszyscy wiedzą, ma Każdy wie.",
+        "«Tutto il giorno» non è «wszystko dzień» ma cały dzień: cały indica una cosa intera, wszystko l'insieme di tutte le cose.",
+        "Dopo un verbo o una preposizione wszyscy cambia forma: Znam wszystkich, Dziękuję wszystkim, Rozmawiałem ze wszystkimi."
+      ]
+    }
+  ]
+}

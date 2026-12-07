@@ -1,0 +1,936 @@
+{
+  "id": "participi",
+  "title": "Participi, gerundi e passivo",
+  "intro": "Le forme che trasformano un verbo in aggettivo (czytający, napisany), in gerundio (czytając, przeczytawszy) o in sostantivo (czytanie), e il passivo con być e zostać. Sono rare nel parlato ma compaiono a ogni riga di giornali, cartelli e testi scritti: servono per leggere davvero.",
+  "lessons": [
+    {
+      "id": "participio-attivo-acy",
+      "title": "Participio attivo in -ący (imiesłów przymiotnikowy czynny)",
+      "level": "B1",
+      "summary": "Il participio attivo dice «che sta facendo»: si prende la 3a persona plurale del presente e si aggiunge -cy (czytają → czytający), poi si declina come un aggettivo.",
+      "explanation": "Corrisponde al nostro participio presente (l'uomo leggente) o, più spesso, a una relativa: czytający człowiek = l'uomo che legge. Si forma solo dai verbi imperfettivi: alla 3a persona plurale (oni czytają, idą, mówią) si aggiunge -cy, -ca, -ce. Si declina come un aggettivo in -y e concorda con il nome in genere, numero e caso: dziewczyna czytająca, dziewczynę czytającą. Da solo sta prima del nome (śpiące dziecko), con dei complementi va dopo (dziewczyna czytająca książkę). Nel parlato si preferisce la relativa con który.",
+      "tables": [
+        {
+          "caption": "Dalla 3a persona plurale al participio",
+          "headers": [
+            "infinito",
+            "oni",
+            "participio (m. · f. · n.)"
+          ],
+          "rows": [
+            [
+              "czytać",
+              "czytają",
+              "czytający · czytająca · czytające"
+            ],
+            [
+              "iść",
+              "idą",
+              "idący · idąca · idące"
+            ],
+            [
+              "pisać",
+              "piszą",
+              "piszący · pisząca · piszące"
+            ],
+            [
+              "mówić",
+              "mówią",
+              "mówiący · mówiąca · mówiące"
+            ],
+            [
+              "pracować",
+              "pracują",
+              "pracujący · pracująca · pracujące"
+            ],
+            [
+              "jechać",
+              "jadą",
+              "jadący · jadąca · jadące"
+            ],
+            [
+              "być (irregolare)",
+              "są",
+              "będący · będąca · będące"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-ący",
+          "keyword": "BONZI",
+          "stands_for": "«che sta facendo», participio attivo"
+        }
+      ],
+      "story": "Su un tram che sfreccia, tre BONZI leggono ad alta voce un rotolo lunghissimo e non si fermano nemmeno alle curve. Il controllore, furioso, deve trovare chi ha disturbato: non quelli che dormono, non quelli che mangiano, ma quelli CHE leggono! E li indica col dito, uno per uno.",
+      "art_direction": "Inside a speeding tram, comic style. Setup: passengers sleeping, eating, chatting. Beat 1: three bald monks (BONZI) read aloud from an endless scroll that unrolls down the aisle, swaying in the curves without stopping. Punchline: an angry ticket inspector skips the sleepers and the eaters and points straight at the reading monks; a label over them: 'the ones WHO are reading'.",
+      "banner": "oni czytają → czytający",
+      "examples": [
+        {
+          "pl": "To jest pociąg jadący do Krakowa.",
+          "it": "Questo è il treno che va a Cracovia.",
+          "highlight": "jadący"
+        },
+        {
+          "pl": "Widzisz tę dziewczynę czytającą książkę?",
+          "it": "Vedi quella ragazza che legge un libro?",
+          "highlight": "czytającą"
+        },
+        {
+          "pl": "Pracujący studenci mają mało czasu.",
+          "it": "Gli studenti che lavorano hanno poco tempo.",
+          "highlight": "Pracujący"
+        },
+        {
+          "pl": "W poczekalni siedzi płaczące dziecko.",
+          "it": "In sala d'attesa c'è un bambino che piange.",
+          "highlight": "płaczące"
+        }
+      ],
+      "pitfalls": [
+        "Solo dagli imperfettivi: «przeczytający» non esiste. Per un'azione conclusa si usa la relativa: człowiek, który przeczytał.",
+        "Il participio di być è irregolare: będący (essendo / che è), non «sący».",
+        "Al plurale maschile personale la forma non cambia: czytający studenci, ma czytające studentki.",
+        "Molti participi sono diventati aggettivi o nomi: palący (fumatore), wierzący (credente), następujący (seguente), przewodniczący (presidente)."
+      ]
+    },
+    {
+      "id": "participio-passivo-forme",
+      "title": "Participio passivo in -ny, -ony, -ty (imiesłów bierny)",
+      "level": "B1",
+      "summary": "Il participio passivo dice che cosa ha subito qualcosa: -any dai verbi in -ać, -ony dai verbi in -ić/-yć e a tema consonantico, -ty dai verbi in -nąć, -ąć e da molti brevi.",
+      "explanation": "È il nostro participio passato con valore passivo: napisany = scritto, zrobiony = fatto, zamknięty = chiuso. Si forma solo dai verbi transitivi (che reggono l'accusativo), di solito perfettivi ma anche imperfettivi (czytany, używany). Il tipo dipende dall'infinito: -ać ed -eć danno -any (napisać → napisany, widzieć → widziany), -ować dà -owany, -ić/-yć e i temi in consonante danno -ony (zrobić → zrobiony, przynieść → przyniesiony), -nąć e -ąć danno -ty (zamknąć → zamknięty, zacząć → zaczęty), come molti verbi brevi, anche con prefisso (pić → pity, wypić → wypity, myć → umyty). Davanti a -ony la consonante spesso cambia: s → sz, z → ż. Si declina come un aggettivo: zamknięty, zamknięta, zamknięte.",
+      "tables": [
+        {
+          "caption": "Come si forma",
+          "headers": [
+            "infinito in",
+            "esempio",
+            "participio"
+          ],
+          "rows": [
+            [
+              "-ać",
+              "napisać",
+              "napisany"
+            ],
+            [
+              "-eć",
+              "widzieć",
+              "widziany"
+            ],
+            [
+              "-ować",
+              "zbudować",
+              "zbudowany"
+            ],
+            [
+              "-ić, -yć",
+              "zrobić, skończyć",
+              "zrobiony, skończony"
+            ],
+            [
+              "-ść, -źć",
+              "przynieść, znaleźć",
+              "przyniesiony, znaleziony"
+            ],
+            [
+              "-nąć",
+              "zamknąć",
+              "zamknięty"
+            ],
+            [
+              "-ąć",
+              "zacząć, zająć",
+              "zaczęty, zajęty"
+            ],
+            [
+              "pić, myć, psuć (+ prefisso)",
+              "wypić, umyć, zepsuć",
+              "wypity, umyty, zepsuty"
+            ],
+            [
+              "irregolare",
+              "otworzyć",
+              "otwarty"
+            ]
+          ]
+        },
+        {
+          "caption": "Alternanze davanti a -ony",
+          "headers": [
+            "cambio",
+            "infinito",
+            "participio"
+          ],
+          "rows": [
+            [
+              "s → sz",
+              "zaprosić",
+              "zaproszony"
+            ],
+            [
+              "z → ż",
+              "obrazić",
+              "obrażony"
+            ],
+            [
+              "ci → c",
+              "zapłacić",
+              "zapłacony"
+            ],
+            [
+              "dzi → dz",
+              "urodzić",
+              "urodzony"
+            ],
+            [
+              "nessun cambio",
+              "zgubić",
+              "zgubiony"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-any",
+          "keyword": "ANITRA",
+          "stands_for": "dai verbi in -ać, -eć"
+        },
+        {
+          "part": "-ony",
+          "keyword": "PONY",
+          "stands_for": "dai verbi in -ić, -yć e a tema consonantico"
+        },
+        {
+          "part": "-ty",
+          "keyword": "TIGRE",
+          "stands_for": "dai verbi in -nąć, -ąć e dai monosillabi"
+        }
+      ],
+      "story": "Un'ANITRA scrive una lettera, la chiude con il becco e la lancia in groppa a un PONY. Il PONY parte al galoppo e la consegna dritta in bocca a una TIGRE, che sbatte la porta della tana. Lettera scritta, consegnata, porta chiusa: tutto già FATTO, e la lettera ha solo subito.",
+      "art_direction": "Farmyard to jungle, bright colours. Setup: a duck (ANITRA) at a tiny desk writes a letter and seals it with its beak. Beat 2: it tosses the letter onto a galloping pony (PONY). Beat 3: the pony delivers it into the mouth of a tiger (TIGRE), who slams the den door. Punchline: three stamps appear one after another on screen: 'napisany', 'doręczony', 'zamknięty': everything already DONE to the letter.",
+      "banner": "-any · -ony · -ty",
+      "examples": [
+        {
+          "pl": "Sklep jest zamknięty.",
+          "it": "Il negozio è chiuso.",
+          "highlight": "zamknięty"
+        },
+        {
+          "pl": "List jest już napisany.",
+          "it": "La lettera è già scritta.",
+          "highlight": "napisany"
+        },
+        {
+          "pl": "To jest zdjęcie zrobione w Rzymie.",
+          "it": "Questa è una foto fatta a Roma.",
+          "highlight": "zrobione"
+        },
+        {
+          "pl": "Kupiłem używany samochód.",
+          "it": "Ho comprato un'auto usata.",
+          "highlight": "używany"
+        },
+        {
+          "pl": "Zgubiony klucz znalazł się pod stołem.",
+          "it": "La chiave perduta è saltata fuori sotto il tavolo.",
+          "highlight": "Zgubiony"
+        }
+      ],
+      "pitfalls": [
+        "Solo dai verbi transitivi: da iść, spać o przyjść non c'è participio passivo, quindi niente «przyjściony» per dire «arrivato». Si usa il passato: przyszedł.",
+        "Otworzyć dà otwarty (aperto), non «otworzony»: è da imparare a memoria.",
+        "Il participio concorda come un aggettivo: drzwi są zamknięte (drzwi è plurale), książka jest napisana."
+      ]
+    },
+    {
+      "id": "participio-passivo-plurale-personale",
+      "title": "Participio passivo: il plurale per le persone (-ani, -eni, -ci)",
+      "level": "B1",
+      "summary": "Al plurale maschile personale il participio passivo cambia: -any → -ani, -ony → -eni, -ty → -ci (zaproszony → zaproszeni, zajęty → zajęci).",
+      "explanation": "Come tutti gli aggettivi, il participio ha una forma speciale quando si parla di un gruppo con almeno un uomo (forma maschile personale). La n e la t si ammorbidiscono: -any diventa -ani (kochany → kochani), -ony diventa -eni con la o che passa a e (zmęczony → zmęczeni), -ty diventa -ci (zajęty → zajęci, umyty → umyci). Per donne, bambini, animali e cose resta la forma in -e: zmęczone kobiety, zamknięte okna. Queste forme sono frequentissime anche nel parlato, perché molti aggettivi di stato d'animo sono participi: zmęczony, zadowolony, zaskoczony, zdziwiony.",
+      "tables": [
+        {
+          "caption": "Singolare e plurale",
+          "headers": [
+            "singolare m.",
+            "plurale uomini",
+            "plurale altri"
+          ],
+          "rows": [
+            [
+              "kochany",
+              "kochani",
+              "kochane"
+            ],
+            [
+              "ubrany",
+              "ubrani",
+              "ubrane"
+            ],
+            [
+              "zaproszony",
+              "zaproszeni",
+              "zaproszone"
+            ],
+            [
+              "zmęczony",
+              "zmęczeni",
+              "zmęczone"
+            ],
+            [
+              "zadowolony",
+              "zadowoleni",
+              "zadowolone"
+            ],
+            [
+              "zaskoczony",
+              "zaskoczeni",
+              "zaskoczone"
+            ],
+            [
+              "zajęty",
+              "zajęci",
+              "zajęte"
+            ],
+            [
+              "umyty",
+              "umyci",
+              "umyte"
+            ],
+            [
+              "zepsuty",
+              "zepsuci",
+              "zepsute"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-ani",
+          "keyword": "TITANIC",
+          "stands_for": "da -any, plurale per uomini"
+        },
+        {
+          "part": "-eni",
+          "keyword": "FENICOTTERO",
+          "stands_for": "da -ony, plurale per uomini"
+        },
+        {
+          "part": "-ci",
+          "keyword": "CILIEGIA",
+          "stands_for": "da -ty, plurale per uomini"
+        }
+      ],
+      "story": "Sul ponte del TITANIC un FENICOTTERO cameriere porta in equilibrio una torta con sopra una CILIEGIA gigante. La ciliegia rotola giù, travolge solo i signori in frac e li lascia stesi, sporchi, sorpresi e sfiniti, mentre le signore guardano intatte. Quando il gruppo è di UOMINI, la forma cambia.",
+      "art_direction": "Deck of an elegant ocean liner (TITANIC), 1910s style. Beat 1: a flamingo waiter (FENICOTTERO) balances a cake on one leg. Beat 2: a giant cherry (CILIEGIA) rolls off the cake like a bowling ball and knocks down only the men in tailcoats. Punchline: men lying covered in cream with big labels 'zmęczeni, zaskoczeni', ladies standing spotless and calm: the men get their own ending.",
+      "banner": "-ani · -eni · -ci",
+      "examples": [
+        {
+          "pl": "Wszyscy są zaproszeni.",
+          "it": "Sono tutti invitati.",
+          "highlight": "zaproszeni"
+        },
+        {
+          "pl": "Jesteśmy bardzo zmęczeni.",
+          "it": "Siamo molto stanchi.",
+          "highlight": "zmęczeni"
+        },
+        {
+          "pl": "Moi rodzice są zadowoleni.",
+          "it": "I miei genitori sono contenti.",
+          "highlight": "zadowoleni"
+        },
+        {
+          "pl": "Chłopcy byli zaskoczeni.",
+          "it": "I ragazzi erano sorpresi.",
+          "highlight": "zaskoczeni"
+        },
+        {
+          "pl": "Dzisiaj wszyscy są zajęci.",
+          "it": "Oggi sono tutti occupati.",
+          "highlight": "zajęci"
+        }
+      ],
+      "pitfalls": [
+        "Basta un uomo nel gruppo: Anna i Piotr są zmęczeni, non «zmęczone».",
+        "Non scrivere «zaproszoni»: davanti a -i la o del suffisso diventa e, quindi zaproszeni, zadowoleni.",
+        "Il participio attivo in -ący invece non cambia: czytający studenci."
+      ]
+    },
+    {
+      "id": "gerundio-contemporaneo-ac",
+      "title": "Gerundio contemporaneo in -ąc (imiesłów współczesny)",
+      "level": "B1",
+      "summary": "Il gerundio in -ąc dice che due azioni avvengono nello stesso momento e le fa la stessa persona: 3a persona plurale + -c (czytają → czytając).",
+      "explanation": "È molto vicino al gerundio italiano (leggendo, andando). Si forma solo dagli imperfettivi: alla 3a persona plurale del presente si aggiunge -c (idą → idąc, mówią → mówiąc). È invariabile: non cambia per genere, numero o tempo. Esprime un'azione contemporanea a quella principale, ma anche causa o circostanza (Nie wiedząc, co powiedzieć = non sapendo che dire). Il soggetto deve essere lo stesso del verbo principale, e la frase con il gerundio si separa con la virgola.",
+      "tables": [
+        {
+          "caption": "Dalla 3a persona plurale al gerundio",
+          "headers": [
+            "infinito",
+            "oni",
+            "gerundio"
+          ],
+          "rows": [
+            [
+              "czytać",
+              "czytają",
+              "czytając"
+            ],
+            [
+              "iść",
+              "idą",
+              "idąc"
+            ],
+            [
+              "jeść",
+              "jedzą",
+              "jedząc"
+            ],
+            [
+              "mówić",
+              "mówią",
+              "mówiąc"
+            ],
+            [
+              "pisać",
+              "piszą",
+              "pisząc"
+            ],
+            [
+              "mieć",
+              "mają",
+              "mając"
+            ],
+            [
+              "być (irregolare)",
+              "są",
+              "będąc"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-ąc",
+          "keyword": "PONZIO",
+          "stands_for": "«facendo», nello stesso momento"
+        },
+        {
+          "part": "będąc",
+          "keyword": "BENDA",
+          "stands_for": "«essendo», gerundio di być"
+        }
+      ],
+      "story": "PONZIO Pilato arringa la folla e intanto si lava le mani in un catino, schizzando tutti. Scivola sul sapone, cade e, senza smettere di parlare, si avvolge la testa in una BENDA lunghissima. Parla, si lava, si fascia: tutto NELLO STESSO MOMENTO, e sempre lui.",
+      "art_direction": "Roman balcony, cartoon style. Setup: Pontius Pilate (PONZIO) shouting a speech to a crowd. Beat 1: while talking he washes his hands in a basin, splashing the front row. Beat 2: he slips on the soap, falls and, still talking, wraps his head in an endless bandage (BENDA). Punchline: split clock icon showing the same instant: talking + washing + bandaging, one man, all at once.",
+      "banner": "idą → idąc, mówiąc",
+      "examples": [
+        {
+          "pl": "Idąc do pracy, słucham muzyki.",
+          "it": "Andando al lavoro, ascolto musica.",
+          "highlight": "Idąc"
+        },
+        {
+          "pl": "Jem śniadanie, czytając gazetę.",
+          "it": "Faccio colazione leggendo il giornale.",
+          "highlight": "czytając"
+        },
+        {
+          "pl": "Rozmawiał ze mną, patrząc w okno.",
+          "it": "Parlava con me guardando fuori dalla finestra.",
+          "highlight": "patrząc"
+        },
+        {
+          "pl": "Mieszkając w Polsce, nauczyłem się polskiego.",
+          "it": "Vivendo in Polonia, ho imparato il polacco.",
+          "highlight": "Mieszkając"
+        },
+        {
+          "pl": "Będąc w Rzymie, odwiedziłem Watykan.",
+          "it": "Essendo a Roma, ho visitato il Vaticano.",
+          "highlight": "Będąc"
+        }
+      ],
+      "pitfalls": [
+        "Lo stesso soggetto è obbligatorio: «Idąc ulicą, zaczął padać deszcz» è un errore (la pioggia non cammina). Si dice: Kiedy szedłem ulicą, zaczął padać deszcz.",
+        "Solo imperfettivi: da przeczytać non si fa «przeczytając». Per un'azione conclusa prima c'è il gerundio in -wszy.",
+        "In polacco la virgola è obbligatoria: Jem śniadanie, czytając gazetę."
+      ]
+    },
+    {
+      "id": "gerundio-anteriore-wszy",
+      "title": "Gerundio anteriore in -wszy, -łszy (imiesłów uprzedni)",
+      "level": "B2",
+      "summary": "Il gerundio in -wszy dice «dopo aver fatto»: dalla forma del passato di un perfettivo, -ł diventa -wszy (przeczytał → przeczytawszy), dopo consonante si aggiunge -szy (wyszedł → wyszedłszy).",
+      "explanation": "Corrisponde al nostro gerundio passato (avendo letto) o a «dopo aver letto». Si forma solo dai verbi perfettivi, partendo dal passato maschile: se prima della ł c'è una vocale, la ł si sostituisce con -wszy (zrobił → zrobiwszy); se c'è una consonante, si aggiunge -szy (zjadł → zjadłszy). È invariabile, richiede lo stesso soggetto del verbo principale e indica un'azione conclusa prima di quella principale. È una forma letteraria e giornalistica: nel parlato si dice po + locativo del sostantivo verbale (po zjedzeniu obiadu) o kiedy + passato.",
+      "tables": [
+        {
+          "caption": "Dal passato al gerundio anteriore",
+          "headers": [
+            "infinito",
+            "passato (on)",
+            "gerundio anteriore"
+          ],
+          "rows": [
+            [
+              "przeczytać",
+              "przeczytał",
+              "przeczytawszy"
+            ],
+            [
+              "zrobić",
+              "zrobił",
+              "zrobiwszy"
+            ],
+            [
+              "powiedzieć",
+              "powiedział",
+              "powiedziawszy"
+            ],
+            [
+              "wyjść",
+              "wyszedł",
+              "wyszedłszy"
+            ],
+            [
+              "zjeść",
+              "zjadł",
+              "zjadłszy"
+            ],
+            [
+              "usiąść",
+              "usiadł",
+              "usiadłszy"
+            ]
+          ]
+        },
+        {
+          "caption": "Scritto e parlato",
+          "headers": [
+            "scritto",
+            "parlato"
+          ],
+          "rows": [
+            [
+              "Zjadłszy obiad, ...",
+              "Po obiedzie ... / Kiedy zjadł obiad, ..."
+            ],
+            [
+              "Przeczytawszy list, ...",
+              "Po przeczytaniu listu ..."
+            ],
+            [
+              "Wyszedłszy z domu, ...",
+              "Po wyjściu z domu ..."
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-wszy",
+          "keyword": "VASCELLO",
+          "stands_for": "dopo vocale: przeczytał → przeczytawszy"
+        },
+        {
+          "part": "-łszy",
+          "keyword": "USCIO",
+          "stands_for": "dopo consonante: wyszedł → wyszedłszy"
+        }
+      ],
+      "story": "Un VASCELLO pirata entra a vele spiegate in salotto e getta l'ancora sul tappeto. Il capitano finisce con calma di arrotolare ogni vela e solo DOPO, a lavoro concluso, sfonda a spallate un minuscolo USCIO ed esce. Prima una cosa finita, poi l'altra.",
+      "art_direction": "Cosy living room, slapstick. Setup: grandma knitting. Beat 1: a pirate galleon (VASCELLO) sails through the wall and drops anchor on the carpet. Beat 2: the captain slowly rolls up every sail; a big green tick appears: DONE. Beat 3: only then he bursts through a tiny wooden door (USCIO) and walks out. Punchline: two numbered arrows on screen, 1 = sails rolled up (finished), 2 = out the door: first one action completed, then the next.",
+      "banner": "przeczytał → przeczytawszy",
+      "examples": [
+        {
+          "pl": "Zjadłszy obiad, poszedł spać.",
+          "it": "Dopo aver pranzato, è andato a dormire.",
+          "highlight": "Zjadłszy"
+        },
+        {
+          "pl": "Przeczytawszy list, rozpłakała się.",
+          "it": "Letta la lettera, è scoppiata a piangere.",
+          "highlight": "Przeczytawszy"
+        },
+        {
+          "pl": "Powiedziawszy to, wyszedł.",
+          "it": "Detto questo, è uscito.",
+          "highlight": "Powiedziawszy"
+        },
+        {
+          "pl": "Wyszedłszy z domu, zobaczyłem, że pada deszcz.",
+          "it": "Uscito di casa, ho visto che pioveva.",
+          "highlight": "Wyszedłszy"
+        }
+      ],
+      "pitfalls": [
+        "Solo perfettivi: «czytawszy» non si usa; per l'azione contemporanea c'è czytając.",
+        "Nel parlato suona libresco: in conversazione meglio Po obiedzie poszedł spać o Kiedy zjadł obiad, poszedł spać.",
+        "Anche qui il soggetto deve essere lo stesso: chi ha mangiato è chi va a dormire."
+      ]
+    },
+    {
+      "id": "sostantivo-verbale-nie",
+      "title": "Il sostantivo verbale in -nie, -enie, -cie (rzeczownik odczasownikowy)",
+      "level": "B1",
+      "summary": "Quasi ogni verbo diventa un nome neutro in -nie, -enie o -cie (czytanie, palenie, picie), formato come il participio passivo; l'oggetto all'accusativo passa al genitivo.",
+      "explanation": "È come il nostro infinito sostantivato (il fumare) o un nome in -zione: palenie = il fumo, zaproszenie = l'invito. Si forma dal participio passivo cambiando -any in -anie, -ony in -enie e -ty in -cie (czytany → czytanie, palony → palenie, pity → picie), ma esiste anche per i verbi intransitivi (spać → spanie, przyjść → przyjście). Esiste per entrambi gli aspetti (czytanie, przeczytanie) e si declina come mieszkanie. Il nome mantiene la reggenza del verbo, tranne l'accusativo, che diventa genitivo: czytać książkę → czytanie książki. Się resta: uczenie się.",
+      "tables": [
+        {
+          "caption": "Dal verbo al nome",
+          "headers": [
+            "verbo",
+            "participio",
+            "sostantivo"
+          ],
+          "rows": [
+            [
+              "czytać",
+              "czytany",
+              "czytanie"
+            ],
+            [
+              "pisać",
+              "pisany",
+              "pisanie"
+            ],
+            [
+              "palić",
+              "palony",
+              "palenie"
+            ],
+            [
+              "zaprosić",
+              "zaproszony",
+              "zaproszenie"
+            ],
+            [
+              "pić",
+              "pity",
+              "picie"
+            ],
+            [
+              "zamknąć",
+              "zamknięty",
+              "zamknięcie"
+            ],
+            [
+              "uczyć się",
+              "—",
+              "uczenie się"
+            ],
+            [
+              "spać",
+              "—",
+              "spanie"
+            ]
+          ]
+        },
+        {
+          "caption": "La reggenza: solo l'accusativo cambia",
+          "headers": [
+            "verbo",
+            "sostantivo"
+          ],
+          "rows": [
+            [
+              "czytać książkę (acc.)",
+              "czytanie książki (gen.)"
+            ],
+            [
+              "pić kawę (acc.)",
+              "picie kawy (gen.)"
+            ],
+            [
+              "uczyć się polskiego (gen.)",
+              "uczenie się polskiego (gen.)"
+            ],
+            [
+              "pomagać ludziom (dat.)",
+              "pomaganie ludziom (dat.)"
+            ],
+            [
+              "interesować się sportem (str.)",
+              "interesowanie się sportem (str.)"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-nie",
+          "keyword": "LASAGNE",
+          "stands_for": "nome dell'azione, dai participi in -ny"
+        },
+        {
+          "part": "-cie",
+          "keyword": "CERVO",
+          "stands_for": "nome dell'azione, dai participi in -ty"
+        }
+      ],
+      "story": "In un museo, una teglia di LASAGNE fumanti è appesa al muro come un quadro, con la targhetta «Il mangiare». Entra un CERVO affamato, la divora in un boccone e i guardiani gli corrono dietro indicando il cartello: il mangiare è vietato! L'azione è diventata una COSA, con il suo nome e il suo cartello.",
+      "art_direction": "Elegant art museum, comic style. Setup: a golden frame on the wall holding a steaming tray of lasagne (LASAGNE), plaque: 'Jedzenie'. Beat 1: a hungry deer (CERVO) tiptoes in and gulps it down. Punchline: guards point at a big sign 'Jedzenie i picie wzbronione' (eating and drinking forbidden): the action has become a THING with a name.",
+      "banner": "czytanie · palenie · picie",
+      "examples": [
+        {
+          "pl": "Palenie wzbronione.",
+          "it": "Vietato fumare.",
+          "highlight": "Palenie"
+        },
+        {
+          "pl": "Dziękuję za zaproszenie.",
+          "it": "Grazie dell'invito.",
+          "highlight": "zaproszenie"
+        },
+        {
+          "pl": "Czytanie książek to moje hobby.",
+          "it": "Leggere libri è il mio hobby.",
+          "highlight": "Czytanie książek"
+        },
+        {
+          "pl": "Picie wody jest zdrowe.",
+          "it": "Bere acqua fa bene.",
+          "highlight": "Picie wody"
+        },
+        {
+          "pl": "Mam problem ze spaniem.",
+          "it": "Ho problemi a dormire.",
+          "highlight": "ze spaniem"
+        }
+      ],
+      "pitfalls": [
+        "L'oggetto va al genitivo: czytanie książki, non «czytanie książkę».",
+        "Dopo una preposizione si usa il nome, non l'infinito come in italiano: «prima di uscire» è przed wyjściem, «dopo aver mangiato» po jedzeniu.",
+        "Molti sono diventati nomi comuni con un senso proprio: mieszkanie (appartamento), zadanie (compito), śniadanie (colazione), zdjęcie (foto), życie (vita)."
+      ]
+    },
+    {
+      "id": "passivo-byc",
+      "title": "Il passivo con być: stato o processo",
+      "level": "B1",
+      "summary": "Być + participio passivo dice com'è qualcosa: con un imperfettivo è un'azione in corso o abituale (jest budowany), con un perfettivo è il risultato, uno stato (jest zamknięty).",
+      "explanation": "Il passivo polacco si fa con un ausiliare e il participio passivo, che concorda con il soggetto in genere e numero. Con być il tempo si legge da być: jest (presente), był (passato), będzie (futuro). Con un participio imperfettivo il senso è quello del nostro «viene fatto»: Dom jest budowany = la casa viene costruita, è in costruzione; Ten film jest lubiany = questo film è amato. Con un participio perfettivo si descrive lo stato raggiunto, come il nostro «è chiuso», «è pronto»: Obiad jest ugotowany. Chi compie l'azione si indica con przez + accusativo.",
+      "tables": [
+        {
+          "caption": "Imperfettivo e perfettivo con być",
+          "headers": [
+            "",
+            "polacco",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "imperf.: processo",
+              "Dom jest budowany.",
+              "La casa viene costruita."
+            ],
+            [
+              "perf.: stato",
+              "Dom jest zbudowany.",
+              "La casa è (già) costruita."
+            ],
+            [
+              "imperf.: abitudine",
+              "Ta piosenka jest często śpiewana.",
+              "Questa canzone viene cantata spesso."
+            ],
+            [
+              "perf.: stato",
+              "Drzwi były zamknięte.",
+              "La porta era chiusa."
+            ]
+          ]
+        },
+        {
+          "caption": "Il tempo lo dà być",
+          "headers": [
+            "tempo",
+            "forma",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "presente",
+              "jest budowany",
+              "viene costruito"
+            ],
+            [
+              "passato",
+              "był budowany",
+              "veniva costruito"
+            ],
+            [
+              "futuro",
+              "będzie budowany",
+              "verrà costruito"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "jest",
+          "keyword": "JESOLO",
+          "stands_for": "presente: «è» o «viene» + participio"
+        },
+        {
+          "part": "będzie",
+          "keyword": "BENZINA",
+          "stands_for": "futuro: «sarà» o «verrà» + participio"
+        }
+      ],
+      "story": "Sulla spiaggia di JESOLO un castello di gelato viene costruito giorno e notte: i muratori impastano, i bagnanti lo leccano, e si ricomincia da capo. Il capocantiere versa una tanica di BENZINA nella betoniera e giura che domani sarà finito, ma il cartello resta lì: IN COSTRUZIONE.",
+      "art_direction": "Crowded Italian beach (JESOLO), summer, bright. Beat 1: builders with trowels erect a huge vanilla ice-cream castle while tourists lick the towers away; builders rebuild in a loop. Beat 2: the foreman pours a jerrycan of petrol (BENZINA) into the cement mixer, which roars and coughs smoke, and swears 'tomorrow it will be done'. Punchline: a sign in the sand 'jest budowany' with a looping clock: the work is IN PROGRESS, never finished.",
+      "banner": "jest budowany · zamknięty",
+      "examples": [
+        {
+          "pl": "Obiad jest już ugotowany.",
+          "it": "Il pranzo è già pronto.",
+          "highlight": "jest już ugotowany"
+        },
+        {
+          "pl": "Ten dom jest budowany od dwóch lat.",
+          "it": "Questa casa è in costruzione da due anni.",
+          "highlight": "jest budowany"
+        },
+        {
+          "pl": "Ta piosenka jest często śpiewana.",
+          "it": "Questa canzone viene cantata spesso.",
+          "highlight": "jest często śpiewana"
+        },
+        {
+          "pl": "Ten film jest lubiany przez młodzież.",
+          "it": "Questo film è amato dai giovani.",
+          "highlight": "jest lubiany"
+        }
+      ],
+      "pitfalls": [
+        "Jest zamknięty dice solo com'è adesso (chiuso), non quando è stato chiuso. Per l'evento si usa zostać: Sklep został zamknięty o 18.",
+        "Il polacco usa il passivo meno dell'italiano: «qui si vende pane» è Tu sprzedaje się chleb, non una frase passiva.",
+        "Il participio concorda con il soggetto: książka jest czytana, okna są otwarte, studenci są zaproszeni."
+      ]
+    },
+    {
+      "id": "passivo-zostac-przez",
+      "title": "Il passivo con zostać: l'evento, e l'agente con przez",
+      "level": "B1",
+      "summary": "Zostać + participio perfettivo dice che qualcosa è successo a qualcuno (został złapany = è stato preso); chi l'ha fatto si indica con przez + accusativo.",
+      "explanation": "Zostać (perfettivo, letteralmente «diventare») presenta il passivo come un evento concluso, come il nostro «è stato fatto»: Złodziej został złapany = il ladro è stato preso. Si usa al passato (został, została, zostało, zostali, zostały) e al futuro (zostanie, zostaną), con un participio quasi sempre perfettivo che concorda con il soggetto. L'agente, che in italiano si introduce con «da», in polacco vuole przez + accusativo: przez Mickiewicza, przez policję. Il presente zostaje si trova quasi solo in titoli e cronache.",
+      "tables": [
+        {
+          "caption": "Zostać + participio",
+          "headers": [
+            "soggetto",
+            "passato",
+            "futuro"
+          ],
+          "rows": [
+            [
+              "maschile",
+              "został zbudowany",
+              "zostanie zbudowany"
+            ],
+            [
+              "femminile",
+              "została zbudowana",
+              "zostanie zbudowana"
+            ],
+            [
+              "neutro",
+              "zostało zbudowane",
+              "zostanie zbudowane"
+            ],
+            [
+              "plurale uomini",
+              "zostali zaproszeni",
+              "zostaną zaproszeni"
+            ],
+            [
+              "plurale altri",
+              "zostały zaproszone",
+              "zostaną zaproszone"
+            ]
+          ]
+        },
+        {
+          "caption": "być o zostać?",
+          "headers": [
+            "",
+            "polacco",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "stato",
+              "Sklep był zamknięty.",
+              "Il negozio era chiuso."
+            ],
+            [
+              "evento",
+              "Sklep został zamknięty.",
+              "Il negozio è stato chiuso."
+            ],
+            [
+              "agente",
+              "przez + accusativo",
+              "da + nome"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "został",
+          "keyword": "POSTINO",
+          "stands_for": "è stato: un evento concluso"
+        },
+        {
+          "part": "przez",
+          "keyword": "PESCE",
+          "stands_for": "da (chi fa l'azione) + accusativo"
+        }
+      ],
+      "story": "Un POSTINO pedala sul molo fischiettando, quando dall'acqua salta un PESCE gigantesco e lo inghiotte con bicicletta e borsa. Un lampo e via: il postino è stato mangiato, ed è stato mangiato DA lui, dal pesce, che ora sorride con la lettera in bocca.",
+      "art_direction": "Seaside pier, sunny, cartoon. Setup: a cheerful postman (POSTINO) cycles along the pier whistling. Beat 1: a giant fish (PESCE) leaps out of the sea. Beat 2: gulp! Postman, bike and bag vanish in one bite, a BANG flash: a one-time event. Punchline: the fish grins with a letter sticking out of its mouth and an arrow labelled 'przez rybę' pointing at it: who did it.",
+      "banner": "został zjedzony przez rybę",
+      "examples": [
+        {
+          "pl": "Złodziej został złapany.",
+          "it": "Il ladro è stato preso.",
+          "highlight": "został złapany"
+        },
+        {
+          "pl": "Ten most został zbudowany sto lat temu.",
+          "it": "Questo ponte è stato costruito cento anni fa.",
+          "highlight": "został zbudowany"
+        },
+        {
+          "pl": "«Pan Tadeusz» został napisany przez Mickiewicza.",
+          "it": "«Pan Tadeusz» è stato scritto da Mickiewicz.",
+          "highlight": "przez Mickiewicza"
+        },
+        {
+          "pl": "Samochód został naprawiony przez mechanika.",
+          "it": "L'auto è stata riparata dal meccanico.",
+          "highlight": "przez mechanika"
+        },
+        {
+          "pl": "Zostaniesz poinformowany e-mailem.",
+          "it": "Sarai informato via e-mail.",
+          "highlight": "Zostaniesz poinformowany"
+        }
+      ],
+      "pitfalls": [
+        "L'agente non si introduce con od o z come il nostro «da»: przez policję, non «od policji».",
+        "Zostać ha anche altri sensi: rimanere (zostać w domu) e diventare, con lo strumentale (zostać lekarzem). Con il participio passivo è passivo.",
+        "Nel parlato si preferisce l'attivo o la forma impersonale: Złapali złodzieja, Złapano złodzieja."
+      ]
+    }
+  ]
+}

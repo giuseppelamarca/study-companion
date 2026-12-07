@@ -1,0 +1,2286 @@
+{
+  "id": "aspetto",
+  "title": "L'aspetto verbale",
+  "intro": "Quasi ogni verbo polacco esiste in due versioni: imperfettiva (azione in corso, abitudine) e perfettiva (fatto unico, concluso). Dove l'italiano sceglie tra imperfetto e passato prossimo, il polacco sceglie il verbo. Qui impari le coppie e come decidere quale usare.",
+  "lessons": [
+    {
+      "id": "aspetto-idea",
+      "title": "Imperfettivo e perfettivo: l'idea",
+      "level": "A2",
+      "summary": "Ogni azione ha due verbi: l'imperfettivo (robić) guarda il processo o l'abitudine, il perfettivo (zrobić) il fatto unico portato a termine.",
+      "explanation": "Il polacco ha pochi tempi (passato, presente, futuro), ma quasi ogni verbo vive in coppia. L'imperfettivo (niedokonany, domanda «co robić?») presenta l'azione mentre si svolge, come durata, ripetizione o fatto generico: è vicino al nostro imperfetto e a «stavo facendo». Il perfettivo (dokonany, domanda «co zrobić?») presenta l'azione come un tutto unico, con il suo risultato: è vicino al passato prossimo di un fatto concluso. Il significato è lo stesso, cambia il punto di vista. Nel dizionario le coppie si scrivono robić / zrobić: prima l'imperfettivo, poi il perfettivo.",
+      "tables": [
+        {
+          "caption": "Che cosa vede ciascun aspetto",
+          "headers": [
+            "",
+            "imperfettivo",
+            "perfettivo"
+          ],
+          "rows": [
+            [
+              "domanda",
+              "co robić?",
+              "co zrobić?"
+            ],
+            [
+              "che cosa mostra",
+              "processo, durata, abitudine",
+              "fatto unico, risultato"
+            ],
+            [
+              "passato",
+              "czytałem (leggevo, ho letto per un po')",
+              "przeczytałem (ho letto tutto)"
+            ],
+            [
+              "presente",
+              "czytam (leggo, sto leggendo)",
+              "—"
+            ],
+            [
+              "futuro",
+              "będę czytać (leggerò, starò leggendo)",
+              "przeczytam (leggerò tutto)"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "robić",
+          "keyword": "ROBIN HOOD",
+          "stands_for": "imperfettivo: fare, stare facendo, fare di solito"
+        },
+        {
+          "part": "zrobić",
+          "keyword": "ZORRO",
+          "stands_for": "perfettivo: fare una volta e finire"
+        }
+      ],
+      "story": "ROBIN HOOD tira frecce tutto il giorno, ogni giorno: tira, tira, e il lavoro non è mai finito. Arriva al galoppo ZORRO, gli taglia l'arco con un solo colpo di spada e lascia sul bersaglio la sua Z: un colpo, FATTO. Uno sta sempre facendo, l'altro ha già finito.",
+      "art_direction": "Sherwood forest, bright storybook colours. Beat 1: Robin Hood shoots arrow after arrow at a target, sweating, calendar pages flying behind him: endless activity. Beat 2: Zorro gallops in, one sword stroke cuts the bow in two and carves a big Z on the target. Punchline: Robin frozen mid-motion with half a bow, Zorro bowing next to the finished Z with a green check mark: process versus job done.",
+      "banner": "co robić? · co zrobić?",
+      "examples": [
+        {
+          "pl": "Robię obiad.",
+          "it": "Sto preparando il pranzo.",
+          "highlight": "Robię"
+        },
+        {
+          "pl": "Już zrobiłem obiad.",
+          "it": "Ho già preparato il pranzo (è pronto).",
+          "highlight": "zrobiłem"
+        },
+        {
+          "pl": "Czytałem tę książkę, ale jej nie przeczytałem.",
+          "it": "Ho letto un po' quel libro, ma non l'ho finito.",
+          "highlight": "nie przeczytałem"
+        },
+        {
+          "pl": "W dzieciństwie często pisałem listy.",
+          "it": "Da bambino scrivevo spesso lettere.",
+          "highlight": "pisałem"
+        },
+        {
+          "pl": "Wczoraj napisałem list do babci.",
+          "it": "Ieri ho scritto una lettera alla nonna.",
+          "highlight": "napisałem"
+        }
+      ],
+      "pitfalls": [
+        "L'aspetto non è un tempo: czytałem e przeczytałem sono tutti e due passati. E non vale imperfetto = imperfettivo: «ho letto per due ore» è Czytałem dwie godziny.",
+        "Il perfettivo non ha il presente: ciò che succede adesso si dice sempre con l'imperfettivo.",
+        "Alcuni verbi di stato hanno solo l'imperfettivo: być, mieć, wiedzieć, musieć, móc.",
+        "Impara ogni verbo nuovo già in coppia (robić / zrobić): la forma del perfettivo non si può indovinare."
+      ]
+    },
+    {
+      "id": "aspetto-coppie-prefisso",
+      "title": "Coppie con prefisso: robić / zrobić, pisać / napisać",
+      "level": "A2",
+      "summary": "Molti perfettivi nascono mettendo un prefisso davanti all'imperfettivo: z-, na-, prze-, wy-, po-, u-, za-; quale prefisso, si impara verbo per verbo.",
+      "explanation": "È il tipo di coppia più frequente con i verbi semplici: il prefisso non cambia il significato, aggiunge solo l'idea di «fino in fondo». La coniugazione resta quella del verbo base: piszę → napiszę, robię → zrobię, jem → zjem. Il prefisso z- si scrive s- davanti a consonante sorda (kończyć → skończyć) e ze- davanti ad alcuni gruppi di consonanti (psuć → zepsuć). Non c'è una regola per sapere quale prefisso prende un verbo: va memorizzato insieme alla coppia.",
+      "tables": [
+        {
+          "caption": "Le coppie più comuni",
+          "headers": [
+            "prefisso",
+            "imperfettivo",
+            "perfettivo",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "z-",
+              "robić",
+              "zrobić",
+              "fare"
+            ],
+            [
+              "z-",
+              "jeść",
+              "zjeść",
+              "mangiare"
+            ],
+            [
+              "z-",
+              "rozumieć",
+              "zrozumieć",
+              "capire"
+            ],
+            [
+              "s-",
+              "kończyć",
+              "skończyć",
+              "finire"
+            ],
+            [
+              "na-",
+              "pisać",
+              "napisać",
+              "scrivere"
+            ],
+            [
+              "na-",
+              "uczyć się",
+              "nauczyć się",
+              "imparare"
+            ],
+            [
+              "prze-",
+              "czytać",
+              "przeczytać",
+              "leggere"
+            ],
+            [
+              "wy-",
+              "pić",
+              "wypić",
+              "bere"
+            ],
+            [
+              "po-",
+              "prosić",
+              "poprosić",
+              "chiedere (per avere)"
+            ],
+            [
+              "po-",
+              "dziękować",
+              "podziękować",
+              "ringraziare"
+            ],
+            [
+              "u-",
+              "gotować",
+              "ugotować",
+              "cucinare"
+            ],
+            [
+              "u-",
+              "myć",
+              "umyć",
+              "lavare"
+            ],
+            [
+              "za-",
+              "dzwonić",
+              "zadzwonić",
+              "telefonare"
+            ],
+            [
+              "za-",
+              "płacić",
+              "zapłacić",
+              "pagare"
+            ]
+          ]
+        },
+        {
+          "caption": "Le tre facce del prefisso z-",
+          "headers": [
+            "forma",
+            "quando",
+            "esempi"
+          ],
+          "rows": [
+            [
+              "z-",
+              "davanti a vocale o consonante sonora",
+              "robić → zrobić, jeść → zjeść"
+            ],
+            [
+              "s-",
+              "davanti a consonante sorda (p, t, k, ch, f)",
+              "kończyć → skończyć, próbować → spróbować"
+            ],
+            [
+              "ze-",
+              "davanti ad alcuni gruppi di consonanti",
+              "psuć → zepsuć"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "z-",
+          "keyword": "ZORRO",
+          "stands_for": "zrobić, zjeść: fare, mangiare fino in fondo"
+        },
+        {
+          "part": "na-",
+          "keyword": "NANO",
+          "stands_for": "napisać: scrivere fino in fondo"
+        },
+        {
+          "part": "prze-",
+          "keyword": "PESCE",
+          "stands_for": "przeczytać: leggere tutto"
+        },
+        {
+          "part": "wy-",
+          "keyword": "VINO",
+          "stands_for": "wypić: bere tutto"
+        }
+      ],
+      "story": "ZORRO divora la torta in un boccone e firma con la spada il piatto vuoto. Dal piatto salta fuori un NANO che scrive una lettera fino all'ultima riga e la lancia a un PESCE; il pesce la legge tutta, dalla prima all'ultima parola, e per festeggiare si tuffa in un fiasco di VINO e lo beve fino all'ultima goccia. Piatto vuoto, lettera scritta e letta, fiasco asciutto: tutto FINITO.",
+      "art_direction": "A tavern table, warm comic colours. Beat 1: Zorro swallows a whole cake in one bite and carves a Z on the empty plate. Beat 2: a dwarf pops out of the plate, scribbles a letter to its last line, throws it. Beat 3: a fish with glasses catches it and reads it top to bottom. Beat 4: the fish dives into a flask of wine and drains it. Punchline: empty plate, finished letter, dry flask, each stamped with a green check mark: everything completed.",
+      "banner": "z- · na- · prze- · wy-",
+      "examples": [
+        {
+          "pl": "Zjadłem wszystko.",
+          "it": "Ho mangiato tutto.",
+          "highlight": "Zjadłem"
+        },
+        {
+          "pl": "Napisałaś już ten list?",
+          "it": "Hai già scritto quella lettera?",
+          "highlight": "Napisałaś"
+        },
+        {
+          "pl": "Przeczytam tę książkę w weekend.",
+          "it": "Leggerò (tutto) questo libro nel fine settimana.",
+          "highlight": "Przeczytam"
+        },
+        {
+          "pl": "Wypij herbatę, bo wystygnie.",
+          "it": "Bevi il tè, altrimenti si raffredda.",
+          "highlight": "Wypij"
+        },
+        {
+          "pl": "Zadzwonię do ciebie jutro.",
+          "it": "Ti chiamo domani.",
+          "highlight": "Zadzwonię"
+        }
+      ],
+      "pitfalls": [
+        "Il prefisso giusto non si indovina: pisać fa napisać, czytać fa przeczytać, pić fa wypić. Con un altro prefisso il verbo cambia significato: podpisać = firmare, przepisać = ricopiare.",
+        "Jeść e zjeść hanno lo stesso passato irregolare: jadłem → zjadłem, jedli → zjedli.",
+        "Un perfettivo con le desinenze del presente è un futuro: napiszę = scriverò, non «scrivo»."
+      ]
+    },
+    {
+      "id": "aspetto-coppie-suffisso",
+      "title": "Coppie con suffisso: kupować / kupić, dawać / dać",
+      "level": "A2",
+      "summary": "Qui è l'imperfettivo ad avere qualcosa in più: un suffisso lungo (-ować, -awać, -ywać) che il perfettivo, più corto, non ha (-ić, -ać).",
+      "explanation": "In queste coppie i due verbi hanno la stessa radice ma suffissi diversi, e quindi coniugazioni diverse. Regola pratica: la forma più lunga è l'imperfettivo, la più corta il perfettivo. I tipi principali sono -ować / -ić (kupować / kupić), -awać / -ać (dawać / dać, wstawać / wstać), -ywać / -ać (pokazywać / pokazać) e -ać / -ić con cambio di consonante o di vocale (wracać / wrócić, zapraszać / zaprosić). Al presente i verbi in -ować, -awać e di solito anche quelli in -ywać accorciano il suffisso: kupuję, daję, pokazuję. Il futuro di dać è irregolare: dam, dasz, da, damy, dacie, dadzą.",
+      "tables": [
+        {
+          "caption": "Forma lunga = imperfettivo, forma corta = perfettivo",
+          "headers": [
+            "tipo",
+            "imperfettivo",
+            "perfettivo",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "-ować / -ić",
+              "kupować",
+              "kupić",
+              "comprare"
+            ],
+            [
+              "-awać / -ać",
+              "dawać",
+              "dać",
+              "dare"
+            ],
+            [
+              "-awać / -ać",
+              "wstawać",
+              "wstać",
+              "alzarsi"
+            ],
+            [
+              "-awać / -ać",
+              "sprzedawać",
+              "sprzedać",
+              "vendere"
+            ],
+            [
+              "-ywać / -ać",
+              "pokazywać",
+              "pokazać",
+              "mostrare"
+            ],
+            [
+              "-ywać / -ać",
+              "obiecywać",
+              "obiecać",
+              "promettere"
+            ],
+            [
+              "-ać / -ić",
+              "wracać",
+              "wrócić",
+              "tornare"
+            ],
+            [
+              "-ać / -ić",
+              "zapraszać",
+              "zaprosić",
+              "invitare"
+            ],
+            [
+              "-ać / -ić",
+              "odwiedzać",
+              "odwiedzić",
+              "andare a trovare"
+            ],
+            [
+              "-ać / -yć",
+              "włączać",
+              "włączyć",
+              "accendere"
+            ]
+          ]
+        },
+        {
+          "caption": "Presente (imperfettivo) e futuro (perfettivo)",
+          "headers": [
+            "",
+            "kupować",
+            "kupić",
+            "dawać",
+            "dać"
+          ],
+          "rows": [
+            [
+              "ja",
+              "kupuję",
+              "kupię",
+              "daję",
+              "dam"
+            ],
+            [
+              "ty",
+              "kupujesz",
+              "kupisz",
+              "dajesz",
+              "dasz"
+            ],
+            [
+              "on / ona",
+              "kupuje",
+              "kupi",
+              "daje",
+              "da"
+            ],
+            [
+              "my",
+              "kupujemy",
+              "kupimy",
+              "dajemy",
+              "damy"
+            ],
+            [
+              "wy",
+              "kupujecie",
+              "kupicie",
+              "dajecie",
+              "dacie"
+            ],
+            [
+              "oni / one",
+              "kupują",
+              "kupią",
+              "dają",
+              "dadzą"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-ować",
+          "keyword": "OVATTA",
+          "stands_for": "imperfettivo: kupować"
+        },
+        {
+          "part": "-ić",
+          "keyword": "RICCIO",
+          "stands_for": "perfettivo: kupić"
+        },
+        {
+          "part": "-awać",
+          "keyword": "AVATAR",
+          "stands_for": "imperfettivo: dawać, wstawać"
+        },
+        {
+          "part": "-ać",
+          "keyword": "ACCIUGA",
+          "stands_for": "perfettivo: dać, wstać"
+        }
+      ],
+      "story": "Una nuvola di OVATTA gira per ore tra gli scaffali e compra, compra, senza uscire mai, finché si infilza su un RICCIO: zac, acquisto fatto. Il riccio rotola addosso a un AVATAR blu che da stamattina distribuisce regali a tutti e lo fa scivolare su un'ACCIUGA: il pacco vola dritto in mano a un bambino. Forma lunga, lavori in corso; forma corta: comprato, DATO.",
+      "art_direction": "A supermarket, candy colours. Beat 1: a fluffy cloud of cotton wool floats along the shelves buying item after item, a clock spinning. Beat 2: it gets stuck on a hedgehog's spines, a receipt pops out: purchase done. Beat 3: the hedgehog rolls into a tall blue avatar who has been handing out gifts all morning. Beat 4: the avatar slips on an anchovy and the parcel flies into a child's hands. Punchline: long shapes keep moving, short shapes stand with check marks: bought, given.",
+      "banner": "-ować → -ić · -awać → -ać",
+      "examples": [
+        {
+          "pl": "Kupiłem chleb.",
+          "it": "Ho comprato il pane.",
+          "highlight": "Kupiłem"
+        },
+        {
+          "pl": "Zawsze kupuję chleb w tej piekarni.",
+          "it": "Compro sempre il pane in questo panificio.",
+          "highlight": "kupuję"
+        },
+        {
+          "pl": "Daj mi chwilę.",
+          "it": "Dammi un attimo.",
+          "highlight": "Daj"
+        },
+        {
+          "pl": "Babcia dawała nam cukierki.",
+          "it": "La nonna ci dava le caramelle.",
+          "highlight": "dawała"
+        },
+        {
+          "pl": "Wstaję o siódmej, ale jutro wstanę o szóstej.",
+          "it": "Mi alzo alle sette, ma domani mi alzerò alle sei.",
+          "highlight": "wstanę"
+        },
+        {
+          "pl": "Kiedy wrócisz?",
+          "it": "Quando torni?",
+          "highlight": "wrócisz"
+        }
+      ],
+      "pitfalls": [
+        "Al presente -ować diventa -uję e -awać diventa -aję: kupuję, daję, wstaję, sprzedaję; mai «kupowam» o «dawam».",
+        "Dać al futuro fa dam, dasz, da, damy, dacie, dadzą. Dają è il presente di dawać: «danno», non «daranno».",
+        "Wstać al futuro fa wstanę, wstaniesz (non «wstam»); sprzedać invece segue dać: sprzedam, sprzedasz, sprzedadzą.",
+        "Attenzione alle alternanze nella radice: wracać / wrócić (a → ó), zapraszać / zaprosić (a → o, sz → s)."
+      ]
+    },
+    {
+      "id": "aspetto-cambio-tema",
+      "title": "Coppie con cambio di tema: zamykać / zamknąć",
+      "level": "B1",
+      "summary": "In molte coppie cambia l'interno del verbo: l'imperfettivo allunga la radice (-ykać, -ierać, -ynać), il perfettivo la accorcia e spesso finisce in -nąć.",
+      "explanation": "Sono verbi che hanno già un prefisso: il prefisso resta, cambia il tema. L'imperfettivo allunga la radice con una vocale o un suffisso: spotykać, zamykać, otwierać, wybierać, zaczynać. Il perfettivo è più corto: spotkać, zamknąć, otworzyć, wybrać, zacząć. La desinenza -nąć indica spesso un gesto unico e istantaneo: krzyknąć (lanciare un grido), dotknąć (dare un tocco). Al presente questi imperfettivi vanno quasi tutti in -am (zamykam, otwieram, spotykam); il futuro dei perfettivi va imparato: spotkam, zamknę, otworzę, wybiorę, zacznę.",
+      "tables": [
+        {
+          "caption": "Imperfettivo lungo, perfettivo corto",
+          "headers": [
+            "imperfettivo",
+            "perfettivo",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "spotykać",
+              "spotkać",
+              "incontrare"
+            ],
+            [
+              "zamykać",
+              "zamknąć",
+              "chiudere"
+            ],
+            [
+              "otwierać",
+              "otworzyć",
+              "aprire"
+            ],
+            [
+              "wybierać",
+              "wybrać",
+              "scegliere"
+            ],
+            [
+              "zbierać",
+              "zebrać",
+              "raccogliere"
+            ],
+            [
+              "ubierać się",
+              "ubrać się",
+              "vestirsi"
+            ],
+            [
+              "zaczynać",
+              "zacząć",
+              "cominciare"
+            ],
+            [
+              "pomagać",
+              "pomóc",
+              "aiutare"
+            ],
+            [
+              "zapominać",
+              "zapomnieć",
+              "dimenticare"
+            ],
+            [
+              "wysyłać",
+              "wysłać",
+              "spedire"
+            ],
+            [
+              "dotykać",
+              "dotknąć",
+              "toccare"
+            ],
+            [
+              "krzyczeć",
+              "krzyknąć",
+              "gridare / lanciare un grido"
+            ]
+          ]
+        },
+        {
+          "caption": "Presente (imperfettivo) e futuro (perfettivo)",
+          "headers": [
+            "",
+            "zamykać",
+            "zamknąć",
+            "otwierać",
+            "otworzyć"
+          ],
+          "rows": [
+            [
+              "ja",
+              "zamykam",
+              "zamknę",
+              "otwieram",
+              "otworzę"
+            ],
+            [
+              "ty",
+              "zamykasz",
+              "zamkniesz",
+              "otwierasz",
+              "otworzysz"
+            ],
+            [
+              "on / ona",
+              "zamyka",
+              "zamknie",
+              "otwiera",
+              "otworzy"
+            ],
+            [
+              "my",
+              "zamykamy",
+              "zamkniemy",
+              "otwieramy",
+              "otworzymy"
+            ],
+            [
+              "wy",
+              "zamykacie",
+              "zamkniecie",
+              "otwieracie",
+              "otworzycie"
+            ],
+            [
+              "oni / one",
+              "zamykają",
+              "zamkną",
+              "otwierają",
+              "otworzą"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-ierać",
+          "keyword": "BANDIERA",
+          "stands_for": "imperfettivo: otwierać, wybierać"
+        },
+        {
+          "part": "-ykać",
+          "keyword": "FORMICA",
+          "stands_for": "imperfettivo: zamykać, spotykać"
+        },
+        {
+          "part": "-nąć",
+          "keyword": "NONNA",
+          "stands_for": "perfettivo, un colpo solo: zamknąć"
+        }
+      ],
+      "story": "Una BANDIERA sventola contro la porta e piano piano la sta aprendo. Dalla fessura entra una FORMICA che ogni volta la richiude: apri e chiudi, apri e chiudi, per ore. Finché arriva la NONNA: una sola culata, bum, porta CHIUSA una volta per tutte.",
+      "art_direction": "A cottage door, sunny cartoon style. Beat 1: a big flag flaps against the door, slowly pushing it open. Beat 2: a tiny ant squeezes through the gap and pushes it shut, again and again, the door swinging back and forth, a clock spinning. Beat 3: grandma strides in and with one mighty hip bump slams the door, padlock clicks. Punchline: flag and ant stare at the firmly closed door with a big check mark: one blow and it is done.",
+      "banner": "-ierać · -ykać → -nąć",
+      "examples": [
+        {
+          "pl": "Zamknij drzwi!",
+          "it": "Chiudi la porta!",
+          "highlight": "Zamknij"
+        },
+        {
+          "pl": "Sklep zamykają o dwudziestej.",
+          "it": "Il negozio lo chiudono alle venti.",
+          "highlight": "zamykają"
+        },
+        {
+          "pl": "Otworzyłem okno, bo było gorąco.",
+          "it": "Ho aperto la finestra perché faceva caldo.",
+          "highlight": "Otworzyłem"
+        },
+        {
+          "pl": "Często spotykam go w tramwaju.",
+          "it": "Lo incontro spesso sul tram.",
+          "highlight": "spotykam"
+        },
+        {
+          "pl": "Wczoraj spotkałam Annę na ulicy.",
+          "it": "Ieri ho incontrato Anna per strada.",
+          "highlight": "spotkałam"
+        },
+        {
+          "pl": "Co wybierasz? — Wybiorę zupę.",
+          "it": "Che cosa scegli? — Prenderò la zuppa.",
+          "highlight": "Wybiorę"
+        }
+      ],
+      "pitfalls": [
+        "Otworzyć, non «otwierzyć»: nella coppia otwierać / otworzyć cambia la vocale (ie → o). In zbierać / zebrać e wybierać / wybrać il gruppo -ie- sparisce.",
+        "Futuro di wybrać e zebrać come brać (biorę, bierzesz): wybiorę, wybierzesz; zbiorę, zbierzesz.",
+        "Passato dei verbi in -nąć: zamknąłem, zamknął, ma zamknęła, zamknęli (ą resta solo nel maschile singolare, altrove diventa ę).",
+        "Zamykam drzwi = sto chiudendo la porta; Zamknę drzwi = chiuderò la porta. La forma corta al «presente» è un futuro."
+      ]
+    },
+    {
+      "id": "aspetto-coppie-suppletive",
+      "title": "Coppie suppletive: brać / wziąć, mówić / powiedzieć",
+      "level": "A2",
+      "summary": "Alcuni verbi comunissimi formano la coppia con due parole del tutto diverse: brać / wziąć, mówić / powiedzieć, widzieć / zobaczyć, kłaść / położyć.",
+      "explanation": "Come in italiano «vado» e «andiamo» vengono da radici diverse, in polacco certi verbi prendono il perfettivo da un'altra radice. Sono pochi ma frequentissimi, quindi vanno imparati a memoria con le loro forme. Wziąć ha il futuro wezmę, weźmiesz e il passato wziąłem, wzięła; powiedzieć fa powiem, powiesz, powiedzą; zobaczyć e położyć sono regolari; obejrzeć fa obejrzę, obejrzysz. Mówić vuol dire sia parlare sia dire in generale; powiedzieć è dire una cosa precisa, una volta.",
+      "tables": [
+        {
+          "caption": "Coppie suppletive e irregolari più usate",
+          "headers": [
+            "imperfettivo",
+            "perfettivo",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "brać",
+              "wziąć",
+              "prendere"
+            ],
+            [
+              "mówić",
+              "powiedzieć",
+              "dire"
+            ],
+            [
+              "widzieć",
+              "zobaczyć",
+              "vedere"
+            ],
+            [
+              "kłaść",
+              "położyć",
+              "posare, mettere (disteso)"
+            ],
+            [
+              "oglądać",
+              "obejrzeć",
+              "guardare (un film, una partita)"
+            ],
+            [
+              "znajdować",
+              "znaleźć",
+              "trovare"
+            ],
+            [
+              "wkładać",
+              "włożyć",
+              "mettere dentro, indossare"
+            ]
+          ]
+        },
+        {
+          "caption": "Presente degli imperfettivi",
+          "headers": [
+            "",
+            "brać",
+            "mówić",
+            "widzieć",
+            "kłaść"
+          ],
+          "rows": [
+            [
+              "ja",
+              "biorę",
+              "mówię",
+              "widzę",
+              "kładę"
+            ],
+            [
+              "ty",
+              "bierzesz",
+              "mówisz",
+              "widzisz",
+              "kładziesz"
+            ],
+            [
+              "on / ona",
+              "bierze",
+              "mówi",
+              "widzi",
+              "kładzie"
+            ],
+            [
+              "my",
+              "bierzemy",
+              "mówimy",
+              "widzimy",
+              "kładziemy"
+            ],
+            [
+              "wy",
+              "bierzecie",
+              "mówicie",
+              "widzicie",
+              "kładziecie"
+            ],
+            [
+              "oni / one",
+              "biorą",
+              "mówią",
+              "widzą",
+              "kładą"
+            ]
+          ]
+        },
+        {
+          "caption": "Futuro dei perfettivi",
+          "headers": [
+            "",
+            "wziąć",
+            "powiedzieć",
+            "zobaczyć",
+            "położyć"
+          ],
+          "rows": [
+            [
+              "ja",
+              "wezmę",
+              "powiem",
+              "zobaczę",
+              "położę"
+            ],
+            [
+              "ty",
+              "weźmiesz",
+              "powiesz",
+              "zobaczysz",
+              "położysz"
+            ],
+            [
+              "on / ona",
+              "weźmie",
+              "powie",
+              "zobaczy",
+              "położy"
+            ],
+            [
+              "my",
+              "weźmiemy",
+              "powiemy",
+              "zobaczymy",
+              "położymy"
+            ],
+            [
+              "wy",
+              "weźmiecie",
+              "powiecie",
+              "zobaczycie",
+              "położycie"
+            ],
+            [
+              "oni / one",
+              "wezmą",
+              "powiedzą",
+              "zobaczą",
+              "położą"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "wziąć",
+          "keyword": "VISONE",
+          "stands_for": "prendere (perfettivo di brać)"
+        },
+        {
+          "part": "zobaczyć",
+          "keyword": "BACIO",
+          "stands_for": "vedere, scorgere (perfettivo di widzieć)"
+        },
+        {
+          "part": "powiedzieć",
+          "keyword": "VIGILE",
+          "stands_for": "dire una cosa (perfettivo di mówić)"
+        },
+        {
+          "part": "położyć",
+          "keyword": "UOVO",
+          "stands_for": "posare (perfettivo di kłaść)"
+        }
+      ],
+      "story": "Un VISONE ladro afferra un televisore e scappa, ma sullo schermo esplode un BACIO gigantesco e lui inciampa dallo stupore. Lo blocca un VIGILE, che dice una sola parola: «Alt!». Il visone, tremando, posa a terra con cura... un UOVO. Preso, visto, detto, posato: ogni azione FATTA ha cambiato faccia, come un verbo tutto nuovo.",
+      "art_direction": "Night street, slapstick comic style. Setup: a masked mink grabs a TV set and runs. Beat 1: a giant kiss lights up on the screen, the mink's eyes pop, he stumbles. Beat 2: a traffic policeman blocks him, speech bubble: STOP. Beat 3: trembling, the mink gently lays an egg on the ground. Punchline: four snapshots in a row, taken, seen, said, put down, each with a check mark and the mink in a completely different costume: the finished action wears a different word.",
+      "banner": "wziąć, powiedzieć, zobaczyć",
+      "examples": [
+        {
+          "pl": "Weź parasol!",
+          "it": "Prendi l'ombrello!",
+          "highlight": "Weź"
+        },
+        {
+          "pl": "Co powiedziałeś?",
+          "it": "Che cosa hai detto?",
+          "highlight": "powiedziałeś"
+        },
+        {
+          "pl": "Zawsze biorę ze sobą wodę.",
+          "it": "Porto sempre con me l'acqua.",
+          "highlight": "biorę"
+        },
+        {
+          "pl": "Zobaczymy się jutro.",
+          "it": "Ci vediamo domani.",
+          "highlight": "Zobaczymy"
+        },
+        {
+          "pl": "Połóż klucze na stole.",
+          "it": "Metti le chiavi sul tavolo.",
+          "highlight": "Połóż"
+        },
+        {
+          "pl": "Wczoraj obejrzeliśmy dobry film.",
+          "it": "Ieri abbiamo visto un bel film.",
+          "highlight": "obejrzeliśmy"
+        }
+      ],
+      "pitfalls": [
+        "Wziąć: futuro wezmę, weźmiesz, wezmą; passato wziąłem, wziął, wzięła, wzięli; imperativo weź!",
+        "Powiedzieć si coniuga come wiedzieć: powiem, powiesz, powie, powiedzą; non «powiedzę».",
+        "Mówić è anche «parlare» (Mówię po polsku); powiedzieć è solo «dire» una cosa: Powiedz mi prawdę.",
+        "Widzieć è vedere come stato (Widzę cię), zobaczyć è scorgere in un momento preciso; oglądać / obejrzeć è guardare con attenzione un film o una partita."
+      ]
+    },
+    {
+      "id": "aspetto-senza-presente",
+      "title": "Il perfettivo non ha presente: napiszę è futuro",
+      "level": "A2",
+      "summary": "Un perfettivo con le desinenze del presente indica il futuro: piszę = scrivo, napiszę = scriverò; per «adesso» esiste solo l'imperfettivo.",
+      "explanation": "Un'azione che si sta svolgendo ora non può essere vista come già conclusa: per questo il perfettivo non ha presente. Le sue forme «da presente» valgono come futuro semplice: zrobię, napiszę, kupię, powiem. Il presente italiano va quindi tradotto in due modi: «scrivo una lettera» (adesso) = Piszę list; «ti scrivo domani» = Napiszę do ciebie jutro. L'imperfettivo ha invece tutti e tre i tempi, con il futuro composto będę pisać (starò scrivendo, scriverò più volte). Con teraz si usa l'imperfettivo; con zaraz, jutro, za chwilę di solito il perfettivo.",
+      "tables": [
+        {
+          "caption": "I tempi nei due aspetti",
+          "headers": [
+            "tempo",
+            "imperfettivo: pisać",
+            "perfettivo: napisać"
+          ],
+          "rows": [
+            [
+              "passato",
+              "pisałem / pisałam",
+              "napisałem / napisałam"
+            ],
+            [
+              "presente",
+              "piszę",
+              "—"
+            ],
+            [
+              "futuro",
+              "będę pisać",
+              "napiszę"
+            ]
+          ]
+        },
+        {
+          "caption": "Stesse desinenze, tempo diverso",
+          "headers": [
+            "",
+            "presente (imperfettivo)",
+            "futuro (perfettivo)"
+          ],
+          "rows": [
+            [
+              "ja",
+              "robię",
+              "zrobię"
+            ],
+            [
+              "ty",
+              "robisz",
+              "zrobisz"
+            ],
+            [
+              "on / ona",
+              "robi",
+              "zrobi"
+            ],
+            [
+              "my",
+              "robimy",
+              "zrobimy"
+            ],
+            [
+              "wy",
+              "robicie",
+              "zrobicie"
+            ],
+            [
+              "oni / one",
+              "robią",
+              "zrobią"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "teraz",
+          "keyword": "TERRAZZA",
+          "stands_for": "adesso: solo imperfettivo"
+        },
+        {
+          "part": "piszę",
+          "keyword": "PISCINA",
+          "stands_for": "presente: sto scrivendo"
+        },
+        {
+          "part": "na-",
+          "keyword": "NANO",
+          "stands_for": "prefisso perfettivo: napiszę"
+        },
+        {
+          "part": "jutro",
+          "keyword": "LIUTO",
+          "stands_for": "domani: napiszę è futuro"
+        }
+      ],
+      "story": "Sulla TERRAZZA, adesso, c'è una PISCINA dove tutti stanno scrivendo cartoline a mollo. Un NANO ci si tuffa a bomba e l'onda lo scaraventa dentro un LIUTO, che con un accordo lo spara dritto fino a domani. Chi è in piscina sta scrivendo ADESSO; il nano, con la sua cartolina finita, arriverà solo DOMANI.",
+      "art_direction": "A rooftop terrace at noon, a big clock showing NOW. Setup: the terrace. Beat 1: a swimming pool full of people floating and writing postcards. Beat 2: a dwarf cannonballs into the pool. Beat 3: the splash hurls him into a giant lute, which strums and fires him toward a calendar page reading TOMORROW. Punchline: split screen, pool labelled NOW with people still writing, the dwarf on TOMORROW holding one finished postcard with a check mark.",
+      "banner": "piszę teraz · napiszę jutro",
+      "examples": [
+        {
+          "pl": "Zaraz to zrobię.",
+          "it": "Lo faccio subito.",
+          "highlight": "zrobię"
+        },
+        {
+          "pl": "Teraz piszę raport, zadzwonię później.",
+          "it": "Adesso sto scrivendo la relazione, ti chiamo più tardi.",
+          "highlight": "zadzwonię"
+        },
+        {
+          "pl": "Jutro kupię bilety.",
+          "it": "Domani compro i biglietti.",
+          "highlight": "kupię"
+        },
+        {
+          "pl": "Co robisz? — Czytam.",
+          "it": "Che fai? — Leggo.",
+          "highlight": "Czytam"
+        },
+        {
+          "pl": "Powiem ci prawdę.",
+          "it": "Ti dirò la verità.",
+          "highlight": "Powiem"
+        },
+        {
+          "pl": "Jutro będę cały dzień pracować.",
+          "it": "Domani lavorerò tutto il giorno.",
+          "highlight": "będę"
+        }
+      ],
+      "pitfalls": [
+        "L'italiano usa il presente per il futuro vicino («domani ti chiamo»); in polacco di solito serve il futuro perfettivo: Jutro do ciebie zadzwonię.",
+        "Mai będę + perfettivo: «będę napisać» non esiste. O będę pisać, o napiszę.",
+        "Teraz napiszę non è «sto scrivendo»: vuol dire «adesso, tra un attimo, scriverò»."
+      ]
+    },
+    {
+      "id": "aspetto-imperfettivi-secondari",
+      "title": "Prefisso nuovo, verbo nuovo: podpisać / podpisywać",
+      "level": "B1",
+      "summary": "Un prefisso che cambia il significato crea un nuovo verbo perfettivo (podpisać, firmare); il suo imperfettivo si rifà con -ywać / -iwać: podpisywać.",
+      "explanation": "Pisać ha il perfettivo «neutro» napisać. Con altri prefissi nascono invece verbi nuovi, tutti perfettivi: podpisać (firmare), przepisać (ricopiare), zapisać (annotare), opisać (descrivere). Per dire queste azioni come processo o abitudine serve un nuovo imperfettivo, fatto con il suffisso -ywać (-iwać dopo k, g, ch): podpisywać, przepisywać, zapisywać, opisywać. Si ottiene così una catena di tre: pisać → podpisać → podpisywać. In altri verbi il nuovo imperfettivo si fa con -ać e cambio di vocale: zarobić → zarabiać, zamówić → zamawiać.",
+      "tables": [
+        {
+          "caption": "Da pisać: prefisso, nuovo significato, nuovo imperfettivo",
+          "headers": [
+            "perfettivo",
+            "imperfettivo",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "napisać",
+              "pisać",
+              "scrivere (coppia neutra)"
+            ],
+            [
+              "podpisać",
+              "podpisywać",
+              "firmare"
+            ],
+            [
+              "przepisać",
+              "przepisywać",
+              "ricopiare; prescrivere"
+            ],
+            [
+              "zapisać",
+              "zapisywać",
+              "annotare, segnare"
+            ],
+            [
+              "opisać",
+              "opisywać",
+              "descrivere"
+            ],
+            [
+              "dopisać",
+              "dopisywać",
+              "aggiungere per iscritto"
+            ]
+          ]
+        },
+        {
+          "caption": "La stessa cosa con altri verbi",
+          "headers": [
+            "verbo base",
+            "con prefisso (perfettivo)",
+            "nuovo imperfettivo",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "robić",
+              "zarobić",
+              "zarabiać",
+              "guadagnare"
+            ],
+            [
+              "mówić",
+              "zamówić",
+              "zamawiać",
+              "ordinare"
+            ],
+            [
+              "grać",
+              "wygrać",
+              "wygrywać",
+              "vincere"
+            ],
+            [
+              "grać",
+              "przegrać",
+              "przegrywać",
+              "perdere (una partita)"
+            ],
+            [
+              "szukać",
+              "wyszukać",
+              "wyszukiwać",
+              "scovare, cercare (in rete)"
+            ],
+            [
+              "pracować",
+              "opracować",
+              "opracowywać",
+              "elaborare"
+            ]
+          ]
+        },
+        {
+          "caption": "Presente dei verbi in -ywać: di solito -uję, a volte -ywam",
+          "headers": [
+            "",
+            "podpisywać",
+            "wygrywać"
+          ],
+          "rows": [
+            [
+              "ja",
+              "podpisuję",
+              "wygrywam"
+            ],
+            [
+              "ty",
+              "podpisujesz",
+              "wygrywasz"
+            ],
+            [
+              "on / ona",
+              "podpisuje",
+              "wygrywa"
+            ],
+            [
+              "my",
+              "podpisujemy",
+              "wygrywamy"
+            ],
+            [
+              "wy",
+              "podpisujecie",
+              "wygrywacie"
+            ],
+            [
+              "oni / one",
+              "podpisują",
+              "wygrywają"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "pisać",
+          "keyword": "PISA",
+          "stands_for": "verbo base: scrivere"
+        },
+        {
+          "part": "pod-",
+          "keyword": "PODIO",
+          "stands_for": "prefisso: nuovo verbo perfettivo, podpisać (firmare)"
+        },
+        {
+          "part": "-ywać",
+          "keyword": "BIVACCO",
+          "stands_for": "nuovo imperfettivo: podpisywać"
+        }
+      ],
+      "story": "La torre di PISA scrive, scrive, tutta storta, e non finisce mai. Le infilano sotto un PODIO: di colpo si raddrizza e firma il contratto con uno svolazzo, fatto! Ma i contratti da firmare sono mille: allora pianta un BIVACCO sul podio, tenda e falò, e resta lì a firmare giorno e notte. Con il podio la firma è FATTA; con il bivacco si sta di nuovo FACENDO.",
+      "art_direction": "Piazza dei Miracoli, postcard colours. Beat 1: the leaning tower of Pisa, with arms and a huge pen, scribbles endlessly on a scroll. Beat 2: workers slide a winner's podium under it, it snaps upright and signs a contract with a flourish, stamp, check mark. Beat 3: a mountain of contracts lands; the tower pitches a camp on the podium, tent and campfire, and keeps signing as sun and moon alternate. Punchline: one signed sheet with a check mark next to a never-ending signing camp.",
+      "banner": "podpisać → podpisywać",
+      "examples": [
+        {
+          "pl": "Podpisz tutaj.",
+          "it": "Firma qui.",
+          "highlight": "Podpisz"
+        },
+        {
+          "pl": "Codziennie podpisuję dużo dokumentów.",
+          "it": "Ogni giorno firmo molti documenti.",
+          "highlight": "podpisuję"
+        },
+        {
+          "pl": "Zapisałem twój numer.",
+          "it": "Ho segnato il tuo numero.",
+          "highlight": "Zapisałem"
+        },
+        {
+          "pl": "Co zamawiasz? — Zamówię pierogi.",
+          "it": "Che cosa ordini? — Ordinerò i pierogi.",
+          "highlight": "Zamówię"
+        },
+        {
+          "pl": "On dobrze zarabia.",
+          "it": "Guadagna bene.",
+          "highlight": "zarabia"
+        },
+        {
+          "pl": "Nasza drużyna zawsze wygrywa.",
+          "it": "La nostra squadra vince sempre.",
+          "highlight": "wygrywa"
+        }
+      ],
+      "pitfalls": [
+        "Non usare il verbo base al posto del nuovo imperfettivo: Podpisuję umowę = sto firmando il contratto; Piszę umowę = sto scrivendo il contratto.",
+        "Molti verbi in -ywać fanno il presente in -uję (podpisuję, pokazuję, obiecuję); altri, come wygrywać, przegrywać, używać, nazywać, fanno -ywam: wygrywam, używam. Va controllato verbo per verbo.",
+        "Nel nuovo imperfettivo cambia spesso la vocale della radice: zarobić → zarabiać, zamówić → zamawiać, zaprosić → zapraszać (o → a).",
+        "Solo il prefisso neutro dà la coppia semplice pisać / napisać: «napisywać» non esiste."
+      ]
+    },
+    {
+      "id": "aspetto-po-per-un-po",
+      "title": "Il prefisso po-: fare per un po' (poczytać)",
+      "level": "B1",
+      "summary": "Con po- molti imperfettivi diventano perfettivi che dicono «per un po'»: poczytać, pospać, porozmawiać; l'azione è chiusa, ma senza risultato.",
+      "explanation": "Non tutti i perfettivi parlano di un risultato. Il prefisso po- davanti a verbi di attività (czytać, spać, siedzieć, rozmawiać, pracować) crea un perfettivo che limita l'azione nel tempo: è durata un po' e poi è finita. Poczytałem = ho letto un po'; przeczytałem = ho letto tutto. Si usa moltissimo nel parlato, spesso con trochę, chwilę o sobie: Poczekaj chwilę! Posiedzimy sobie. Essendo perfettivo non ha presente: poczytam = leggerò un po'. Per caso felice, somiglia proprio all'italiano «un po'».",
+      "tables": [
+        {
+          "caption": "Tre modi di leggere",
+          "headers": [
+            "verbo",
+            "aspetto",
+            "significato"
+          ],
+          "rows": [
+            [
+              "czytać",
+              "imperfettivo",
+              "leggere, stare leggendo"
+            ],
+            [
+              "poczytać",
+              "perfettivo",
+              "leggere un po'"
+            ],
+            [
+              "przeczytać",
+              "perfettivo",
+              "leggere tutto, fino in fondo"
+            ]
+          ]
+        },
+        {
+          "caption": "Altri verbi con po- «per un po'»",
+          "headers": [
+            "imperfettivo",
+            "con po-",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "spać",
+              "pospać",
+              "dormire un po'"
+            ],
+            [
+              "siedzieć",
+              "posiedzieć",
+              "stare seduto un po'"
+            ],
+            [
+              "rozmawiać",
+              "porozmawiać",
+              "fare due chiacchiere"
+            ],
+            [
+              "czekać",
+              "poczekać",
+              "aspettare un attimo"
+            ],
+            [
+              "pracować",
+              "popracować",
+              "lavorare un po'"
+            ],
+            [
+              "myśleć",
+              "pomyśleć",
+              "pensarci su"
+            ],
+            [
+              "słuchać",
+              "posłuchać",
+              "ascoltare un po'"
+            ],
+            [
+              "leżeć",
+              "poleżeć",
+              "stare sdraiato un po'"
+            ],
+            [
+              "grać",
+              "pograć",
+              "giocare un po'"
+            ],
+            [
+              "patrzeć",
+              "popatrzeć",
+              "guardare un po', dare un'occhiata"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "po-",
+          "keyword": "PO",
+          "stands_for": "per un po': attività chiusa, senza risultato"
+        },
+        {
+          "part": "trochę",
+          "keyword": "TROFIE",
+          "stands_for": "«un po'», la parola che spesso lo accompagna"
+        }
+      ],
+      "story": "In riva al PO un pescatore si siede e legge un po', dorme un po', chiacchiera un po' con le rane. Poi assaggia un piattino di TROFIE, due forchettate appena, si alza e se ne va. Niente pesci, niente libro finito: ha fatto tutto solo PER UN PO', ed è già andato via.",
+      "art_direction": "Bank of the river Po, lazy summer afternoon, soft colours. Beat 1: a fisherman sits by the river (sign: PO), reads two pages, naps for a second, chats with frogs, each action cut short by a small hourglass. Beat 2: he eats just two forkfuls from a small plate of trofie pasta. Punchline: he stands up and walks off, leaving a half-read book, an almost full plate and an empty bucket, each tagged with a tiny hourglass: done for a little while, no result.",
+      "banner": "po- = un po': poczytać",
+      "examples": [
+        {
+          "pl": "Poczekaj chwilę!",
+          "it": "Aspetta un attimo!",
+          "highlight": "Poczekaj"
+        },
+        {
+          "pl": "Wieczorem trochę poczytałem.",
+          "it": "La sera ho letto un po'.",
+          "highlight": "poczytałem"
+        },
+        {
+          "pl": "Musimy porozmawiać.",
+          "it": "Dobbiamo parlare.",
+          "highlight": "porozmawiać"
+        },
+        {
+          "pl": "W weekend sobie pośpię.",
+          "it": "Nel fine settimana mi farò una bella dormita.",
+          "highlight": "pośpię"
+        },
+        {
+          "pl": "Posiedzieliśmy godzinę w kawiarni.",
+          "it": "Siamo rimasti un'ora al caffè.",
+          "highlight": "Posiedzieliśmy"
+        }
+      ],
+      "pitfalls": [
+        "Poczytałem książkę non vuol dire che l'hai finita: per «l'ho letto tutto» serve przeczytałem.",
+        "Po- non significa sempre «un po'»: in poprosić, podziękować, policzyć è il normale prefisso perfettivo (chiedere, ringraziare, contare).",
+        "È perfettivo, quindi niente presente: Teraz sobie poczytam = «adesso mi metto a leggere un po'» (futuro immediato)."
+      ]
+    },
+    {
+      "id": "aspetto-parole-spia",
+      "title": "Quale aspetto? Le parole spia",
+      "level": "B1",
+      "summary": "Często, zawsze, zwykle, długo, codziennie chiamano l'imperfettivo; nagle, już, w końcu, zaraz, od razu chiamano il perfettivo.",
+      "explanation": "Quando sei in dubbio, cerca nella frase le parole che dicono come è vista l'azione. Ripetizione e durata (często, zawsze, zwykle, codziennie, czasami, długo, cały dzień, nigdy) vogliono l'imperfettivo, come il nostro imperfetto o il presente abituale. Un fatto unico che arriva a compimento, spesso all'improvviso o dopo un'attesa (nagle, już, w końcu, wreszcie, zaraz, od razu), vuole il perfettivo. Anche una serie di azioni concluse una dopo l'altra è al perfettivo: Wstałem, zjadłem śniadanie i wyszedłem. Due azioni che durano insieme sono invece imperfettive: Jadłem i czytałem.",
+      "tables": [
+        {
+          "caption": "Parole che fanno da spia",
+          "headers": [
+            "con l'imperfettivo",
+            "italiano",
+            "con il perfettivo",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "często",
+              "spesso",
+              "nagle",
+              "all'improvviso"
+            ],
+            [
+              "zawsze",
+              "sempre",
+              "już",
+              "già"
+            ],
+            [
+              "zwykle",
+              "di solito",
+              "w końcu, wreszcie",
+              "alla fine, finalmente"
+            ],
+            [
+              "codziennie",
+              "ogni giorno",
+              "zaraz",
+              "tra un attimo"
+            ],
+            [
+              "czasami",
+              "a volte",
+              "od razu",
+              "subito, al primo colpo"
+            ],
+            [
+              "długo",
+              "a lungo",
+              "natychmiast",
+              "immediatamente"
+            ],
+            [
+              "cały dzień",
+              "tutto il giorno",
+              "w pięć minut",
+              "in cinque minuti"
+            ],
+            [
+              "nigdy",
+              "mai",
+              "dopiero co",
+              "appena"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "często",
+          "keyword": "CESTO",
+          "stands_for": "spesso: imperfettivo"
+        },
+        {
+          "part": "zawsze",
+          "keyword": "ZAFFERANO",
+          "stands_for": "sempre: imperfettivo"
+        },
+        {
+          "part": "nagle",
+          "keyword": "TANAGLIE",
+          "stands_for": "all'improvviso: perfettivo"
+        },
+        {
+          "part": "już",
+          "keyword": "USCIO",
+          "stands_for": "già: perfettivo"
+        }
+      ],
+      "story": "Un CESTO va al mercato spesso, anzi tutti i santi giorni, e si riempie sempre di ZAFFERANO, piano piano, per ore. All'improvviso un paio di TANAGLIE lo afferra e lo scaraventa contro l'USCIO di casa: sbam, è già arrivato, spesa FATTA. Quel che si ripete e dura non finisce mai; quel che arriva di colpo è già concluso.",
+      "art_direction": "Village market, warm yellow light. Beat 1: a wicker basket with legs walks to the market again and again, calendar pages flipping. Beat 2: it slowly fills with saffron, orange powder pouring grain by grain, a clock turning. Beat 3: giant pincers suddenly snatch the basket with a flash. Beat 4: they fling it against the front door of a house, bang, saffron cloud, the door stamped ALREADY. Punchline: left side looping routine, right side one sudden finished event with a check mark.",
+      "banner": "często, zawsze / nagle, już",
+      "examples": [
+        {
+          "pl": "Często czytam wieczorem.",
+          "it": "Leggo spesso la sera.",
+          "highlight": "Często czytam"
+        },
+        {
+          "pl": "Nagle zadzwonił telefon.",
+          "it": "All'improvviso è squillato il telefono.",
+          "highlight": "Nagle zadzwonił"
+        },
+        {
+          "pl": "Zawsze piłem kawę bez cukru.",
+          "it": "Ho sempre bevuto il caffè senza zucchero.",
+          "highlight": "Zawsze piłem"
+        },
+        {
+          "pl": "Już zjadłeś obiad?",
+          "it": "Hai già pranzato?",
+          "highlight": "Już zjadłeś"
+        },
+        {
+          "pl": "W końcu znalazłem klucze.",
+          "it": "Alla fine ho trovato le chiavi.",
+          "highlight": "W końcu znalazłem"
+        },
+        {
+          "pl": "Wstałem, zjadłem śniadanie i wyszedłem.",
+          "it": "Mi sono alzato, ho fatto colazione e sono uscito.",
+          "highlight": "Wstałem, zjadłem śniadanie i wyszedłem"
+        }
+      ],
+      "pitfalls": [
+        "Sono indizi, non leggi. Już to czytałem = «l'ho già letto, mi è già capitato» è corretto con l'imperfettivo: conta l'esperienza, non il risultato.",
+        "«Ho lavorato tutto il giorno» è passato prossimo in italiano ma imperfettivo in polacco: Pracowałem cały dzień. La durata vince.",
+        "Zawsze con un futuro perfettivo è possibile quando prometti qualcosa per ogni singola volta: Zawsze ci pomogę.",
+        "Con un numero preciso di volte si può usare il perfettivo: Przeczytałem tę książkę dwa razy."
+      ]
+    },
+    {
+      "id": "aspetto-durata",
+      "title": "Per un'ora o in un'ora? przez godzinę / w godzinę",
+      "level": "B1",
+      "summary": "La durata (przez godzinę, cały dzień, od rana) vuole l'imperfettivo; il tempo impiegato per arrivare al risultato (w godzinę) vuole il perfettivo.",
+      "explanation": "È la stessa differenza dell'italiano tra «ho letto per un'ora» e «l'ho letto in un'ora», ma in polacco cambia anche il verbo. Con przez + accusativo, o con l'accusativo da solo (godzinę, dwa dni, cały wieczór), si dice quanto è durata l'attività: Czytałem (przez) godzinę. Con w + accusativo si dice in quanto tempo si è arrivati in fondo: Przeczytałem to w godzinę. Anche od + genitivo (od rana, od tygodnia: da stamattina, da una settimana) vuole l'imperfettivo, al presente se l'azione continua: Czekam od godziny = aspetto da un'ora.",
+      "tables": [
+        {
+          "caption": "Espressioni di tempo e aspetto",
+          "headers": [
+            "espressione",
+            "significato",
+            "aspetto",
+            "esempio"
+          ],
+          "rows": [
+            [
+              "przez godzinę",
+              "per un'ora",
+              "imperfettivo",
+              "Pisałem przez godzinę."
+            ],
+            [
+              "godzinę, cały dzień",
+              "un'ora, tutto il giorno",
+              "imperfettivo",
+              "Spałem cały dzień."
+            ],
+            [
+              "od rana, od roku",
+              "da stamattina, da un anno",
+              "imperfettivo",
+              "Uczę się polskiego od roku."
+            ],
+            [
+              "długo",
+              "a lungo",
+              "imperfettivo",
+              "Długo czekaliśmy."
+            ],
+            [
+              "w godzinę",
+              "in un'ora",
+              "perfettivo",
+              "Napisałem to w godzinę."
+            ],
+            [
+              "w pięć minut",
+              "in cinque minuti",
+              "perfettivo",
+              "Zjadł obiad w pięć minut."
+            ],
+            [
+              "za godzinę",
+              "tra un'ora",
+              "di solito perfettivo",
+              "Wrócę za godzinę."
+            ],
+            [
+              "do piątku",
+              "entro venerdì",
+              "perfettivo",
+              "Zrobię to do piątku."
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "przez",
+          "keyword": "PESCESPADA",
+          "stands_for": "«per» un'ora: durata, imperfettivo"
+        },
+        {
+          "part": "w",
+          "keyword": "VESPA",
+          "stands_for": "«in» un'ora: tempo per finire, perfettivo"
+        }
+      ],
+      "story": "Un PESCESPADA sega un tronco per un'ora intera, avanti e indietro, sudando: il tronco è ancora lì. Arriva una VESPA rossa a tutto gas, ci passa in mezzo e in un secondo il tronco è tagliato in due. Per un'ora si lavora e basta; IN un'ora il lavoro è FINITO.",
+      "art_direction": "A sawmill by the sea, bright comic style. Beat 1: a swordfish saws a huge log with its nose, back and forth, a big clock hand going all the way around, the log still whole. Beat 2: a red Vespa scooter roars in at full speed and drives straight through the log. Beat 3: the log falls apart in two clean halves, a stopwatch clicks. Punchline: the sweating swordfish next to the turning clock, the Vespa next to the stopped stopwatch and a check mark: lasting versus finished.",
+      "banner": "przez godzinę · w godzinę",
+      "examples": [
+        {
+          "pl": "Czekałem godzinę.",
+          "it": "Ho aspettato un'ora.",
+          "highlight": "Czekałem godzinę"
+        },
+        {
+          "pl": "Przeczytałem tę książkę w dwa dni.",
+          "it": "Ho letto questo libro in due giorni.",
+          "highlight": "w dwa dni"
+        },
+        {
+          "pl": "Czytałem tę książkę przez dwa dni.",
+          "it": "Ho letto questo libro per due giorni (e non è detto che l'abbia finito).",
+          "highlight": "przez dwa dni"
+        },
+        {
+          "pl": "Uczę się polskiego od trzech lat.",
+          "it": "Studio il polacco da tre anni.",
+          "highlight": "od trzech lat"
+        },
+        {
+          "pl": "Zrobię to w pięć minut.",
+          "it": "Lo faccio in cinque minuti.",
+          "highlight": "w pięć minut"
+        },
+        {
+          "pl": "Wrócę za godzinę.",
+          "it": "Torno tra un'ora.",
+          "highlight": "za godzinę"
+        }
+      ],
+      "pitfalls": [
+        "Il passato prossimo italiano con «per» inganna: «ho dormito otto ore» = Spałem osiem godzin, imperfettivo, anche se l'azione è finita.",
+        "W godzinę (in un'ora, tempo impiegato) non è za godzinę (tra un'ora, contando da adesso).",
+        "Do piątku con il perfettivo è «entro venerdì» (Zrobię to do piątku); con l'imperfettivo è «fino a venerdì» (Pracuję do piątku).",
+        "Od + genitivo con un'azione ancora in corso vuole il presente, come in italiano: Mieszkam tu od roku = abito qui da un anno."
+      ]
+    },
+    {
+      "id": "aspetto-zaczac-skonczyc",
+      "title": "Dopo zacząć, skończyć, przestać: solo imperfettivo",
+      "level": "B1",
+      "summary": "Dopo i verbi che indicano inizio, fine o interruzione (zacząć, skończyć, przestać) l'infinito è sempre imperfettivo: zacząłem czytać.",
+      "explanation": "Cominciare, finire e smettere mettono a fuoco una fase del processo, quindi il verbo che segue deve essere un processo: Zacząłem czytać, mai «zacząłem przeczytać». Vale per tutte e due le forme delle coppie zaczynać / zacząć, kończyć / skończyć, przestawać / przestać. Per lo stesso motivo anche il futuro composto con będę vuole solo l'imperfettivo: będę czytać. In italiano diciamo «cominciare a», «finire di», «smettere di»; in polacco non c'è nessuna preposizione, l'infinito segue direttamente.",
+      "tables": [
+        {
+          "caption": "Verbi di fase + infinito imperfettivo",
+          "headers": [
+            "verbo (imperf. / perf.)",
+            "italiano",
+            "esempio"
+          ],
+          "rows": [
+            [
+              "zaczynać / zacząć",
+              "cominciare a",
+              "Zaczynam rozumieć."
+            ],
+            [
+              "kończyć / skończyć",
+              "finire di",
+              "Skończyłem pracować o szóstej."
+            ],
+            [
+              "przestawać / przestać",
+              "smettere di",
+              "Przestań krzyczeć!"
+            ],
+            [
+              "będę, będziesz…",
+              "futuro composto",
+              "Będę czekać."
+            ]
+          ]
+        },
+        {
+          "caption": "Futuro di zacząć, skończyć, przestać",
+          "headers": [
+            "",
+            "zacząć",
+            "skończyć",
+            "przestać"
+          ],
+          "rows": [
+            [
+              "ja",
+              "zacznę",
+              "skończę",
+              "przestanę"
+            ],
+            [
+              "ty",
+              "zaczniesz",
+              "skończysz",
+              "przestaniesz"
+            ],
+            [
+              "on / ona",
+              "zacznie",
+              "skończy",
+              "przestanie"
+            ],
+            [
+              "my",
+              "zaczniemy",
+              "skończymy",
+              "przestaniemy"
+            ],
+            [
+              "wy",
+              "zaczniecie",
+              "skończycie",
+              "przestaniecie"
+            ],
+            [
+              "oni / one",
+              "zaczną",
+              "skończą",
+              "przestaną"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "zacząć",
+          "keyword": "RAGAZZACCIO",
+          "stands_for": "cominciare"
+        },
+        {
+          "part": "skończyć",
+          "keyword": "SCONTRINO",
+          "stands_for": "finire"
+        },
+        {
+          "part": "przestać",
+          "keyword": "PESTO",
+          "stands_for": "smettere"
+        },
+        {
+          "part": "robić",
+          "keyword": "ROBIN HOOD",
+          "stands_for": "dopo di loro solo l'imperfettivo"
+        }
+      ],
+      "story": "Un RAGAZZACCIO spara il colpo di partenza e srotola uno SCONTRINO lunghissimo fino al traguardo, dove la striscia affonda in un pentolone di PESTO: stop, fine della corsa. Su quella striscia, dall'inizio alla fine, corre soltanto ROBIN HOOD, che non smette un attimo di tirare frecce. Zorro, quello delle cose già fatte, resta fuori dal cancello: tra il via e lo stop c'è solo il FARE.",
+      "art_direction": "A running track, sports-day colours. Beat 1: a cheeky bad boy fires the starting pistol. Beat 2: he unrolls an endless till receipt along the track like a ribbon, all the way to the finish. Beat 3: the end of the receipt sinks into a big pot of green pesto with a STOP sign. Beat 4: Robin Hood runs along the receipt shooting arrows non-stop. Punchline: Zorro stands locked outside the gate, arms crossed, while Robin keeps going between start and stop: only ongoing action allowed.",
+      "banner": "zacząć / skończyć + robić",
+      "examples": [
+        {
+          "pl": "Zaczynam rozumieć.",
+          "it": "Comincio a capire.",
+          "highlight": "Zaczynam rozumieć"
+        },
+        {
+          "pl": "Zaczął padać deszcz.",
+          "it": "Ha cominciato a piovere.",
+          "highlight": "Zaczął padać"
+        },
+        {
+          "pl": "Przestań się śmiać!",
+          "it": "Smettila di ridere!",
+          "highlight": "Przestań się śmiać"
+        },
+        {
+          "pl": "Skończyłam pisać raport.",
+          "it": "Ho finito di scrivere la relazione.",
+          "highlight": "Skończyłam pisać"
+        },
+        {
+          "pl": "Kiedy zaczniesz się uczyć?",
+          "it": "Quando comincerai a studiare?",
+          "highlight": "zaczniesz się uczyć"
+        },
+        {
+          "pl": "Jutro będę pracować w domu.",
+          "it": "Domani lavorerò da casa.",
+          "highlight": "będę pracować"
+        }
+      ],
+      "pitfalls": [
+        "Mai il perfettivo dopo zacząć e skończyć: «zacząłem napisać» è sbagliato, si dice Zacząłem pisać.",
+        "Nessuna preposizione: «cominciare a», «finire di», «smettere di» = zacząć, skończyć, przestać + infinito diretto.",
+        "Per «ho finito il libro» basta il perfettivo: Przeczytałem książkę. Skończyłem czytać sottolinea il momento in cui hai smesso di leggere.",
+        "Passato di zacząć: zacząłem, zaczął, ma zaczęła, zaczęli (ą → ę)."
+      ]
+    },
+    {
+      "id": "aspetto-infinito",
+      "title": "L'aspetto dell'infinito: lubię czytać, chcę przeczytać",
+      "level": "B1",
+      "summary": "Dopo lubić, uczyć się, umieć l'infinito è imperfettivo (attività in generale); dopo chcieć, musieć, móc un fatto unico con risultato vuole il perfettivo.",
+      "explanation": "L'infinito italiano non distingue; il polacco sì. Se parli dell'attività in generale, di un'abitudine o di una capacità, usi l'imperfettivo: Lubię gotować, Uczę się pływać, Muszę więcej czytać. Se pensi a una cosa precisa da portare a termine una volta, usi il perfettivo: Chcę kupić ten telefon, Muszę zadzwonić do mamy, Czy możesz mi pomóc? Dopo lubić si usa l'imperfettivo, perché ciò che piace è l'attività in sé. Con trzeba, warto, można vale la stessa scelta: Trzeba to zrobić dziś; Warto czytać książki.",
+      "tables": [
+        {
+          "caption": "Quale infinito dopo quale verbo",
+          "headers": [
+            "dopo…",
+            "aspetto",
+            "esempio",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "lubić",
+              "imperfettivo",
+              "Lubię gotować.",
+              "Mi piace cucinare."
+            ],
+            [
+              "uczyć się, umieć",
+              "imperfettivo",
+              "Umiem pływać.",
+              "So nuotare."
+            ],
+            [
+              "chcieć (in generale)",
+              "imperfettivo",
+              "Chcę mówić po polsku.",
+              "Voglio parlare polacco."
+            ],
+            [
+              "chcieć (una cosa precisa)",
+              "perfettivo",
+              "Chcę coś powiedzieć.",
+              "Voglio dire una cosa."
+            ],
+            [
+              "musieć (abitudine)",
+              "imperfettivo",
+              "Muszę wcześnie wstawać.",
+              "Devo alzarmi presto (sempre)."
+            ],
+            [
+              "musieć (una volta)",
+              "perfettivo",
+              "Jutro muszę wcześnie wstać.",
+              "Domani devo alzarmi presto."
+            ],
+            [
+              "móc (una volta)",
+              "perfettivo",
+              "Możesz zamknąć okno?",
+              "Puoi chiudere la finestra?"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "lubię",
+          "keyword": "LUPO",
+          "stands_for": "mi piace, in generale: imperfettivo"
+        },
+        {
+          "part": "chcę",
+          "keyword": "ZECCA",
+          "stands_for": "voglio una cosa precisa: perfettivo"
+        }
+      ],
+      "story": "Un LUPO goloso adora comprare gelati: ogni giorno, da una vita, gelati su gelati, senza fine. Oggi una ZECCA gli morde il naso e strilla: «Ne voglio comprare uno solo, questo, adesso!». Il lupo paga, la zecca lecca: un gelato, COMPRATO.",
+      "art_direction": "An ice-cream stand in a park, pastel colours. Beat 1: a greedy wolf buys ice cream after ice cream, hearts in his eyes, a pile of cones growing behind him, calendar pages flipping. Beat 2: a tiny tick jumps on his nose, bites, and points fiercely at one single cone. Beat 3: the wolf pays one coin, the tick licks the one cone. Punchline: the endless pile labelled with a heart on the left, the single cone with a check mark on the right: liking in general versus wanting one done thing.",
+      "banner": "lubię robić · chcę zrobić",
+      "examples": [
+        {
+          "pl": "Lubię czytać.",
+          "it": "Mi piace leggere.",
+          "highlight": "czytać"
+        },
+        {
+          "pl": "Chcę przeczytać tę książkę.",
+          "it": "Voglio leggere (tutto) questo libro.",
+          "highlight": "przeczytać"
+        },
+        {
+          "pl": "Muszę kupić mleko.",
+          "it": "Devo comprare il latte.",
+          "highlight": "kupić"
+        },
+        {
+          "pl": "Nie lubię robić zakupów.",
+          "it": "Non mi piace fare la spesa.",
+          "highlight": "robić"
+        },
+        {
+          "pl": "Czy możesz mi pomóc?",
+          "it": "Puoi aiutarmi?",
+          "highlight": "pomóc"
+        },
+        {
+          "pl": "Uczę się gotować.",
+          "it": "Sto imparando a cucinare.",
+          "highlight": "gotować"
+        }
+      ],
+      "pitfalls": [
+        "«Mi piace leggere» = Lubię czytać: dopo lubić usa l'imperfettivo, anche se in italiano l'infinito è lo stesso.",
+        "Muszę to robić = devo farlo (di continuo, è il mio compito); Muszę to zrobić = devo farlo questa volta, e finirlo.",
+        "L'italiano «voglio comprare» non dice se è una volta o un'abitudine; il polacco deve scegliere: Chcę kupić dom (uno), Chcę kupować tylko polskie produkty (sempre)."
+      ]
+    },
+    {
+      "id": "aspetto-imperativo",
+      "title": "L'aspetto all'imperativo: zrób! ma nie rób!",
+      "level": "B1",
+      "summary": "Un ordine preciso, da eseguire una volta, è perfettivo (Zrób to!); il divieto con nie è quasi sempre imperfettivo (Nie rób tego!).",
+      "explanation": "Quando chiedi a qualcuno di fare una cosa precisa pensi al risultato: perfettivo. Zamknij okno! Napisz do mnie! Kup chleb! Quando vieti, non vuoi nemmeno che l'azione cominci: imperfettivo. Nie zamykaj okna! Nie pisz do mnie! Nie kupuj chleba! Tra ordine e divieto il verbo quindi cambia: zrób / nie rób, powiedz / nie mów, weź / nie bierz. L'imperfettivo si usa anche negli ordini affermativi che valgono come regola generale o abitudine: Myj ręce przed jedzeniem; Pisz czytelnie. Dopo nie l'oggetto diretto passa al genitivo: okno → okna.",
+      "tables": [
+        {
+          "caption": "Ordine perfettivo, divieto imperfettivo",
+          "headers": [
+            "ordine (perfettivo)",
+            "divieto (imperfettivo)",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "Zrób to!",
+              "Nie rób tego!",
+              "Fallo! / Non farlo!"
+            ],
+            [
+              "Napisz!",
+              "Nie pisz!",
+              "Scrivi! / Non scrivere!"
+            ],
+            [
+              "Powiedz mu!",
+              "Nie mów mu!",
+              "Diglielo! / Non dirglielo!"
+            ],
+            [
+              "Weź to!",
+              "Nie bierz tego!",
+              "Prendilo! / Non prenderlo!"
+            ],
+            [
+              "Kup chleb!",
+              "Nie kupuj chleba!",
+              "Compra il pane! / Non comprarlo!"
+            ],
+            [
+              "Zamknij okno!",
+              "Nie zamykaj okna!",
+              "Chiudi la finestra! / Non chiuderla!"
+            ],
+            [
+              "Otwórz drzwi!",
+              "Nie otwieraj drzwi!",
+              "Apri la porta! / Non aprirla!"
+            ],
+            [
+              "Zjedz to!",
+              "Nie jedz tego!",
+              "Mangialo! / Non mangiarlo!"
+            ],
+            [
+              "Daj mu klucze!",
+              "Nie dawaj mu kluczy!",
+              "Dagli le chiavi! / Non dargliele!"
+            ],
+            [
+              "Zadzwoń do niej!",
+              "Nie dzwoń do niej!",
+              "Chiamala! / Non chiamarla!"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "zrób",
+          "keyword": "ZUPPA",
+          "stands_for": "ordine: perfettivo, «fallo!»"
+        },
+        {
+          "part": "nie",
+          "keyword": "AGNELLO",
+          "stands_for": "la negazione"
+        },
+        {
+          "part": "rób",
+          "keyword": "RUPE",
+          "stands_for": "dopo nie: imperfettivo, «non farlo!»"
+        }
+      ],
+      "story": "Il cuoco tuona: «Fai la ZUPPA!», e in un lampo la zuppa è lì, fumante, fatta. Il profumo attira un AGNELLO, che parte di corsa verso l'orlo della RUPE. «No! Non farlo!» urlano tutti: l'agnello frena sul bordo e resta immobile, senza nemmeno cominciare. L'ordine vuole il lavoro FINITO; il divieto ferma tutto prima che inizi.",
+      "art_direction": "A mountain kitchen at the edge of a cliff, bold colours. Beat 1: a huge cook points and shouts; in a flash a steaming bowl of soup appears with a check mark. Beat 2: the smell drifts to a lamb, which dashes off happily. Beat 3: the lamb races toward the edge of the cliff, everyone shouts NO with raised hands. Punchline: the lamb skids to a halt on the very edge and freezes, one hoof in the air, a red stop sign above: do it and finish it, versus do not even start.",
+      "banner": "zrób! · nie rób!",
+      "examples": [
+        {
+          "pl": "Nie rób tego!",
+          "it": "Non farlo!",
+          "highlight": "Nie rób"
+        },
+        {
+          "pl": "Zrób to dzisiaj.",
+          "it": "Fallo oggi.",
+          "highlight": "Zrób"
+        },
+        {
+          "pl": "Powiedz mi, ale nie mów nikomu.",
+          "it": "Dimmelo, ma non dirlo a nessuno.",
+          "highlight": "nie mów"
+        },
+        {
+          "pl": "Zamknij okno, ale nie zamykaj drzwi.",
+          "it": "Chiudi la finestra, ma non chiudere la porta.",
+          "highlight": "nie zamykaj"
+        },
+        {
+          "pl": "Nie kupuj tego, jest za drogie.",
+          "it": "Non comprarlo, è troppo caro.",
+          "highlight": "Nie kupuj"
+        },
+        {
+          "pl": "Myj ręce przed jedzeniem.",
+          "it": "Lavati le mani prima di mangiare.",
+          "highlight": "Myj"
+        }
+      ],
+      "pitfalls": [
+        "In italiano tra «fallo» e «non farlo» il verbo resta lo stesso; in polacco cambia l'aspetto: zrób → nie rób, weź → nie bierz, powiedz → nie mów.",
+        "Dopo nie l'oggetto va al genitivo: Kup chleb! → Nie kupuj chleba! Zrób to! → Nie rób tego!",
+        "Nie + perfettivo esiste, ma è un avvertimento, non un divieto: Nie zgub kluczy! = attento a non perdere le chiavi.",
+        "Anche con proszę + infinito: Proszę zamknąć drzwi (chiuda la porta, per favore), ma Proszę nie zamykać drzwi."
+      ]
+    },
+    {
+      "id": "aspetto-inviti-avvertimenti",
+      "title": "Inviti e avvertimenti: siadaj! nie zapomnij!",
+      "level": "B2",
+      "summary": "L'imperativo imperfettivo affermativo invita o sollecita (siadaj, wchodź, mów!); nie + perfettivo mette in guardia da un incidente (nie zapomnij, nie zgub).",
+      "explanation": "Due eccezioni alla regola «ordine perfettivo, divieto imperfettivo». Primo: l'imperfettivo affermativo si usa per invitare con calore (Wchodź! Siadaj! Częstuj się!), per incitare a cominciare o a continuare un'azione già attesa (Mów! Pisz dalej! Jedz, bo wystygnie) e, con tono brusco, per mettere fretta (Wstawaj! Wychodź!). Il perfettivo corrispondente è più neutro e puntuale: Usiądź tutaj. Secondo: nie + perfettivo non vieta, ma avverte di qualcosa che può succedere senza volerlo: Nie zapomnij! Nie zgub biletu! Nie spóźnij się! Nie przezięb się!",
+      "tables": [
+        {
+          "caption": "Invitare e sollecitare: imperfettivo",
+          "headers": [
+            "polacco",
+            "italiano",
+            "sfumatura"
+          ],
+          "rows": [
+            [
+              "Wchodź!",
+              "Entra pure!",
+              "invito"
+            ],
+            [
+              "Siadaj!",
+              "Siediti, accomodati!",
+              "invito"
+            ],
+            [
+              "Częstuj się!",
+              "Serviti!",
+              "invito"
+            ],
+            [
+              "Mów!",
+              "Parla, su!",
+              "sollecito"
+            ],
+            [
+              "Pisz dalej!",
+              "Continua a scrivere!",
+              "continuazione"
+            ],
+            [
+              "Wstawaj!",
+              "Alzati, forza!",
+              "fretta"
+            ]
+          ]
+        },
+        {
+          "caption": "Avvertire: nie + perfettivo",
+          "headers": [
+            "polacco",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "Nie zapomnij!",
+              "Non dimenticare!"
+            ],
+            [
+              "Nie zgub kluczy!",
+              "Attento a non perdere le chiavi!"
+            ],
+            [
+              "Nie spóźnij się!",
+              "Non fare tardi!"
+            ],
+            [
+              "Nie przezięb się!",
+              "Non prendere freddo!"
+            ],
+            [
+              "Nie przewróć się!",
+              "Attento a non cadere!"
+            ],
+            [
+              "Nie pomyl się!",
+              "Attento a non sbagliare!"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "siadaj",
+          "keyword": "SCIALLE",
+          "stands_for": "invito: imperfettivo affermativo"
+        },
+        {
+          "part": "nie",
+          "keyword": "AGNELLO",
+          "stands_for": "la negazione"
+        },
+        {
+          "part": "zapomnij",
+          "keyword": "ZAMPOGNA",
+          "stands_for": "avvertimento: nie + perfettivo"
+        }
+      ],
+      "story": "La padrona di casa ti accoglie sventolando uno SCIALLE: «Siediti, siediti, accomodati!», tutta sorrisi. Dallo scialle salta fuori un AGNELLO agitato che ti soffia nell'orecchio con una ZAMPOGNA assordante: «Attento! Non dimenticare le chiavi!». Tu balzi in piedi con le chiavi strette in pugno: prima l'INVITO, poi l'AVVERTIMENTO.",
+      "art_direction": "A cosy living room, warm evening light. Beat 1: a smiling hostess waves a big shawl toward an armchair, inviting the guest to sit, hearts and a welcome mat. Beat 2: a nervous lamb jumps out of the shawl. Beat 3: the lamb blows a deafening bagpipe into the guest's ear, a warning triangle and a bunch of keys flashing in a bubble. Punchline: the guest leaps up clutching the keys, eyes wide: on the left the gentle invitation, on the right the warning sign.",
+      "banner": "siadaj! · nie zapomnij!",
+      "examples": [
+        {
+          "pl": "Nie zapomnij kluczy!",
+          "it": "Non dimenticare le chiavi!",
+          "highlight": "Nie zapomnij"
+        },
+        {
+          "pl": "Wchodź, siadaj, czuj się jak u siebie.",
+          "it": "Entra, siediti, fai come a casa tua.",
+          "highlight": "siadaj"
+        },
+        {
+          "pl": "Nie spóźnij się na pociąg!",
+          "it": "Attento a non perdere il treno!",
+          "highlight": "Nie spóźnij się"
+        },
+        {
+          "pl": "Jedz, bo wystygnie.",
+          "it": "Mangia, che si raffredda.",
+          "highlight": "Jedz"
+        },
+        {
+          "pl": "Uważaj, nie przewróć się!",
+          "it": "Attento a non cadere!",
+          "highlight": "nie przewróć się"
+        },
+        {
+          "pl": "No mów, co się stało!",
+          "it": "Dai, parla: che cosa è successo?",
+          "highlight": "mów"
+        }
+      ],
+      "pitfalls": [
+        "Nie spóźniaj się = non arrivare (mai) in ritardo, è una regola; Nie spóźnij się = bada di non fare tardi questa volta.",
+        "L'imperfettivo affermativo può suonare impaziente: Wychodź! = «Fuori, muoviti!». Per una richiesta neutra usa il perfettivo, magari con proszę: Wyjdź, proszę.",
+        "Nie zapominaj o mnie = non dimenticarti (mai) di me; Nie zapomnij o spotkaniu = ricordati dell'appuntamento."
+      ]
+    },
+    {
+      "id": "aspetto-negazione",
+      "title": "Aspetto e negazione: nie czytałem, nie przeczytałem",
+      "level": "B2",
+      "summary": "Nie + imperfettivo nega l'azione in sé (non è proprio avvenuta); nie + perfettivo dice che non si è arrivati al risultato atteso.",
+      "explanation": "Con la negazione l'imperfettivo è molto frequente, perché nega l'azione in sé: Nie czytałem tej książki = non l'ho letto (affatto). Il perfettivo negato fa pensare a un'azione prevista, tentata o iniziata che non è arrivata in fondo: Nie przeczytałem tej książki = non sono riuscito a leggerlo, non l'ho finito. Con nigdy si usa quasi sempre l'imperfettivo: Nigdy tego nie robiłem. Anche dopo nie trzeba, nie warto, nie wolno, nie musisz l'infinito è di norma imperfettivo: Trzeba to zrobić, ma Nie trzeba tego robić. Con jeszcze nie si incontrano entrambi: Jeszcze nie jadłem (non ho ancora mangiato), Jeszcze nie skończyłem (non ho ancora finito).",
+      "tables": [
+        {
+          "caption": "Due modi di dire «non»",
+          "headers": [
+            "frase",
+            "aspetto",
+            "che cosa dice"
+          ],
+          "rows": [
+            [
+              "Nie czytałem tej książki.",
+              "imperfettivo",
+              "non l'ho letto, mai aperto"
+            ],
+            [
+              "Nie przeczytałem tej książki.",
+              "perfettivo",
+              "non sono arrivato in fondo"
+            ],
+            [
+              "Nie pisałem tego listu.",
+              "imperfettivo",
+              "questa lettera non l'ho scritta io, non c'entro"
+            ],
+            [
+              "Nie napisałem tego listu.",
+              "perfettivo",
+              "la lettera doveva essere scritta, ma non l'ho fatta"
+            ],
+            [
+              "Nie dzwoniłem do niego.",
+              "imperfettivo",
+              "non l'ho chiamato"
+            ],
+            [
+              "Nie zadzwoniłem do niego.",
+              "perfettivo",
+              "avrei dovuto chiamarlo e non l'ho fatto"
+            ]
+          ]
+        },
+        {
+          "caption": "Dopo nie trzeba, nie warto, nie wolno, nie musisz",
+          "headers": [
+            "affermativo (perfettivo)",
+            "negativo (imperfettivo)",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "Trzeba to zrobić.",
+              "Nie trzeba tego robić.",
+              "Bisogna / non c'è bisogno di farlo."
+            ],
+            [
+              "Warto to kupić.",
+              "Nie warto tego kupować.",
+              "Vale / non vale la pena comprarlo."
+            ],
+            [
+              "Musisz mu powiedzieć.",
+              "Nie musisz mu mówić.",
+              "Devi / non sei obbligato a dirglielo."
+            ],
+            [
+              "Można tu zaparkować.",
+              "Nie wolno tu parkować.",
+              "Qui si può / è vietato parcheggiare."
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "nie",
+          "keyword": "AGNELLO",
+          "stands_for": "la negazione"
+        },
+        {
+          "part": "robiłem",
+          "keyword": "ROBIN HOOD",
+          "stands_for": "imperfettivo: non l'ho fatto per niente"
+        },
+        {
+          "part": "zrobiłem",
+          "keyword": "ZORRO",
+          "stands_for": "perfettivo: non sono arrivato al risultato"
+        }
+      ],
+      "story": "Un AGNELLO maestro, severissimo, controlla i compiti. ROBIN HOOD arriva fischiettando con il quaderno bianco: non ha fatto niente, non ha nemmeno cominciato. ZORRO invece mostra una Z tracciata a metà e la spada spezzata: ci ha provato, ma non è riuscito a finire. Due «no» diversi: NIENTE azione, oppure NIENTE risultato.",
+      "art_direction": "A classroom, chalkboard colours. Beat 1: a stern lamb teacher with glasses taps a ruler, checking homework. Beat 2: Robin Hood strolls in whistling and opens a completely blank notebook; the lamb shakes its head. Beat 3: Zorro steps up with a half-drawn Z on his page and a broken sword, sweating; the lamb shakes its head again. Punchline: two red crosses side by side, one over an empty page (nothing was done), one over an unfinished Z (no result reached).",
+      "banner": "nie robiłem · nie zrobiłem",
+      "examples": [
+        {
+          "pl": "Nie jadłem dziś śniadania.",
+          "it": "Oggi non ho fatto colazione.",
+          "highlight": "Nie jadłem"
+        },
+        {
+          "pl": "Nigdy nie czytałem tej książki.",
+          "it": "Non ho mai letto questo libro.",
+          "highlight": "nie czytałem"
+        },
+        {
+          "pl": "Nie przeczytałem całej książki, była za długa.",
+          "it": "Non ho letto tutto il libro, era troppo lungo.",
+          "highlight": "Nie przeczytałem"
+        },
+        {
+          "pl": "Przepraszam, nie zadzwoniłem, bo zapomniałem.",
+          "it": "Scusa, non ho chiamato perché mi sono dimenticato.",
+          "highlight": "nie zadzwoniłem"
+        },
+        {
+          "pl": "Nie musisz tego robić.",
+          "it": "Non sei obbligato a farlo.",
+          "highlight": "robić"
+        },
+        {
+          "pl": "Nie warto tego kupować.",
+          "it": "Non vale la pena comprarlo.",
+          "highlight": "kupować"
+        }
+      ],
+      "pitfalls": [
+        "Non copiare l'aspetto della domanda: a Przeczytałeś to? si risponde spesso Nie, nie czytałem (no, non l'ho letto).",
+        "Dopo nie l'oggetto diretto va al genitivo con tutti e due gli aspetti: tę książkę → tej książki, bilet → biletu.",
+        "Dopo nie móc e nie zdążyć resta il perfettivo, perché si parla proprio del risultato mancato: Nie mogłem zasnąć; Nie zdążyłem zjeść."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1517 @@
+{
+  "id": "modi",
+  "title": "Condizionale, imperativo e modali",
+  "intro": "Qui il verbo smette di raccontare fatti e comincia a desiderare, ordinare, dovere e potere: il condizionale (chciałbym), l'imperativo (pisz!, niech pan usiądzie), i modali (muszę, trzeba, można) e le forme impersonali (mówi się, zrobiono). Sono le frasi di ogni giorno per chiedere, consigliare e vietare.",
+  "lessons": [
+    {
+      "id": "condizionale-forma",
+      "title": "Il condizionale: zrobiłbym, chciałabym (tryb przypuszczający)",
+      "level": "A2",
+      "summary": "Il condizionale è la forma del passato in -ł più by e le desinenze personali: zrobiłbym, zrobiłabyś, zrobiłby, zrobilibyśmy.",
+      "explanation": "Il condizionale si costruisce sul passato di terza persona (zrobił, zrobiła, zrobili, zrobiły) a cui si aggiunge la particella by con le stesse desinenze del passato: -m (io), -ś (tu), niente (lui/lei), -śmy (noi), -ście (voi). Come al passato, la forma dice se parla un uomo o una donna: chciałbym (lui), chciałabym (lei). Serve per desideri e richieste gentili (chciałbym kawę, mógłbyś mi pomóc?), consigli e ipotesi, anche dopo gdyby (se). Una sola forma copre sia «farei» sia «avrei fatto»: il contesto decide.",
+      "tables": [
+        {
+          "caption": "Condizionale di zrobić (fare)",
+          "headers": [
+            "",
+            "maschile",
+            "femminile"
+          ],
+          "rows": [
+            [
+              "ja",
+              "zrobiłbym",
+              "zrobiłabym"
+            ],
+            [
+              "ty",
+              "zrobiłbyś",
+              "zrobiłabyś"
+            ],
+            [
+              "on / ona",
+              "zrobiłby",
+              "zrobiłaby"
+            ],
+            [
+              "ono",
+              "zrobiłoby",
+              "zrobiłoby"
+            ],
+            [
+              "my",
+              "zrobilibyśmy",
+              "zrobiłybyśmy"
+            ],
+            [
+              "wy",
+              "zrobilibyście",
+              "zrobiłybyście"
+            ],
+            [
+              "oni / one",
+              "zrobiliby",
+              "zrobiłyby"
+            ]
+          ]
+        },
+        {
+          "caption": "Condizionali di cortesia",
+          "headers": [
+            "polacco",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "chciałbym / chciałabym",
+              "vorrei"
+            ],
+            [
+              "mógłbyś / mogłabyś",
+              "potresti"
+            ],
+            [
+              "czy mógłby pan…?",
+              "potrebbe (Lei, a un uomo)…?"
+            ],
+            [
+              "czy mogłaby pani…?",
+              "potrebbe (Lei, a una donna)…?"
+            ],
+            [
+              "wolałbym / wolałabym",
+              "preferirei"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-ł",
+          "keyword": "UOMO",
+          "stands_for": "la forma del passato: zrobił, zrobiła"
+        },
+        {
+          "part": "-bym",
+          "keyword": "BIMBO",
+          "stands_for": "io (ja)"
+        },
+        {
+          "part": "-byś",
+          "keyword": "BISCIA",
+          "stands_for": "tu (ty)"
+        },
+        {
+          "part": "-by",
+          "keyword": "BIRRA",
+          "stands_for": "lui, lei (on, ona)"
+        }
+      ],
+      "story": "Un UOMO sdraiato sull'amaca sogna ad occhi aperti, e nella nuvoletta sopra la sua testa compare un BIMBO che cavalca una BISCIA lunga come un treno. La biscia corre verso una BIRRA alta come un grattacielo e ci si tuffa dentro. Poi un tuono, la nuvoletta scoppia: niente era vero, era tutto un SAREBBE.",
+      "art_direction": "Lazy garden, hammock, dreamy pastel colours inside a thought bubble. Setup: a man snoozing in a hammock, a thought bubble grows above him. Beat 1: in the bubble a little boy appears. Beat 2: the boy rides a train-long snake. Beat 3: the snake dives into a skyscraper-sized glass of beer, foam everywhere. Punchline: thunder, the bubble pops, the man wakes up with nothing: it was all just 'would be'.",
+      "banner": "-łbym · -łbyś · -łby",
+      "examples": [
+        {
+          "pl": "Chciałbym kawę.",
+          "it": "Vorrei un caffè.",
+          "highlight": "Chciałbym"
+        },
+        {
+          "pl": "Chciałabym zamówić pizzę.",
+          "it": "Vorrei ordinare una pizza.",
+          "highlight": "Chciałabym"
+        },
+        {
+          "pl": "Mógłbyś mi pomóc?",
+          "it": "Potresti aiutarmi?",
+          "highlight": "Mógłbyś"
+        },
+        {
+          "pl": "Latem pojechalibyśmy nad morze.",
+          "it": "D'estate andremmo al mare.",
+          "highlight": "pojechalibyśmy"
+        },
+        {
+          "pl": "Na twoim miejscu kupiłabym ten dom.",
+          "it": "Al posto tuo comprerei questa casa.",
+          "highlight": "kupiłabym"
+        }
+      ],
+      "pitfalls": [
+        "L'accento resta dove cade nel passato: zroBIŁbym, chCIAłabym, zroBIlibyśmy, anche se non è la penultima sillaba.",
+        "Al plurale maschile personale la ł diventa l: zrobili → zrobilibyśmy, non «zrobiłbyśmy».",
+        "Non esiste un condizionale passato a sé: «se l'avessi saputo, sarei venuto» è gdybym wiedział, przyszedłbym. È il contesto a dire se si parla del presente o del passato."
+      ]
+    },
+    {
+      "id": "condizionale-by-mobile",
+      "title": "La particella by si sposta: ja bym zrobił",
+      "level": "B1",
+      "summary": "La particella by con le sue desinenze può staccarsi dal verbo e attaccarsi alla prima parola della frase: zrobiłbym = ja bym zrobił.",
+      "explanation": "Nel parlato by (con -m, -ś, -śmy, -ście) ama stare presto nella frase: si attacca alla parola interrogativa (co byś zrobił?, gdzie byście pojechali?), al pronome (ja bym, my byśmy), a parole come też, chętnie, kto. Il verbo resta allora nella semplice forma in -ł: ja bym poszedł, ona by kupiła. Le due versioni significano la stessa cosa; quella con by spostato è molto frequente nella conversazione. Nelle congiunzioni gdyby, żeby, jakby la particella è già fusa e prende lì le desinenze: gdybym wiedział.",
+      "tables": [
+        {
+          "caption": "By sul verbo o in testa alla frase",
+          "headers": [
+            "by sul verbo",
+            "by spostato",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "zrobiłbym to",
+              "ja bym to zrobił",
+              "lo farei"
+            ],
+            [
+              "gdzie pojechałbyś?",
+              "gdzie byś pojechał?",
+              "dove andresti?"
+            ],
+            [
+              "co zrobiłabyś?",
+              "co byś zrobiła?",
+              "che cosa faresti?"
+            ],
+            [
+              "chętnie przyszlibyśmy",
+              "chętnie byśmy przyszli",
+              "verremmo volentieri"
+            ],
+            [
+              "też chciałabym",
+              "też bym chciała",
+              "vorrei anch'io"
+            ],
+            [
+              "nie zrobiłbym tego",
+              "ja bym tego nie zrobił",
+              "io non lo farei"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "by",
+          "keyword": "BIGLIA",
+          "stands_for": "la particella del condizionale, che si sposta"
+        },
+        {
+          "part": "-ł",
+          "keyword": "UOVO",
+          "stands_for": "il verbo, che resta al suo posto in -ł"
+        }
+      ],
+      "story": "Una BIGLIA è incollata a un UOVO in fondo alla fila. Basta un soffio: la biglia si stacca, rotola veloce fino in cima alla fila e si incolla alla prima parola, un grosso «co?». L'uovo resta fermo al suo posto e la frase diventa una domanda sognante: che cosa FARESTI?",
+      "art_direction": "A tabletop with word cards lined up like dominoes, playful colours. Setup: a row of cards ending with an egg. Beat 1: a shiny marble is glued to the egg. Beat 2: someone blows, the marble rolls back up the whole row and sticks to the first card, 'co?'. Beat 3: the egg stays still at the end. Punchline: the row lights up as a dreamy question with a thought cloud: what would you do?",
+      "banner": "ja bym zrobił = zrobiłbym",
+      "examples": [
+        {
+          "pl": "Ja bym tego nie zrobił.",
+          "it": "Io non lo farei.",
+          "highlight": "Ja bym"
+        },
+        {
+          "pl": "Co byś zrobiła na moim miejscu?",
+          "it": "Che cosa faresti al mio posto?",
+          "highlight": "Co byś zrobiła"
+        },
+        {
+          "pl": "Też bym chciał.",
+          "it": "Lo vorrei anch'io.",
+          "highlight": "Też bym chciał"
+        },
+        {
+          "pl": "Chętnie byśmy przyszli.",
+          "it": "Verremmo volentieri.",
+          "highlight": "byśmy przyszli"
+        },
+        {
+          "pl": "Kto by pomyślał!",
+          "it": "Chi l'avrebbe detto!",
+          "highlight": "Kto by pomyślał"
+        }
+      ],
+      "pitfalls": [
+        "By non si attacca mai a nie: si dice nie zrobiłbym oppure ja bym nie zrobił, mai «nie bym zrobił».",
+        "Le desinenze vanno una volta sola: ja bym zrobił, non «ja bym zrobiłbym».",
+        "Quando by è spostato il verbo è il semplice passato e porta solo il genere: ty byś poszedł (lui), ty byś poszła (lei)."
+      ]
+    },
+    {
+      "id": "imperativo-formazione",
+      "title": "L'imperativo: pisz, rób, czytaj, mów (tryb rozkazujący)",
+      "level": "A1",
+      "summary": "L'imperativo per «tu» nasce dalla terza persona del presente: togli la vocale finale (pisze → pisz, robi → rób) e ai verbi in -a aggiungi -j (czyta → czytaj).",
+      "explanation": "Prendi la forma on del presente e togli la vocale finale -e, -i o -y: pisze → pisz, patrzy → patrz, kupuje → kupuj. Se la terza persona finisce in -a, aggiungi -j: czyta → czytaj, czeka → czekaj, słucha → słuchaj. Le consonanti molli scritte con la i diventano accentate: prosi → proś, chodzi → chodź, płaci → płać, dzwoni → dzwoń. Spesso davanti alla consonante finale la o diventa ó: robi → rób, stoi → stój, pomoże → pomóż (ma chodź e proś restano con la o). Il negativo è semplicemente nie + imperativo: nie pisz!, mentre in italiano usiamo l'infinito (non scrivere).",
+      "tables": [
+        {
+          "caption": "Dalla terza persona all'imperativo (ty)",
+          "headers": [
+            "infinito",
+            "on (presente)",
+            "imperativo"
+          ],
+          "rows": [
+            [
+              "pisać",
+              "pisze",
+              "pisz!"
+            ],
+            [
+              "robić",
+              "robi",
+              "rób!"
+            ],
+            [
+              "czytać",
+              "czyta",
+              "czytaj!"
+            ],
+            [
+              "mówić",
+              "mówi",
+              "mów!"
+            ],
+            [
+              "patrzeć",
+              "patrzy",
+              "patrz!"
+            ],
+            [
+              "kupować",
+              "kupuje",
+              "kupuj!"
+            ],
+            [
+              "czekać",
+              "czeka",
+              "czekaj!"
+            ],
+            [
+              "prosić",
+              "prosi",
+              "proś!"
+            ],
+            [
+              "chodzić",
+              "chodzi",
+              "chodź!"
+            ],
+            [
+              "płacić",
+              "płaci",
+              "płać!"
+            ],
+            [
+              "zadzwonić",
+              "zadzwoni",
+              "zadzwoń!"
+            ],
+            [
+              "zobaczyć",
+              "zobaczy",
+              "zobacz!"
+            ],
+            [
+              "pomóc",
+              "pomoże",
+              "pomóż!"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "pisz",
+          "keyword": "PISCINA",
+          "stands_for": "pisze senza -e: la vocale finale cade"
+        },
+        {
+          "part": "rób",
+          "keyword": "RUBINETTO",
+          "stands_for": "robi → rób: la o diventa ó"
+        },
+        {
+          "part": "-aj",
+          "keyword": "AIRONE",
+          "stands_for": "verbi in -a: czyta → czytaj, si aggiunge -j"
+        },
+        {
+          "part": "mów",
+          "keyword": "MUFFA",
+          "stands_for": "mówi → mów: cade la -i"
+        }
+      ],
+      "story": "In PISCINA un bagnino con il fischietto urla ordini a tutti. Un nuotatore spaventato apre il RUBINETTO della doccia a tutta forza, e il getto colpisce in pieno un AIRONE che passeggiava lì accanto. L'airone, offeso, si mette a strappare col becco la MUFFA dalle piastrelle. Il bagnino annuisce: ogni suo ORDINE è stato eseguito.",
+      "art_direction": "Indoor swimming pool, bright tiles, comic energy. Setup: a lifeguard with a whistle barking orders, pointing at everyone. Beat 1: the pool itself. Beat 2: a swimmer turns a shower tap full on. Beat 3: the jet blasts a heron off its feet. Beat 4: the angry heron scrubs green mould off the tiles with its beak. Punchline: the lifeguard nods, arms crossed, every swimmer standing to attention: every order obeyed.",
+      "banner": "pisz! rób! czytaj! mów!",
+      "examples": [
+        {
+          "pl": "Mów wolniej!",
+          "it": "Parla più lentamente!",
+          "highlight": "Mów"
+        },
+        {
+          "pl": "Czytaj głośno.",
+          "it": "Leggi ad alta voce.",
+          "highlight": "Czytaj"
+        },
+        {
+          "pl": "Zadzwoń do mnie jutro.",
+          "it": "Chiamami domani.",
+          "highlight": "Zadzwoń"
+        },
+        {
+          "pl": "Poczekaj chwilę!",
+          "it": "Aspetta un attimo!",
+          "highlight": "Poczekaj"
+        },
+        {
+          "pl": "Nie pisz tego.",
+          "it": "Non scriverlo.",
+          "highlight": "Nie pisz"
+        }
+      ],
+      "pitfalls": [
+        "Parti dal presente, non dall'infinito: kupować → kupuje → kupuj, non «kupowaj».",
+        "Il negativo non usa l'infinito come in italiano: «non parlare» è nie mów, mai «nie mówić».",
+        "Con il negativo si preferisce di solito l'imperfettivo: zamknij drzwi, ma nie zamykaj drzwi."
+      ]
+    },
+    {
+      "id": "imperativo-ij-yj",
+      "title": "Imperativo in -ij e -yj: pij, śpij, zamknij",
+      "level": "A2",
+      "summary": "Se, tolta la vocale finale, restano consonanti impronunciabili si aggiunge -ij (zamknie → zamknij, śpi → śpij); i verbi in -je perdono solo la e (pije → pij, myje → myj).",
+      "explanation": "Alcuni verbi, tolta la vocale della terza persona, lascerebbero un gruppo di consonanti impossibile da dire in fondo alla parola: zamkn-, zaczn-, śp-. Allora si aggiunge -ij: zamknij, zacznij, odpocznij, biegnij, zapomnij, śpij. Dopo rz, cz, sz e ż la i non si può scrivere e diventa y: wytrze → wytrzyj. I verbi brevi in -ić e -yć con la terza persona in -je (pić, myć, żyć, bić) tolgono soltanto la -e: pij, myj, żyj, bij.",
+      "tables": [
+        {
+          "caption": "Imperativi con -ij, -yj e -j",
+          "headers": [
+            "infinito",
+            "on (presente)",
+            "imperativo"
+          ],
+          "rows": [
+            [
+              "pić",
+              "pije",
+              "pij!"
+            ],
+            [
+              "myć",
+              "myje",
+              "myj!"
+            ],
+            [
+              "żyć",
+              "żyje",
+              "żyj!"
+            ],
+            [
+              "umyć",
+              "umyje",
+              "umyj!"
+            ],
+            [
+              "spać",
+              "śpi",
+              "śpij!"
+            ],
+            [
+              "zamknąć",
+              "zamknie",
+              "zamknij!"
+            ],
+            [
+              "zacząć",
+              "zacznie",
+              "zacznij!"
+            ],
+            [
+              "odpocząć",
+              "odpocznie",
+              "odpocznij!"
+            ],
+            [
+              "biec",
+              "biegnie",
+              "biegnij!"
+            ],
+            [
+              "zapomnieć",
+              "zapomni",
+              "zapomnij!"
+            ],
+            [
+              "wytrzeć",
+              "wytrze",
+              "wytrzyj!"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "pij",
+          "keyword": "PIGNA",
+          "stands_for": "pije → pij: bevi"
+        },
+        {
+          "part": "śpij",
+          "keyword": "SPIGA",
+          "stands_for": "śpi → śpij: dormi, si aggiunge -ij"
+        },
+        {
+          "part": "zamknij",
+          "keyword": "ZAMPA",
+          "stands_for": "zamknie → zamknij: chiudi"
+        }
+      ],
+      "story": "In un campeggio di orsi una PIGNA cade da un pino e rimbalza su una SPIGA di grano, che si piega come una molla e frusta la ZAMPA dell'orsetto. L'orsetto strilla, e mamma orsa, con le mani sui fianchi, lancia i suoi ORDINI: bevi il latte, dormi, chiudi la tenda!",
+      "art_direction": "Night forest campsite, cosy tents, warm lantern light. Setup: a bear family camping. Beat 1: a pine cone drops from a tree. Beat 2: it bounces off a wheat ear that bends like a spring. Beat 3: the wheat ear whips the little bear's paw. Punchline: mother bear, hands on hips, points: milk glass, pillow, tent zipper; the cub obeys each order in turn and zips the tent shut.",
+      "banner": "pij! śpij! zamknij!",
+      "examples": [
+        {
+          "pl": "Zamknij okno, proszę.",
+          "it": "Chiudi la finestra, per favore.",
+          "highlight": "Zamknij"
+        },
+        {
+          "pl": "Pij dużo wody.",
+          "it": "Bevi molta acqua.",
+          "highlight": "Pij"
+        },
+        {
+          "pl": "Śpij dobrze!",
+          "it": "Dormi bene!",
+          "highlight": "Śpij"
+        },
+        {
+          "pl": "Umyj ręce przed obiadem.",
+          "it": "Lavati le mani prima di pranzo.",
+          "highlight": "Umyj"
+        },
+        {
+          "pl": "Nie zapomnij kluczy!",
+          "it": "Non dimenticare le chiavi!",
+          "highlight": "Nie zapomnij"
+        }
+      ],
+      "pitfalls": [
+        "Spać fa śpij, con la ś: la stessa ś della terza persona śpi, non «spij».",
+        "Biec ha la g nascosta nel presente (biegnie) e quindi anche nell'imperativo: biegnij.",
+        "Dopo rz, cz, sz e ż si scrive -yj, mai -ij: wytrzeć → wytrzyj (wytrzyj nos, soffiati il naso)."
+      ]
+    },
+    {
+      "id": "imperativo-plurale",
+      "title": "Imperativo plurale: -cie (voi) e -my (noi)",
+      "level": "A2",
+      "summary": "Dall'imperativo di «tu» si fanno il «voi» con -cie (piszcie, czytajcie) e il «noi» con -my (piszmy, chodźmy).",
+      "explanation": "Una volta trovato l'imperativo per ty, il plurale è facile: aggiungi -cie per wy (piszcie, róbcie, czytajcie, zamknijcie) e -my per my, cioè l'esortazione «facciamo!» (piszmy, czytajmy, chodźmy). La forma di base non cambia: la ó di rób resta in róbcie, la ź di chodź resta in chodźcie. La forma in -my corrisponde al nostro «andiamo!», «facciamo una pausa!» ed è molto usata per proporre. Per dare del Lei a un gruppo si usa niech państwo oppure proszę + infinito.",
+      "tables": [
+        {
+          "caption": "Le tre persone dell'imperativo",
+          "headers": [
+            "ty (tu)",
+            "wy (voi)",
+            "my (noi)"
+          ],
+          "rows": [
+            [
+              "pisz!",
+              "piszcie!",
+              "piszmy!"
+            ],
+            [
+              "rób!",
+              "róbcie!",
+              "róbmy!"
+            ],
+            [
+              "czytaj!",
+              "czytajcie!",
+              "czytajmy!"
+            ],
+            [
+              "mów!",
+              "mówcie!",
+              "mówmy!"
+            ],
+            [
+              "chodź!",
+              "chodźcie!",
+              "chodźmy!"
+            ],
+            [
+              "pij!",
+              "pijcie!",
+              "pijmy!"
+            ],
+            [
+              "zamknij!",
+              "zamknijcie!",
+              "zamknijmy!"
+            ],
+            [
+              "bądź!",
+              "bądźcie!",
+              "bądźmy!"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-cie",
+          "keyword": "CIELO",
+          "stands_for": "voi (wy): piszcie"
+        },
+        {
+          "part": "-my",
+          "keyword": "MIRTILLO",
+          "stands_for": "noi (my): piszmy, chodźmy"
+        }
+      ],
+      "story": "Dal CIELO scende un megafono gigante che urla a tutta la piazza: «Ballate! Cantate!», e la folla ubbidisce. Poi dal megafono cade un MIRTILLO grande come un pallone, e tutti insieme si gridano a vicenda: «Mangiamolo!». Due ordini: uno per VOI, uno per NOI.",
+      "art_direction": "Town square, festival colours. Setup: crowd of people waiting. Beat 1: a giant megaphone descends from a blue sky with clouds and shouts at the crowd, who start dancing and singing. Beat 2: a huge blueberry the size of a beach ball drops out of the megaphone. Punchline: the whole crowd, arm in arm, charges the blueberry together shouting 'let's eat it!': one order to you all, one to us.",
+      "banner": "-cie (voi) · -my (noi)",
+      "examples": [
+        {
+          "pl": "Chodźmy do kina!",
+          "it": "Andiamo al cinema!",
+          "highlight": "Chodźmy"
+        },
+        {
+          "pl": "Dzieci, umyjcie ręce!",
+          "it": "Bambini, lavatevi le mani!",
+          "highlight": "umyjcie"
+        },
+        {
+          "pl": "Czytajcie głośno.",
+          "it": "Leggete ad alta voce.",
+          "highlight": "Czytajcie"
+        },
+        {
+          "pl": "Zróbmy przerwę.",
+          "it": "Facciamo una pausa.",
+          "highlight": "Zróbmy"
+        },
+        {
+          "pl": "Nie róbcie hałasu!",
+          "it": "Non fate rumore!",
+          "highlight": "Nie róbcie"
+        }
+      ],
+      "pitfalls": [
+        "La desinenza si aggiunge all'imperativo, non all'infinito: czytajcie, non «czytaćcie»; chodźmy, non «chodzimy» (che è il presente: andiamo abitualmente).",
+        "In -cie la ć è una «c» dolce ma più morbida di quella di «cena»: piszcie suona circa «pisc-ce», czytajcie «citai-ce»."
+      ]
+    },
+    {
+      "id": "imperativo-irregolari",
+      "title": "Imperativi irregolari: bądź, jedz, weź, idź",
+      "level": "A2",
+      "summary": "Alcuni verbi frequentissimi hanno un imperativo da imparare a memoria: być → bądź, jeść → jedz, wziąć → weź, iść → idź, mieć → miej, stać → stój.",
+      "explanation": "Pochi verbi non seguono la regola della terza persona, e sono proprio quelli che si usano di più; altri vanno ripassati perché si confondono facilmente. Il verbo essere fa bądź (sii), bądźcie, bądźmy; avere fa miej; mangiare fa jedz; sapere fa wiedz, dire powiedz; prendere fa weź; andare a piedi idź, con un mezzo jedź. Altri sembrano strani solo se si parte dall'infinito, ma seguono la regola della terza persona: stać (stoi) → stój, bać się (boi się) → nie bój się, wstać (wstanie) → wstań, usiąść (usiądzie) → usiądź; così anche idź (idzie) e jedź (jedzie). Il plurale si forma come sempre con -cie e -my.",
+      "tables": [
+        {
+          "caption": "Gli imperativi da imparare a memoria",
+          "headers": [
+            "infinito",
+            "ty",
+            "wy"
+          ],
+          "rows": [
+            [
+              "być (essere)",
+              "bądź!",
+              "bądźcie!"
+            ],
+            [
+              "mieć (avere)",
+              "miej!",
+              "miejcie!"
+            ],
+            [
+              "jeść (mangiare)",
+              "jedz!",
+              "jedzcie!"
+            ],
+            [
+              "wiedzieć (sapere)",
+              "wiedz!",
+              "wiedzcie!"
+            ],
+            [
+              "powiedzieć (dire)",
+              "powiedz!",
+              "powiedzcie!"
+            ],
+            [
+              "dać (dare)",
+              "daj!",
+              "dajcie!"
+            ],
+            [
+              "wziąć (prendere)",
+              "weź!",
+              "weźcie!"
+            ],
+            [
+              "iść (andare a piedi)",
+              "idź!",
+              "idźcie!"
+            ],
+            [
+              "jechać (andare con un mezzo)",
+              "jedź!",
+              "jedźcie!"
+            ],
+            [
+              "stać (stare in piedi)",
+              "stój!",
+              "stójcie!"
+            ],
+            [
+              "bać się (avere paura)",
+              "nie bój się!",
+              "nie bójcie się!"
+            ],
+            [
+              "wstać (alzarsi)",
+              "wstań!",
+              "wstańcie!"
+            ],
+            [
+              "usiąść (sedersi)",
+              "usiądź!",
+              "usiądźcie!"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "bądź",
+          "keyword": "BONSAI",
+          "stands_for": "sii! (być)"
+        },
+        {
+          "part": "jedz",
+          "keyword": "IENA",
+          "stands_for": "mangia! (jeść)"
+        },
+        {
+          "part": "weź",
+          "keyword": "VESPA",
+          "stands_for": "prendi! (wziąć)"
+        },
+        {
+          "part": "idź",
+          "keyword": "IDRANTE",
+          "stands_for": "vai! a piedi (iść)"
+        }
+      ],
+      "story": "Un BONSAI minuscolo con l'elmetto da generale sbraita ordini dal suo vasetto. La IENA scatta sull'attenti e si ingoia la cena in un boccone, poi salta in sella a una VESPA e parte a tutto gas, finché si schianta contro un IDRANTE che la inzuppa da capo a piedi. Il bonsai sorride soddisfatto: ogni suo ORDINE è stato eseguito.",
+      "art_direction": "Army barracks courtyard, cartoon military style. Setup: a tiny bonsai tree in a pot wearing a general's helmet, shouting. Beat 1: the bonsai barks orders. Beat 2: a hyena salutes and gulps down a whole plate. Beat 3: the hyena jumps on a scooter and zooms off. Beat 4: it crashes into a fire hydrant that soaks it. Punchline: dripping hyena salutes again, the bonsai smiles: every order obeyed.",
+      "banner": "bądź! jedz! weź! idź!",
+      "examples": [
+        {
+          "pl": "Bądź cicho!",
+          "it": "Sta' zitto!",
+          "highlight": "Bądź"
+        },
+        {
+          "pl": "Jedz zupę, bo wystygnie.",
+          "it": "Mangia la minestra, che si raffredda.",
+          "highlight": "Jedz"
+        },
+        {
+          "pl": "Weź parasol.",
+          "it": "Prendi l'ombrello.",
+          "highlight": "Weź"
+        },
+        {
+          "pl": "Idź spać!",
+          "it": "Va' a dormire!",
+          "highlight": "Idź"
+        },
+        {
+          "pl": "Nie bój się!",
+          "it": "Non avere paura!",
+          "highlight": "Nie bój się"
+        },
+        {
+          "pl": "Usiądź tutaj.",
+          "it": "Siediti qui.",
+          "highlight": "Usiądź"
+        }
+      ],
+      "pitfalls": [
+        "Attenzione a una sola lineetta: jedz (con z) vuol dire «mangia», jedź (con ź) vuol dire «vai» con un mezzo.",
+        "«Sta' zitto» non usa stać: si dice bądź cicho; stój! vuol dire «fermo!».",
+        "Mieć fa miej (abbi): miej cierpliwość!, abbi pazienza! Non si parte dalla terza persona ma, che non darebbe un imperativo."
+      ]
+    },
+    {
+      "id": "niech-terza-persona",
+      "title": "Niech + presente: l'imperativo di terza persona e di cortesia",
+      "level": "B1",
+      "summary": "Per dare un ordine o un invito a lui, a loro o a Lei si usa niech + terza persona del presente o del futuro perfettivo: niech pan usiądzie, niech on zadzwoni.",
+      "explanation": "L'imperativo vero esiste solo per ty, wy e my. Per tutte le altre persone si usa niech seguito dalla terza persona: niech on zadzwoni (che telefoni lui), niech oni poczekają (che aspettino). Poiché il Lei polacco è pan, pani, państwo con il verbo alla terza persona, niech è anche la forma di cortesia: niech pan usiądzie, niech pani wejdzie, niech państwo siadają. È come il nostro congiuntivo esortativo «che venga», «si accomodi». Con la prima persona dà un tono di riflessione: niech pomyślę (fammi pensare). Molto comune per il Lei è anche proszę + infinito: proszę usiąść.",
+      "tables": [
+        {
+          "caption": "Le frasi con niech",
+          "headers": [
+            "polacco",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "niech pan usiądzie",
+              "si accomodi (a un uomo)"
+            ],
+            [
+              "niech pani wejdzie",
+              "entri (a una donna)"
+            ],
+            [
+              "niech państwo siadają",
+              "si accomodino (a un gruppo)"
+            ],
+            [
+              "niech on zadzwoni",
+              "che telefoni lui"
+            ],
+            [
+              "niech oni poczekają",
+              "che aspettino loro"
+            ],
+            [
+              "niech pomyślę",
+              "fammi pensare"
+            ],
+            [
+              "niech będzie",
+              "va bene, e sia"
+            ],
+            [
+              "niech żyje!",
+              "evviva!"
+            ],
+            [
+              "proszę usiąść",
+              "si sieda, prego"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "niech",
+          "keyword": "INGEGNERE",
+          "stands_for": "che… (ordine o invito in terza persona)"
+        },
+        {
+          "part": "pan",
+          "keyword": "PANE",
+          "stands_for": "Lei, rivolto a un uomo (pani: a una donna)"
+        }
+      ],
+      "story": "Un INGEGNERE in frac apre la porta di un ristorante elegantissimo e, con un inchino fino a terra, porge la sedia a un PANE enorme con il cappello a cilindro. Il pane si siede tutto fiero mentre l'ingegnere sussurra: «Si accomodi, signore». Non è un ordine sgarbato, è un invito in terza persona: CHE si sieda lui.",
+      "art_direction": "Posh restaurant, chandeliers, gold and velvet. Setup: a grand door opens. Beat 1: an engineer in a tailcoat and hard hat bows deeply. Beat 2: he pulls out a chair for a giant loaf of bread wearing a top hat. Punchline: the bread sits down proudly while the engineer gestures with a polite open hand and a speech bubble 'niech pan usiądzie': a polite order in the third person.",
+      "banner": "niech pan usiądzie",
+      "examples": [
+        {
+          "pl": "Niech pan usiądzie.",
+          "it": "Si accomodi.",
+          "highlight": "Niech pan usiądzie"
+        },
+        {
+          "pl": "Niech pani wejdzie, proszę.",
+          "it": "Entri pure, signora.",
+          "highlight": "Niech pani wejdzie"
+        },
+        {
+          "pl": "Niech on sam to zrobi.",
+          "it": "Che lo faccia lui.",
+          "highlight": "Niech on sam to zrobi"
+        },
+        {
+          "pl": "Niech pomyślę…",
+          "it": "Fammi pensare…",
+          "highlight": "Niech pomyślę"
+        },
+        {
+          "pl": "Proszę usiąść.",
+          "it": "Si sieda, prego.",
+          "highlight": "Proszę usiąść"
+        }
+      ],
+      "pitfalls": [
+        "Dopo niech il verbo è al presente o al futuro perfettivo, mai all'infinito: niech pan usiądzie, non «niech pan usiąść».",
+        "Con pan e pani non si usa l'imperativo di ty: «usiądź» detto a uno sconosciuto suona sgarbato. Usa niech pan usiądzie o proszę usiąść.",
+        "Niech si legge circa «gneh»: ni come gn di «gnomo», ch finale come una h aspirata forte."
+      ]
+    },
+    {
+      "id": "modali-musiec-moc-chciec",
+      "title": "Dovere, potere, volere: musieć, móc, chcieć",
+      "level": "A1",
+      "summary": "Musieć (dovere), móc (potere) e chcieć (volere) reggono l'infinito senza preposizione: muszę iść, mogę zostać, chcę spać.",
+      "explanation": "Come in italiano, questi verbi sono seguiti direttamente dall'infinito: muszę pracować (devo lavorare), możesz wejść (puoi entrare), chcę jeść (voglio mangiare). Le coniugazioni hanno alternanze da imparare: musieć ha sz nel presente (muszę, musisz), móc alterna g e ż (mogę, możesz, mogą) e ha mógł / mogła al passato, chcieć ha chcę, chcesz e al passato chciał, chcieli. Musieć indica una necessità o un obbligo, móc una possibilità o un permesso, chcieć una volontà. Con un sostantivo chcieć regge l'accusativo: chcę kawę.",
+      "tables": [
+        {
+          "caption": "Presente e passato dei tre modali",
+          "headers": [
+            "",
+            "musieć (dovere)",
+            "móc (potere)",
+            "chcieć (volere)"
+          ],
+          "rows": [
+            [
+              "ja",
+              "muszę",
+              "mogę",
+              "chcę"
+            ],
+            [
+              "ty",
+              "musisz",
+              "możesz",
+              "chcesz"
+            ],
+            [
+              "on / ona",
+              "musi",
+              "może",
+              "chce"
+            ],
+            [
+              "my",
+              "musimy",
+              "możemy",
+              "chcemy"
+            ],
+            [
+              "wy",
+              "musicie",
+              "możecie",
+              "chcecie"
+            ],
+            [
+              "oni / one",
+              "muszą",
+              "mogą",
+              "chcą"
+            ],
+            [
+              "passato lui / lei",
+              "musiał / musiała",
+              "mógł / mogła",
+              "chciał / chciała"
+            ],
+            [
+              "passato oni",
+              "musieli",
+              "mogli",
+              "chcieli"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "muszę",
+          "keyword": "MUSO",
+          "stands_for": "devo (obbligo, necessità)"
+        },
+        {
+          "part": "mogę",
+          "keyword": "MOGANO",
+          "stands_for": "posso (possibilità, permesso)"
+        }
+      ],
+      "story": "Un cane entra in salotto con il MUSO tutto infangato e la nonna, furiosa, lo afferra: quel muso DEVE essere lavato! Strofina e strofina finché brilla, e il cane, finalmente pulito, salta su un tavolo di MOGANO lucidissimo e si sdraia beato. Prima DEVE, poi PUÒ.",
+      "art_direction": "Old-fashioned living room, greens and browns. Setup: a dog trots in with a snout caked in mud, leaving paw prints. Beat 1: grandma grabs the muddy snout and scrubs it furiously with a big brush, foam flying. Beat 2: the clean dog leaps onto a gleaming mahogany table and stretches out. Punchline: grandma, arms crossed, nods and lets him stay: first you must, then you can.",
+      "banner": "muszę · mogę · chcę + inf.",
+      "examples": [
+        {
+          "pl": "Muszę iść.",
+          "it": "Devo andare.",
+          "highlight": "Muszę"
+        },
+        {
+          "pl": "Możesz mi pomóc?",
+          "it": "Puoi aiutarmi?",
+          "highlight": "Możesz"
+        },
+        {
+          "pl": "Chcę spać.",
+          "it": "Voglio dormire.",
+          "highlight": "Chcę"
+        },
+        {
+          "pl": "Wczoraj nie mogłam przyjść.",
+          "it": "Ieri non sono potuta venire.",
+          "highlight": "nie mogłam"
+        },
+        {
+          "pl": "Nie musisz czekać.",
+          "it": "Non c'è bisogno che aspetti.",
+          "highlight": "Nie musisz"
+        }
+      ],
+      "pitfalls": [
+        "Nie musisz vuol dire «non sei obbligato», non «non devi»! Per vietare si dice nie wolno ci oppure nie możesz.",
+        "Il passato di móc ha la ó solo al maschile singolare: on mógł, ma ona mogła, oni mogli.",
+        "Chcieć al plurale maschile personale fa chcieli con la e: oni chcieli, ma one chciały."
+      ]
+    },
+    {
+      "id": "modali-umiec-potrafic-wolec",
+      "title": "Sapere, riuscire, preferire: umieć, potrafić, woleć",
+      "level": "A2",
+      "summary": "Umieć è «saper fare» (abilità imparata), potrafić è «riuscire, essere capace», woleć è «preferire»: tutti con l'infinito.",
+      "explanation": "In italiano «so nuotare» usa sapere, ma in polacco wiedzieć vale solo per le informazioni: per le abilità si usa umieć (umiem pływać, umiesz gotować?). Potrafić sottolinea la capacità concreta di riuscire, spesso in una situazione precisa: nie potrafię tego wytłumaczyć (non riesco a spiegarlo). Móc invece è la possibilità o il permesso: umiem pływać, ale dziś nie mogę (so nuotare, ma oggi non posso). Woleć regge l'infinito o l'accusativo, e il secondo termine si introduce con niż oppure con od + genitivo: wolę herbatę niż kawę, wolę herbatę od kawy.",
+      "tables": [
+        {
+          "caption": "Presente di umieć, potrafić, woleć",
+          "headers": [
+            "",
+            "umieć (sapere fare)",
+            "potrafić (riuscire)",
+            "woleć (preferire)"
+          ],
+          "rows": [
+            [
+              "ja",
+              "umiem",
+              "potrafię",
+              "wolę"
+            ],
+            [
+              "ty",
+              "umiesz",
+              "potrafisz",
+              "wolisz"
+            ],
+            [
+              "on / ona",
+              "umie",
+              "potrafi",
+              "woli"
+            ],
+            [
+              "my",
+              "umiemy",
+              "potrafimy",
+              "wolimy"
+            ],
+            [
+              "wy",
+              "umiecie",
+              "potraficie",
+              "wolicie"
+            ],
+            [
+              "oni / one",
+              "umieją",
+              "potrafią",
+              "wolą"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "umiem",
+          "keyword": "MUMMIA",
+          "stands_for": "so fare (abilità imparata)"
+        },
+        {
+          "part": "potrafię",
+          "keyword": "TRAPEZISTA",
+          "stands_for": "riesco, sono capace"
+        },
+        {
+          "part": "wolę",
+          "keyword": "VOLPE",
+          "stands_for": "preferisco"
+        }
+      ],
+      "story": "Una MUMMIA si srotola le bende, si tuffa in piscina e fa tre vasche perfette: SA nuotare. Le bende volano in aria e un TRAPEZISTA ci si aggrappa al volo, dondola a testa in giù sopra l'acqua e atterra in piedi: ci RIESCE. Sul trampolino, la VOLPE sbadiglia e si sistema sulla sdraio: lei PREFERISCE dormire.",
+      "art_direction": "Circus-themed swimming pool, sunny. Setup: spectators on the side. Beat 1: a mummy unwraps and swims perfect laps. Beat 2: its bandages fly up; a trapeze artist catches them, swings upside down over the pool and lands on his feet. Beat 3: a fox yawns on a deck chair with sunglasses. Punchline: three labels pop up: 'umiem' over the mummy, 'potrafię' over the acrobat, 'wolę' over the snoozing fox.",
+      "banner": "umiem · potrafię · wolę",
+      "examples": [
+        {
+          "pl": "Umiesz pływać?",
+          "it": "Sai nuotare?",
+          "highlight": "Umiesz"
+        },
+        {
+          "pl": "Ona świetnie umie gotować.",
+          "it": "Lei sa cucinare benissimo.",
+          "highlight": "umie"
+        },
+        {
+          "pl": "Nie potrafię tego wytłumaczyć.",
+          "it": "Non riesco a spiegarlo.",
+          "highlight": "Nie potrafię"
+        },
+        {
+          "pl": "Wolę herbatę niż kawę.",
+          "it": "Preferisco il tè al caffè.",
+          "highlight": "Wolę"
+        },
+        {
+          "pl": "Dziś wolę zostać w domu.",
+          "it": "Oggi preferisco restare a casa.",
+          "highlight": "wolę"
+        }
+      ],
+      "pitfalls": [
+        "«So nuotare» non è «wiem pływać»: wiedzieć regge informazioni (wiem, gdzie jest), le abilità vogliono umieć.",
+        "Umieć alla terza plurale fa umieją, come rozumieć → rozumieją; non «umią».",
+        "Il secondo termine del paragone va con niż (wolę morze niż góry) o con od + genitivo (wolę morze od gór): non tradurre la «a» italiana con do."
+      ]
+    },
+    {
+      "id": "powinien",
+      "title": "Dovrei, dovresti: powinien, powinna, powinni",
+      "level": "A2",
+      "summary": "Powinien (lui), powinna (lei), powinni (loro) significano «dovrebbe»: un consiglio o un dovere morale, seguito dall'infinito.",
+      "explanation": "Powinien non è un verbo vero: non ha infinito né futuro, e si accorda come un aggettivo nel genere e nel numero, prendendo per io, tu, noi, voi le desinenze del passato: powinienem, powinnaś, powinniśmy. Esprime ciò che sarebbe giusto o consigliabile, come il nostro condizionale di dovere: powinieneś więcej spać (dovresti dormire di più). Indica anche una previsione: pociąg powinien już być (il treno dovrebbe essere già qui). Per il rimprovero al passato, «avrebbe dovuto», si aggiunge był, była, byli: powinien był zadzwonić.",
+      "tables": [
+        {
+          "caption": "Le forme di powinien",
+          "headers": [
+            "",
+            "maschile",
+            "femminile"
+          ],
+          "rows": [
+            [
+              "ja",
+              "powinienem",
+              "powinnam"
+            ],
+            [
+              "ty",
+              "powinieneś",
+              "powinnaś"
+            ],
+            [
+              "on / ona",
+              "powinien",
+              "powinna"
+            ],
+            [
+              "ono",
+              "powinno",
+              "powinno"
+            ],
+            [
+              "my",
+              "powinniśmy",
+              "powinnyśmy"
+            ],
+            [
+              "wy",
+              "powinniście",
+              "powinnyście"
+            ],
+            [
+              "oni / one",
+              "powinni",
+              "powinny"
+            ],
+            [
+              "passato (lui / lei)",
+              "powinien był",
+              "powinna była"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "powinien",
+          "keyword": "VIGNETO",
+          "stands_for": "lui dovrebbe"
+        },
+        {
+          "part": "powinna",
+          "keyword": "ROVINA",
+          "stands_for": "lei dovrebbe"
+        }
+      ],
+      "story": "Nel VIGNETO l'uva è matura da settimane: il contadino DOVREBBE raccoglierla, ma russa sotto un albero. I grappoli cadono, rotolano giù per la collina come una valanga viola e seppelliscono la vecchia ROVINA dove la contadina stava facendo il picnic. Lei esce dal mosto, furiosa, e gli punta il dito contro: «Avresti DOVUTO raccoglierla!»",
+      "art_direction": "Rolling hills with a vineyard, late summer, purple and gold. Setup: ripe grapes, a farmer snoring under a tree, a sign 'harvest now!'. Beat 1: the vineyard, grapes drooping. Beat 2: the grapes fall and roll downhill in a purple avalanche. Beat 3: they bury an old stone ruin where the farmer's wife is picnicking. Punchline: she pops out covered in grape juice, wagging a finger at him: advice that should have been followed.",
+      "banner": "powinien · powinna + inf.",
+      "examples": [
+        {
+          "pl": "Powinieneś więcej spać.",
+          "it": "Dovresti dormire di più.",
+          "highlight": "Powinieneś"
+        },
+        {
+          "pl": "Powinnaś zadzwonić do mamy.",
+          "it": "Dovresti chiamare la mamma.",
+          "highlight": "Powinnaś"
+        },
+        {
+          "pl": "Nie powinniśmy tu parkować.",
+          "it": "Non dovremmo parcheggiare qui.",
+          "highlight": "Nie powinniśmy"
+        },
+        {
+          "pl": "Pociąg powinien już być.",
+          "it": "Il treno dovrebbe essere già qui.",
+          "highlight": "powinien"
+        },
+        {
+          "pl": "Powinienem był to wiedzieć.",
+          "it": "Avrei dovuto saperlo.",
+          "highlight": "Powinienem był"
+        }
+      ],
+      "pitfalls": [
+        "Il femminile perde la sillaba -ie-: powinien, ma powinna, powinnam (con due n), non «powiniena».",
+        "Non si dice «powinien jest»: il presente di być non c'è. Al passato invece ci vuole był: powinien był.",
+        "Powinien non ha futuro: per «dovrà» si usa musieć (będzie musiał) o trzeba będzie."
+      ]
+    },
+    {
+      "id": "modali-impersonali",
+      "title": "Bisogna, si può, è vietato: trzeba, można, wolno, warto, należy",
+      "level": "A2",
+      "summary": "Trzeba (bisogna), można (si può), wolno (è permesso), nie wolno (è vietato), warto (vale la pena) e należy (si deve) reggono l'infinito e non hanno soggetto.",
+      "explanation": "Queste parole non si coniugano: valgono per tutti, come i nostri «bisogna», «si può». Sono seguite dall'infinito: trzeba kupić chleb, można wejść, tu nie wolno palić, warto zobaczyć Kraków, należy okazać bilet (formale, tipico di cartelli e regolamenti). Al passato si aggiunge było e al futuro będzie: trzeba było, można było, będzie można; należy fa należało. Per dire a chi vale la regola si usa il dativo: dzieciom nie wolno, tobie wolno. Nie można significa «non è possibile», nie wolno «è vietato», nie trzeba «non serve».",
+      "tables": [
+        {
+          "caption": "I modali impersonali nei tre tempi",
+          "headers": [
+            "presente",
+            "italiano",
+            "passato",
+            "futuro"
+          ],
+          "rows": [
+            [
+              "trzeba",
+              "bisogna",
+              "trzeba było",
+              "trzeba będzie"
+            ],
+            [
+              "nie trzeba",
+              "non serve",
+              "nie trzeba było",
+              "nie będzie trzeba"
+            ],
+            [
+              "można",
+              "si può",
+              "można było",
+              "będzie można"
+            ],
+            [
+              "nie można",
+              "non si può (impossibile)",
+              "nie można było",
+              "nie będzie można"
+            ],
+            [
+              "wolno",
+              "è permesso",
+              "wolno było",
+              "będzie wolno"
+            ],
+            [
+              "nie wolno",
+              "è vietato",
+              "nie wolno było",
+              "nie będzie wolno"
+            ],
+            [
+              "warto",
+              "vale la pena",
+              "warto było",
+              "będzie warto"
+            ],
+            [
+              "należy",
+              "si deve (formale)",
+              "należało",
+              "będzie należało"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "trzeba",
+          "keyword": "ZEBRA",
+          "stands_for": "bisogna"
+        },
+        {
+          "part": "można",
+          "keyword": "MOZZARELLA",
+          "stands_for": "si può"
+        },
+        {
+          "part": "wolno",
+          "keyword": "VOLANO",
+          "stands_for": "è permesso (nie wolno: vietato)"
+        },
+        {
+          "part": "warto",
+          "keyword": "VARANO",
+          "stands_for": "vale la pena"
+        }
+      ],
+      "story": "Allo zoo una ZEBRA trascina un carretto pieno di MOZZARELLA: bisogna sfamare i leoni, e chiunque può servirsi. Una mozzarella schizza via e colpisce un VOLANO, che vola dritto nella gabbia di un VARANO: lui lo acchiappa con la lingua, tutto orgoglioso. Il guardiano indica il grande cartello senza nomi: BISOGNA, SI PUÒ, è VIETATO, vale la pena, per TUTTI.",
+      "art_direction": "Sunny zoo, cheerful cartoon. Setup: a big rules sign at the gate, no names on it. Beat 1: a zebra pulls a cart heaped with mozzarella balls toward the lions. Beat 2: one mozzarella bounces off and smacks a badminton shuttlecock. Beat 3: the shuttlecock flies into a monitor lizard's enclosure; it snatches it with its tongue, proud. Punchline: the keeper points at the sign with icons 'must / may / forbidden / worth it', everyone (visitors and animals) reads it: rules for everybody, no subject.",
+      "banner": "trzeba · można · wolno + inf",
+      "examples": [
+        {
+          "pl": "Trzeba kupić chleb.",
+          "it": "Bisogna comprare il pane.",
+          "highlight": "Trzeba"
+        },
+        {
+          "pl": "Czy można tu usiąść?",
+          "it": "Ci si può sedere qui?",
+          "highlight": "można"
+        },
+        {
+          "pl": "Tu nie wolno palić.",
+          "it": "Qui è vietato fumare.",
+          "highlight": "nie wolno"
+        },
+        {
+          "pl": "Warto zobaczyć Kraków.",
+          "it": "Vale la pena vedere Cracovia.",
+          "highlight": "Warto"
+        },
+        {
+          "pl": "Trzeba było zadzwonić!",
+          "it": "Avresti dovuto chiamare!",
+          "highlight": "Trzeba było"
+        }
+      ],
+      "pitfalls": [
+        "Nie trzeba non vieta niente: vuol dire «non serve». Per «non si deve» nel senso di divieto usa nie wolno.",
+        "Nie można è «non è possibile» o «non si può» in generale; nie wolno è proprio una proibizione, da cartello.",
+        "Należy ha anche un altro significato: należy do mnie = appartiene a me. Con l'infinito è sempre «si deve».",
+        "Trzeba było + infinito è il modo naturale di dire «avresti dovuto»: trzeba było mówić wcześniej."
+      ]
+    },
+    {
+      "id": "sie-impersonale",
+      "title": "Il si impersonale: mówi się, jak się pisze?",
+      "level": "B1",
+      "summary": "Terza persona singolare + się dice ciò che fa la gente in generale, proprio come il nostro «si dice», «come si scrive?».",
+      "explanation": "Per parlare di ciò che si fa in generale, senza un soggetto preciso, si usa il verbo alla terza persona singolare con się: mówi się (si dice), jak się pisze? (come si scrive?), tu się nie pali (qui non si fuma), tak się nie robi (non si fa così). Funziona come l'italiano, con una differenza: il verbo resta sempre al singolare e l'oggetto va all'accusativo, anche se è plurale: tu się kupuje bilety (qui si comprano i biglietti). Al passato prende la forma neutra in -ło: mówiło się, żyło się, jadło się. Al futuro: będzie się mówić o będzie się mówiło.",
+      "tables": [
+        {
+          "caption": "Frasi con il się impersonale",
+          "headers": [
+            "polacco",
+            "italiano"
+          ],
+          "rows": [
+            [
+              "Jak się mówi „grazie” po polsku?",
+              "Come si dice «grazie» in polacco?"
+            ],
+            [
+              "Jak się pisze twoje nazwisko?",
+              "Come si scrive il tuo cognome?"
+            ],
+            [
+              "Tu się nie pali.",
+              "Qui non si fuma."
+            ],
+            [
+              "Tak się nie robi!",
+              "Non si fa così!"
+            ],
+            [
+              "Dawniej żyło się spokojniej.",
+              "Una volta si viveva più tranquilli."
+            ],
+            [
+              "Tam się dobrze jadło.",
+              "Lì si mangiava bene."
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "jak",
+          "keyword": "YAK",
+          "stands_for": "come?"
+        },
+        {
+          "part": "się",
+          "keyword": "SCEICCO",
+          "stands_for": "si impersonale: la gente in generale"
+        }
+      ],
+      "story": "Uno YAK con gli occhiali da professore scrive alla lavagna una parola polacca lunghissima, piena di sz e cz, e tutta la classe resta a bocca aperta: come SI legge? Lo SCEICCO in prima fila si alza, si sistema il turbante e la pronuncia perfettamente. Poi spiega a tutti: «Qui SI dice così, SI scrive così»: vale per chiunque.",
+      "art_direction": "Classroom, chalkboard, warm colours. Setup: a class of mixed animals and people. Beat 1: a yak with glasses writes a monstrous Polish word full of sz and cz on the board; everyone gasps. Beat 2: a sheikh in the front row stands up and reads it perfectly. Punchline: the sheikh points at a sign 'tak się mówi' and the whole class repeats in chorus: this is how one says it, for everyone.",
+      "banner": "jak się pisze? mówi się",
+      "examples": [
+        {
+          "pl": "Jak się pisze twoje imię?",
+          "it": "Come si scrive il tuo nome?",
+          "highlight": "się pisze"
+        },
+        {
+          "pl": "Jak się mówi „grazie” po polsku?",
+          "it": "Come si dice «grazie» in polacco?",
+          "highlight": "się mówi"
+        },
+        {
+          "pl": "Tu się nie pali.",
+          "it": "Qui non si fuma.",
+          "highlight": "się nie pali"
+        },
+        {
+          "pl": "Tak się nie robi!",
+          "it": "Non si fa così!",
+          "highlight": "się nie robi"
+        },
+        {
+          "pl": "Dawniej żyło się spokojniej.",
+          "it": "Una volta si viveva più tranquilli.",
+          "highlight": "żyło się"
+        }
+      ],
+      "pitfalls": [
+        "Al passato il verbo è neutro, non maschile: mówiło się, non «mówił się».",
+        "Się non apre mai la frase: Mówi się, że… e non «Się mówi, że…».",
+        "Non confonderlo con il riflessivo: on się myje = lui si lava (sé stesso); tu się mówi po polsku = qui si parla polacco (la gente)."
+      ]
+    },
+    {
+      "id": "impersonali-no-to",
+      "title": "Il passato impersonale in -no / -to: zrobiono, zamknięto",
+      "level": "B2",
+      "summary": "Le forme in -no e -to (zrobiono, zamknięto) dicono che qualcosa è stato fatto senza dire chi: sono un passato impersonale.",
+      "explanation": "Si formano dal participio passivo togliendo la desinenza dell'aggettivo e aggiungendo -o: zrobiony → zrobiono, napisany → napisano, zamknięty → zamknięto, otwarty → otwarto. Non hanno soggetto e non si accordano: l'oggetto resta all'accusativo, come dopo un verbo attivo (zbudowano nowy most), e al genitivo con la negazione (nie znaleziono kluczy). Corrispondono all'italiano «hanno chiuso il negozio», «si è costruito un ponte», quando chi agisce non interessa. Sono tipiche di notizie, cronache e testi formali; esistono solo al passato.",
+      "tables": [
+        {
+          "caption": "Dal participio alla forma impersonale",
+          "headers": [
+            "infinito",
+            "participio passivo",
+            "impersonale"
+          ],
+          "rows": [
+            [
+              "zrobić",
+              "zrobiony",
+              "zrobiono"
+            ],
+            [
+              "napisać",
+              "napisany",
+              "napisano"
+            ],
+            [
+              "powiedzieć",
+              "powiedziany",
+              "powiedziano"
+            ],
+            [
+              "zbudować",
+              "zbudowany",
+              "zbudowano"
+            ],
+            [
+              "znaleźć",
+              "znaleziony",
+              "znaleziono"
+            ],
+            [
+              "zamknąć",
+              "zamknięty",
+              "zamknięto"
+            ],
+            [
+              "otworzyć",
+              "otwarty",
+              "otwarto"
+            ],
+            [
+              "zacząć",
+              "zaczęty",
+              "zaczęto"
+            ],
+            [
+              "mówić",
+              "mówiony",
+              "mówiono"
+            ]
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "part": "-no",
+          "keyword": "NONNO",
+          "stands_for": "impersonale: zrobiono, napisano"
+        },
+        {
+          "part": "-to",
+          "keyword": "TORTA",
+          "stands_for": "impersonale dei participi in -ty: zamknięto"
+        }
+      ],
+      "story": "Il NONNO lascia in cucina una TORTA al cioccolato alta tre piani ed esce un attimo a prendere il giornale. Quando torna, sul piatto restano solo briciole, una forchetta e un'impronta di zampa. QUALCUNO l'ha mangiata, ma chi? Nessuno lo sa e il nonno, rassegnato, scrive sul diario: «la torta è stata mangiata».",
+      "art_direction": "Cosy kitchen, warm light, mystery mood. Setup: grandpa proudly places a three-tier chocolate cake on the table and leaves. Beat 1: grandpa walking out with a newspaper. Beat 2: the cake alone on the table; a shadow passes. Punchline: grandpa returns to crumbs, a fork and a mysterious paw print; he shrugs and writes in a notebook 'zjedzono tort': it was done, nobody knows by whom.",
+      "banner": "zrobiono · zamknięto",
+      "examples": [
+        {
+          "pl": "Sklep zamknięto o ósmej.",
+          "it": "Hanno chiuso il negozio alle otto.",
+          "highlight": "zamknięto"
+        },
+        {
+          "pl": "W tym roku zbudowano nowy most.",
+          "it": "Quest'anno è stato costruito un nuovo ponte.",
+          "highlight": "zbudowano"
+        },
+        {
+          "pl": "Nie znaleziono kluczy.",
+          "it": "Le chiavi non sono state trovate.",
+          "highlight": "Nie znaleziono"
+        },
+        {
+          "pl": "Mówiono, że będzie padać.",
+          "it": "Si diceva che sarebbe piovuto.",
+          "highlight": "Mówiono"
+        },
+        {
+          "pl": "Nic nie zrobiono.",
+          "it": "Non si è fatto niente.",
+          "highlight": "nie zrobiono"
+        }
+      ],
+      "pitfalls": [
+        "Niente accordo: zbudowano most, zbudowano szkołę, zbudowano domy. La forma resta uguale e l'oggetto sta all'accusativo.",
+        "Non si può aggiungere chi ha agito: «zrobiono przez Marka» è sbagliato. Se vuoi dire chi, usa il passivo (to zostało zrobione przez Marka) o l'attivo.",
+        "Esiste solo al passato: oggi mówi się (si dice), ieri mówiono (si diceva)."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,790 @@
+{
+  "id": "verbi-presente",
+  "title": "Verbi: il presente",
+  "intro": "Il polacco ha un solo presente e quattro modelli di coniugazione. Qui impari a riconoscerli, a coniugare być e gli irregolari più usati, a usare się e a negare: è la base su cui poggiano il passato, il futuro e tutti gli altri modi.",
+  "lessons": [
+    {
+      "id": "presente-infinito",
+      "title": "L'infinito (bezokolicznik): -ć, -c, -ść",
+      "level": "A1",
+      "summary": "L'infinito finisce quasi sempre in -ć (robić, czytać), in pochi verbi in -c (móc, piec) e in alcuni in -ść o -źć (iść, nieść, gryźć).",
+      "explanation": "L'infinito è la forma del dizionario e corrisponde ai nostri -are, -ere, -ire. Davanti a -ć c'è quasi sempre una vocale: -ać, -ić, -yć, -eć, -ować, -nąć. I pochi verbi in -c (móc, piec, biec, pomóc) hanno un tema in g o k che riappare nel presente: mogę, piekę. Quelli in -ść e -źć nascondono un tema in d, t, s o z: iść → idę, nieść → niosę, gryźć → gryzę. Come in italiano, l'infinito segue i verbi modali e di gusto (chcę spać, muszę iść, lubię czytać), ma senza preposizioni. Da solo non dice come si coniuga il verbo: per questo ogni verbo si impara insieme alla 1a e alla 2a persona del presente (pisać, piszę, piszesz).",
+      "tables": [
+        {
+          "caption": "Come finisce l'infinito",
+          "headers": ["infinito in", "esempi", "1a persona del presente"],
+          "rows": [
+            ["-ać", "czytać, pisać", "czytam, piszę"],
+            ["-ić / -yć", "robić, liczyć", "robię, liczę"],
+            ["-eć", "widzieć, umieć", "widzę, umiem"],
+            ["-ować", "pracować, kupować", "pracuję, kupuję"],
+            ["-nąć", "ciągnąć, płynąć", "ciągnę, płynę"],
+            ["-c", "móc, piec", "mogę, piekę"],
+            ["-ść / -źć", "nieść, gryźć", "niosę, gryzę"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-ć", "keyword": "CIUCCIO", "stands_for": "l'infinito tipico: robić, czytać" },
+        { "part": "-c", "keyword": "PIZZA", "stands_for": "pochi verbi: móc, piec, biec" },
+        { "part": "-ść", "keyword": "SCI", "stands_for": "iść, nieść, jeść (e -źć: gryźć)" }
+      ],
+      "story": "Un neonato gigante sputa il CIUCCIO, che rimbalza su una PIZZA fumante e la fa volare come un frisbee contro un paio di SCI; gli sci cadono e aprono di colpo un vocabolario enorme. Dentro, i verbi dormono ancora senza persona né tempo, all'INFINITO: robić, móc, iść.",
+      "art_direction": "Nursery, pastel colours. Beat 1: a giant baby spits out a pacifier (CIUCCIO) like a bullet. Beat 2: it bounces off a steaming pizza (PIZZA), which flies off like a frisbee. Beat 3: the pizza knocks over a pair of skis (SCI), which fall and flip open a huge dictionary. Punchline: inside, tiny verbs sleep in rows with no faces yet, tagged robić, móc, iść: the bare dictionary form.",
+      "banner": "robić · móc · iść",
+      "examples": [
+        { "pl": "Chcę spać.", "it": "Voglio dormire.", "highlight": "spać" },
+        { "pl": "Muszę już iść.", "it": "Adesso devo proprio andare.", "highlight": "iść" },
+        { "pl": "Lubię czytać książki.", "it": "Mi piace leggere libri.", "highlight": "czytać" },
+        { "pl": "Nie mogę ci pomóc.", "it": "Non posso aiutarti.", "highlight": "pomóc" },
+        { "pl": "Uczę się pływać.", "it": "Imparo a nuotare.", "highlight": "pływać" }
+      ],
+      "pitfalls": [
+        "L'infinito non rivela la coniugazione: pisać fa piszę, ma czytać fa czytam. Impara ogni verbo con 1a e 2a persona: pisać, piszę, piszesz.",
+        "Dopo un altro verbo l'infinito non vuole «a» o «di»: uczę się pływać (imparo a nuotare), zaczynam pracować (comincio a lavorare).",
+        "-ć è molle, quasi un «ci» appena accennato; -c è la z sorda di «pizza»: móc si legge «muz»."
+      ]
+    },
+    {
+      "id": "presente-desinenze",
+      "title": "Le desinenze del presente (czas teraźniejszy)",
+      "level": "A1",
+      "summary": "Il presente ha sei persone: -ę o -m, -sz, nessuna desinenza, -my, -cie, -ą o -ją; dalla 1a e dalla 2a singolare si ricavano quasi tutte le altre.",
+      "explanation": "Il polacco ha un solo presente: piszę vale «scrivo» e «sto scrivendo». Le coniugazioni si distinguono dalle prime due persone: -ę, -esz; -ę, -isz (o -ysz); -am, -asz; -em, -esz. Il resto è uguale per tutti: tolto -sz dalla 2a persona si ottiene la 3a (piszesz → pisze), a cui si aggiungono -my per «noi» e -cie per «voi». La 3a plurale esce dalla 1a singolare: -ę diventa -ą (piszę → piszą, mogę → mogą), mentre i verbi in -m prendono di solito -ją (czytam → czytają, umiem → umieją); fanno eccezione wiedzą, jedzą, dadzą. Come in italiano, il pronome soggetto di solito si omette: la desinenza basta a dire chi agisce.",
+      "tables": [
+        {
+          "caption": "Le quattro coniugazioni a confronto",
+          "headers": ["", "-ę, -esz", "-ę, -isz", "-am, -asz", "-em, -esz"],
+          "rows": [
+            ["ja (io)", "piszę", "mówię", "czytam", "umiem"],
+            ["ty (tu)", "piszesz", "mówisz", "czytasz", "umiesz"],
+            ["on, ona, ono", "pisze", "mówi", "czyta", "umie"],
+            ["my (noi)", "piszemy", "mówimy", "czytamy", "umiemy"],
+            ["wy (voi)", "piszecie", "mówicie", "czytacie", "umiecie"],
+            ["oni, one (loro)", "piszą", "mówią", "czytają", "umieją"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-sz", "keyword": "SCIARPA", "stands_for": "tu" },
+        { "part": "-my", "keyword": "MIMO", "stands_for": "noi" },
+        { "part": "-cie", "keyword": "CIELO", "stands_for": "voi" },
+        { "part": "-ą", "keyword": "ONDA", "stands_for": "loro (ą si legge «on» nasale)" }
+      ],
+      "story": "Tu tiri una SCIARPA che non finisce mai: all'altro capo c'è un MIMO che ti si incolla addosso, e ora siete «noi». Il mimo prende lo slancio e vi spara fino a bucare il CIELO, dove una folla seduta sulle nuvole («voi!») applaude. Dal buco si rovescia un'ONDA che travolge loro, quelli rimasti a terra. Tutto succede ADESSO, e dalla coda del verbo si vede chi lo fa.",
+      "art_direction": "City square, bright flat colours. Beat 1: a kid (YOU) pulls an endless scarf (SCIARPA). Beat 2: at its other end a mime (MIMO) hugs the kid: now WE. Beat 3: the mime launches both through the sky (CIELO); a crowd on the clouds (YOU ALL) claps. Beat 4: through the hole a wave (ONDA) pours onto THEM below. Punchline: each character wears its ending as a tail tag: -sz, -my, -cie, -ą.",
+      "banner": "-sz · -my · -cie · -ą",
+      "examples": [
+        { "pl": "Co robisz?", "it": "Che cosa fai? / Che cosa stai facendo?", "highlight": "robisz" },
+        { "pl": "Teraz czytam książkę.", "it": "Adesso sto leggendo un libro.", "highlight": "czytam" },
+        { "pl": "Mieszkamy w Krakowie.", "it": "Abitiamo a Cracovia.", "highlight": "Mieszkamy" },
+        { "pl": "Mówicie po polsku?", "it": "Parlate polacco?", "highlight": "Mówicie" },
+        { "pl": "Oni dużo pracują.", "it": "Loro lavorano molto.", "highlight": "pracują" }
+      ],
+      "pitfalls": [
+        "Non esiste «stare + gerundio»: teraz czytam significa sia «leggo» sia «sto leggendo».",
+        "Il pronome soggetto si usa solo per enfasi o contrasto: Ja pracuję, a ty śpisz (io lavoro e tu dormi).",
+        "Solo i verbi imperfettivi hanno un vero presente: le stesse desinenze su un verbo perfettivo (napiszę) indicano il futuro. Ne parla la sezione sull'aspetto.",
+        "Per dare del Lei si usa pan / pani + 3a persona singolare, come in italiano: Czy pan mówi po polsku?"
+      ]
+    },
+    {
+      "id": "presente-e-esz",
+      "title": "Coniugazione -ę, -esz (pisać → piszę, piszesz)",
+      "level": "A1",
+      "summary": "La coniugazione in -e- fa piszę, piszesz, pisze, piszemy, piszecie, piszą; il tema del presente è spesso diverso da quello dell'infinito.",
+      "explanation": "Seguono questo modello molti verbi in -ać che cambiano consonante (pisać → piszę, płakać → płaczę), i verbi brevi in -ić, -yć, -uć che inseriscono una j (pić → piję, żyć → żyję, czuć → czuję), i verbi in -nąć (ciągnąć → ciągnę, ciągniesz), quelli in -ować e quasi tutti gli infiniti in -c e -ść. Nel tipo pisać la consonante cambiata resta in tutte e sei le persone. La 3a plurale si fa dalla 1a singolare cambiando -ę in -ą: piszę → piszą, piję → piją. Poiché il tema non si indovina dall'infinito, vale la regola d'oro: impara insieme infinito, 1a e 2a persona.",
+      "tables": [
+        {
+          "caption": "Presente in -ę, -esz",
+          "headers": ["", "pisać (scrivere)", "pić (bere)", "ciągnąć (tirare)"],
+          "rows": [
+            ["ja", "piszę", "piję", "ciągnę"],
+            ["ty", "piszesz", "pijesz", "ciągniesz"],
+            ["on, ona, ono", "pisze", "pije", "ciągnie"],
+            ["my", "piszemy", "pijemy", "ciągniemy"],
+            ["wy", "piszecie", "pijecie", "ciągniecie"],
+            ["oni, one", "piszą", "piją", "ciągną"]
+          ]
+        },
+        {
+          "caption": "Il tema cambia: dall'infinito al presente",
+          "headers": ["cambio", "infinito", "ja", "ty"],
+          "rows": [
+            ["s → sz", "pisać, czesać", "piszę, czeszę", "piszesz, czeszesz"],
+            ["k → cz", "płakać, skakać", "płaczę, skaczę", "płaczesz, skaczesz"],
+            ["z → ż", "wiązać", "wiążę", "wiążesz"],
+            ["r → rz", "karać", "karzę", "karzesz"],
+            ["p, m → pi, mi", "kąpać, łamać", "kąpię, łamię", "kąpiesz, łamiesz"],
+            ["+ j", "pić, myć, czuć", "piję, myję, czuję", "pijesz, myjesz, czujesz"],
+            ["-nąć → -n-", "płynąć", "płynę", "płyniesz"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-ę", "keyword": "DENTE", "stands_for": "io (ę finale si legge quasi «e»)" },
+        { "part": "-esz", "keyword": "PESCE", "stands_for": "tu" },
+        { "part": "-ą", "keyword": "OMBRELLO", "stands_for": "loro (ą si legge «on» nasale)" }
+      ],
+      "story": "Io scrivo una lettera usando come penna un DENTE gigante, che gratta così forte da svegliare un PESCE nel calamaio: «tu scrivi malissimo!», sbuffa. Il pesce schizza inchiostro dappertutto e loro, i vicini, aprono l'OMBRELLO e continuano a scrivere sotto la pioggia nera. Io, tu, loro: tutti stanno scrivendo ADESSO.",
+      "art_direction": "Old study, ink-blue palette. Beat 1: a man (I) writes a letter with a giant tooth (DENTE) as a pen, screeching. Beat 2: a fish (PESCE) pops out of the inkwell and scolds: 'YOU write badly!'. Beat 3: the fish splashes ink everywhere; the neighbours (THEY) open an umbrella (OMBRELLO) and keep writing under black rain. Punchline: three desks side by side labelled piszę, piszesz, piszą, pens moving right now.",
+      "banner": "piszę · piszesz · piszą",
+      "examples": [
+        { "pl": "Piszę list.", "it": "Scrivo una lettera.", "highlight": "Piszę" },
+        { "pl": "Co pijesz?", "it": "Che cosa bevi?", "highlight": "pijesz" },
+        { "pl": "Dlaczego płaczesz?", "it": "Perché piangi?", "highlight": "płaczesz" },
+        { "pl": "Dzieci myją ręce.", "it": "I bambini si lavano le mani.", "highlight": "myją" },
+        { "pl": "Czuję się dobrze.", "it": "Mi sento bene.", "highlight": "Czuję" }
+      ],
+      "pitfalls": [
+        "Non basta togliere -ać: pisać non fa «pisam» ma piszę, mentre czytać fa czytam. Stesso infinito, due coniugazioni diverse.",
+        "La ę finale si pronuncia quasi come una e semplice: piszę suona «pìsce». La ą finale invece resta nasale: piszą, «pìscion».",
+        "Nei verbi in -nąć la n si ammorbidisce davanti a -e-: ciągnę, ma ciągniesz, ciągnie; alla 3a plurale torna dura: ciągną."
+      ]
+    },
+    {
+      "id": "presente-owac",
+      "title": "Verbi in -ować: pracować → pracuję",
+      "level": "A1",
+      "summary": "Nei verbi in -ować il presente sostituisce -owa- con -uj-: pracować → pracuję, pracujesz, pracuje, pracujemy, pracujecie, pracują.",
+      "explanation": "È il gruppo più produttivo: quasi tutti i verbi internazionali e i neologismi finiscono in -ować (studiować, telefonować, parkować, organizować), così molti verbi italiani in -are si riconoscono subito. Nel presente -owa- sparisce e arriva -uj-, seguito dalle desinenze -ę, -esz: kupować → kupuję, kupujesz. Lo stesso fanno molti verbi in -ywać e -iwać (pokazywać → pokazuję, oczekiwać → oczekuję). I verbi in -awać perdono invece -wa-: dawać → daję, wstawać → wstaję, sprzedawać → sprzedaję.",
+      "tables": [
+        {
+          "caption": "pracować (lavorare) e kupować (comprare)",
+          "headers": ["", "pracować", "kupować"],
+          "rows": [
+            ["ja", "pracuję", "kupuję"],
+            ["ty", "pracujesz", "kupujesz"],
+            ["on, ona, ono", "pracuje", "kupuje"],
+            ["my", "pracujemy", "kupujemy"],
+            ["wy", "pracujecie", "kupujecie"],
+            ["oni, one", "pracują", "kupują"]
+          ]
+        },
+        {
+          "caption": "Stesso modello e verbi vicini",
+          "headers": ["infinito", "ja", "ty", "oni"],
+          "rows": [
+            ["studiować (studiare)", "studiuję", "studiujesz", "studiują"],
+            ["dziękować (ringraziare)", "dziękuję", "dziękujesz", "dziękują"],
+            ["pokazywać (mostrare)", "pokazuję", "pokazujesz", "pokazują"],
+            ["dawać (dare)", "daję", "dajesz", "dają"],
+            ["wstawać (alzarsi)", "wstaję", "wstajesz", "wstają"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-ować", "keyword": "OVATTA", "stands_for": "l'infinito" },
+        { "part": "-uję", "keyword": "BUE", "stands_for": "io: -owa- diventa -uj-" }
+      ],
+      "story": "Un batuffolo di OVATTA, molle e pigro, si posa sulla schiena di un BUE; il bue si sente pungere, schizza via e si mette a lavorare come un matto: ara il campo, telefona, compra il fieno, parcheggia il trattore, tutto insieme. Dove c'era la pigra ovatta adesso c'è lui che sgobba: pracuję, kupuję, telefonuję.",
+      "art_direction": "Sunny farm. Beat 1: a lazy, yawning cotton-wool puff (OVATTA) floats down. Beat 2: it lands on an ox (BUE); the ox jolts and starts working frantically: ploughing, phoning, buying hay, parking a tractor, all at once. Punchline: the cotton puff labelled -ować dissolves and the sweating ox wears a sash reading -uję while it keeps working right now.",
+      "banner": "-ować → -uję, -ujesz",
+      "examples": [
+        { "pl": "Pracuję w banku.", "it": "Lavoro in banca.", "highlight": "Pracuję" },
+        { "pl": "Dziękuję bardzo!", "it": "Grazie mille!", "highlight": "Dziękuję" },
+        { "pl": "Co studiujesz?", "it": "Che cosa studi?", "highlight": "studiujesz" },
+        { "pl": "Kupujemy chleb i mleko.", "it": "Compriamo pane e latte.", "highlight": "Kupujemy" },
+        { "pl": "O której wstajesz?", "it": "A che ora ti alzi?", "highlight": "wstajesz" }
+      ],
+      "pitfalls": [
+        "Non si dice «pracowam»: nel presente -owa- cade sempre. Tornerà nel passato: pracowałem.",
+        "Non tutti i verbi in -ywać fanno -uję: nazywać się → nazywam się, używać → używam, odpoczywać → odpoczywam.",
+        "Dziękuję è la 1a persona di dziękować, «ringrazio», e cambia con la persona: dziękujemy = (vi) ringraziamo.",
+        "L'accento resta sulla penultima sillaba e quindi si sposta: praCUję, ma pracuJEmy."
+      ]
+    },
+    {
+      "id": "presente-e-isz",
+      "title": "Coniugazione -ę, -isz / -ysz (mówić, słyszeć)",
+      "level": "A1",
+      "summary": "La coniugazione in -i- fa mówię, mówisz, mówi, mówimy, mówicie, mówią; dopo sz, cz, ż, rz la vocale è -y-: słyszę, słyszysz, słyszy.",
+      "explanation": "Appartengono a questo gruppo quasi tutti i verbi in -ić e -yć di più sillabe (mówić, robić, lubić, uczyć, tańczyć) e molti in -eć (słyszeć, leżeć, widzieć, myśleć, musieć). La 3a singolare finisce in -i o -y e basta: mówi, słyszy. Dopo p, b, f, w, m, n la 1a singolare e la 3a plurale tengono la i: robię, robią, mówię, mówią; dopo sz, cz, ż, rz, l, j si scrive solo -ę, -ą: słyszę, uczą, myślę, stoją. La y prende il posto della i perché sz, cz, ż, rz sono consonanti dure, che non la sopportano. Con altri temi la consonante cambia (prosić → proszę): è l'argomento della lezione seguente.",
+      "tables": [
+        {
+          "caption": "Presente in -ę, -isz e in -ę, -ysz",
+          "headers": ["", "mówić (parlare)", "robić (fare)", "słyszeć (sentire)", "leżeć (stare sdraiati)"],
+          "rows": [
+            ["ja", "mówię", "robię", "słyszę", "leżę"],
+            ["ty", "mówisz", "robisz", "słyszysz", "leżysz"],
+            ["on, ona, ono", "mówi", "robi", "słyszy", "leży"],
+            ["my", "mówimy", "robimy", "słyszymy", "leżymy"],
+            ["wy", "mówicie", "robicie", "słyszycie", "leżycie"],
+            ["oni, one", "mówią", "robią", "słyszą", "leżą"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-ię", "keyword": "IENA", "stands_for": "io: robię, mówię" },
+        { "part": "-isz", "keyword": "BISCIA", "stands_for": "tu" },
+        { "part": "-ysz", "keyword": "PISCINA", "stands_for": "tu dopo sz, cz, ż, rz" },
+        { "part": "-ią", "keyword": "FIONDA", "stands_for": "loro: robią, mówią" }
+      ],
+      "story": "Io sono una IENA e parlo, parlo, parlo, finché una BISCIA mi si annoda intorno al muso: «tu parli troppo!». Con un colpo di coda la biscia mi scaraventa in PISCINA, dove tu galleggi con i tappi nelle orecchie e non senti niente. Allora dal trampolino loro tirano sassi con la FIONDA per farsi sentire. Chi parla, chi sente, chi tira: basta guardare la coda del verbo.",
+      "art_direction": "Public pool, summer colours. Beat 1: a hyena (IENA, 'I') chatters non-stop, speech bubbles piling up. Beat 2: a grass snake (BISCIA) knots itself round its muzzle: 'YOU talk too much'. Beat 3: the snake flicks the hyena into the swimming pool (PISCINA), where a swimmer with earplugs hears nothing. Beat 4: on the diving board a gang (THEY) fires pebbles with a slingshot (FIONDA) to be heard. Punchline: tags mówię, mówisz, słyszysz, mówią over each of them.",
+      "banner": "-ę · -isz/-ysz · -i/-y · -ą",
+      "examples": [
+        { "pl": "Mówisz po polsku?", "it": "Parli polacco?", "highlight": "Mówisz" },
+        { "pl": "Co robicie w weekend?", "it": "Che cosa fate nel fine settimana?", "highlight": "robicie" },
+        { "pl": "Nie słyszę cię.", "it": "Non ti sento.", "highlight": "słyszę" },
+        { "pl": "Kot leży na kanapie.", "it": "Il gatto è sdraiato sul divano.", "highlight": "leży" },
+        { "pl": "Lubię kawę z mlekiem.", "it": "Mi piace il caffè con il latte.", "highlight": "Lubię" },
+        { "pl": "Uczymy się polskiego.", "it": "Studiamo il polacco.", "highlight": "Uczymy się" }
+      ],
+      "pitfalls": [
+        "Mai «szi», «czi», «żi», «rzi»: dopo queste consonanti si scrive e si dice y: słyszysz, uczysz, leżysz, patrzysz.",
+        "Lubić ha per soggetto chi prova il gusto, non la cosa: lubię kawę = mi piace il caffè (alla lettera «amo il caffè»).",
+        "Si dice mówię po polsku, non «mówię polski»: le lingue vogliono po + forma in -u.",
+        "La 3a singolare finisce con la vocale del tema: on mówi, ona słyszy. Non aggiungere -e."
+      ]
+    },
+    {
+      "id": "presente-alternanze",
+      "title": "Alternanze nella coniugazione in -isz: proszę, prosisz",
+      "level": "A2",
+      "summary": "Nei verbi in -ić e -eć con tema molle «io» e «loro» cambiano consonante (proszę, proszą), le altre quattro persone no (prosisz, prosi, prosimy, prosicie).",
+      "explanation": "Quando il tema dell'infinito finisce in si, zi, ci, dzi, ści, ździ, la 1a singolare e la 3a plurale lo cambiano: si → sz (prosić → proszę), zi → ż (wozić → wożę), ci → c (płacić → płacę), dzi → dz (chodzić → chodzę, widzieć → widzę), ści → szcz (czyścić → czyszczę), ździ → żdż (jeździć → jeżdżę). Le altre persone tengono la consonante dell'infinito: prosisz, płacisz, chodzisz. Io e loro vanno dunque sempre in coppia: basta sapere proszę per avere proszą. Lo stesso disegno a coppia, con altre consonanti, torna nei verbi in -ę, -esz come móc e brać.",
+      "tables": [
+        {
+          "caption": "Io e loro cambiano, gli altri no",
+          "headers": ["", "prosić", "chodzić", "płacić", "jeździć"],
+          "rows": [
+            ["ja", "proszę", "chodzę", "płacę", "jeżdżę"],
+            ["ty", "prosisz", "chodzisz", "płacisz", "jeździsz"],
+            ["on, ona, ono", "prosi", "chodzi", "płaci", "jeździ"],
+            ["my", "prosimy", "chodzimy", "płacimy", "jeździmy"],
+            ["wy", "prosicie", "chodzicie", "płacicie", "jeździcie"],
+            ["oni, one", "proszą", "chodzą", "płacą", "jeżdżą"]
+          ]
+        },
+        {
+          "caption": "Le alternanze più frequenti",
+          "headers": ["cambio", "infinito", "ja", "ty", "oni"],
+          "rows": [
+            ["si → sz", "prosić (chiedere)", "proszę", "prosisz", "proszą"],
+            ["si → sz", "musieć (dovere)", "muszę", "musisz", "muszą"],
+            ["zi → ż", "wozić (trasportare)", "wożę", "wozisz", "wożą"],
+            ["ci → c", "płacić (pagare)", "płacę", "płacisz", "płacą"],
+            ["ci → c", "lecieć (volare)", "lecę", "lecisz", "lecą"],
+            ["dzi → dz", "widzieć (vedere)", "widzę", "widzisz", "widzą"],
+            ["dzi → dz", "siedzieć (stare seduti)", "siedzę", "siedzisz", "siedzą"],
+            ["ści → szcz", "czyścić (pulire)", "czyszczę", "czyścisz", "czyszczą"],
+            ["ździ → żdż", "jeździć (andare con un mezzo)", "jeżdżę", "jeździsz", "jeżdżą"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "proszę", "keyword": "PROSCIUTTO", "stands_for": "io e loro: si → sz (proszę, proszą)" },
+        { "part": "prosisz", "keyword": "PROSECCO", "stands_for": "tu, lui, noi, voi: resta si" }
+      ],
+      "story": "Al bancone io chiedo PROSCIUTTO e me ne arriva una coscia intera, che mi schiaccia sullo sgabello; rotolando sul banco, la coscia rovescia il PROSECCO che gli altri quattro (tu, lui, noi, voi) avevano chiesto in coro, e il bar si allaga di bollicine. In fondo alla sala loro alzano un cartello: «Prosciutto anche qui!». Io e loro chiediamo sempre la stessa cosa, gli altri quattro un'altra.",
+      "art_direction": "Italian bar. Beat 1: a customer (I) asks; a whole ham (PROSCIUTTO) lands on him, tag 'proszę'. Beat 2: the ham rolls along the counter and knocks over four glasses of sparkling wine (PROSECCO) held by four customers tagged 'prosisz, prosi, prosimy, prosicie'; foam floods the bar. Beat 3: at the back a group (THEY) lifts a sign asking for ham too, tag 'proszą'. Punchline: split screen, two ham-eaters (ja, oni) versus four prosecco-drinkers.",
+      "banner": "proszę, proszą · prosisz",
+      "examples": [
+        { "pl": "Proszę o rachunek.", "it": "Chiedo il conto. / Il conto, per favore.", "highlight": "Proszę" },
+        { "pl": "Muszę już iść, ale ty nie musisz.", "it": "Io devo già andare, ma tu non devi.", "highlight": "Muszę" },
+        { "pl": "Płacę kartą.", "it": "Pago con la carta.", "highlight": "Płacę" },
+        { "pl": "Widzisz ten dom? Ja go nie widzę.", "it": "Vedi quella casa? Io non la vedo.", "highlight": "widzę" },
+        { "pl": "Codziennie chodzę do pracy pieszo.", "it": "Ogni giorno vado al lavoro a piedi.", "highlight": "chodzę" },
+        { "pl": "Oni jeżdżą do pracy rowerem.", "it": "Loro vanno al lavoro in bicicletta.", "highlight": "jeżdżą" }
+      ],
+      "pitfalls": [
+        "Proszę («prego», «per favore») è proprio la 1a persona di prosić: per questo ha sz e non si.",
+        "Il cambio riguarda solo ja e oni: «proszysz» o «płacysz» non esistono, si dice prosisz, płacisz.",
+        "Nei verbi con p, b, w, m, n non cambia niente, resta solo la i: robię, robisz, robią; mówię, mówisz, mówią.",
+        "Widzę e siedzę si scrivono con dz, ma widzisz e siedzisz con dzi: la i segnala la consonante molle."
+      ]
+    },
+    {
+      "id": "presente-am-asz",
+      "title": "Coniugazione -am, -asz (czytać → czytam)",
+      "level": "A1",
+      "summary": "La coniugazione più regolare: czytam, czytasz, czyta, czytamy, czytacie, czytają; basta togliere -ć dall'infinito in -ać.",
+      "explanation": "Seguono questo modello moltissimi verbi in -ać: czytać, mieszkać, kochać, pytać, grać, słuchać, czekać, znać, oglądać. Tolto -ć, il tema in -a- resta uguale in tutte le persone e prende -m, -sz, niente, -my, -cie; solo la 3a plurale aggiunge -ją: czytają, mieszkają. È la coniugazione più vicina alla nostra in -are. Anche mieć (avere) si coniuga così, ma sul tema ma-: mam, masz, ma, mamy, macie, mają. Attenzione: non tutti i verbi in -ać sono di questo tipo (pisać → piszę, brać → biorę), perciò controlla sempre la 1a persona.",
+      "tables": [
+        {
+          "caption": "Presente in -am, -asz",
+          "headers": ["", "czytać (leggere)", "mieszkać (abitare)", "mieć (avere)"],
+          "rows": [
+            ["ja", "czytam", "mieszkam", "mam"],
+            ["ty", "czytasz", "mieszkasz", "masz"],
+            ["on, ona, ono", "czyta", "mieszka", "ma"],
+            ["my", "czytamy", "mieszkamy", "mamy"],
+            ["wy", "czytacie", "mieszkacie", "macie"],
+            ["oni, one", "czytają", "mieszkają", "mają"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-am", "keyword": "AMO", "stands_for": "io" },
+        { "part": "-asz", "keyword": "ASCIA", "stands_for": "tu" },
+        { "part": "-ają", "keyword": "MAIONESE", "stands_for": "loro" }
+      ],
+      "story": "Io lancio l'AMO nel lago e, invece di un pesce, tiro su un'ASCIA; me la strappi di mano tu e, per provarla, spacchi in due un barattolo gigante di MAIONESE, che esplode addosso a loro, i bagnanti sulla riva. Io ho l'amo, tu hai l'ascia, loro hanno la maionese fin dentro le orecchie: adesso ognuno ha il suo.",
+      "art_direction": "Lake shore, picnic mood. Beat 1: a fisherman (I) casts a fishing hook (AMO) and reels in, not a fish, but an axe (ASCIA). Beat 2: a friend (YOU) grabs the axe and splits a giant jar of mayonnaise (MAIONESE). Beat 3: the jar bursts over the sunbathers (THEY). Punchline: three labelled shots: 'mam' with the hook, 'masz' with the axe, 'mają' dripping with mayo.",
+      "banner": "-am · -asz · -a · -ają",
+      "examples": [
+        { "pl": "Mam pytanie.", "it": "Ho una domanda.", "highlight": "Mam" },
+        { "pl": "Gdzie mieszkasz?", "it": "Dove abiti?", "highlight": "mieszkasz" },
+        { "pl": "Czytamy polską gazetę.", "it": "Leggiamo un giornale polacco.", "highlight": "Czytamy" },
+        { "pl": "Znasz tego pana?", "it": "Conosci quel signore?", "highlight": "Znasz" },
+        { "pl": "Dzieci oglądają bajkę.", "it": "I bambini guardano un cartone animato.", "highlight": "oglądają" },
+        { "pl": "Czekam na autobus.", "it": "Aspetto l'autobus.", "highlight": "Czekam" }
+      ],
+      "pitfalls": [
+        "La 3a plurale è -ają, non «-ą»: oni czytają, mają, mieszkają.",
+        "Mieć fa mam, masz: il tema mie- dell'infinito non compare mai nel presente.",
+        "L'età si dice con mieć, come in italiano: Mam trzydzieści lat (ho trent'anni).",
+        "Pisać, płakać, brać finiscono in -ać ma non fanno -am: piszę, płaczę, biorę."
+      ]
+    },
+    {
+      "id": "presente-em-esz",
+      "title": "Coniugazione -em, -esz (wiedzieć → wiem, jeść → jem)",
+      "level": "A1",
+      "summary": "Un piccolo gruppo fa -em, -esz: wiem, jem, umiem, rozumiem; alla 3a plurale wiedzieć e jeść hanno -dzą (wiedzą, jedzą), gli altri -eją (umieją).",
+      "explanation": "Sono pochi verbi ma frequentissimi: wiedzieć (sapere un fatto), jeść (mangiare), umieć (saper fare), rozumieć (capire) e i loro composti. Il singolare e le prime due persone del plurale seguono il modello di -am con e al posto di a: wiem, wiesz, wie, wiemy, wiecie. La differenza sta nella 3a plurale: umieć e rozumieć aggiungono -ją (umieją, rozumieją), mentre wiedzieć e jeść recuperano il tema in d, che qui diventa dz: wiedzą, jedzą. Il polacco distingue wiedzieć (sapere che...), umieć (saper fare qualcosa) e znać (conoscere): l'italiano «sapere» copre i primi due.",
+      "tables": [
+        {
+          "caption": "Presente in -em, -esz",
+          "headers": ["", "wiedzieć (sapere)", "jeść (mangiare)", "umieć (saper fare)", "rozumieć (capire)"],
+          "rows": [
+            ["ja", "wiem", "jem", "umiem", "rozumiem"],
+            ["ty", "wiesz", "jesz", "umiesz", "rozumiesz"],
+            ["on, ona, ono", "wie", "je", "umie", "rozumie"],
+            ["my", "wiemy", "jemy", "umiemy", "rozumiemy"],
+            ["wy", "wiecie", "jecie", "umiecie", "rozumiecie"],
+            ["oni, one", "wiedzą", "jedzą", "umieją", "rozumieją"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-em", "keyword": "EMMENTAL", "stands_for": "io: wiem, jem, umiem" },
+        { "part": "-dzą", "keyword": "ZOMBIE", "stands_for": "loro: wiedzą, jedzą" },
+        { "part": "-eją", "keyword": "LEONE", "stands_for": "loro: umieją, rozumieją" }
+      ],
+      "story": "Io addento una forma di EMMENTAL: mangio, e so benissimo che è mia. Ma dai buchi del formaggio sbucano gli ZOMBIE: loro sanno dov'è il pranzo e se lo mangiano tutto, finché un LEONE con il cappello da cuoco e i suoi cuccioli li mettono in fila a pelare patate. Solo i leoni sanno cucinare e capiscono le ricette. Sapere, mangiare, saper fare, capire: quattro verbi, una sola famiglia.",
+      "art_direction": "Kitchen, cheese-yellow palette. Beat 1: a man (I) bites a huge wheel of Emmental (EMMENTAL), tags 'jem, wiem'. Beat 2: zombies (ZOMBIE) crawl out of the cheese holes, sniff out the lunch and devour it, tags 'wiedzą, jedzą'. Beat 3: a lion (LEONE) in a chef's hat and his cubs line the zombies up to peel potatoes while reading a recipe, tags 'umieją, rozumieją'. Punchline: everybody at one table under a sign with the four verbs: know, eat, can, understand.",
+      "banner": "-em · -esz · -dzą / -eją",
+      "examples": [
+        { "pl": "Nie wiem.", "it": "Non lo so.", "highlight": "wiem" },
+        { "pl": "Co jesz na śniadanie?", "it": "Che cosa mangi a colazione?", "highlight": "jesz" },
+        { "pl": "Rozumiesz po włosku?", "it": "Capisci l'italiano?", "highlight": "Rozumiesz" },
+        { "pl": "Umiem pływać.", "it": "So nuotare.", "highlight": "Umiem" },
+        { "pl": "Oni jedzą obiad o drugiej.", "it": "Loro pranzano alle due.", "highlight": "jedzą" },
+        { "pl": "Rodzice jeszcze nic nie wiedzą.", "it": "I genitori non sanno ancora niente.", "highlight": "wiedzą" }
+      ],
+      "pitfalls": [
+        "«So nuotare» è umiem pływać; «so che hai ragione» è wiem, że masz rację; «conosco Anna» è znam Annę. Tre verbi per sapere e conoscere.",
+        "Alla 3a plurale non si dice «jeją»: wiedzieć e jeść fanno wiedzą e jedzą.",
+        "Jem (mangio) e jest (è) si assomigliano: on je = lui mangia, on jest = lui è.",
+        "Mieć fa mam, non «miem»: nonostante l'infinito in -eć appartiene alla coniugazione -am, -asz."
+      ]
+    },
+    {
+      "id": "presente-byc",
+      "title": "Il verbo być (essere) al presente",
+      "level": "A1",
+      "summary": "Być è irregolare: jestem, jesteś, jest, jesteśmy, jesteście, są; le prime due persone si formano da jest più -em, -eś, -eśmy, -eście.",
+      "explanation": "Być si usa come «essere»: per dire chi o che cosa si è (jestem Włochem), come si sta (jestem zmęczony), dove ci si trova (jestem w domu) e per «c'è, ci sono» (w lodówce jest mleko). Tutte le forme tranne są partono dalla 3a persona jest, a cui si attaccano -em, -eś, -eśmy, -eście: sono le stesse desinenze personali che ritroverai nel passato. Dopo być il sostantivo che dice chi sei va allo strumentale (jestem studentem), mentre l'aggettivo da solo resta al nominativo e si accorda con il soggetto: jestem gotowy (uomo), jestem gotowa (donna).",
+      "tables": [
+        {
+          "caption": "być al presente",
+          "headers": ["persona", "być", "italiano"],
+          "rows": [
+            ["ja", "jestem", "sono"],
+            ["ty", "jesteś", "sei"],
+            ["on, ona, ono", "jest", "è"],
+            ["my", "jesteśmy", "siamo"],
+            ["wy", "jesteście", "siete"],
+            ["oni, one", "są", "sono"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "jest", "keyword": "SIESTA", "stands_for": "è (base di tutte le forme)" },
+        { "part": "-em", "keyword": "EMMA", "stands_for": "io sono: jestem" },
+        { "part": "-eś", "keyword": "PESCIOLINO", "stands_for": "tu sei: jesteś (ś molle)" },
+        { "part": "są", "keyword": "SOMBRERO", "stands_for": "loro sono" }
+      ],
+      "story": "Sotto il sole un omone fa la SIESTA sull'amaca: è lì, immobile. EMMA gli salta sulla pancia strillando «io sono qui!», lui spalanca la bocca e lei ci infila un PESCIOLINO: «e tu, chi sei?». L'amaca si spezza e finiscono tutti sotto un SOMBRERO enorme, da cui spuntano venti piedi: loro sono in tanti. Nessuno fa niente: qui ognuno semplicemente È.",
+      "art_direction": "Mexican courtyard at noon, warm colours. Beat 1: a big man naps in a hammock (SIESTA), tag 'jest'. Beat 2: a little girl (EMMA) jumps on his belly shouting 'I am here!', tag 'jestem'. Beat 3: she pops a tiny fish (PESCIOLINO) into his open mouth: 'and who are YOU?', tag 'jesteś'. Beat 4: the hammock snaps and all vanish under a giant sombrero (SOMBRERO) with twenty feet sticking out, tag 'są'. Punchline: nobody does anything; they simply ARE.",
+      "banner": "jestem · jesteś · jest · są",
+      "examples": [
+        { "pl": "Jestem z Włoch.", "it": "Sono italiano. / Vengo dall'Italia.", "highlight": "Jestem" },
+        { "pl": "Gdzie jesteś?", "it": "Dove sei?", "highlight": "jesteś" },
+        { "pl": "Ona jest lekarką.", "it": "Lei è medico.", "highlight": "jest" },
+        { "pl": "Jesteśmy w domu.", "it": "Siamo a casa.", "highlight": "Jesteśmy" },
+        { "pl": "Czy jesteście głodni?", "it": "Avete fame?", "highlight": "jesteście" },
+        { "pl": "Oni są bardzo mili.", "it": "Loro sono molto gentili.", "highlight": "są" }
+      ],
+      "pitfalls": [
+        "Professione e nazionalità dopo być vanno allo strumentale: jestem inżynierem, jestem Włochem (non «jestem inżynier»).",
+        "«Ho fame» e «ho freddo» non usano mieć: jestem głodny (głodna), jest mi zimno.",
+        "«Non c'è» non è «nie jest»: l'assenza si esprime con nie ma + genitivo: Nie ma mleka (non c'è latte).",
+        "Są si pronuncia «son» con la o nasale; jesteś ha la ś molle, diversa dalla sz di piszesz."
+      ]
+    },
+    {
+      "id": "presente-to-jest",
+      "title": "To jest / to są: presentare e identificare",
+      "level": "A1",
+      "summary": "Per dire «questo è, questi sono» si usa to jest + nominativo singolare e to są + nominativo plurale; to resta sempre invariato.",
+      "explanation": "To jest presenta una persona o una cosa: To jest mój brat, To jest książka. Al plurale cambia solo il verbo: To są moi rodzice. To non si accorda mai, né in genere né in numero, e il nome resta al nominativo (non allo strumentale, come vorrebbe być da solo). Nel parlato jest e są spesso cadono: To mój brat. Le domande sono Co to jest? (che cos'è?) e Kto to jest? (chi è?), usate anche quando la risposta è al plurale. Con to si costruisce anche la definizione «X è Y» con due nominativi: Warszawa to stolica Polski.",
+      "tables": [
+        {
+          "caption": "Domande e risposte",
+          "headers": ["domanda", "risposta", "italiano"],
+          "rows": [
+            ["Co to jest?", "To jest telefon.", "È un telefono."],
+            ["Co to jest?", "To są klucze.", "Sono delle chiavi."],
+            ["Kto to jest?", "To jest pani Nowak.", "È la signora Nowak."],
+            ["Kto to jest?", "To są moi koledzy.", "Sono i miei colleghi."],
+            ["Czy to jest kawa?", "Nie, to nie jest kawa.", "No, non è caffè."]
+          ]
+        },
+        {
+          "caption": "Tre modi di dire «è»",
+          "headers": ["costruzione", "esempio", "caso del nome"],
+          "rows": [
+            ["to (jest) + nome", "To jest lekarz.", "nominativo"],
+            ["nome + to + nome", "Adam to lekarz.", "nominativo"],
+            ["nome + jest + nome", "Adam jest lekarzem.", "strumentale"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "to", "keyword": "TOPO", "stands_for": "questo, questi: non cambia mai" },
+        { "part": "jest", "keyword": "TRIESTE", "stands_for": "è: una cosa sola" },
+        { "part": "są", "keyword": "SOMARO", "stands_for": "sono: più cose" }
+      ],
+      "story": "Un TOPO vestito da guida turistica indica con la bacchetta tutto quello che vede. In piazza a TRIESTE la punta su una statua sola: «questo è il re!». La statua si offende e gli scaglia dietro un SOMARO, che atterra in mezzo ad altri cento: «e questi sono somari!», squittisce il topo. Uno o tanti, uomini o cose, il topo PRESENTA tutti con la stessa bacchetta: to.",
+      "art_direction": "Seaside square, postcard colours. Beat 1: a mouse (TOPO) dressed as a tour guide points his stick at things, tag 'to'. Beat 2: in the main square of Trieste (TRIESTE, name on a sign) he points at one statue: 'this IS the king', tag 'to jest'. Beat 3: the offended statue hurls a donkey (SOMARO) that lands among a hundred others: 'and these ARE donkeys', tag 'to są'. Punchline: the same pointing stick introduces one thing or many.",
+      "banner": "to jest · to są + nominativo",
+      "examples": [
+        { "pl": "To jest mój brat.", "it": "Questo è mio fratello.", "highlight": "To jest" },
+        { "pl": "To są moi rodzice.", "it": "Questi sono i miei genitori.", "highlight": "To są" },
+        { "pl": "Co to jest?", "it": "Che cos'è?", "highlight": "to jest" },
+        { "pl": "To nie jest mój telefon.", "it": "Questo non è il mio telefono.", "highlight": "To nie jest" },
+        { "pl": "Kraków to piękne miasto.", "it": "Cracovia è una bella città.", "highlight": "to" }
+      ],
+      "pitfalls": [
+        "To non si accorda: per presentare si dice To jest książka, non «ta jest książka». Ta książka significa «questo libro»: è un'altra costruzione.",
+        "Dopo to jest il nome è al nominativo: To jest lekarz. Lo strumentale serve solo senza to: On jest lekarzem.",
+        "Davanti a un plurale il verbo va al plurale: To są klucze, non «to jest klucze».",
+        "Senza articoli, To jest dom vale sia «questa è una casa» sia «questa è la casa»: decide il contesto."
+      ]
+    },
+    {
+      "id": "presente-isc-jechac",
+      "title": "Iść e jechać: idę, idziesz · jadę, jedziesz",
+      "level": "A1",
+      "summary": "Iść (andare a piedi) fa idę, idziesz... idą; jechać (andare con un mezzo) fa jadę, jedziesz... jadą: io e loro hanno d dura, gli altri dzi.",
+      "explanation": "Il polacco ha due verbi per «andare»: iść se ci si muove a piedi, jechać se si usa un mezzo (auto, treno, bicicletta). Entrambi seguono -ę, -esz, ma il tema non somiglia all'infinito: id- e jad-. Davanti alla -e- delle quattro persone centrali la d si ammorbidisce in dzi (idziesz, idzie, idziemy, idziecie) e in jechać cambia anche la vocale: jedziesz, jedzie. Io e loro tengono la d dura: idę, idą, jadę, jadą. Queste forme indicano un movimento in corso o già deciso, in una direzione: Idę do sklepu (sto andando al negozio), Jutro jadę do Krakowa (domani vado a Cracovia). Il resto del sistema è nella sezione sui verbi di moto.",
+      "tables": [
+        {
+          "caption": "iść e jechać al presente",
+          "headers": ["", "iść (a piedi)", "jechać (con un mezzo)"],
+          "rows": [
+            ["ja", "idę", "jadę"],
+            ["ty", "idziesz", "jedziesz"],
+            ["on, ona, ono", "idzie", "jedzie"],
+            ["my", "idziemy", "jedziemy"],
+            ["wy", "idziecie", "jedziecie"],
+            ["oni, one", "idą", "jadą"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "idę", "keyword": "BIDÈ", "stands_for": "io vado a piedi (d dura: idę, idą)" },
+        { "part": "idzie", "keyword": "VIGILE", "stands_for": "tu, lui, noi, voi: d → dzi (idziesz, idzie)" },
+        { "part": "jadę", "keyword": "PIADINA", "stands_for": "io vado con un mezzo (jadę, jadą)" },
+        { "part": "jedzie", "keyword": "GREGGE", "stands_for": "tu, lui, noi, voi: jedziesz, jedzie" }
+      ],
+      "story": "Io vado a piedi, trascinandomi dietro un BIDÈ al guinzaglio. Un VIGILE mi fischia: «tu dove vai a piedi con quel coso?», e me lo sequestra. Allora salto in macchina e parto mordendo una PIADINA, ma dopo la curva un GREGGE blocca la strada e sale tutto a bordo: tu, lui, noi, voi, pecore comprese, adesso viaggiamo su ruote. A piedi o con un mezzo: il polacco vuole saperlo subito.",
+      "art_direction": "Country road, comic style. Beat 1: a man (I) walks pulling a bidet (BIDÈ) on a leash, tag 'idę'. Beat 2: a traffic policeman (VIGILE) whistles, 'where are YOU walking?', tag 'idziesz', and confiscates it. Beat 3: the man jumps into a tiny car, biting a flatbread wrap (PIADINA), tag 'jadę'. Beat 4: a flock of sheep (GREGGE) blocks the road and piles into the car, tag 'jedzie'. Punchline: split screen, feet walking versus wheels rolling.",
+      "banner": "idę/idziesz · jadę/jedziesz",
+      "examples": [
+        { "pl": "Idę do domu.", "it": "Vado a casa (a piedi).", "highlight": "Idę" },
+        { "pl": "Dokąd idziesz?", "it": "Dove stai andando?", "highlight": "idziesz" },
+        { "pl": "Jutro jadę do Warszawy.", "it": "Domani vado a Varsavia.", "highlight": "jadę" },
+        { "pl": "Jedziemy pociągiem czy samochodem?", "it": "Andiamo in treno o in macchina?", "highlight": "Jedziemy" },
+        { "pl": "Dzieci idą do szkoły.", "it": "I bambini vanno a scuola.", "highlight": "idą" },
+        { "pl": "Autobus już jedzie.", "it": "L'autobus sta arrivando.", "highlight": "jedzie" }
+      ],
+      "pitfalls": [
+        "«Vado a Varsavia» non è idę do Warszawy, a meno che tu non ci vada a piedi: con treno, auto o autobus si usa jadę.",
+        "Idę e jadę indicano un movimento preciso, ora o in programma. Per l'abitudine («vado spesso») servono chodzić e jeździć: vedi i verbi di moto.",
+        "L'infinito inganna: iść non dà «iszę» né jechać «jecham». Si imparano a memoria idę, idziesz e jadę, jedziesz.",
+        "Solo io e loro hanno la d dura e, in jechać, la a: jadę, jadą ma jedziesz, jedzie, jedziemy, jedziecie."
+      ]
+    },
+    {
+      "id": "presente-moc-chciec",
+      "title": "Móc e chcieć: mogę, możesz · chcę, chcesz",
+      "level": "A1",
+      "summary": "Móc (potere) alterna g e ż: mogę, możesz, może, możemy, możecie, mogą; chcieć (volere) tiene chc- ovunque: chcę, chcesz, chce, chcemy, chcecie, chcą.",
+      "explanation": "Sono i due verbi che, come in italiano, reggono l'infinito: mogę pomóc (posso aiutare), chcę spać (voglio dormire). In móc io e loro hanno la g dura del tema (mogę, mogą), mentre davanti a -e- la g diventa ż: możesz, może, możemy, możecie. È lo stesso disegno a coppia di idę / idziesz e torna negli altri verbi in -c: piec → piekę, pieczesz. Chcieć perde -ie- e tiene chc- in tutte le persone. Móc indica possibilità o permesso; per «saper fare» si usa umieć. Może, la 3a persona, significa anche «forse».",
+      "tables": [
+        {
+          "caption": "móc e chcieć al presente",
+          "headers": ["", "móc (potere)", "chcieć (volere)"],
+          "rows": [
+            ["ja", "mogę", "chcę"],
+            ["ty", "możesz", "chcesz"],
+            ["on, ona, ono", "może", "chce"],
+            ["my", "możemy", "chcemy"],
+            ["wy", "możecie", "chcecie"],
+            ["oni, one", "mogą", "chcą"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "mogę", "keyword": "MOGANO", "stands_for": "io posso (g dura: mogę, mogą)" },
+        { "part": "możesz", "keyword": "MOSCERINO", "stands_for": "tu puoi (g → ż, la j francese)" },
+        { "part": "chcę", "keyword": "ZECCA", "stands_for": "io voglio (chc- in tutte le persone)" }
+      ],
+      "story": "Io sollevo sopra la testa un armadio di MOGANO: posso, eccome se posso! Un MOSCERINO mi entra nel naso e ronza: «e tu, puoi non starnutire?». Starnutisco, l'armadio si schianta e dalle schegge esce una ZECCA gigante con il tovagliolo al collo: «io voglio la cena!». Uno può, l'altra vuole, e dietro a tutti e due arriva sempre un verbo all'infinito.",
+      "art_direction": "Living room, slapstick. Beat 1: a small man (I) lifts a huge mahogany wardrobe (MOGANO) overhead, tag 'mogę'. Beat 2: a gnat (MOSCERINO) flies up his nose: 'can YOU hold the sneeze?', tag 'możesz'. Beat 3: he sneezes, the wardrobe crashes; out of the splinters steps a giant tick (ZECCA) with a napkin round its neck: 'I WANT dinner', tag 'chcę'. Punchline: banners 'CAN' and 'WANT', each pulling a little infinitive verb on a leash.",
+      "banner": "mogę, możesz · chcę, chcesz",
+      "examples": [
+        { "pl": "Mogę wejść?", "it": "Posso entrare?", "highlight": "Mogę" },
+        { "pl": "Możesz mi pomóc?", "it": "Puoi aiutarmi?", "highlight": "Możesz" },
+        { "pl": "Chcesz herbaty?", "it": "Vuoi del tè?", "highlight": "Chcesz" },
+        { "pl": "Nie chcę teraz jeść.", "it": "Non voglio mangiare adesso.", "highlight": "chcę" },
+        { "pl": "Nie możemy dzisiaj przyjść.", "it": "Oggi non possiamo venire.", "highlight": "możemy" },
+        { "pl": "Oni mogą poczekać.", "it": "Loro possono aspettare.", "highlight": "mogą" }
+      ],
+      "pitfalls": [
+        "«So nuotare» non è mogę pływać ma umiem pływać: móc vuol dire avere la possibilità o il permesso.",
+        "Może significa «può» ma anche «forse»: Może jutro (forse domani).",
+        "Per chiedere con gentilezza si preferisce il condizionale chciałbym / chciałabym (vorrei) a chcę, che suona brusco.",
+        "Chcę si pronuncia con una h forte seguita dalla z di «pizza»: «hze». Non ridurlo a «ce»."
+      ]
+    },
+    {
+      "id": "presente-brac-dac-stac-spac",
+      "title": "Brać, dać, stać, spać: quattro presenti a sorpresa",
+      "level": "A2",
+      "summary": "Brać fa biorę, bierzesz; dać fa dam, dasz... dadzą; stać fa stoję, stoisz; spać fa śpię, śpisz: quattro infiniti in -ać, nessuno regolare.",
+      "explanation": "Brać (prendere) segue -ę, -esz con il tema bior- per io e loro e bierz- per gli altri: biorę, bierzesz, biorą. Dać (dare) segue -am, -asz ma alla 3a plurale fa dadzą; poiché è perfettivo, dam significa «darò»: per «do, sto dando» si usa dawać → daję. Stać (stare in piedi, essere fermo) e spać (dormire) seguono invece -ę, -isz: stoję, stoisz, stoją e śpię, śpisz, śpią. Nessuno dei quattro si ricava dall'infinito: vanno imparati con le prime due persone e con la 3a plurale.",
+      "tables": [
+        {
+          "caption": "brać, dać, stać, spać",
+          "headers": ["", "brać (prendere)", "dać (dare)", "stać (stare in piedi)", "spać (dormire)"],
+          "rows": [
+            ["ja", "biorę", "dam", "stoję", "śpię"],
+            ["ty", "bierzesz", "dasz", "stoisz", "śpisz"],
+            ["on, ona, ono", "bierze", "da", "stoi", "śpi"],
+            ["my", "bierzemy", "damy", "stoimy", "śpimy"],
+            ["wy", "bierzecie", "dacie", "stoicie", "śpicie"],
+            ["oni, one", "biorą", "dadzą", "stoją", "śpią"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "biorę", "keyword": "FIORE", "stands_for": "io prendo (tu bierzesz)" },
+        { "part": "dam", "keyword": "DAMA", "stands_for": "io darò (loro dadzą)" },
+        { "part": "stoję", "keyword": "STUOIA", "stands_for": "io sto in piedi (tu stoisz)" },
+        { "part": "śpię", "keyword": "SPIEDO", "stands_for": "io dormo (tu śpisz)" }
+      ],
+      "story": "Io prendo un FIORE dal vaso e prometto di darlo a una DAMA altissima; lei, commossa, mi pianta in piedi su una STUOIA e mi ordina di non muovermi. Sto in piedi per ore, finché crollo addormentato e mi ritrovo a russare infilzato su uno SPIEDO che gira piano sul fuoco. Prendo, darò, sto in piedi, dormo: quattro azioni, quattro coniugazioni.",
+      "art_direction": "Castle hall, fairy-tale colours. Beat 1: a page (I) takes a flower (FIORE) from a vase, tag 'biorę'. Beat 2: he promises it to a very tall lady (DAMA), tag 'dam'. Beat 3: she plants him upright on a straw mat (STUOIA), 'don't move', tag 'stoję'. Beat 4: hours later he falls asleep and ends up snoring on a slowly turning roasting spit (SPIEDO), tag 'śpię'. Punchline: four panels, four verbs: take, will give, stand, sleep.",
+      "banner": "biorę · dam · stoję · śpię",
+      "examples": [
+        { "pl": "Biorę prysznic.", "it": "Faccio la doccia.", "highlight": "Biorę" },
+        { "pl": "Dam ci znać jutro.", "it": "Ti farò sapere domani.", "highlight": "Dam" },
+        { "pl": "Dlaczego stoisz? Usiądź.", "it": "Perché stai in piedi? Siediti.", "highlight": "stoisz" },
+        { "pl": "Dziecko już śpi.", "it": "Il bambino dorme già.", "highlight": "śpi" },
+        { "pl": "Bierzesz parasol?", "it": "Prendi l'ombrello?", "highlight": "Bierzesz" },
+        { "pl": "Stoją w kolejce od godziny.", "it": "Sono in coda da un'ora.", "highlight": "Stoją" }
+      ],
+      "pitfalls": [
+        "Dam non è un presente: dać è perfettivo, quindi dam = «darò». «Ti do» adesso si dice daję ci.",
+        "Stać è «stare in piedi, essere fermo», non il nostro «stare» generico: «sto bene» è czuję się dobrze, «sto a casa» è jestem w domu.",
+        "Brać alterna come móc: io e loro biorę, biorą; gli altri bierzesz, bierze, bierzemy, bierzecie.",
+        "Śpię ha la ś molle e la i: non «spam» né «spię»."
+      ]
+    },
+    {
+      "id": "presente-sie-riflessivi",
+      "title": "Verbi riflessivi con się",
+      "level": "A1",
+      "summary": "Il riflessivo si fa con się, che è uguale per tutte le persone: myję się, myjesz się, myje się (mi lavo, ti lavi, si lava).",
+      "explanation": "Dove l'italiano cambia pronome (mi, ti, si, ci, vi), il polacco usa sempre się: uczę się, uczysz się, uczymy się. Si coniuga solo il verbo. Się serve per l'azione su se stessi (myję się, ubieram się), per quella reciproca (znamy się = ci conosciamo, spotykamy się = ci incontriamo) e per molti verbi che sono riflessivi solo in polacco: uczyć się (studiare), bać się (avere paura), śmiać się (ridere), starać się (cercare di), podobać się (piacere). Al contrario, alcuni riflessivi italiani non lo sono in polacco: wstawać (alzarsi), odpoczywać (riposarsi). Con la 3a persona się rende anche il nostro «si» impersonale: Jak to się mówi? (come si dice?).",
+      "tables": [
+        {
+          "caption": "myć się (lavarsi) e nazywać się (chiamarsi)",
+          "headers": ["", "myć się", "nazywać się", "italiano"],
+          "rows": [
+            ["ja", "myję się", "nazywam się", "mi lavo, mi chiamo"],
+            ["ty", "myjesz się", "nazywasz się", "ti lavi, ti chiami"],
+            ["on, ona, ono", "myje się", "nazywa się", "si lava, si chiama"],
+            ["my", "myjemy się", "nazywamy się", "ci laviamo, ci chiamiamo"],
+            ["wy", "myjecie się", "nazywacie się", "vi lavate, vi chiamate"],
+            ["oni, one", "myją się", "nazywają się", "si lavano, si chiamano"]
+          ]
+        },
+        {
+          "caption": "Riflessivi in una lingua sola",
+          "headers": ["polacco", "italiano"],
+          "rows": [
+            ["uczyć się", "studiare, imparare"],
+            ["bać się", "avere paura"],
+            ["śmiać się", "ridere"],
+            ["wstawać", "alzarsi"],
+            ["odpoczywać", "riposarsi"],
+            ["zasypiać", "addormentarsi"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "się", "keyword": "SCERIFFO", "stands_for": "mi, ti, si, ci, vi: sempre uguale" }
+      ],
+      "story": "In paese c'è un solo SCERIFFO e si incolla a chiunque faccia qualcosa a SE STESSO: io mi lavo e lui mi spunta dalla schiuma, tu ti pettini e lui ti esce dai capelli, loro si vestono e lui sbuca da venti camicie insieme. Mi, ti, si, ci, vi: cinque pronomi in italiano, sempre lo stesso sceriffo in polacco.",
+      "art_direction": "Western town, morning routine. Beat 1: a man washes himself; a tiny sheriff (SCERIFFO) with a star pops out of the foam, tag 'myję się'. Beat 2: a woman combs her hair; the same sheriff pops out of it, tag 'czeszesz się'. Beat 3: a whole family gets dressed; the same sheriff peeks out of twenty shirts at once, tag 'ubierają się'. Punchline: five Italian pronouns (mi, ti, si, ci, vi) fall into a bin, one sheriff badge reading 'się' shines above everyone.",
+      "banner": "się = mi, ti, si, ci, vi",
+      "examples": [
+        { "pl": "Jak się nazywasz?", "it": "Come ti chiami?", "highlight": "się nazywasz" },
+        { "pl": "Nazywam się Marco.", "it": "Mi chiamo Marco.", "highlight": "Nazywam się" },
+        { "pl": "Uczę się polskiego.", "it": "Studio il polacco.", "highlight": "Uczę się" },
+        { "pl": "Boję się psów.", "it": "Ho paura dei cani.", "highlight": "Boję się" },
+        { "pl": "Znamy się od dawna.", "it": "Ci conosciamo da tanto.", "highlight": "Znamy się" },
+        { "pl": "Dlaczego się śmiejesz?", "it": "Perché ridi?", "highlight": "się śmiejesz" }
+      ],
+      "pitfalls": [
+        "Się non cambia con la persona: «uczę mnie» o «uczysz cię» sono errori; sempre uczę się, uczysz się.",
+        "Senza się il significato cambia: uczę = insegno, uczę się = imparo; nazywam = chiamo (qualcosa), nazywam się = mi chiamo.",
+        "Non tradurre alla lettera: «mi alzo» è wstaję, «mi riposo» è odpoczywam, mentre «rido» è śmieję się e «ho paura» è boję się.",
+        "Con le parti del corpo się non si usa: myję ręce (mi lavo le mani), non «myję się ręce»."
+      ]
+    },
+    {
+      "id": "presente-sie-posizione",
+      "title": "La posizione di się nella frase",
+      "level": "A2",
+      "summary": "Się è atono: non apre mai la frase, si scrive staccato dal verbo e di solito sta subito dopo la prima parola accentata, spesso prima del verbo.",
+      "explanation": "In italiano «mi, ti, si» stanno davanti al verbo; in polacco się è una parolina atona e mobile. Se il verbo apre la frase, się lo segue: Uczę się polskiego. Se prima del verbo c'è un'altra parola accentata (soggetto, avverbio, interrogativo), się di solito la segue subito e precede il verbo: Ja się uczę, Jak się masz?, Bardzo się cieszę. Con la negazione, nie resta incollato al verbo e się va prima di nie oppure dopo il verbo: Ja się nie boję, Nie boję się. Con un verbo modale się si mette volentieri fra i due verbi: Chcę się uczyć. In una frase lunga si evita di lasciarlo in fondo.",
+      "tables": [
+        {
+          "caption": "Dove va się",
+          "headers": ["che cosa apre la frase", "esempio", "italiano"],
+          "rows": [
+            ["il verbo", "Cieszę się bardzo.", "Sono molto contento."],
+            ["il soggetto", "Ja się cieszę.", "Io sono contento."],
+            ["un avverbio", "Bardzo się cieszę.", "Sono molto contento."],
+            ["un interrogativo", "Jak się nazywasz?", "Come ti chiami?"],
+            ["nie + verbo", "Nie boję się.", "Non ho paura."],
+            ["soggetto + nie", "On się nie boi.", "Lui non ha paura."],
+            ["un verbo modale", "Muszę się uczyć.", "Devo studiare."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "się", "keyword": "SCERIFFO", "stands_for": "atono: mai al primo posto, di solito al secondo" }
+      ],
+      "story": "Lo SCERIFFO di się è un gran fifone: non entra mai per primo nel saloon. Spinge avanti chiunque passi (un cowboy, una vecchietta, perfino un punto interrogativo) e si infila subito dietro, al secondo posto. Se davanti non c'è nessuno manda avanti il verbo e gli resta incollato alla schiena. Primo mai, secondo quasi sempre: è lì che lo trovi.",
+      "art_direction": "Western saloon doors, the same tiny sheriff as in the reflexive lesson. Beat 1: the sheriff (SCERIFFO, badge 'się') trembles before the swing doors, refusing to go first. Beat 2: he pushes a cowboy, then an old lady, then a walking question mark ahead and slips in right behind each one. Beat 3: nobody is left, so he shoves a big muscular VERB through and clings to its back. Punchline: a queue seen from above, place number 2 always taken by the sheriff.",
+      "banner": "Ja się uczę · Uczę się",
+      "examples": [
+        { "pl": "Jak się masz?", "it": "Come stai?", "highlight": "się" },
+        { "pl": "Bardzo się cieszę.", "it": "Sono molto contento.", "highlight": "się" },
+        { "pl": "Spotykamy się o ósmej.", "it": "Ci incontriamo alle otto.", "highlight": "się" },
+        { "pl": "Chcę się uczyć polskiego.", "it": "Voglio studiare il polacco.", "highlight": "się" },
+        { "pl": "Dzieci się nie boją.", "it": "I bambini non hanno paura.", "highlight": "się nie boją" },
+        { "pl": "Jak to się mówi po polsku?", "it": "Come si dice in polacco?", "highlight": "się" }
+      ],
+      "pitfalls": [
+        "Mai się all'inizio: «Się uczę» è impossibile; si dice Uczę się oppure Ja się uczę.",
+        "Się è sempre una parola staccata: a differenza di «lavarsi», non si scrive mai «myćsię» o «uczęsię».",
+        "Fra nie e il verbo non entra niente: «nie się boję» è sbagliato; si dice Nie boję się o Wcale się nie boję.",
+        "Nei dizionari trovi il verbo seguito da się (nazywać się), ma nel parlato się scivola volentieri in avanti: Jak się nazywasz?"
+      ]
+    },
+    {
+      "id": "presente-negazione-nie",
+      "title": "La negazione: nie + verbo",
+      "level": "A1",
+      "summary": "Per negare si mette nie subito davanti al verbo coniugato: nie wiem, nie mówię, nie mam; nie è anche la parola per «no».",
+      "explanation": "Nie corrisponde sia a «no» sia a «non»: Nie, nie wiem (no, non lo so). Quando nega il verbo gli sta immediatamente davanti e forma con esso un'unica unità di accento: fra i due non entra nulla, nemmeno się. Con i verbi di una sola sillaba l'accento cade proprio su nie: NIE wiem, NIE mam, NIE chcę. Due conseguenze sui casi, trattate nella sezione sul genitivo: l'oggetto diretto di un verbo negato passa dall'accusativo al genitivo (mam czas → nie mam czasu) e «non c'è» si dice nie ma + genitivo. Nie può anche negare una sola parola invece del verbo (nie zawsze, nie tylko), ma la negazione normale della frase è nie + verbo.",
+      "tables": [
+        {
+          "caption": "Affermazione e negazione",
+          "headers": ["affermativo", "negativo", "italiano"],
+          "rows": [
+            ["Wiem.", "Nie wiem.", "Non lo so."],
+            ["Mówię po polsku.", "Nie mówię po polsku.", "Non parlo polacco."],
+            ["Jestem zmęczony.", "Nie jestem zmęczony.", "Non sono stanco."],
+            ["Mam czas.", "Nie mam czasu.", "Non ho tempo."],
+            ["Boję się.", "Nie boję się.", "Non ho paura."],
+            ["Tu jest bank.", "Tu nie ma banku.", "Qui non c'è una banca."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "nie", "keyword": "AGNELLO", "stands_for": "no / non: sempre davanti al verbo" }
+      ],
+      "story": "Un AGNELLO testardo si pianta davanti a ogni verbo e gli fa da muro: vuoi mangiare e lui ti si siede nel piatto, vuoi dormire e ti bela nell'orecchio, vuoi uscire e si sdraia sulla soglia. Nessuno riesce a infilarsi fra lui e il verbo. Finché l'agnello sta lì davanti, NON si fa niente.",
+      "art_direction": "Cosy house, a stubborn white lamb. Beat 1: a man tries to eat; the lamb (AGNELLO, collar tag 'nie') sits in his plate. Beat 2: he tries to sleep; the lamb bleats in his ear. Beat 3: he tries to leave; the lamb lies across the doorway, and a tiny character tagged 'się' fails to squeeze between lamb and door. Punchline: a big red NOT stamp over every action, the lamb always right in front of the verb.",
+      "banner": "nie + verbo: nie wiem",
+      "examples": [
+        { "pl": "Nie wiem.", "it": "Non lo so.", "highlight": "Nie" },
+        { "pl": "Nie rozumiem.", "it": "Non capisco.", "highlight": "Nie" },
+        { "pl": "Nie mówię dobrze po polsku.", "it": "Non parlo bene polacco.", "highlight": "Nie mówię" },
+        { "pl": "Nie, dziękuję.", "it": "No, grazie.", "highlight": "Nie" },
+        { "pl": "Nie mam czasu.", "it": "Non ho tempo.", "highlight": "Nie mam" },
+        { "pl": "Dlaczego nie jesz?", "it": "Perché non mangi?", "highlight": "nie jesz" }
+      ],
+      "pitfalls": [
+        "Dopo un verbo negato l'oggetto diretto va al genitivo: Lubię kawę, ma Nie lubię kawy.",
+        "«Non c'è» è nie ma, non «nie jest»: Nie ma problemu. Nie jest serve a dire che cosa qualcosa non è: To nie jest problem.",
+        "Niente fra nie e il verbo: «nie dobrze mówię» è sbagliato; si dice Nie mówię dobrze.",
+        "Con i verbi nie si scrive staccato (nie wiem), con aggettivi e nomi di solito attaccato (niedobry, nieprawda)."
+      ]
+    },
+    {
+      "id": "presente-doppia-negazione",
+      "title": "La doppia negazione: nikt nic nie wie",
+      "level": "A2",
+      "summary": "Le parole negative (nikt, nic, nigdy, nigdzie, żaden) vogliono sempre nie davanti al verbo, anche se sono più di una e ovunque stiano nella frase.",
+      "explanation": "In italiano diciamo «nessuno sa», senza «non», quando la parola negativa precede il verbo. In polacco nie è sempre obbligatorio: Nikt nie wie (nessuno sa), Nic nie rozumiem (non capisco niente), Nigdy nie piję kawy (non bevo mai caffè). Le parole negative si possono sommare senza annullarsi: Nikt nigdy nic nie mówi (nessuno dice mai niente). Quasi tutte si formano con ni- su una parola interrogativa: kto → nikt, co → nic, gdzie → nigdzie; nigdy viene dall'antico gdy («quando»). Come oggetto di un verbo negato vanno al genitivo: Nikogo nie znam, Niczego nie potrzebuję.",
+      "tables": [
+        {
+          "caption": "Parole negative + nie",
+          "headers": ["domanda", "negativo", "esempio", "italiano"],
+          "rows": [
+            ["kto? (chi?)", "nikt", "Nikt nie dzwoni.", "Non chiama nessuno."],
+            ["co? (che cosa?)", "nic", "Nic nie widzę.", "Non vedo niente."],
+            ["kiedy? (quando?)", "nigdy", "Nigdy nie palę.", "Non fumo mai."],
+            ["gdzie? (dove?)", "nigdzie", "Nigdzie nie idę.", "Non vado da nessuna parte."],
+            ["jaki? który? (quale?)", "żaden", "Żaden autobus tu nie jeździ.", "Qui non passa nessun autobus."],
+            ["kogo? (chi? oggetto)", "nikogo", "Nikogo tu nie znam.", "Qui non conosco nessuno."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "nikt", "keyword": "NICCHIA", "stands_for": "nessuno" },
+        { "part": "nic", "keyword": "NIZZA", "stands_for": "niente" },
+        { "part": "nigdy", "keyword": "NIDO", "stands_for": "mai" },
+        { "part": "nie", "keyword": "AGNELLO", "stands_for": "non: obbligatorio davanti al verbo" }
+      ],
+      "story": "Nella NICCHIA del muro non c'è nessuno: solo un biglietto per NIZZA. Ci voli, ma a Nizza non c'è niente, tranne un NIDO polveroso dove non si è mai posato un uccello. Ci guardi dentro e salta fuori lui, l'AGNELLO testardo, che si pianta davanti al verbo e bela «non!». Nessuno, niente, mai: puoi ammucchiarne quanti vuoi, ma senza l'agnello la frase non sta in piedi.",
+      "art_direction": "Surreal empty town, cool colours. Beat 1: an empty wall niche (NICCHIA), sign 'nikt': nobody. Beat 2: a ticket inside flies us to Nice (NIZZA), a deserted seafront, sign 'nic': nothing. Beat 3: on the beach a dusty nest (NIDO) no bird ever used, sign 'nigdy': never. Beat 4: out of the nest pops the stubborn lamb (AGNELLO, tag 'nie') and plants itself before the verb. Punchline: the line 'Nikt nigdy nic nie wie': three negatives stacked, the lamb still required.",
+      "banner": "nikt · nic · nigdy + nie",
+      "examples": [
+        { "pl": "Nic nie wiem.", "it": "Non so niente.", "highlight": "Nic nie" },
+        { "pl": "Nikt nie odpowiada.", "it": "Non risponde nessuno.", "highlight": "Nikt nie" },
+        { "pl": "Nigdy nie jem mięsa.", "it": "Non mangio mai carne.", "highlight": "Nigdy nie" },
+        { "pl": "Nikt nic nie wie.", "it": "Nessuno sa niente.", "highlight": "Nikt nic nie" },
+        { "pl": "Nigdzie nie widzę kluczy.", "it": "Non vedo le chiavi da nessuna parte.", "highlight": "Nigdzie nie" },
+        { "pl": "Tu nikogo nie ma.", "it": "Qui non c'è nessuno.", "highlight": "nikogo nie ma" }
+      ],
+      "pitfalls": [
+        "«Nessuno sa» si traduce Nikt nie wie: dimenticare nie («nikt wie») è l'errore tipico degli italiani.",
+        "Due o tre negazioni non si annullano: Nikt nigdy nic nie mówi resta una frase negativa.",
+        "Nikt e nic si declinano: nikogo, nikomu, z nikim; niczego, niczemu, z niczym. Dopo nie ma serve il genitivo: Nie ma nikogo.",
+        "Nelle risposte brevi, senza verbo, nie non serve: Kto dzwoni? Nikt. Co robisz? Nic."
+      ]
+    }
+  ]
+}

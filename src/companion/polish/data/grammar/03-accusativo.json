@@ -1,0 +1,380 @@
+{
+  "id": "accusativo",
+  "title": "Accusativo (biernik)",
+  "intro": "L'accusativo è il caso dell'oggetto diretto: ciò che vedi, mangi, compri, ami. In italiano basta l'ordine delle parole, in polacco cambia la desinenza. Serve fin dalla prima frase (mam, lubię, chcę) e dopo preposizioni di moto e di scopo come na, w, przez, za, o, po.",
+  "lessons": [
+    {
+      "id": "biernik-femminile",
+      "title": "Accusativo femminile singolare: -a → -ę (biernik)",
+      "level": "A1",
+      "summary": "Il nome femminile in -a prende -ę all'accusativo, l'aggettivo femminile -ą: piję dobrą kawę.",
+      "explanation": "Il polacco non ha articoli: per dire che una cosa è l'oggetto diretto (che cosa bevo? chi vedo?) si cambia la desinenza. I femminili in -a prendono -ę: kawa → kawę, siostra → siostrę; fa eccezione pani, che prende -ą: panią. L'aggettivo e i possessivi femminili finiscono in -ą: dobra → dobrą, moja → moją; il dimostrativo ta diventa tę. Anche i maschili in -a seguono questo modello: kolega → kolegę, mężczyzna → mężczyznę. I femminili che finiscono in consonante non cambiano: noc, rzecz, miłość restano uguali.",
+      "tables": [
+        {
+          "caption": "Accusativo singolare femminile",
+          "headers": ["", "nominativo", "accusativo"],
+          "rows": [
+            ["nome in -a", "kawa", "kawę"],
+            ["nome in -a", "siostra", "siostrę"],
+            ["nome in -a", "książka", "książkę"],
+            ["nome in -i", "pani", "panią"],
+            ["in consonante", "noc", "noc"],
+            ["in consonante", "rzecz", "rzecz"],
+            ["maschile in -a", "kolega", "kolegę"],
+            ["aggettivo", "dobra kawa", "dobrą kawę"],
+            ["possessivo", "moja mama", "moją mamę"],
+            ["dimostrativo", "ta pani", "tę panią"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-ę", "keyword": "EMMENTAL", "stands_for": "nome femminile oggetto (kawę, siostrę)" },
+        { "part": "-ą", "keyword": "OMBRELLO", "stands_for": "aggettivo femminile oggetto (dobrą, moją)" }
+      ],
+      "story": "Un topo affamatissimo insegue un EMMENTAL grande come una ruota che rotola giù per la strada. Il formaggio rimbalza su un OMBRELLO aperto, vola in aria e gli piomba dritto tra le zampe. Il topo lo morde, lo mastica, lo divora fino all'ultimo buco: tutta l'azione finisce addosso al formaggio, l'OGGETTO.",
+      "art_direction": "Steep village street, slapstick mood. Setup: a skinny, starving mouse. Beat 1: a giant wheel of Emmental (EMMENTAL) rolls downhill, the mouse chasing it. Beat 2: the cheese bounces off an open umbrella (OMBRELLO) and flies into the mouse's paws. Punchline: the mouse bites, chews and devours it; a big arrow goes from the mouse to the cheese: the cheese takes the action. Caption: piję kawę · mam dobrą kawę.",
+      "banner": "co? kogo? kawę · dobrą",
+      "examples": [
+        { "pl": "Piję kawę.", "it": "Bevo il caffè.", "highlight": "kawę" },
+        { "pl": "Mam starszą siostrę.", "it": "Ho una sorella maggiore.", "highlight": "starszą siostrę" },
+        { "pl": "Kocham moją mamę.", "it": "Voglio bene a mia madre.", "highlight": "moją mamę" },
+        { "pl": "Czytam ciekawą książkę.", "it": "Sto leggendo un libro interessante.", "highlight": "ciekawą książkę" },
+        { "pl": "Znasz tę panią?", "it": "Conosci quella signora?", "highlight": "tę panią" }
+      ],
+      "pitfalls": [
+        "La -ę finale si pronuncia quasi come una e semplice: kawę suona «kave». Ma si scrive sempre con la coda: kawę, non «kawe».",
+        "Nel parlato si sente spesso «tą panią», ma la forma corretta è tę: tę książkę, tę panią.",
+        "Kocham moją mamę: dove l'italiano usa «a» (voglio bene a mia madre) il polacco vuole l'accusativo semplice, senza preposizione."
+      ]
+    },
+    {
+      "id": "biernik-neutro-inanimato",
+      "title": "Neutro e maschile inanimato: accusativo uguale al nominativo",
+      "level": "A1",
+      "summary": "Per i nomi neutri e per i maschili che indicano cose l'accusativo è identico al nominativo, aggettivi compresi: mam nowy dom, jem to jabłko.",
+      "explanation": "Buone notizie: per gran parte delle cose non cambia nulla. Un nome neutro (okno, mleko, mieszkanie, imię) e un nome maschile inanimato, cioè che indica un oggetto, un'idea, un luogo (dom, telefon, samochód, film), all'accusativo ha la stessa forma del nominativo. Restano uguali anche aggettivi e dimostrativi che li accompagnano: nowy dom, to okno, ten stół. Come in italiano, sono il verbo e il contesto a dire che sono oggetto: mam nowy telefon funziona come «ho un telefono nuovo». La regola vale solo per le cose: i maschili animati (persone e animali) cambiano, e lo vediamo nella lezione successiva.",
+      "tables": [
+        {
+          "caption": "Accusativo = nominativo",
+          "headers": ["", "nominativo", "accusativo"],
+          "rows": [
+            ["maschile inanimato", "dom", "mam dom"],
+            ["maschile inanimato", "nowy telefon", "mam nowy telefon"],
+            ["maschile inanimato", "ten film", "oglądam ten film"],
+            ["maschile inanimato", "samochód", "kupuję samochód"],
+            ["neutro", "jabłko", "jem jabłko"],
+            ["neutro", "to mieszkanie", "wynajmuję to mieszkanie"],
+            ["neutro", "zimne piwo", "piję zimne piwo"],
+            ["neutro", "twoje imię", "znam twoje imię"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "ten", "keyword": "TENDA", "stands_for": "maschile inanimato: resta ten (ten stół)" },
+        { "part": "to", "keyword": "TOPO", "stands_for": "neutro: resta to (to okno)" }
+      ],
+      "story": "Un vento furioso strappa una TENDA da campeggio e la fa rotolare giù per la collina, dritta addosso a un TOPO che sta facendo il bagno. Il topo esce dalla tenda arrotolata, si scrolla, si guarda allo specchio: stesso pelo, stessa coda, tutto IDENTICO a prima. Le cose ricevono il colpo ma non cambiano forma.",
+      "art_direction": "Green hill, windy day, comic mood. Setup: a camping tent pegged on a hilltop. Beat 1: a gust rips the tent (TENDA) loose and it rolls down the hill like a ball. Beat 2: it wraps up a mouse (TOPO) taking a bath in a tub. Punchline: the mouse crawls out, looks in a mirror and finds itself exactly the same; a sign shows dom = dom.",
+      "banner": "co? dom = dom · okno = okno",
+      "examples": [
+        { "pl": "Mam nowy telefon.", "it": "Ho un telefono nuovo.", "highlight": "nowy telefon" },
+        { "pl": "Jem jabłko.", "it": "Mangio una mela.", "highlight": "jabłko" },
+        { "pl": "Oglądamy ten film.", "it": "Guardiamo questo film.", "highlight": "ten film" },
+        { "pl": "Piszę długi list.", "it": "Scrivo una lunga lettera.", "highlight": "długi list" },
+        { "pl": "Kupujemy to mieszkanie.", "it": "Compriamo questo appartamento.", "highlight": "to mieszkanie" }
+      ],
+      "pitfalls": [
+        "Prima di applicare la regola chiediti: è una cosa o un essere vivente? Mam samochód (cosa) ma mam psa (animale).",
+        "Il polacco non ha articoli: «un telefono» e «il telefono» sono entrambi telefon. Il senso lo danno il contesto o un dimostrativo (ten telefon).",
+        "Nel parlato alcune cose prendono -a come gli animati (jem banana, piszę maila, gram w tenisa): lo vediamo nella lezione sul maschile animato."
+      ]
+    },
+    {
+      "id": "biernik-maschile-animato",
+      "title": "Accusativo maschile animato = genitivo: -a, aggettivo -ego",
+      "level": "A1",
+      "summary": "Il maschile animato (persone e animali) all'accusativo prende la forma del genitivo: il nome in -a, l'aggettivo in -ego: znam nowego lekarza.",
+      "explanation": "Quando l'oggetto è un essere vivente di genere maschile, persona o animale, l'accusativo coincide con il genitivo: il nome aggiunge -a (brat → brata, kot → kota, lekarz → lekarza), l'aggettivo e i pronomi prendono -ego (dobry → dobrego, mój → mojego, ten → tego). Valgono le stesse alternanze del genitivo, compresa la e mobile: pies → psa, Marek → Marka, ojciec → ojca. Fanno eccezione i maschili in -a, che seguono il modello femminile: kolega → kolegę, tata → tatę, mężczyzna → mężczyznę; l'aggettivo resta però in -ego: mojego tatę. È questa distinzione che rende importante sapere se un maschile è animato.",
+      "tables": [
+        {
+          "caption": "Accusativo maschile animato",
+          "headers": ["", "nominativo", "accusativo"],
+          "rows": [
+            ["persona", "brat", "brata"],
+            ["persona", "lekarz", "lekarza"],
+            ["animale", "kot", "kota"],
+            ["e mobile", "pies", "psa"],
+            ["e mobile", "Marek", "Marka"],
+            ["e mobile", "ojciec", "ojca"],
+            ["maschile in -a", "kolega", "kolegę"],
+            ["maschile in -a", "tata", "tatę"],
+            ["aggettivo", "dobry", "dobrego"],
+            ["possessivo", "mój", "mojego"],
+            ["dimostrativo", "ten pan", "tego pana"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-a", "keyword": "ANATRA", "stands_for": "nome maschile animato oggetto (brata, psa)" },
+        { "part": "-ego", "keyword": "LEGO", "stands_for": "aggettivo maschile animato oggetto (dobrego)" }
+      ],
+      "story": "Un'ANATRA gelosissima vuole il suo fidanzato tutto per sé: costruisce con i mattoncini LEGO una gabbia enorme e ci spinge dentro il papero, che starnazza disperato. Poi lo abbraccia trionfante: ha catturato un essere VIVO, e lui deve per forza subire.",
+      "art_direction": "Pond with reeds, cartoon romance gone wrong. Setup: a jealous female duck (ANATRA) eyes a male duck in a bow tie. Beat 1: she quacks angrily and pulls out a box of LEGO bricks. Beat 2: she builds a colourful LEGO cage in seconds and pushes him inside. Punchline: she hugs the cage triumphantly while he flaps in panic; a living thing on the receiving end: mam psa, znam brata.",
+      "banner": "kogo? brata · dobrego",
+      "examples": [
+        { "pl": "Mam psa.", "it": "Ho un cane.", "highlight": "psa" },
+        { "pl": "Znasz mojego brata?", "it": "Conosci mio fratello?", "highlight": "mojego brata" },
+        { "pl": "Kocham tego kota.", "it": "Adoro questo gatto.", "highlight": "tego kota" },
+        { "pl": "Widzę pana Marka.", "it": "Vedo il signor Marek.", "highlight": "pana Marka" },
+        { "pl": "Mam nowego kolegę.", "it": "Ho un nuovo collega.", "highlight": "nowego kolegę" }
+      ],
+      "pitfalls": [
+        "Errore tipico: trattare persone e animali come cose. Si dice mam brata, mam kota, non «mam brat», «mam kot».",
+        "Nel parlato alcuni inanimati prendono -a come gli animati: jem banana, kupuję ogórka, piszę maila, gram w tenisa, tańczę walca, mam dolara. È normale e corretto nell'uso.",
+        "I maschili in -a sono maschili ma si declinano come femminili: znam twojego tatę, non «twojego tata»."
+      ]
+    },
+    {
+      "id": "biernik-plurale",
+      "title": "Accusativo plurale: non personale = nominativo, personale = genitivo",
+      "level": "A2",
+      "summary": "Al plurale l'accusativo è uguale al nominativo, tranne per i maschili personali (uomini) che prendono il genitivo: lubię koty, ma znam tych studentów.",
+      "explanation": "Al plurale il polacco distingue solo due gruppi. Per tutto ciò che non è un gruppo di uomini (cose, animali, donne, neutri) l'accusativo è identico al nominativo: koty → lubię koty, kobiety → widzę kobiety, okna → myję okna, e gli aggettivi restano in -e (te nowe książki). Per i maschili personali, cioè gruppi con almeno un uomo, l'accusativo prende il genitivo plurale: il nome di solito in -ów (studentów, panów, Polaków), ma in -y o -i per molti nomi in consonante molle o in -arz, -acz (lekarzy, graczy, nauczycieli); l'aggettivo in -ych o -ich (nowych, moich), il dimostrativo ci diventa tych. Anche rodzice, che comprende il padre, va al personale: odwiedzam rodziców.",
+      "tables": [
+        {
+          "caption": "Non personale: accusativo = nominativo",
+          "headers": ["", "nominativo", "accusativo"],
+          "rows": [
+            ["animali", "koty", "lubię koty"],
+            ["donne", "te dziewczyny", "znam te dziewczyny"],
+            ["cose", "nowe książki", "czytam nowe książki"],
+            ["neutro", "okna", "myję okna"]
+          ]
+        },
+        {
+          "caption": "Maschile personale: accusativo = genitivo",
+          "headers": ["", "nominativo", "accusativo"],
+          "rows": [
+            ["-ów", "studenci", "studentów"],
+            ["-ów", "panowie", "panów"],
+            ["-ów", "Polacy", "Polaków"],
+            ["-ów", "chłopcy", "chłopców"],
+            ["-y", "lekarze", "lekarzy"],
+            ["-i", "nauczyciele", "nauczycieli"],
+            ["-ów", "rodzice", "rodziców"],
+            ["aggettivo", "nowi koledzy", "nowych kolegów"],
+            ["dimostrativo", "ci panowie", "tych panów"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "te", "keyword": "TEGAME", "stands_for": "non personale: come il nominativo (te koty)" },
+        { "part": "-ów", "keyword": "UFO", "stands_for": "maschile personale: come il genitivo (panów)" }
+      ],
+      "story": "In una cucina all'aperto un TEGAME gigante bolle sul fuoco, e il coperchio salta in aria così forte da colpire un UFO di passaggio. L'UFO, offeso, accende il raggio traente: gatti, donne e sedie restano tranquilli dove sono, ma risucchia in alto solo gli UOMINI, che si dimenano urlando.",
+      "art_direction": "Village fair at night, sci-fi comedy. Setup: a giant pan (TEGAME) boiling on an outdoor fire among cats, women and chairs. Beat 1: the lid shoots up like a rocket. Beat 2: it bonks a passing flying saucer (UFO). Punchline: the angry UFO beams up only the men, who flail in the light; cats, women and chairs stay put. Labels: lubię koty · znam panów.",
+      "banner": "koty = koty · panów",
+      "examples": [
+        { "pl": "Znam tych panów.", "it": "Conosco questi signori.", "highlight": "tych panów" },
+        { "pl": "Lubię koty.", "it": "Mi piacciono i gatti.", "highlight": "koty" },
+        { "pl": "Odwiedzam rodziców.", "it": "Vado a trovare i miei genitori.", "highlight": "rodziców" },
+        { "pl": "Mamy nowych sąsiadów.", "it": "Abbiamo dei vicini nuovi.", "highlight": "nowych sąsiadów" },
+        { "pl": "Widzę te dziewczyny.", "it": "Vedo quelle ragazze.", "highlight": "te dziewczyny" },
+        { "pl": "Kocham moich synów.", "it": "Voglio bene ai miei figli.", "highlight": "moich synów" }
+      ],
+      "pitfalls": [
+        "Gli animali maschi al plurale sono non personali: al singolare mam psa, ma al plurale mam dwa psy, lubię psy (non «psów»).",
+        "Basta un uomo nel gruppo per il personale: znam tych studentów (anche se nove su dieci sono ragazze). Solo donne: znam te studentki.",
+        "Errore tipico: «widzę studenci». Il nominativo plurale personale non è mai oggetto: widzę studentów, pytam nauczycieli."
+      ]
+    },
+    {
+      "id": "biernik-oggetto-diretto",
+      "title": "I verbi con l'oggetto diretto: mam, lubię, widzę, jem",
+      "level": "A1",
+      "summary": "I verbi transitivi (mieć, lubić, widzieć, znać, jeść, czytać…) vogliono l'oggetto diretto all'accusativo: co? kogo?",
+      "explanation": "L'accusativo risponde alle domande co? (che cosa?) e kogo? (chi?) dopo un verbo transitivo: mam brata, jem zupę, czytam gazetę. I verbi più frequenti sono mieć, lubić, kochać, widzieć, znać, jeść, pić, czytać, pisać, kupować, oglądać, odwiedzać, robić, chcieć. Attenzione a lubić: l'italiano dice «mi piace il caffè», con il caffè soggetto, il polacco dice lubię kawę, letteralmente «io gradisco il caffè», e il caffè è oggetto all'accusativo. L'ordine delle parole è libero perché il caso mostra chi fa e chi subisce: Annę kocha Marek significa che Marek ama Anna. Se la frase è negativa l'oggetto passa al genitivo (nie mam brata): lo studieremo nella sezione sul genitivo.",
+      "tables": [
+        {
+          "caption": "Verbi frequenti con l'accusativo",
+          "headers": ["verbo", "significato", "esempio"],
+          "rows": [
+            ["mieć", "avere", "Mam samochód."],
+            ["lubić", "piacere, voler bene", "Lubię muzykę."],
+            ["kochać", "amare", "Kocham Polskę."],
+            ["widzieć", "vedere", "Widzę Annę."],
+            ["znać", "conoscere", "Znam tego pana."],
+            ["jeść", "mangiare", "Jem zupę."],
+            ["pić", "bere", "Piję herbatę."],
+            ["czytać", "leggere", "Czytam gazetę."],
+            ["kupować", "comprare", "Kupuję chleb."],
+            ["odwiedzać", "andare a trovare", "Odwiedzam babcię."],
+            ["chcieć", "volere", "Chcę nowy rower."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "co?", "keyword": "ZOCCOLO", "stands_for": "che cosa? domanda per le cose" },
+        { "part": "mam", "keyword": "MAMMA", "stands_for": "ho: il primo verbo con l'oggetto" },
+        { "part": "jem", "keyword": "IENA", "stands_for": "mangio: l'oggetto è ciò che mangi" }
+      ],
+      "story": "Uno ZOCCOLO di legno vola da una finestra e atterra dritto in mano alla MAMMA, che stava stendendo i panni. Lei, furiosa, lo lancia lontano, e lo zoccolo finisce tra le zampe di una IENA che ride, lo afferra e lo divora in tre morsi. Che cosa mangia la iena? Lo zoccolo: è l'OGGETTO della sua fame.",
+      "art_direction": "Italian courtyard with laundry lines, farcical mood. Setup: a window bursts open. Beat 1: a wooden clog (ZOCCOLO) flies out. Beat 2: it lands in the hands of a mother (MAMMA) hanging laundry; she throws it away in a rage. Beat 3: a giggling hyena (IENA) catches it. Punchline: the hyena crunches the clog in three bites; a speech bubble: jem! co? an arrow points to the clog.",
+      "banner": "co? kogo? → biernik",
+      "examples": [
+        { "pl": "Lubię kawę.", "it": "Mi piace il caffè.", "highlight": "kawę" },
+        { "pl": "Widzę Annę.", "it": "Vedo Anna.", "highlight": "Annę" },
+        { "pl": "Znasz Kraków?", "it": "Conosci Cracovia?", "highlight": "Kraków" },
+        { "pl": "Jem kanapkę.", "it": "Mangio un panino.", "highlight": "kanapkę" },
+        { "pl": "Mam pytanie.", "it": "Ho una domanda.", "highlight": "pytanie" },
+        { "pl": "Odwiedzam babcię.", "it": "Vado a trovare la nonna.", "highlight": "babcię" }
+      ],
+      "pitfalls": [
+        "«Mi piace la pizza» non si traduce parola per parola: si dice lubię pizzę, con chi prova il piacere come soggetto e la pizza all'accusativo.",
+        "Non tutti i verbi transitivi in italiano lo sono in polacco: szukać (cercare) e słuchać (ascoltare) vogliono il genitivo, pomagać (aiutare) il dativo.",
+        "Con la negazione l'accusativo diventa genitivo: mam czas, ma nie mam czasu. Vale solo per l'oggetto diretto."
+      ]
+    },
+    {
+      "id": "biernik-na-w-moto",
+      "title": "Na e w con l'accusativo: dove vai? (dokąd?)",
+      "level": "A1",
+      "summary": "Na e w reggono l'accusativo quando indicano la meta di un movimento: idę na pocztę, jedziemy w góry; con lo stato in luogo reggono invece il locativo.",
+      "explanation": "In italiano «in» e «a» servono sia per lo stato sia per il moto (sono in posta, vado in posta); in polacco cambia il caso. Con na e w la domanda gdzie? (dove sei?) vuole il locativo, la domanda dokąd? (dove vai?) vuole l'accusativo: jestem na poczcie, ma idę na pocztę. Na + accusativo si usa per luoghi aperti, uffici ed eventi: na dworzec, na plażę, na koncert, na lekcję; w + accusativo per la meta solo in poche espressioni fisse: w góry, w Tatry, w świat, w podróż. L'accusativo dopo na indica anche durata prevista e scopo (na tydzień, prezent na urodziny) e serve con verbi come czekać na e patrzeć na; dopo w indica i giorni (w poniedziałek, w sobotę) e i giochi (grać w piłkę, w karty).",
+      "tables": [
+        {
+          "caption": "Gdzie? (locativo) e dokąd? (accusativo)",
+          "headers": ["gdzie? sono…", "dokąd? vado…", "significato"],
+          "rows": [
+            ["na poczcie", "na pocztę", "alla posta"],
+            ["na dworcu", "na dworzec", "alla stazione"],
+            ["na plaży", "na plażę", "in spiaggia"],
+            ["na koncercie", "na koncert", "al concerto"],
+            ["na uniwersytecie", "na uniwersytet", "all'università"],
+            ["w górach", "w góry", "in montagna"]
+          ]
+        },
+        {
+          "caption": "Altri usi di na e w con l'accusativo",
+          "headers": ["uso", "esempio", "significato"],
+          "rows": [
+            ["durata prevista", "jadę na tydzień", "vado per una settimana"],
+            ["scopo, occasione", "prezent na urodziny", "regalo per il compleanno"],
+            ["verbo + na", "czekam na autobus", "aspetto l'autobus"],
+            ["verbo + na", "patrzę na morze", "guardo il mare"],
+            ["giorno", "w sobotę", "sabato"],
+            ["gioco", "gram w karty", "gioco a carte"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "dokąd?", "keyword": "DOCCIA", "stands_for": "dove vai? la meta vuole l'accusativo" },
+        { "part": "na", "keyword": "NAVE", "stands_for": "verso luoghi aperti ed eventi (na pocztę)" },
+        { "part": "w", "keyword": "VULCANO", "stands_for": "verso le montagne, giorni, giochi (w góry)" }
+      ],
+      "story": "Una DOCCIA impazzita spara un getto così potente che riempie il porto d'acqua e solleva una NAVE da crociera. La nave, spinta dall'onda, parte a tutta velocità VERSO il largo e si schianta contro un VULCANO, che erutta passeggeri e valigie fino in cima. Nessuno sta fermo: tutti vanno da qualche parte.",
+      "art_direction": "Harbour and island, wild adventure mood. Setup: a shower head (DOCCIA) on a pier goes crazy. Beat 1: its jet floods the port. Beat 2: a cruise ship (NAVE) rises on the water and speeds off with a big arrow showing direction. Beat 3: it crashes into a volcano (VULCANO), which erupts passengers up to its top. Punchline: tourists land on the summit cheering; sign: dokąd? na pocztę · w góry.",
+      "banner": "dokąd? na pocztę · w góry",
+      "examples": [
+        { "pl": "Idę na pocztę.", "it": "Vado alla posta.", "highlight": "na pocztę" },
+        { "pl": "W lipcu jedziemy w góry.", "it": "A luglio andiamo in montagna.", "highlight": "w góry" },
+        { "pl": "Wieczorem idziemy na koncert.", "it": "Stasera andiamo a un concerto.", "highlight": "na koncert" },
+        { "pl": "Jadę do Polski na tydzień.", "it": "Vado in Polonia per una settimana.", "highlight": "na tydzień" },
+        { "pl": "Czekam na autobus.", "it": "Aspetto l'autobus.", "highlight": "na autobus" },
+        { "pl": "W sobotę gramy w piłkę.", "it": "Sabato giochiamo a pallone.", "highlight": "w piłkę" }
+      ],
+      "pitfalls": [
+        "La maggior parte delle mete non usa na o w ma do + genitivo: idę do szkoły, jadę do Włoch. Na + accusativo vale per le parole che allo stato in luogo vogliono na (na poczcie → na pocztę).",
+        "Errore tipico: «idę na poczcie». Se ti muovi verso il luogo serve l'accusativo: idę na pocztę; jestem na poczcie solo se ci sei già.",
+        "Na tydzień e przez tydzień non sono uguali: jadę na tydzień è il tempo che pensi di restare, pracowałem przez tydzień è quanto è durata l'azione.",
+        "Lo stesso schema vale per nad, pod, przed, za, między: con il moto l'accusativo (jedziemy nad morze, kot wchodzi pod łóżko)."
+      ]
+    },
+    {
+      "id": "biernik-przez-za",
+      "title": "Przez e za con l'accusativo",
+      "level": "A2",
+      "summary": "Przez + accusativo significa attraverso, per (durata) e a causa di; za + accusativo significa per (in cambio di) e fra (tempo futuro).",
+      "explanation": "Przez regge sempre l'accusativo. Indica il passaggio attraverso un luogo (idę przez park, przez ulicę), la durata di un'azione (przez godzinę, przez cały dzień, spesso omesso: czekałem godzinę) e la causa, quasi sempre negativa (przez deszcz, przez ciebie). Za + accusativo traduce «per» quando c'è uno scambio: ringraziare, pagare, comprare, scusarsi (dziękuję za pomoc, płacę za kawę, kupiłem to za sto złotych, przepraszam za spóźnienie); indica anche quando succederà qualcosa a partire da ora (za tydzień, za pięć minut), come l'italiano «fra». Con l'accusativo za vuol dire anche afferrare per: złapać za rękę.",
+      "tables": [
+        {
+          "caption": "Przez e za + accusativo",
+          "headers": ["preposizione", "significato", "esempio"],
+          "rows": [
+            ["przez", "attraverso", "przez park, przez okno"],
+            ["przez", "per (durata)", "przez tydzień"],
+            ["przez", "a causa di", "przez korki, przez ciebie"],
+            ["za", "per, in cambio di", "dziękuję za kawę"],
+            ["za", "per (prezzo)", "za dziesięć złotych"],
+            ["za", "fra (tempo)", "za godzinę"],
+            ["za", "afferrare per", "za rękę"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "przez", "keyword": "PESCE", "stands_for": "attraverso, per quanto tempo, a causa di" },
+        { "part": "za", "keyword": "ZAMPA", "stands_for": "per, in cambio di; fra (tempo)" }
+      ],
+      "story": "Al circo un PESCE prende la rincorsa e salta ATTRAVERSO un cerchio di fuoco, sfrigolando come una frittella. Atterra dritto nella ZAMPA di un orso affamato, che però è un orso onesto: tira fuori il portafoglio e paga il pesce con una moneta d'oro, IN CAMBIO della cena.",
+      "art_direction": "Circus ring, spotlight, loud and silly. Setup: a fish (PESCE) on a springboard. Beat 1: it leaps through a flaming hoop, sizzling. Beat 2: it lands in the big paw (ZAMPA) of a hungry bear. Punchline: the bear politely hands over a gold coin and bows before eating: przez ogień, za złotówkę.",
+      "banner": "przez park · za kawę",
+      "examples": [
+        { "pl": "Dziękuję za pomoc.", "it": "Grazie per l'aiuto.", "highlight": "za pomoc" },
+        { "pl": "Idę przez park.", "it": "Attraverso il parco.", "highlight": "przez park" },
+        { "pl": "Przez tydzień padał deszcz.", "it": "Per una settimana è piovuto.", "highlight": "Przez tydzień" },
+        { "pl": "Spóźniłem się przez korki.", "it": "Sono arrivato in ritardo a causa del traffico.", "highlight": "przez korki" },
+        { "pl": "Wracam za godzinę.", "it": "Torno fra un'ora.", "highlight": "za godzinę" },
+        { "pl": "Kupiłam to za sto złotych.", "it": "L'ho comprato per cento złoty.", "highlight": "za sto złotych" }
+      ],
+      "pitfalls": [
+        "Za con lo strumentale vuol dire «dietro» (za domem); con l'accusativo e il moto vuol dire «andare dietro» (za dom). «Per» e «fra» vogliono sempre l'accusativo.",
+        "Za godzinę è «fra un'ora» (futuro), godzinę temu è «un'ora fa», przez godzinę è «per un'ora» (durata). Non confonderli.",
+        "Dziękuję za…: l'italiano «grazie per/di» diventa sempre za + accusativo: dziękuję za zaproszenie, za prezent, za wszystko."
+      ]
+    },
+    {
+      "id": "biernik-o-po-ponad",
+      "title": "O, po e ponad con l'accusativo",
+      "level": "A2",
+      "summary": "O + accusativo con chiedere e preoccuparsi (proszę o rachunek), po + accusativo per andare a prendere (idę po chleb), ponad + accusativo per oltre, più di.",
+      "explanation": "O regge l'accusativo con i verbi di richiesta, cura e contesa: prosić o (chiedere qualcosa), pytać o (chiedere un'informazione), martwić się o (preoccuparsi per), dbać o (prendersi cura di), kłócić się o (litigare per) e nell'espressione chodzi o (si tratta di). Po + accusativo indica la cosa o la persona che si va a prendere: idę po chleb, przyjadę po ciebie, zadzwoń po taksówkę; indica anche un limite: woda po kolana, l'acqua fino alle ginocchia. Ponad + accusativo significa «più di, oltre» (ponad godzinę) e anche «sopra» con movimento (ponad chmury). Tutte e tre hanno anche altri significati con altri casi, quindi conviene impararle insieme al verbo.",
+      "tables": [
+        {
+          "caption": "O, po, ponad + accusativo",
+          "headers": ["preposizione", "significato", "esempio"],
+          "rows": [
+            ["prosić o", "chiedere qualcosa", "proszę o rachunek"],
+            ["pytać o", "chiedere (un'informazione)", "pytam o drogę"],
+            ["martwić się o", "preoccuparsi per", "martwię się o ciebie"],
+            ["dbać o", "prendersi cura di", "dbam o zdrowie"],
+            ["chodzi o", "si tratta di", "chodzi o pieniądze"],
+            ["po", "andare a prendere", "idę po chleb"],
+            ["po", "fino a", "woda po kolana"],
+            ["ponad", "più di", "ponad godzinę"],
+            ["ponad", "sopra (moto)", "ponad chmury"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "o", "keyword": "OCA", "stands_for": "chiedere, preoccuparsi (proszę o…)" },
+        { "part": "po", "keyword": "POMODORO", "stands_for": "andare a prendere (idę po…)" },
+        { "part": "ponad", "keyword": "PONTE", "stands_for": "più di, oltre (ponad godzinę)" }
+      ],
+      "story": "Un'OCA petulante starnazza davanti al banco del mercato e CHIEDE con insistenza un dolce. Il venditore la ignora, così lei va a PRENDERE da sola un POMODORO gigante, lo afferra col becco e scappa via. Inseguita da tutto il mercato, sbatte le ali e vola OLTRE il PONTE, sparendo sopra le nuvole con il bottino.",
+      "art_direction": "Village market by a river, chase comedy. Setup: a stall and a grumpy seller. Beat 1: a pushy goose (OCA) honks and begs at the counter. Beat 2: ignored, she grabs a giant tomato (POMODORO) in her beak. Beat 3: chased by the crowd she flies high over a stone bridge (PONTE). Punchline: she vanishes above the clouds with the tomato: proszę o, idę po, ponad.",
+      "banner": "proszę o · idę po · ponad",
+      "examples": [
+        { "pl": "Proszę o rachunek.", "it": "Il conto, per favore.", "highlight": "o rachunek" },
+        { "pl": "Idę po chleb.", "it": "Vado a prendere il pane.", "highlight": "po chleb" },
+        { "pl": "Martwię się o ciebie.", "it": "Sono preoccupato per te.", "highlight": "o ciebie" },
+        { "pl": "Przyjadę po ciebie o ósmej.", "it": "Passo a prenderti alle otto.", "highlight": "po ciebie" },
+        { "pl": "Czekałem ponad godzinę.", "it": "Ho aspettato più di un'ora.", "highlight": "ponad godzinę" }
+      ],
+      "pitfalls": [
+        "O vuole il locativo quando significa «di, su un argomento»: mówimy o filmie. Con chiedere e preoccuparsi vuole l'accusativo: pytam o film.",
+        "Po con il locativo vuol dire «dopo» o «per, in giro» (po obiedzie, po mieście); solo con l'accusativo vuol dire «andare a prendere»: idę po dzieci.",
+        "Prosić o + accusativo traduce «chiedere qualcosa»: proszę o wodę. Con chi ricevi la richiesta: proszę kelnera o wodę."
+      ]
+    }
+  ]
+}

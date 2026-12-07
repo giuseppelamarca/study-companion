@@ -1,0 +1,882 @@
+{
+  "id": "sostantivi",
+  "title": "Sostantivi: genere, numero e casi",
+  "intro": "I nomi polacchi non hanno articoli, ma hanno tre generi, due tipi di plurale e sette casi. Qui impari a leggere il genere dalla finale, a distinguere esseri vivi, cose e uomini, a formare il plurale e a capire perché una parola cambia consonante o vocale quando si declina.",
+  "lessons": [
+    {
+      "id": "genere-dalla-finale",
+      "title": "Il genere si legge dalla finale (rodzaj)",
+      "level": "A1",
+      "summary": "Di regola: finale in consonante = maschile (ten), in -a o -i = femminile (ta), in -o, -e, -ę, -um = neutro (to).",
+      "explanation": "Il polacco non ha articoli, ma ogni nome ha un genere: maschile, femminile o neutro. Quasi sempre lo dice l'ultima lettera del nominativo: consonante per il maschile (dom, brat, stół), -a e più di rado -i per il femminile (kobieta, kawa, pani), -o, -e, -ę e -um per il neutro (okno, morze, imię, muzeum). Il genere spesso non coincide con l'italiano: książka (libro) è femminile, samochód (macchina) è maschile, słońce (sole) è neutro. Per controllare si mette davanti ten, ta o to («questo»): ten dom, ta kawa, to okno. Dal genere dipendono aggettivi, pronomi, numerali e il verbo al passato.",
+      "tables": [
+        {
+          "caption": "Finale del nominativo e genere",
+          "headers": ["genere", "finale", "esempi", "con «questo»"],
+          "rows": [
+            ["maschile", "consonante", "dom, brat, stół, pies", "ten dom"],
+            ["femminile", "-a", "kobieta, kawa, ulica", "ta kawa"],
+            ["femminile", "-i", "pani, gospodyni", "ta pani"],
+            ["neutro", "-o", "okno, piwo, dziecko", "to okno"],
+            ["neutro", "-e", "morze, słońce, mieszkanie", "to morze"],
+            ["neutro", "-ę", "imię, zwierzę", "to imię"],
+            ["neutro", "-um", "muzeum, centrum", "to muzeum"]
+          ]
+        },
+        {
+          "caption": "L'aggettivo segue il genere del nome",
+          "headers": ["", "maschile", "femminile", "neutro"],
+          "rows": [
+            ["nuovo", "nowy dom", "nowa książka", "nowe okno"],
+            ["buono", "dobry chleb", "dobra kawa", "dobre piwo"],
+            ["mio", "mój brat", "moja siostra", "moje dziecko"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "ten", "keyword": "TENENTE", "stands_for": "maschile: finale in consonante" },
+        { "part": "ta", "keyword": "TAZZA", "stands_for": "femminile: finale in -a (come ta)" },
+        { "part": "to", "keyword": "TOPO", "stands_for": "neutro: finale in -o, -e, -ę, -um (come to)" }
+      ],
+      "story": "Alla dogana delle parole un TENENTE baffuto ferma ogni nome e gli guarda la coda: se finisce in consonante se lo tiene lui. Quelli in -a li lancia dentro una TAZZA enorme, che li inghiotte con un gluglù. Quelli in -o e in -e scivolano fuori dal bordo e li porta via un TOPO col carrello. Tre mucchi, tre generi: basta guardare la FINALE.",
+      "art_direction": "Customs checkpoint for words, bright flat colours. Beat 1: a moustached lieutenant (TENENTE) stops walking nouns and inspects their tails; the consonant-tailed ones stay beside him. Beat 2: he tosses the -a words into a giant gurgling cup (TAZZA). Beat 3: the -o and -e words slip over the rim and a mouse (TOPO) wheels them away on a trolley. Punchline: three neat piles labelled ten, ta, to.",
+      "banner": "ten dom · ta kawa · to okno",
+      "examples": [
+        { "pl": "To jest nowy dom.", "it": "Questa è una casa nuova.", "highlight": "nowy dom" },
+        { "pl": "Ta kawa jest bardzo dobra.", "it": "Questo caffè è molto buono.", "highlight": "Ta kawa" },
+        { "pl": "To okno jest otwarte.", "it": "Questa finestra è aperta.", "highlight": "To okno" },
+        { "pl": "Ten samochód jest mój.", "it": "Questa macchina è mia.", "highlight": "Ten samochód" },
+        { "pl": "To muzeum jest zamknięte.", "it": "Questo museo è chiuso.", "highlight": "To muzeum" }
+      ],
+      "pitfalls": [
+        "Non tradurre il genere dall'italiano: «il libro» è ta książka, «la macchina» è ten samochód, «il sole» è to słońce.",
+        "To jest... («questo è...») resta to con ogni genere: To jest dom, To jest kawa. Ten, ta, to cambiano solo davanti al nome: ten dom, ta kawa.",
+        "I nomi in -um (muzeum, centrum, liceum) sono neutri e al singolare non cambiano mai forma: w muzeum, do muzeum.",
+        "Alcuni nomi in -a sono maschili (kolega, tata) e alcuni in consonante sono femminili (noc, rzecz): li trovi nelle due lezioni che seguono."
+      ]
+    },
+    {
+      "id": "maschili-in-a",
+      "title": "Maschili in -a: mężczyzna, kolega, tata",
+      "level": "A1",
+      "summary": "I nomi in -a che indicano uomini sono maschili: si declinano come i femminili, ma aggettivi e verbi vanno al maschile.",
+      "explanation": "Come in italiano il poeta, il collega, il turista, anche in polacco alcuni nomi in -a indicano uomini e sono maschili: mężczyzna (uomo), kolega, tata, poeta, i mestieri in -ca (kierowca, sprzedawca) e in -ysta o -ista (turysta, dentysta, pianista). Al singolare prendono le desinenze dei femminili (widzę kolegę come widzę siostrę), ma tutto ciò che li accompagna è maschile: ten miły kolega, mój tata był. Al plurale seguono il maschile personale: koledzy, kierowcy, turyści.",
+      "tables": [
+        {
+          "caption": "Finale femminile, accordo maschile",
+          "headers": ["nominativo", "accusativo", "con aggettivo", "plurale"],
+          "rows": [
+            ["mężczyzna", "mężczyznę", "wysoki mężczyzna", "mężczyźni"],
+            ["kolega", "kolegę", "dobry kolega", "koledzy"],
+            ["tata", "tatę", "mój tata", "tatowie"],
+            ["kierowca", "kierowcę", "nowy kierowca", "kierowcy"],
+            ["turysta", "turystę", "włoski turysta", "turyści"],
+            ["poeta", "poetę", "znany poeta", "poeci"],
+            ["dentysta", "dentystę", "ten dentysta", "dentyści"]
+          ]
+        },
+        {
+          "caption": "Al singolare si declina come un femminile",
+          "headers": ["caso", "siostra (f.)", "kolega (m.)"],
+          "rows": [
+            ["nominativo", "siostra", "kolega"],
+            ["genitivo", "siostry", "kolegi"],
+            ["dativo", "siostrze", "koledze"],
+            ["accusativo", "siostrę", "kolegę"],
+            ["strumentale", "siostrą", "kolegą"],
+            ["locativo", "o siostrze", "o koledze"],
+            ["vocativo", "siostro!", "kolego!"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "tata", "keyword": "TATA", "stands_for": "papà: maschile anche se finisce in -a" },
+        { "part": "-ca", "keyword": "PIZZA", "stands_for": "mestieri maschili: kierowca, sprzedawca" },
+        { "part": "-ysta", "keyword": "PISTA", "stands_for": "turysta, artysta, dentysta: come it. -ista" }
+      ],
+      "story": "Arriva una TATA con la gonna a fiori, ma sotto la cuffia spuntano due baffoni: è un papà! Per la sorpresa gli scappa di mano una PIZZA, che vola come un frisbee e atterra sulla PISTA di un circo. Dalla pista si alzano tre omoni in tutù e fanno l'inchino: finiscono in -a, ma sono tutti MASCHI.",
+      "art_direction": "Circus backstage, warm colours. Beat 1: a nanny (TATA) in a flowered skirt lifts her bonnet and reveals a big moustache: it is a dad. Beat 2: startled, he lets a PIZZA fly off like a frisbee. Beat 3: it lands on a circus ring (PISTA). Punchline: three burly men in tutus rise from the ring and bow, each wearing a name tag ending in -a: they look feminine, they are men.",
+      "banner": "ten kolega · mój tata",
+      "examples": [
+        { "pl": "To jest mój kolega.", "it": "Questo è un mio collega.", "highlight": "mój kolega" },
+        { "pl": "Mój tata jest wysoki.", "it": "Mio papà è alto.", "highlight": "Mój tata" },
+        { "pl": "Ten mężczyzna czeka na ciebie.", "it": "Quell'uomo ti aspetta.", "highlight": "Ten mężczyzna" },
+        { "pl": "Kierowca był bardzo miły.", "it": "L'autista è stato molto gentile.", "highlight": "Kierowca był" },
+        { "pl": "Znam dobrego dentystę.", "it": "Conosco un bravo dentista.", "highlight": "dobrego dentystę" }
+      ],
+      "pitfalls": [
+        "Non dire «ta kolega» o «moja tata»: il nome finisce in -a ma l'aggettivo è maschile: ten kolega, mój tata.",
+        "All'accusativo il nome prende -ę come un femminile, l'aggettivo -ego come un maschile: znam tego mężczyznę.",
+        "Al passato il verbo è maschile: tata był, kolega powiedział (non «była», «powiedziała»).",
+        "Per una donna esistono le forme femminili: koleżanka, turystka, dentystka, poetka. Kolega è sempre un uomo."
+      ]
+    },
+    {
+      "id": "femminili-in-consonante",
+      "title": "Femminili in consonante: noc, rzecz, miłość",
+      "level": "A2",
+      "summary": "Alcuni nomi che finiscono in consonante sono femminili: noc, rzecz, twarz, sól e tutti gli astratti in -ość.",
+      "explanation": "Non tutti i nomi in consonante sono maschili. Sono femminili tutti gli astratti in -ość (miłość, radość, wiadomość, przyszłość) e un gruppo di nomi molto comuni che finiscono in consonante molle o in c, cz, sz, rz, ż, w: noc, rzecz, twarz, mysz, podróż, sól, krew, wieś, jesień, część, kość, odpowiedź, pomoc. Vanno imparati con ta davanti: ta noc, ta rzecz. Hanno una declinazione propria: genitivo, dativo e locativo singolare in -y oppure -i (nocy, rzeczy, soli, miłości), accusativo uguale al nominativo (widzę noc), strumentale in -ą (nocą).",
+      "tables": [
+        {
+          "caption": "Femminili che sembrano maschili",
+          "headers": ["nominativo", "significato", "genitivo", "plurale"],
+          "rows": [
+            ["noc", "notte", "nocy", "noce"],
+            ["rzecz", "cosa", "rzeczy", "rzeczy"],
+            ["twarz", "viso", "twarzy", "twarze"],
+            ["sól", "sale", "soli", "sole"],
+            ["miłość", "amore", "miłości", "miłości"],
+            ["wiadomość", "notizia, messaggio", "wiadomości", "wiadomości"],
+            ["część", "parte", "części", "części"],
+            ["podróż", "viaggio", "podróży", "podróże"],
+            ["wieś", "campagna, paese", "wsi", "wsie"],
+            ["jesień", "autunno", "jesieni", "jesienie"]
+          ]
+        },
+        {
+          "caption": "Declinazione singolare",
+          "headers": ["caso", "noc", "miłość"],
+          "rows": [
+            ["nominativo", "noc", "miłość"],
+            ["genitivo", "nocy", "miłości"],
+            ["dativo", "nocy", "miłości"],
+            ["accusativo", "noc", "miłość"],
+            ["strumentale", "nocą", "miłością"],
+            ["locativo", "o nocy", "o miłości"],
+            ["vocativo", "nocy!", "miłości!"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "noc", "keyword": "NOZZE", "stands_for": "notte: femminile in consonante (c si legge z)" },
+        { "part": "rzecz", "keyword": "FRECCIA", "stands_for": "cosa: femminile in consonante" },
+        { "part": "-ość", "keyword": "COSCIA", "stands_for": "tutti gli astratti in -ość sono femminili" }
+      ],
+      "story": "Alle NOZZE lo sposo, barbuto e muscoloso, fa il gradasso, finché Cupido gli pianta una FRECCIA nel sedere. Lui salta per il dolore e ricade su una COSCIA di pollo gigante: il colpo gli stacca barba e baffi finti. Sotto il frac c'era una sposa! Sembrava un maschio, invece è una FEMMINA.",
+      "art_direction": "Wedding (NOZZE) in a garden, pastel colours. Beat 1: a bearded, muscular groom shows off. Beat 2: Cupid shoots an arrow (FRECCIA) into his backside. Beat 3: he jumps and lands on a giant chicken thigh (COSCIA); fake beard and moustache fall off. Punchline: under the tailcoat there is a bride, who winks at the camera: looked masculine, is feminine. Labels: ta noc, ta rzecz.",
+      "banner": "ta noc · ta rzecz · ta -ość",
+      "examples": [
+        { "pl": "To była długa noc.", "it": "È stata una notte lunga.", "highlight": "długa noc" },
+        { "pl": "Mam dla ciebie dobrą wiadomość.", "it": "Ho una buona notizia per te.", "highlight": "dobrą wiadomość" },
+        { "pl": "To jest ważna rzecz.", "it": "È una cosa importante.", "highlight": "ważna rzecz" },
+        { "pl": "Jesień w Polsce jest piękna.", "it": "L'autunno in Polonia è bello.", "highlight": "piękna" },
+        { "pl": "Miłość jest ślepa.", "it": "L'amore è cieco.", "highlight": "ślepa" }
+      ],
+      "pitfalls": [
+        "L'aggettivo va al femminile: długa noc, cała twarz, pierwsza miłość, non «długi noc».",
+        "Non tutte le consonanti molli sono femminili: dzień, gość, koń, liść, ogień, tydzień sono maschili. Nel dubbio guarda il dizionario (ż = żeński, femminile).",
+        "L'accusativo singolare è uguale al nominativo: widzę twarz, lubię jesień, non «twarzę».",
+        "Noc è femminile come «notte», ma miłość (amore), podróż (viaggio), sól (sale) e jesień (autunno) sono femminili solo in polacco."
+      ]
+    },
+    {
+      "id": "maschile-animato-inanimato",
+      "title": "Maschile animato e inanimato (żywotny / nieżywotny)",
+      "level": "A1",
+      "summary": "Al singolare il maschile distingue esseri vivi e cose: per i vivi l'accusativo è uguale al genitivo (-a), per le cose al nominativo.",
+      "explanation": "Il maschile polacco ha tre sottogeneri: personale (uomini: brat, student), animato (animali: pies, kot) e inanimato (cose: dom, stół). Al singolare conta solo se il nome indica un essere vivo: persone e animali all'accusativo prendono la forma del genitivo, quasi sempre in -a (mam brata, widzę psa), le cose restano come al nominativo (mam dom, widzę stół). Aggettivi e pronomi seguono il nome: dobrego brata, tego psa, ma dobry dom, ten stół. In italiano non esiste niente di simile, perciò ogni volta che un maschile è oggetto diretto bisogna chiedersi: è vivo? Femminili e neutri non fanno questa distinzione.",
+      "tables": [
+        {
+          "caption": "Accusativo singolare maschile",
+          "headers": ["", "nominativo", "accusativo", "con aggettivo"],
+          "rows": [
+            ["persona", "brat", "mam brata", "mam starszego brata"],
+            ["persona", "student", "znam studenta", "znam tego studenta"],
+            ["animale", "pies", "mam psa", "mam dużego psa"],
+            ["animale", "kot", "widzę kota", "widzę czarnego kota"],
+            ["cosa", "dom", "mam dom", "mam duży dom"],
+            ["cosa", "telefon", "widzę telefon", "widzę nowy telefon"]
+          ]
+        },
+        {
+          "caption": "I tre sottogeneri del maschile",
+          "headers": ["sottogenere", "esempi", "accusativo singolare", "accusativo plurale"],
+          "rows": [
+            ["personale", "brat, student, lekarz", "= genitivo (brata)", "= genitivo (braci)"],
+            ["animato", "pies, kot, koń", "= genitivo (psa)", "= nominativo (psy)"],
+            ["inanimato", "dom, stół, telefon", "= nominativo (dom)", "= nominativo (domy)"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-a", "keyword": "ASINO", "stands_for": "accusativo dei maschili vivi: psa, brata" },
+        { "part": "-ego", "keyword": "LEGO", "stands_for": "aggettivo e pronome con i vivi: dobrego, tego" }
+      ],
+      "story": "Un fotografo punta l'obiettivo su una sedia: resta ferma, e nella foto è identica. Poi lo punta su un ASINO: l'asino scalcia, e nella foto gli spunta una «a» sulla coda. Il calcio fa volare il padrone dentro una scatola di LEGO: ne esce coperto di mattoncini, e nella foto anche lui ha cambiato faccia. Le cose restano uguali, chi è VIVO cambia.",
+      "art_direction": "Photo studio, flat colours. Beat 1: a photographer shoots a chair; the print is identical, nothing changes. Beat 2: he shoots a kicking donkey (ASINO); on the print a letter 'a' sprouts on its tail. Beat 3: the kick sends the owner into a box of LEGO bricks; he comes out covered in bricks and his print has changed too. Punchline: split screen, still objects unchanged, living beings changed: 'mam dom' versus 'mam psa'.",
+      "banner": "mam psa, brata · mam dom",
+      "examples": [
+        { "pl": "Mam psa.", "it": "Ho un cane.", "highlight": "psa" },
+        { "pl": "Mam nowy telefon.", "it": "Ho un telefono nuovo.", "highlight": "nowy telefon" },
+        { "pl": "Znasz mojego brata?", "it": "Conosci mio fratello?", "highlight": "mojego brata" },
+        { "pl": "Widzę wolny stolik.", "it": "Vedo un tavolino libero.", "highlight": "wolny stolik" },
+        { "pl": "Kupiliśmy małego kota.", "it": "Abbiamo comprato un gattino.", "highlight": "małego kota" }
+      ],
+      "pitfalls": [
+        "Errore tipico: «mam brat», «widzę pies». Se il maschile è vivo, all'accusativo serve la -a: mam brata, widzę psa.",
+        "Alcune cose si comportano da «vive» nell'uso: palę papierosa, tańczę walca, gram w tenisa, mam fiata, dostałem SMS-a. Si imparano insieme all'espressione.",
+        "Al plurale la divisione cambia: conta solo se sono uomini (maschile personale) oppure no. Gli animali passano con le cose: widzę psy, ma widzę braci."
+      ]
+    },
+    {
+      "id": "maschile-personale-plurale",
+      "title": "Maschile personale al plurale (męskoosobowy)",
+      "level": "A2",
+      "summary": "Al plurale ci sono solo due generi: maschile personale (gruppi con almeno un uomo: oni) e tutto il resto (one).",
+      "explanation": "Al plurale i tre generi si riducono a due. Il maschile personale (męskoosobowy) vale per i gruppi di persone con almeno un uomo: studenci, bracia, rodzice, Anna i Marek. Il non maschile personale (niemęskoosobowy) vale per tutto il resto: donne, bambini, animali, cose. La scelta cambia mezza frase: il pronome (oni / one), il dimostrativo (ci / te), l'aggettivo (dobrzy / dobre), il verbo al passato (byli / były) e l'accusativo, uguale al genitivo per gli uomini (widzę studentów) e al nominativo per gli altri (widzę studentki, psy, domy). Anche in italiano basta un uomo per dire «sono andati»; il polacco però lo segna su molte più parole.",
+      "tables": [
+        {
+          "caption": "Due generi al plurale",
+          "headers": ["", "maschile personale", "tutto il resto"],
+          "rows": [
+            ["chi", "uomini, gruppi misti", "donne, bambini, animali, cose"],
+            ["loro", "oni", "one"],
+            ["questi / queste", "ci", "te"],
+            ["aggettivo", "dobrzy, nowi, młodzi", "dobre, nowe, młode"],
+            ["passato", "byli, robili", "były, robiły"],
+            ["due", "dwaj", "dwa, dwie"],
+            ["accusativo", "widzę studentów", "widzę studentki, psy"]
+          ]
+        },
+        {
+          "caption": "Frasi a confronto",
+          "headers": ["maschile personale", "non maschile personale"],
+          "rows": [
+            ["Ci studenci byli tutaj.", "Te studentki były tutaj."],
+            ["Moi bracia są wysocy.", "Moje siostry są wysokie."],
+            ["Oni czekali.", "One czekały."],
+            ["Rodzice wrócili.", "Dzieci wróciły."],
+            ["To są nowi sąsiedzi.", "To są nowe domy."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "oni", "keyword": "NONNI", "stands_for": "loro, se c'è almeno un uomo" },
+        { "part": "-li", "keyword": "LIBRO", "stands_for": "passato maschile personale: byli" },
+        { "part": "one", "keyword": "MELONE", "stands_for": "loro, tutti gli altri: donne, animali, cose" },
+        { "part": "-ły", "keyword": "WHISKY", "stands_for": "passato degli altri: były (ły suona «ui»)" }
+      ],
+      "story": "I NONNI, nonno e nonna, leggono insieme un LIBRO: finché nel gruppo c'è lui, tutto va al maschile. Ma il nonno russa, scivola dal divano e rotola via; al suo posto rimbalza un MELONE. La nonna guarda il melone, ride e brinda con lui a WHISKY: ora nel gruppo non c'è più nessun uomo e tutte le parole cambiano. Basta un solo UOMO per decidere.",
+      "art_direction": "Living room sofa, cosy colours. Beat 1: grandpa and grandma (NONNI) sit together, label 'oni'. Beat 2: they read one big book (LIBRO), label 'byli'. Beat 3: grandpa snores and rolls off; a melon (MELONE) bounces into his place, the label flips to 'one'. Beat 4: grandma and the melon clink glasses of WHISKY, label 'były'. Punchline: grandpa pops back up and every label flips back to 'oni byli': one man decides.",
+      "banner": "oni byli · one były",
+      "examples": [
+        { "pl": "Oni byli w kinie.", "it": "Loro (uomini o gruppo misto) sono stati al cinema.", "highlight": "Oni byli" },
+        { "pl": "One były w kinie.", "it": "Loro (solo donne) sono state al cinema.", "highlight": "One były" },
+        { "pl": "Ci panowie czekają na pana.", "it": "Questi signori La aspettano.", "highlight": "Ci panowie" },
+        { "pl": "Te dzieci są bardzo grzeczne.", "it": "Questi bambini sono molto educati.", "highlight": "Te dzieci" },
+        { "pl": "Anna i Marek mieszkali w Krakowie.", "it": "Anna e Marek abitavano a Cracovia.", "highlight": "mieszkali" },
+        { "pl": "Moje koty spały cały dzień.", "it": "I miei gatti hanno dormito tutto il giorno.", "highlight": "spały" }
+      ],
+      "pitfalls": [
+        "Dzieci (bambini) e osoby (persone) non sono maschile personale, anche se tra loro ci sono maschi: te dzieci były, te osoby przyszły.",
+        "Gli animali maschi al plurale stanno con le cose: te psy były duże, non «ci psy byli».",
+        "Ludzie (gente, persone) e rodzice (genitori) sono maschile personale: ci ludzie byli, moi rodzice pracowali.",
+        "In italiano «loro» è uno solo: in polacco bisogna scegliere tra oni e one prima ancora di coniugare il verbo."
+      ]
+    },
+    {
+      "id": "casi-panoramica",
+      "title": "I casi (przypadki): nominativo, genitivo, dativo, accusativo",
+      "level": "A1",
+      "summary": "Il polacco ha sette casi: la desinenza del nome dice il suo ruolo nella frase, come in italiano fanno le preposizioni e l'ordine delle parole.",
+      "explanation": "In italiano il ruolo di un nome si capisce dalla posizione e dalle preposizioni (di, a, con, in); in polacco lo dice la desinenza, cioè il caso (przypadek). I casi sono sette e ognuno risponde a due domande, una per le persone e una per le cose. I primi quattro: il nominativo (mianownik: kto? co?) è il soggetto e la forma del dizionario; il genitivo (dopełniacz: kogo? czego?) dice di chi e che cosa manca; il dativo (celownik: komu? czemu?) è la persona a cui si dà o si dice qualcosa; l'accusativo (biernik: kogo? co?) è l'oggetto diretto. Poiché il ruolo è scritto nella desinenza, l'ordine delle parole è libero: Anna kocha Marka e Marka kocha Anna dicono entrambe che è Anna ad amare Marek.",
+      "tables": [
+        {
+          "caption": "I sette casi e le loro domande",
+          "headers": ["caso", "in polacco", "domande", "a che serve"],
+          "rows": [
+            ["nominativo", "mianownik", "kto? co?", "soggetto"],
+            ["genitivo", "dopełniacz", "kogo? czego?", "di chi, negazione, quantità"],
+            ["dativo", "celownik", "komu? czemu?", "a chi"],
+            ["accusativo", "biernik", "kogo? co?", "oggetto diretto"],
+            ["strumentale", "narzędnik", "(z) kim? (z) czym?", "con chi, con che cosa"],
+            ["locativo", "miejscownik", "o kim? o czym?", "dove, di che cosa si parla"],
+            ["vocativo", "wołacz", "—", "chiamare qualcuno"]
+          ]
+        },
+        {
+          "caption": "I primi quattro casi in una frase",
+          "headers": ["caso", "brat", "siostra", "esempio"],
+          "rows": [
+            ["nominativo", "brat", "siostra", "Brat czyta."],
+            ["genitivo", "brata", "siostry", "To jest dom brata."],
+            ["dativo", "bratu", "siostrze", "Pomagam siostrze."],
+            ["accusativo", "brata", "siostrę", "Widzę siostrę."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "kto? co?", "keyword": "CACTUS", "stands_for": "nominativo: chi fa l'azione" },
+        { "part": "kogo? czego?", "keyword": "CUOCO CECO", "stands_for": "genitivo: di chi, che cosa manca" },
+        { "part": "komu? czemu?", "keyword": "COMUNE", "stands_for": "dativo: a chi si dà" },
+        { "part": "kogo? co?", "keyword": "ZOCCOLO", "stands_for": "accusativo: l'oggetto (co si legge «zo»)" }
+      ],
+      "story": "Chi comincia? Un CACTUS dispettoso, che ruba il mestolo a un CUOCO CECO: di chi è il mestolo che manca? Del cuoco! Il cactus lo regala a chi? Al COMUNE, dove il sindaco lo appende al muro come un trofeo. E il cuoco che cosa lancia per vendetta? Uno ZOCCOLO, che centra in pieno il cactus. Quattro domande, quattro ruoli: chi fa, di chi, a chi, che cosa.",
+      "art_direction": "Village square, comic style, a question mark pops up before each beat. Beat 1: a cheeky CACTUS struts in (who?). Beat 2: it steals the ladle of a Czech cook with a little flag on his hat (CUOCO CECO), who stares at his empty hand (whose? missing). Beat 3: the cactus hands the ladle to the town hall (COMUNE); the mayor hangs it up (to whom?). Beat 4: the cook throws a clog (ZOCCOLO) that hits the cactus (what?). Punchline: four speech bubbles line up: kto? kogo? komu? co?",
+      "banner": "kto? · kogo? · komu? · co?",
+      "examples": [
+        { "pl": "To jest mój brat.", "it": "Questo è mio fratello. (nominativo)", "highlight": "mój brat" },
+        { "pl": "To jest samochód brata.", "it": "È la macchina di mio fratello. (genitivo)", "highlight": "brata" },
+        { "pl": "Daję bratu prezent.", "it": "Do un regalo a mio fratello. (dativo)", "highlight": "bratu" },
+        { "pl": "Znam twojego brata.", "it": "Conosco tuo fratello. (accusativo)", "highlight": "twojego brata" },
+        { "pl": "Nie mam czasu.", "it": "Non ho tempo. (genitivo: manca)", "highlight": "czasu" },
+        { "pl": "Marka kocha Anna.", "it": "È Anna che ama Marek. (Marka è accusativo)", "highlight": "Marka" }
+      ],
+      "pitfalls": [
+        "Non cercare una preposizione per «di» o «a»: samochód brata = la macchina di mio fratello, daję bratu = do a mio fratello. Fa tutto la desinenza.",
+        "Kogo? vale sia per il genitivo sia per l'accusativo: la differenza si vede nella domanda per le cose, czego? (genitivo) contro co? (accusativo).",
+        "Il dizionario dà il nominativo, ma nelle frasi il nome compare quasi sempre in un'altra forma: riconoscere il tema (brat-, siostr-) è la prima abilità da allenare.",
+        "Anche aggettivi, pronomi e numerali si declinano e prendono lo stesso caso del nome: mój dobry brat, mojego dobrego brata."
+      ]
+    },
+    {
+      "id": "casi-strumentale-locativo-vocativo",
+      "title": "I casi: strumentale, locativo, vocativo",
+      "level": "A1",
+      "summary": "Lo strumentale dice con chi o con che cosa (z kim? czym?), il locativo dove e di che cosa (o kim? o czym?), il vocativo chiama.",
+      "explanation": "Gli ultimi tre casi completano il quadro. Lo strumentale (narzędnik: kim? czym?) indica il mezzo e, con la preposizione z, la compagnia: piszę długopisem, idę z bratem; si usa anche dopo być per dire che cosa si è (jestem studentem). Il locativo (miejscownik: o kim? o czym?) non sta mai da solo: vuole sempre una preposizione, soprattutto w, na, o, po, przy, e dice dove si è o di che cosa si parla (w domu, o bracie). Il vocativo (wołacz) serve a chiamare o a rivolgersi a qualcuno: Mamo! Panie Marku! Nelle tabelle polacche l'ordine dei casi è fisso: mianownik, dopełniacz, celownik, biernik, narzędnik, miejscownik, wołacz. Ogni caso ha la sua sezione più avanti.",
+      "tables": [
+        {
+          "caption": "Un nome, sette forme (singolare)",
+          "headers": ["caso", "domande", "brat", "siostra", "okno"],
+          "rows": [
+            ["mianownik (nom.)", "kto? co?", "brat", "siostra", "okno"],
+            ["dopełniacz (gen.)", "kogo? czego?", "brata", "siostry", "okna"],
+            ["celownik (dat.)", "komu? czemu?", "bratu", "siostrze", "oknu"],
+            ["biernik (acc.)", "kogo? co?", "brata", "siostrę", "okno"],
+            ["narzędnik (strum.)", "kim? czym?", "bratem", "siostrą", "oknem"],
+            ["miejscownik (loc.)", "o kim? o czym?", "o bracie", "o siostrze", "o oknie"],
+            ["wołacz (voc.)", "—", "bracie!", "siostro!", "okno!"]
+          ]
+        },
+        {
+          "caption": "Gli ultimi tre casi in una frase",
+          "headers": ["caso", "esempio", "traduzione"],
+          "rows": [
+            ["strumentale", "Jadę autobusem.", "Vado in autobus."],
+            ["strumentale con z", "Mieszkam z siostrą.", "Abito con mia sorella."],
+            ["locativo", "Mieszkam w Krakowie.", "Abito a Cracovia."],
+            ["locativo", "Rozmawiamy o pracy.", "Parliamo di lavoro."],
+            ["vocativo", "Cześć, Aniu!", "Ciao, Ania!"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "z kim? z czym?", "keyword": "ESCHIMESE", "stands_for": "strumentale: con chi, con che cosa" },
+        { "part": "o kim? o czym?", "keyword": "KIMONO", "stands_for": "locativo: di chi, di che cosa, dove" },
+        { "part": "panie!", "keyword": "PANIERE", "stands_for": "vocativo: chiamare (pan → panie!)" }
+      ],
+      "story": "Un ESCHIMESE non esce mai da solo: va a spasso con chi? Con la sua foca, legata a lui con una sciarpa. La foca tira e gli strappa di dosso il KIMONO a fiori, e in paese di che cosa parlano tutti? Del kimono! Rimasto in mutande, lui chiama aiuto a squarciagola e un PANIERE arriva di corsa a coprirlo. Con chi, di che cosa, e un grido per CHIAMARE.",
+      "art_direction": "Snowy village, bright colours. Beat 1: an Inuit man in furs (ESCHIMESE) walks tied to his seal by a scarf: together, with. Beat 2: the seal pulls off his flowered KIMONO; villagers gossip, speech bubbles full of little kimonos (about). Beat 3: left in his underwear he shouts for help and a wicker basket (PANIERE) on little legs runs up and covers him (calling). Punchline: three labels appear: z kim? o kim? panie!",
+      "banner": "z kim? · o kim? · panie!",
+      "examples": [
+        { "pl": "Idę do kina z bratem.", "it": "Vado al cinema con mio fratello.", "highlight": "z bratem" },
+        { "pl": "Piszę ołówkiem.", "it": "Scrivo con la matita.", "highlight": "ołówkiem" },
+        { "pl": "Mieszkam w Warszawie.", "it": "Abito a Varsavia.", "highlight": "w Warszawie" },
+        { "pl": "Często myślę o tobie.", "it": "Penso spesso a te.", "highlight": "o tobie" },
+        { "pl": "Mamo, gdzie są moje klucze?", "it": "Mamma, dove sono le mie chiavi?", "highlight": "Mamo" },
+        { "pl": "Dzień dobry, panie doktorze!", "it": "Buongiorno, dottore!", "highlight": "panie doktorze" }
+      ],
+      "pitfalls": [
+        "«Con» non è sempre z: il mezzo vuole lo strumentale da solo (piszę długopisem, jadę pociągiem); z serve per la compagnia (z bratem).",
+        "Il locativo non esiste senza preposizione: w Krakowie, na stole, o bracie. Per questo in polacco si chiama miejscownik, il caso del luogo.",
+        "Nel parlato il vocativo dei nomi propri è spesso sostituito dal nominativo (Marek, chodź tu!), ma con pan, pani e con i titoli è obbligatorio: panie Marku, pani Aniu."
+      ]
+    },
+    {
+      "id": "plurale-non-personale",
+      "title": "Plurale di cose, animali e femminili: -y, -i, -e, -a",
+      "level": "A1",
+      "summary": "Fuori dal maschile personale il plurale prende -y dopo consonante dura, -i dopo k e g, -e dopo consonante molle; i neutri prendono -a.",
+      "explanation": "Per le cose, gli animali e tutti i femminili il plurale si forma guardando l'ultima consonante del tema. Dopo consonante dura si mette -y: dom → domy, kot → koty, kobieta → kobiety. Dopo k e g la -y non può stare e si scrive -i: bank → banki, książka → książki, noga → nogi. Dopo consonante molle o «indurita» (ć, ń, ś, ź, l, j, c, cz, sz, rz, ż, dz) si mette -e: pokój → pokoje, koń → konie, ulica → ulice, lekcja → lekcje, klucz → klucze. I neutri prendono -a: okno → okna, morze → morza, muzeum → muzea (fanno eccezione pochi nomi come dziecko → dzieci, oko → oczy, ucho → uszy). I femminili in consonante hanno -y, -i oppure -e (rzecz → rzeczy, miłość → miłości, noc → noce) e vanno imparati uno per uno.",
+      "tables": [
+        {
+          "caption": "Maschili non personali e femminili",
+          "headers": ["tema in", "desinenza", "singolare", "plurale"],
+          "rows": [
+            ["consonante dura", "-y", "dom, kot, lampa", "domy, koty, lampy"],
+            ["k, g", "-i", "bank, książka, noga", "banki, książki, nogi"],
+            ["consonante molle", "-e", "koń, pokój, kuchnia", "konie, pokoje, kuchnie"],
+            ["c, cz, sz, rz, ż", "-e", "ulica, klucz, talerz", "ulice, klucze, talerze"],
+            ["l, j", "-e", "hotel, sala, lekcja", "hotele, sale, lekcje"],
+            ["femminili in consonante", "-y / -i / -e", "rzecz, kość, noc", "rzeczy, kości, noce"]
+          ]
+        },
+        {
+          "caption": "Neutri: -a",
+          "headers": ["finale", "singolare", "plurale"],
+          "rows": [
+            ["-o", "okno, jabłko, miasto", "okna, jabłka, miasta"],
+            ["-e", "morze, zdjęcie, mieszkanie", "morza, zdjęcia, mieszkania"],
+            ["-um", "muzeum, centrum", "muzea, centra"],
+            ["-ę", "imię, zwierzę", "imiona, zwierzęta"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-y", "keyword": "YETI", "stands_for": "dopo consonante dura: domy, koty" },
+        { "part": "-i", "keyword": "KIWI", "stands_for": "dopo k e g: banki, nogi" },
+        { "part": "-e", "keyword": "ELEFANTE", "stands_for": "dopo consonante molle: konie, ulice" },
+        { "part": "-a", "keyword": "ANATRA", "stands_for": "tutti i neutri: okna, morza" }
+      ],
+      "story": "Uno YETI solitario si annoia sulla neve e addenta un KIWI. Dal frutto schizza fuori un ELEFANTE, che per lo spavento si siede su un'ANATRA. L'anatra fa «qua!» così forte che tutto si moltiplica: yeti, kiwi, elefanti e anatre a decine riempiono la valle. Da uno a TANTI.",
+      "art_direction": "Snowy valley, crisp colours. Beat 1: a lonely YETI yawns. Beat 2: he bites a KIWI fruit. Beat 3: an elephant (ELEFANTE) bursts out of the fruit. Beat 4: the frightened elephant sits on a duck (ANATRA), which quacks very loudly. Punchline: with the quack everything multiplies: dozens of yetis, kiwis, elephants and ducks fill the valley, each group under its ending -y, -i, -e, -a.",
+      "banner": "-y · -i · -e · neutro -a",
+      "examples": [
+        { "pl": "Gdzie są klucze?", "it": "Dove sono le chiavi?", "highlight": "klucze" },
+        { "pl": "To są moje książki.", "it": "Questi sono i miei libri.", "highlight": "książki" },
+        { "pl": "Te domy są bardzo stare.", "it": "Queste case sono molto vecchie.", "highlight": "domy" },
+        { "pl": "Okna są otwarte.", "it": "Le finestre sono aperte.", "highlight": "Okna" },
+        { "pl": "Lubię koty i psy.", "it": "Mi piacciono i gatti e i cani.", "highlight": "koty i psy" },
+        { "pl": "W tym mieście są dwa muzea.", "it": "In questa città ci sono due musei.", "highlight": "muzea" }
+      ],
+      "pitfalls": [
+        "Dopo k e g non si scrive mai -y: książki, banki, nogi, drogi, non «książky».",
+        "Il plurale neutro in -a sembra un femminile singolare: okna = le finestre, non «una finestra». Lo svela l'accordo: te okna są duże.",
+        "I neutri in -ę allungano il tema: imię → imiona, zwierzę → zwierzęta. Eccezioni da ricordare: dziecko → dzieci, oko → oczy, ucho → uszy.",
+        "Con i numeri da 5 in su non si usa questo plurale ma il genitivo plurale: dwa koty, ma pięć kotów. Lo vedrai nei numerali."
+      ]
+    },
+    {
+      "id": "plurale-personale-i-y",
+      "title": "Plurale maschile personale in -i e -y",
+      "level": "A2",
+      "summary": "I nomi di uomini in consonante dura fanno il plurale in -i o -y, e l'ultima consonante cambia: student → studenci, Polak → Polacy.",
+      "explanation": "I nomi maschili di persona hanno un plurale tutto loro, diverso da quello di cose e animali (studenci, ma koty). Se il tema finisce in consonante dura si aggiunge -i, che ammorbidisce la consonante: t → ci (student → studenci), d → dzi (sąsiad → sąsiedzi), ch → si (Włoch → Włosi), st → ści (turysta → turyści). Dopo k, g e r la desinenza è -y e la consonante si trasforma: k → c (Polak → Polacy), g → dz (kolega → koledzy), r → rz (aktor → aktorzy). Anche dopo c si scrive -y: chłopiec → chłopcy, kierowca → kierowcy. Le altre consonanti prendono -i, che le ammorbidisce: Rumun → Rumuni, Francuz → Francuzi, chłop → chłopi.",
+      "tables": [
+        {
+          "caption": "-i con consonante ammorbidita",
+          "headers": ["alternanza", "singolare", "plurale"],
+          "rows": [
+            ["t → ci", "student, architekt", "studenci, architekci"],
+            ["d → dzi", "sąsiad, Szwed", "sąsiedzi, Szwedzi"],
+            ["st → ści", "turysta, dentysta", "turyści, dentyści"],
+            ["ch → si", "Włoch, Czech", "Włosi, Czesi"],
+            ["n → ni, zn → źni", "Rumun, mężczyzna", "Rumuni, mężczyźni"],
+            ["z → zi, p → pi", "Francuz, chłop", "Francuzi, chłopi"]
+          ]
+        },
+        {
+          "caption": "-y dopo k, g, r, c",
+          "headers": ["alternanza", "singolare", "plurale"],
+          "rows": [
+            ["k → c", "Polak, Anglik, urzędnik", "Polacy, Anglicy, urzędnicy"],
+            ["g → dz", "kolega, biolog", "koledzy, biolodzy"],
+            ["r → rz", "aktor, kelner, dyrektor", "aktorzy, kelnerzy, dyrektorzy"],
+            ["c + y", "chłopiec, kierowca, Niemiec", "chłopcy, kierowcy, Niemcy"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-ci", "keyword": "CICOGNA", "stands_for": "-i che ammorbidisce: student → studenci" },
+        { "part": "-cy", "keyword": "CALZINO", "stands_for": "-y dopo k → c: Polacy (e g → dz: koledzy)" },
+        { "part": "-rzy", "keyword": "GIRAFFA", "stands_for": "-y dopo r → rz: aktor → aktorzy" }
+      ],
+      "story": "Una CICOGNA porta nel becco un solo studente e lo lascia cadere dentro un CALZINO steso ad asciugare. Il calzino si gonfia, scoppia, e ne rotolano fuori dieci studenti che finiscono sul collo di una GIRAFFA. La giraffa starnutisce e li spara in cielo a grappoli: da un uomo solo a una squadra intera di UOMINI.",
+      "art_direction": "Sunny backyard with a clothesline. Beat 1: a stork (CICOGNA) carries one student in its beak. Beat 2: it drops him into a sock (CALZINO) on the line; the sock swells and bursts, ten students tumble out. Beat 3: they land on the neck of a giraffe (GIRAFFA), which sneezes and shoots them into the sky in bunches. Punchline: a whole team of men waves from a cloud under the labels studenci, Polacy, aktorzy.",
+      "banner": "studenci · Polacy · aktorzy",
+      "examples": [
+        { "pl": "To są moi koledzy.", "it": "Questi sono i miei colleghi.", "highlight": "koledzy" },
+        { "pl": "Studenci czekają na profesora.", "it": "Gli studenti aspettano il professore.", "highlight": "Studenci" },
+        { "pl": "Polacy lubią włoską kuchnię.", "it": "Ai polacchi piace la cucina italiana.", "highlight": "Polacy" },
+        { "pl": "Nasi sąsiedzi są bardzo mili.", "it": "I nostri vicini sono molto gentili.", "highlight": "sąsiedzi" },
+        { "pl": "Włosi piją dużo kawy.", "it": "Gli italiani bevono molto caffè.", "highlight": "Włosi" },
+        { "pl": "Aktorzy byli świetni.", "it": "Gli attori sono stati bravissimi.", "highlight": "Aktorzy" }
+      ],
+      "pitfalls": [
+        "Non usare il plurale delle cose: «studenty», «Polaki» suonano sbagliati o sprezzanti. Per gli uomini si dice studenci, Polacy.",
+        "Włoch → Włosi (gli italiani), ma Włochy è l'Italia: Włosi mieszkają we Włoszech.",
+        "Gli aggettivi cambiano allo stesso modo: dobry → dobrzy, wysoki → wysocy, młody → młodzi (dobrzy studenci).",
+        "Le donne hanno il plurale normale: studentka → studentki, Polka → Polki, aktorka → aktorki."
+      ]
+    },
+    {
+      "id": "plurale-personale-owie-e",
+      "title": "Plurale maschile personale in -owie e -e",
+      "level": "A2",
+      "summary": "Parenti e titoli fanno il plurale in -owie (panowie, synowie); i temi molli e i nomi in -anin lo fanno in -e (lekarze, Amerykanie).",
+      "explanation": "Due desinenze completano il plurale dei nomi di uomini. -owie è la desinenza «d'onore»: la prendono i nomi di parentela (syn → synowie, ojciec → ojcowie, mąż → mężowie, dziadek → dziadkowie), i titoli e le cariche (pan → panowie, profesor → profesorowie, król → królowie), alcune nazionalità (Arab → Arabowie, Belg → Belgowie) e i cognomi (Nowakowie = i Nowak). -e va dopo consonante molle o indurita, come per le cose: lekarz → lekarze, nauczyciel → nauczyciele, gość → goście, kibic → kibice. I nomi in -anin perdono -in e prendono -e: Amerykanin → Amerykanie, Rosjanin → Rosjanie; così anche Hiszpan → Hiszpanie. Con -owie e -e la consonante finale non cambia.",
+      "tables": [
+        {
+          "caption": "Plurale in -owie",
+          "headers": ["gruppo", "singolare", "plurale"],
+          "rows": [
+            ["parenti", "syn, ojciec, mąż", "synowie, ojcowie, mężowie"],
+            ["parenti", "dziadek, wujek", "dziadkowie, wujkowie"],
+            ["titoli", "pan, profesor, król", "panowie, profesorowie, królowie"],
+            ["altri", "uczeń, inżynier, szef", "uczniowie, inżynierowie, szefowie"],
+            ["nazionalità", "Arab, Belg, Norweg", "Arabowie, Belgowie, Norwegowie"],
+            ["cognomi", "Nowak", "Nowakowie (i Nowak)"]
+          ]
+        },
+        {
+          "caption": "Plurale in -e",
+          "headers": ["tema in", "singolare", "plurale"],
+          "rows": [
+            ["rz, sz, cz", "lekarz, listonosz, tłumacz", "lekarze, listonosze, tłumacze"],
+            ["l, j", "nauczyciel, złodziej", "nauczyciele, złodzieje"],
+            ["ć, c", "gość, kibic", "goście, kibice"],
+            ["-anin", "Amerykanin, Rosjanin", "Amerykanie, Rosjanie"],
+            ["-an", "Hiszpan", "Hiszpanie"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-owie", "keyword": "FERROVIERE", "stands_for": "parenti e titoli: panowie, synowie" },
+        { "part": "-e", "keyword": "ELMO", "stands_for": "temi molli: lekarze, nauczyciele" },
+        { "part": "-anie", "keyword": "LASAGNE", "stands_for": "nomi in -anin: Amerykanie, Rosjanie" }
+      ],
+      "story": "Un FERROVIERE fischia e dal suo treno scendono in fila tutti i signori di famiglia: padri, figli, nonni, professori. A ognuno il ferroviere calca in testa un ELMO lucente, e sotto gli elmi spuntano medici e maestri. Poi il treno frena di colpo e una teglia di LASAGNE vola addosso a tutti: americani, russi e spagnoli se le dividono ridendo. Da un signore solo a un vagone pieno di SIGNORI.",
+      "art_direction": "Old railway station, warm light. Beat 1: a railwayman (FERROVIERE) blows his whistle; fathers, sons, grandfathers and professors step off the train in a row. Beat 2: he pushes a shiny helmet (ELMO) on each head; under the helmets doctors and teachers appear. Beat 3: the train brakes and a tray of LASAGNE flies over everyone; Americans, Russians and Spaniards share it laughing. Punchline: a carriage packed with gentlemen under the labels panowie, lekarze, Amerykanie.",
+      "banner": "panowie · lekarze · -anie",
+      "examples": [
+        { "pl": "Dzień dobry, panowie!", "it": "Buongiorno, signori!", "highlight": "panowie" },
+        { "pl": "Moi synowie mieszkają w Warszawie.", "it": "I miei figli abitano a Varsavia.", "highlight": "synowie" },
+        { "pl": "Lekarze mówią, że to nic poważnego.", "it": "I medici dicono che non è niente di grave.", "highlight": "Lekarze" },
+        { "pl": "Nauczyciele mają dziś zebranie.", "it": "Gli insegnanti oggi hanno una riunione.", "highlight": "Nauczyciele" },
+        { "pl": "Amerykanie przyjechali wczoraj.", "it": "Gli americani sono arrivati ieri.", "highlight": "Amerykanie" },
+        { "pl": "Goście już są.", "it": "Gli ospiti sono già qui.", "highlight": "Goście" }
+      ],
+      "pitfalls": [
+        "Per un gruppo misto si usa państwo (signore e signori): proszę państwa. Panowie sono solo uomini, panie solo donne.",
+        "Molti nomi ammettono due plurali: profesorowie / profesorzy, psychologowie / psycholodzy. La forma in -owie è più solenne.",
+        "Lekarze e nauczyciele hanno la stessa -e di klucze e hotele, ma restano maschile personale: ci lekarze byli, non «te lekarze były».",
+        "Brat → bracia, człowiek → ludzie, ksiądz → księża sono irregolari: li trovi nella lezione sui plurali irregolari."
+      ]
+    },
+    {
+      "id": "plurali-irregolari",
+      "title": "Plurali irregolari: ludzie, bracia, dzieci, lata",
+      "level": "A2",
+      "summary": "Alcuni nomi molto comuni cambiano parola o tema al plurale: człowiek → ludzie, brat → bracia, dziecko → dzieci, rok → lata.",
+      "explanation": "Come in italiano uomo → uomini o uovo → uova, i nomi più usati hanno plurali da imparare a memoria. Due cambiano completamente parola: człowiek → ludzie (persona → persone, gente) e rok → lata (anno → anni). Altri cambiano tema o desinenza: brat → bracia, ksiądz → księża, przyjaciel → przyjaciele, dziecko → dzieci, dzień → dni, tydzień → tygodnie, ręka → ręce, oko → oczy, ucho → uszy. Attenzione all'accordo: ludzie e bracia sono maschile personale (ci ludzie byli), mentre dzieci, oczy, uszy, ręce e lata non lo sono (te dzieci były, minęły dwa lata).",
+      "tables": [
+        {
+          "caption": "Plurali da imparare a memoria",
+          "headers": ["singolare", "plurale", "significato", "genitivo plurale"],
+          "rows": [
+            ["człowiek", "ludzie", "persona → persone, gente", "ludzi"],
+            ["rok", "lata", "anno → anni", "lat"],
+            ["brat", "bracia", "fratello → fratelli", "braci"],
+            ["dziecko", "dzieci", "bambino → bambini", "dzieci"],
+            ["przyjaciel", "przyjaciele", "amico → amici", "przyjaciół"],
+            ["ksiądz", "księża", "prete → preti", "księży"],
+            ["dzień", "dni", "giorno → giorni", "dni"],
+            ["tydzień", "tygodnie", "settimana → settimane", "tygodni"],
+            ["ręka", "ręce", "mano → mani", "rąk"],
+            ["oko", "oczy", "occhio → occhi", "oczu"],
+            ["ucho", "uszy", "orecchio → orecchie", "uszu"],
+            ["pieniądz", "pieniądze", "soldo → soldi", "pieniędzy"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "ludzie", "keyword": "LUCERTOLA", "stands_for": "plurale di człowiek: persone, gente" },
+        { "part": "bracia", "keyword": "BRACCIA", "stands_for": "plurale di brat: fratelli" },
+        { "part": "dzieci", "keyword": "CECI", "stands_for": "plurale di dziecko: bambini" },
+        { "part": "lata", "keyword": "LATTA", "stands_for": "plurale di rok: anni" }
+      ],
+      "story": "Un uomo solo guarda una LUCERTOLA: lei perde la coda e, dove cade, spunta una folla di gente. Dalla folla escono a spintoni due fratelli con le BRACCIA lunghe dieci metri, che rovesciano un sacco di CECI. Da ogni cece salta fuori un bambino, e tutti insieme prendono a calci una LATTA che rotola, rotola, per anni e anni. Quando diventano TANTI, le parole cambiano faccia.",
+      "art_direction": "Sunny meadow, bright colours. Beat 1: one man watches a lizard (LUCERTOLA); it drops its tail and a crowd of people sprouts on the spot. Beat 2: two brothers with ten-metre arms (BRACCIA) push out of the crowd and knock over a sack of chickpeas (CECI). Beat 3: a child hops out of every chickpea. Beat 4: the children kick a tin can (LATTA) that rolls past flying calendar pages, years going by. Punchline: the single man now stands in a huge crowd; labels: ludzie, bracia, dzieci, lata.",
+      "banner": "ludzie · bracia · dzieci",
+      "examples": [
+        { "pl": "Mam dwoje dzieci.", "it": "Ho due figli.", "highlight": "dzieci" },
+        { "pl": "Ludzie tu są bardzo mili.", "it": "Qui la gente è molto gentile.", "highlight": "Ludzie" },
+        { "pl": "Moi bracia mieszkają za granicą.", "it": "I miei fratelli vivono all'estero.", "highlight": "bracia" },
+        { "pl": "To było dwa lata temu.", "it": "È stato due anni fa.", "highlight": "dwa lata" },
+        { "pl": "Ona ma niebieskie oczy.", "it": "Lei ha gli occhi azzurri.", "highlight": "oczy" },
+        { "pl": "Umyj ręce!", "it": "Lavati le mani!", "highlight": "ręce" }
+      ],
+      "pitfalls": [
+        "Rok ha due forme al plurale: dopo 2, 3, 4 si dice lata (trzy lata), da 5 in su lat (pięć lat). «Roki» non si usa.",
+        "Ludzie significa sia «persone» sia «la gente», ma vuole sempre il verbo al plurale: ludzie mówią = la gente dice.",
+        "Dzieci è plurale ma non maschile personale: te dzieci były grzeczne. Si conta con dwoje, troje: dwoje dzieci.",
+        "Oko e ucho hanno il plurale regolare (oka, ucha) solo in senso figurato: oka w sieci (le maglie della rete), ucha garnka (i manici della pentola)."
+      ]
+    },
+    {
+      "id": "nomi-solo-plurali",
+      "title": "Nomi solo plurali: drzwi, spodnie, okulary",
+      "level": "A2",
+      "summary": "Alcuni nomi esistono solo al plurale anche per una cosa sola (drzwi, usta, urodziny, Włochy) e vogliono tutto al plurale: te drzwi są.",
+      "explanation": "Come in italiano i pantaloni, gli occhiali o le forbici, anche il polacco ha nomi solo plurali: spodnie, okulary, nożyczki, wakacje. Ma l'elenco è più lungo e comprende parole che in italiano sono singolari: drzwi (porta), usta (bocca), plecy (schiena), skrzypce (violino), sanki (slitta), urodziny (compleanno), imieniny (onomastico) e alcuni paesi: Włochy (Italia), Niemcy (Germania), Węgry (Ungheria), Chiny (Cina). Con questi nomi dimostrativi, aggettivi e verbi vanno al plurale non maschile personale: te drzwi są otwarte, moje urodziny były wczoraj. Per dire «uno» si usa jedne (jedne drzwi); per contarli servono i numerali collettivi: dwoje drzwi.",
+      "tables": [
+        {
+          "caption": "Una cosa sola, forma plurale",
+          "headers": ["polacco", "italiano", "esempio"],
+          "rows": [
+            ["drzwi", "porta", "Te drzwi są zamknięte."],
+            ["usta", "bocca", "Otwórz usta."],
+            ["plecy", "schiena", "Bolą mnie plecy."],
+            ["spodnie", "pantaloni", "Te spodnie są za długie."],
+            ["okulary", "occhiali", "Gdzie są moje okulary?"],
+            ["urodziny", "compleanno", "Kiedy masz urodziny?"],
+            ["wakacje", "vacanze", "Wakacje były udane."],
+            ["skrzypce", "violino", "Ona gra na skrzypcach."],
+            ["nożyczki", "forbici", "Gdzie są nożyczki?"],
+            ["Włochy", "Italia", "Włochy są piękne."],
+            ["Niemcy", "Germania", "Niemcy są duże."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "te", "keyword": "TÈ", "stands_for": "«questo» al plurale: te drzwi" },
+        { "part": "są", "keyword": "SOMBRERO", "stands_for": "verbo al plurale: drzwi są (ą suona «om»)" },
+        { "part": "jedne", "keyword": "IENE", "stands_for": "«uno» al plurale: jedne drzwi" }
+      ],
+      "story": "Una porta sola si crede una folla: ordina un TÈ e lo pretende in dieci tazze. Il tè bollente le schizza addosso e lei si ripara sotto un SOMBRERO, anzi sotto una pila di sombreri. La pila crolla e sveglia un branco di IENE, che la contano ridendo: «una porta!». «No», ruggisce lei, «tante!». È una cosa sola, ma pretende tutto al PLURALE.",
+      "art_direction": "A café, lively colours. Beat 1: a single door with a face walks in and orders tea (TÈ), demanding ten cups. Beat 2: hot tea splashes and she hides under a tall stack of sombreros (SOMBRERO). Beat 3: the stack collapses and wakes a pack of hyenas (IENE), who count her, laughing: one! Punchline: the door roars 'many!' and all the labels around her turn plural: te drzwi są, jedne drzwi.",
+      "banner": "te drzwi są · jedne drzwi",
+      "examples": [
+        { "pl": "Drzwi są otwarte.", "it": "La porta è aperta.", "highlight": "Drzwi są" },
+        { "pl": "Gdzie są moje okulary?", "it": "Dove sono i miei occhiali?", "highlight": "moje okulary" },
+        { "pl": "Jutro mam urodziny.", "it": "Domani è il mio compleanno.", "highlight": "urodziny" },
+        { "pl": "Włochy są piękne.", "it": "L'Italia è bella.", "highlight": "Włochy są" },
+        { "pl": "Te spodnie były drogie.", "it": "Questi pantaloni erano cari.", "highlight": "Te spodnie były" },
+        { "pl": "W pokoju są tylko jedne drzwi.", "it": "Nella stanza c'è una porta sola.", "highlight": "jedne drzwi" }
+      ],
+      "pitfalls": [
+        "Non dire «ta drzwi jest»: drzwi è plurale anche per una porta sola: te drzwi są.",
+        "I nomi dei paesi plurali hanno casi particolari: jadę do Włoch, do Niemiec; jestem we Włoszech, w Niemczech, na Węgrzech.",
+        "Niemcy significa sia «Germania» sia «i tedeschi»: lo distingue l'accordo. Niemcy są duże (il paese), Niemcy są punktualni (le persone).",
+        "Con questi nomi non si usa dwa / dwie ma il collettivo: dwoje drzwi, troje skrzypiec. Con spodnie e okulary di solito si dice dwie pary spodni, dwie pary okularów."
+      ]
+    },
+    {
+      "id": "alternanze-k-g-r",
+      "title": "Alternanze: k → c, g → dz, r → rz, ch → sz",
+      "level": "A2",
+      "summary": "Davanti alla desinenza -e le consonanti k, g, ch, r cambiano: ręka → ręce, noga → nodze, mucha → musze, siostra → siostrze.",
+      "explanation": "In polacco aggiungere una desinenza può cambiare l'ultima consonante del tema: non è un'eccezione ma un meccanismo regolare. Davanti alla -e del dativo e locativo femminile k diventa c (ręka → ręce, Polska → w Polsce), g diventa dz (noga → nodze, droga → drodze), ch diventa sz (mucha → musze), r diventa rz (siostra → siostrze, góra → na górze). La r cambia anche nel locativo maschile e neutro: teatr → w teatrze, biuro → w biurze. Le stesse alternanze tornano nel plurale maschile personale: Polak → Polacy, kolega → koledzy, aktor → aktorzy. Succede anche in italiano, ma solo nel suono: amico → amici, mago → magi. Il polacco lo scrive con lettere diverse.",
+      "tables": [
+        {
+          "caption": "Davanti alla -e (dativo e locativo)",
+          "headers": ["alternanza", "nominativo", "forma in -e", "esempio"],
+          "rows": [
+            ["k → c", "ręka", "ręce", "w ręce"],
+            ["k → c", "Polska", "Polsce", "w Polsce"],
+            ["k → c", "matka", "matce", "dzięki matce"],
+            ["g → dz", "noga", "nodze", "na nodze"],
+            ["g → dz", "droga", "drodze", "po drodze"],
+            ["g → dz", "Praga", "Pradze", "w Pradze"],
+            ["ch → sz", "mucha", "musze", "o musze"],
+            ["r → rz", "siostra", "siostrze", "o siostrze"],
+            ["r → rz", "teatr", "teatrze", "w teatrze"],
+            ["r → rz", "biuro", "biurze", "w biurze"]
+          ]
+        },
+        {
+          "caption": "Ogni consonante ha i suoi cambi",
+          "headers": ["consonante", "diventa", "oppure"],
+          "rows": [
+            ["k", "c: ręka → ręce, Polak → Polacy", "cz: ręka → rączka, piekę → pieczesz"],
+            ["g", "dz: noga → nodze, kolega → koledzy", "ż: noga → nóżka, mogę → możesz"],
+            ["ch", "sz: mucha → musze, ucho → uszy", "si: Włoch → Włosi"],
+            ["r", "rz: siostra → siostrze, aktor → aktorzy", "—"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "k → c", "keyword": "CALZA", "stands_for": "ręka → ręce, Polak → Polacy" },
+        { "part": "g → dz", "keyword": "GAZZA", "stands_for": "noga → nodze, kolega → koledzy" },
+        { "part": "r → rz", "keyword": "REGINA", "stands_for": "siostra → siostrze, aktor → aktorzy" }
+      ],
+      "story": "Una CALZA dura come un palo cade in testa a una GAZZA, che per lo spavento va a sbattere contro una REGINA impettita. La regina strilla «eee!» e a quel grido tutti e tre si afflosciano come budini. Davanti alla -e le consonanti dure CAMBIANO.",
+      "art_direction": "Royal courtyard, storybook colours. Beat 1: a stocking stiff as a pole (CALZA) falls on a magpie (GAZZA). Beat 2: the startled magpie crashes into a haughty queen (REGINA). Beat 3: the queen shrieks 'eee!' and a big letter E flies out of her mouth. Punchline: at the sound all three go limp like puddings and their name tags change: k to c, g to dz, r to rz.",
+      "banner": "k→c · g→dz · r→rz",
+      "examples": [
+        { "pl": "Mieszkam w Polsce.", "it": "Abito in Polonia.", "highlight": "w Polsce" },
+        { "pl": "Co masz w ręce?", "it": "Che cos'hai in mano?", "highlight": "w ręce" },
+        { "pl": "Myślę o siostrze.", "it": "Penso a mia sorella.", "highlight": "o siostrze" },
+        { "pl": "Byliśmy w teatrze.", "it": "Siamo stati a teatro.", "highlight": "w teatrze" },
+        { "pl": "Kupię chleb po drodze.", "it": "Compro il pane strada facendo.", "highlight": "po drodze" },
+        { "pl": "Książka leży na podłodze.", "it": "Il libro è sul pavimento.", "highlight": "na podłodze" }
+      ],
+      "pitfalls": [
+        "Per ritrovare una parola nel dizionario bisogna «tornare indietro»: w Polsce → Polska, na podłodze → podłoga, w biurze → biuro.",
+        "Rz e ż si pronunciano uguale, ma rz nasce da r (siostra → siostrze) e ż da g (noga → nóżka, mogę → możesz): aiuta a scrivere giusto.",
+        "I maschili e i neutri in k, g, ch al locativo prendono -u e non cambiano consonante: w banku, w parku, na dachu, w mleku."
+      ]
+    },
+    {
+      "id": "alternanze-t-d-l",
+      "title": "Ammorbidimento: t → ci, d → dzi, ł → l, st → ści",
+      "level": "A2",
+      "summary": "Davanti alla -e del locativo e alla -i del plurale personale le consonanti dure si ammorbidiscono: t → ci, d → dzi, ł → l, s → si, n → ni.",
+      "explanation": "La -e del locativo (e del dativo femminile) ammorbidisce la consonante dura che la precede, e la grafia lo mostra con una i o con una lettera diversa: t → ci (student → o studencie), d → dzi (woda → w wodzie), ł → l (stół → na stole, szkoła → w szkole), s → si (las → w lesie), z → zi (wóz → na wozie), n → ni (okno → w oknie), st → ści (miasto → w mieście), sł → śl (krzesło → na krześle). Le labiali p, b, f, w, m prendono solo una i: mapa → na mapie, Kraków → w Krakowie, film → w filmie. La -i del plurale maschile personale fa lo stesso: student → studenci, sąsiad → sąsiedzi, turysta → turyści.",
+      "tables": [
+        {
+          "caption": "Davanti alla -e del locativo",
+          "headers": ["alternanza", "nominativo", "locativo"],
+          "rows": [
+            ["t → ci", "student, kobieta", "o studencie, o kobiecie"],
+            ["d → dzi", "woda, ogród", "w wodzie, w ogrodzie"],
+            ["ł → l", "stół, szkoła", "na stole, w szkole"],
+            ["s → si", "nos, klasa", "w nosie, w klasie"],
+            ["z → zi", "wóz, koza", "na wozie, o kozie"],
+            ["n → ni", "okno, Anna", "w oknie, o Annie"],
+            ["st → ści", "most, lista", "na moście, na liście"],
+            ["sł → śl", "krzesło, masło", "na krześle, w maśle"],
+            ["zd → ździ", "gwiazda", "o gwieździe"],
+            ["p, b, f, w, m + i", "mapa, Kraków, film", "na mapie, w Krakowie, w filmie"]
+          ]
+        },
+        {
+          "caption": "Lo stesso nel plurale maschile personale",
+          "headers": ["alternanza", "singolare", "plurale"],
+          "rows": [
+            ["t → ci", "student", "studenci"],
+            ["d → dzi", "sąsiad", "sąsiedzi"],
+            ["st → ści", "turysta", "turyści"],
+            ["ł → l", "miły (aggettivo)", "mili"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "t → ci", "keyword": "TORCIA", "stands_for": "student → o studencie, studenci" },
+        { "part": "d → dzi", "keyword": "DOGE", "stands_for": "woda → w wodzie (dzi suona «gi»)" },
+        { "part": "ł → l", "keyword": "ULIVO", "stands_for": "stół → na stole (ł suona «u»)" },
+        { "part": "st → ści", "keyword": "STRISCIA", "stands_for": "miasto → w mieście" }
+      ],
+      "story": "Una TORCIA accesa scotta il sedere a un DOGE in pompa magna, che salta e resta appeso a un ULIVO. Il ramo si piega e lo fa scivolare lungo una STRISCIA di sapone, dritto dentro una vasca di panna. Ne esce morbido come un budino: davanti alla -e le consonanti dure diventano MOLLI.",
+      "art_direction": "Venice, canal side, golden light. Beat 1: a burning torch (TORCIA) scorches the backside of a pompous doge (DOGE). Beat 2: he jumps and hangs from an olive tree (ULIVO). Beat 3: the branch bends and he slides down a long strip of soap (STRISCIA) into a tub of whipped cream. Punchline: he climbs out soft and wobbly like a pudding, a letter E stuck on his hat; labels: t to ci, d to dzi, ł to l.",
+      "banner": "t→ci · d→dzi · ł→l",
+      "examples": [
+        { "pl": "Jestem w szkole.", "it": "Sono a scuola.", "highlight": "w szkole" },
+        { "pl": "Klucze leżą na stole.", "it": "Le chiavi sono sul tavolo.", "highlight": "na stole" },
+        { "pl": "Mieszkamy w małym mieście.", "it": "Abitiamo in una piccola città.", "highlight": "mieście" },
+        { "pl": "Po obiedzie idziemy na spacer.", "it": "Dopo pranzo andiamo a fare una passeggiata.", "highlight": "Po obiedzie" },
+        { "pl": "Byłem na uniwersytecie.", "it": "Sono stato all'università.", "highlight": "na uniwersytecie" },
+        { "pl": "Kot siedzi na krześle.", "it": "Il gatto è seduto sulla sedia.", "highlight": "na krześle" }
+      ],
+      "pitfalls": [
+        "La ł si legge come la u di «uomo», la l come in italiano: stół → na stole cambia davvero suono, non solo grafia.",
+        "Ci, dzi, si, zi, ni davanti a vocale sono un suono solo: la i non si pronuncia a parte. W mieście ha due sillabe: mie-ście.",
+        "Spesso cambia anche la vocale: miasto → w mieście, las → w lesie, obiad → po obiedzie, sąsiad → sąsiedzi (a → e).",
+        "Le consonanti già molli o indurite (c, cz, sz, rz, ż, l, j, ń) non cambiano e al locativo maschile prendono -u: w hotelu, w pokoju, w kapeluszu."
+      ]
+    },
+    {
+      "id": "alternanze-vocaliche",
+      "title": "Alternanze di vocale: ó → o, ą → ę, a → e",
+      "level": "A2",
+      "summary": "Quando si aggiunge una desinenza, ó torna o (stół → stołu), ą diventa ę (mąż → męża) e a volte a diventa e (miasto → w mieście).",
+      "explanation": "Alcune vocali cambiano secondo che la sillaba sia chiusa o aperta. Nel nominativo senza desinenza si trova ó, che torna o appena arriva una desinenza: stół → stołu, pokój → pokoju, Kraków → Krakowa, samochód → samochodu. Allo stesso modo ą si alterna con ę: mąż → męża, ząb → zęba, błąd → błędu. Al genitivo plurale, dove la desinenza cade, succede il contrario: szkoła → szkół, noga → nóg, ręka → rąk, święto → świąt. Davanti a consonante ammorbidita, infine, a oppure o possono diventare e: miasto → w mieście, las → w lesie, sąsiad → sąsiedzi, kościół → w kościele. Non tutte le parole lo fanno (król → króla), perciò il dizionario indica sempre il genitivo.",
+      "tables": [
+        {
+          "caption": "ó ↔ o e ą ↔ ę",
+          "headers": ["alternanza", "nominativo", "genitivo", "significato"],
+          "rows": [
+            ["ó → o", "stół", "stołu", "tavolo"],
+            ["ó → o", "pokój", "pokoju", "stanza"],
+            ["ó → o", "samochód", "samochodu", "macchina"],
+            ["ó → o", "Kraków", "Krakowa", "Cracovia"],
+            ["ą → ę", "mąż", "męża", "marito"],
+            ["ą → ę", "ząb", "zęba", "dente"],
+            ["ą → ę", "błąd", "błędu", "errore"],
+            ["o → ó", "szkoła", "szkół (gen. plurale)", "scuola"],
+            ["o → ó", "noga", "nóg (gen. plurale)", "gamba"],
+            ["ę → ą", "ręka", "rąk (gen. plurale)", "mano"],
+            ["ę → ą", "święto", "świąt (gen. plurale)", "festa"]
+          ]
+        },
+        {
+          "caption": "a → e, o → e davanti a consonante molle",
+          "headers": ["alternanza", "nominativo", "forma con e"],
+          "rows": [
+            ["a → e", "miasto", "w mieście"],
+            ["a → e", "las", "w lesie"],
+            ["a → e", "obiad", "po obiedzie"],
+            ["a → e", "światło", "w świetle"],
+            ["a → e", "sąsiad", "sąsiedzi (plurale)"],
+            ["o → e", "kościół", "w kościele"],
+            ["o → e", "anioł", "o aniele"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "ó → o", "keyword": "UOVO", "stands_for": "stół → stołu, pokój → pokoju (ó suona «u»)" },
+        { "part": "ą → ę", "keyword": "CONVENTO", "stands_for": "mąż → męża, ząb → zęba («on» → «en»)" },
+        { "part": "a → e", "keyword": "APE", "stands_for": "miasto → w mieście, las → w lesie" }
+      ],
+      "story": "Un sarto dispettoso attacca una coda a tutto ciò che passa. La cuce a un UOVO, e il guscio da bianco diventa blu; l'uovo scappa e rotola dentro un CONVENTO, il sarto cuce una coda anche lì e il tetto cambia forma. Dal campanile schizza fuori un'APE: coda nuova, strisce nuove. Si attacca una desinenza e dentro la parola CAMBIA la vocale.",
+      "art_direction": "Hillside village, playful colours. Beat 1: a naughty tailor sews a tail onto a rolling egg (UOVO); the shell turns from white to blue. Beat 2: the egg rolls into a convent (CONVENTO); the tailor sews a tail on it and its roof changes shape. Beat 3: a bee (APE) shoots out of the bell tower, gets a tail, and its stripes change. Punchline: three before/after pairs appear: stół / stołu, mąż / męża, miasto / w mieście, with the changed vowel glowing.",
+      "banner": "ó→o · ą→ę · a→e",
+      "examples": [
+        { "pl": "Nie mam samochodu.", "it": "Non ho la macchina.", "highlight": "samochodu" },
+        { "pl": "Jadę do Krakowa.", "it": "Vado a Cracovia.", "highlight": "Krakowa" },
+        { "pl": "To jest brat mojego męża.", "it": "È il fratello di mio marito.", "highlight": "męża" },
+        { "pl": "Dentysta wyrwał mi dwa zęby.", "it": "Il dentista mi ha tolto due denti.", "highlight": "zęby" },
+        { "pl": "W tym mieście jest pięć szkół.", "it": "In questa città ci sono cinque scuole.", "highlight": "szkół" },
+        { "pl": "Spacerujemy w lesie.", "it": "Passeggiamo nel bosco.", "highlight": "w lesie" }
+      ],
+      "pitfalls": [
+        "Ó e u si pronunciano uguale: se in un'altra forma della parola compare o, si scrive ó (stół perché stołu, mój perché moja).",
+        "Non tutte le ó e le ą cambiano: król → króla, ogórek → ogórka, pociąg → pociągu, książka → książki. Impara il genitivo insieme al nome.",
+        "Nel dizionario la parola sta al nominativo: se leggi w mieście, do Krakowa, męża, cerca miasto, Kraków, mąż."
+      ]
+    },
+    {
+      "id": "e-mobile",
+      "title": "La e mobile: pies → psa, Marek → Marka",
+      "level": "A2",
+      "summary": "Molti nomi hanno nell'ultima sillaba una e che sparisce appena si aggiunge una desinenza: pies → psa, sen → snu, ojciec → ojca.",
+      "explanation": "La e mobile (e ruchome) sta nell'ultima sillaba del nominativo solo per rendere pronunciabile la parola; quando arriva una desinenza che comincia per vocale non serve più e cade. Succede soprattutto nei maschili in -ek, -ec, -eń e in alcuni in -er, -eł: Marek → Marka, ołówek → ołówka, ojciec → ojca, chłopiec → chłopca, dzień → dnia, sweter → swetra, Paweł → Pawła, e in nomi brevi come pies → psa, sen → snu, lew → lwa. Se la e è preceduta da una i che segna la consonante molle, cade anche quella: pies → psa, dzień → dnia. Vale anche al contrario: al genitivo plurale di femminili e neutri, dove la desinenza cade, una e compare per spezzare il gruppo di consonanti: matka → matek, okno → okien.",
+      "tables": [
+        {
+          "caption": "La e cade davanti alla desinenza",
+          "headers": ["nominativo", "genitivo", "plurale", "significato"],
+          "rows": [
+            ["pies", "psa", "psy", "cane"],
+            ["sen", "snu", "sny", "sonno, sogno"],
+            ["dzień", "dnia", "dni", "giorno"],
+            ["ojciec", "ojca", "ojcowie", "padre"],
+            ["chłopiec", "chłopca", "chłopcy", "ragazzo"],
+            ["Marek", "Marka", "—", "Marek"],
+            ["ołówek", "ołówka", "ołówki", "matita"],
+            ["dziadek", "dziadka", "dziadkowie", "nonno"],
+            ["sweter", "swetra", "swetry", "maglione"],
+            ["cukier", "cukru", "—", "zucchero"],
+            ["Paweł", "Pawła", "—", "Paweł (Paolo)"],
+            ["Niemiec", "Niemca", "Niemcy", "tedesco"]
+          ]
+        },
+        {
+          "caption": "La e compare al genitivo plurale",
+          "headers": ["nominativo", "genitivo plurale", "significato"],
+          "rows": [
+            ["matka", "matek", "madre"],
+            ["studentka", "studentek", "studentessa"],
+            ["piosenka", "piosenek", "canzone"],
+            ["lalka", "lalek", "bambola"],
+            ["okno", "okien", "finestra"],
+            ["jabłko", "jabłek", "mela"],
+            ["krzesło", "krzeseł", "sedia"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-ek", "keyword": "BECCO", "stands_for": "Marek → Marka, ołówek → ołówka" },
+        { "part": "-ec", "keyword": "PEZZA", "stands_for": "ojciec → ojca, chłopiec → chłopca" },
+        { "part": "-eń", "keyword": "INSEGNA", "stands_for": "dzień → dnia, i mesi: kwiecień → kwietnia" }
+      ],
+      "story": "Un pappagallo ha una «e» incastrata nel BECCO. Gli attaccano una coda nuova, lui starnutisce e la «e» schizza via, bucando una PEZZA stesa ad asciugare; poi rimbalza e stacca una lettera dall'INSEGNA del bar. Becco, pezza e insegna restano con un buco e nessuno ne sente la mancanza: quando arriva una desinenza, la «e» SPARISCE.",
+      "art_direction": "Street with a café, cheerful colours. Beat 1: a parrot has a letter 'e' stuck in its beak (BECCO). Beat 2: someone attaches a new tail to it; it sneezes, the 'e' shoots out and pierces a cloth patch (PEZZA) on a clothesline. Beat 3: the 'e' bounces and knocks a letter off the café sign (INSEGNA). Punchline: beak, patch and sign each show a gap and nobody misses it; labels: pies to psa, Marek to Marka.",
+      "banner": "pies → psa · Marek → Marka",
+      "examples": [
+        { "pl": "Nie ma Marka.", "it": "Marek non c'è.", "highlight": "Marka" },
+        { "pl": "Idę na spacer z psem.", "it": "Vado a passeggio con il cane.", "highlight": "z psem" },
+        { "pl": "To jest dom mojego ojca.", "it": "È la casa di mio padre.", "highlight": "ojca" },
+        { "pl": "Urodziłem się w grudniu.", "it": "Sono nato a dicembre.", "highlight": "w grudniu" },
+        { "pl": "Kupiłam dwa swetry.", "it": "Ho comprato due maglioni.", "highlight": "swetry" },
+        { "pl": "Nie mam ołówka.", "it": "Non ho la matita.", "highlight": "ołówka" }
+      ],
+      "pitfalls": [
+        "Errore tipico: tenere la e. Si dice psa, Marka, ojca, dnia, non «piesa», «Mareka», «ojcieca», «dzienia».",
+        "Non tutte le e sono mobili: telefon → telefonu, hotel → hotelu, bilet → biletu, kelner → kelnera, numer → numeru. Sono mobili soprattutto -ek, -ec e -eń.",
+        "Anche i nomi propri la perdono (do Marka, z Pawłem, u Jacka) e così i mesi: w kwietniu, w sierpniu, w grudniu."
+      ]
+    }
+  ]
+}

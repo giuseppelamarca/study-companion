@@ -1,0 +1,481 @@
+{
+  "id": "aggettivi-avverbi",
+  "title": "Aggettivi e avverbi",
+  "intro": "L'aggettivo polacco concorda con il nome in genere, numero e caso, con desinenze proprie e più regolari di quelle dei nomi. Qui impari a declinarlo, a distinguere il plurale degli uomini, a fare comparativi e superlativi, a ricavare gli avverbi e a usare le forme brevi come gotów.",
+  "lessons": [
+    {
+      "id": "aggettivo-nominativo-singolare",
+      "title": "L'aggettivo al nominativo singolare: -y/-i, -a, -e",
+      "level": "A1",
+      "summary": "L'aggettivo concorda con il genere del nome: maschile in -y (-i dopo k, g e consonante molle), femminile in -a, neutro in -e (-ie dopo k, g e consonante molle).",
+      "explanation": "Come in italiano, l'aggettivo prende il genere e il numero del nome, ma in polacco prende anche il caso. La forma del dizionario è il maschile singolare in -y: dobry, nowy. Dopo k e g si scrive -i: polski, drogi; lo stesso negli aggettivi molli come tani, ostatni. Il femminile esce in -a (dobra, polska, tania), il neutro in -e (dobre), che dopo k, g e consonante molle diventa -ie: polskie, drogie, tanie. Le domande sono jaki? jaka? jakie? (che tipo di?). Di solito l'aggettivo sta prima del nome: nowy dom, dobra kawa; segue il nome quando indica una categoria: język polski, kuchnia włoska.",
+      "tables": [
+        {
+          "caption": "Nominativo singolare dell'aggettivo",
+          "headers": ["", "maschile", "femminile", "neutro"],
+          "rows": [
+            ["tema duro", "dobry dom", "dobra kawa", "dobre piwo"],
+            ["tema duro", "nowy samochód", "nowa szkoła", "nowe okno"],
+            ["dopo k", "polski film", "polska kuchnia", "polskie miasto"],
+            ["dopo g", "drogi hotel", "droga książka", "drogie wino"],
+            ["tema molle", "tani bilet", "tania kawa", "tanie mieszkanie"],
+            ["domanda", "jaki?", "jaka?", "jakie?"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-y", "keyword": "IGLOO", "stands_for": "maschile (-i dopo k, g)" },
+        { "part": "-a", "keyword": "ANATRA", "stands_for": "femminile" },
+        { "part": "-e", "keyword": "ELEFANTE", "stands_for": "neutro (-ie dopo k, g)" }
+      ],
+      "story": "Un IGLOO enorme si stacca dal ghiacciaio e scivola a valle, travolgendo un'ANATRA che starnazza furiosa. L'anatra, sparata in aria, atterra sulla proboscide di un ELEFANTE. Un pittore scrive su tutti e tre la stessa parola, ma la coda cambia per accordarsi con chi la porta: dobry, dobra, dobre.",
+      "art_direction": "Snowy mountain, slapstick. Setup: a giant igloo cracks off a glacier and slides downhill (IGLOO). Beat 1: it bowls over a furious quacking duck (ANATRA). Beat 2: the duck flies through the air and lands on an elephant's trunk (ELEFANTE). Punchline: a painter writes the same word on all three, and its tail changes to match each wearer: dobry on the igloo, dobra on the duck, dobre on the elephant.",
+      "banner": "jaki? jaka? jakie? -y -a -e",
+      "examples": [
+        { "pl": "To jest dobra kawa.", "it": "Questo è un buon caffè.", "highlight": "dobra" },
+        { "pl": "Mój brat jest wysoki.", "it": "Mio fratello è alto.", "highlight": "wysoki" },
+        { "pl": "Kraków to piękne miasto.", "it": "Cracovia è una bella città.", "highlight": "piękne" },
+        { "pl": "Lubię kuchnię włoską, ale polska kuchnia też jest dobra.", "it": "Mi piace la cucina italiana, ma anche la cucina polacca è buona.", "highlight": "polska kuchnia" },
+        { "pl": "Jaki to film? Polski.", "it": "Che film è? Polacco.", "highlight": "Jaki" }
+      ],
+      "pitfalls": [
+        "Conta il genere del nome, non la sua desinenza: mężczyzna finisce in -a ma è maschile, quindi dobry mężczyzna; muzeum è neutro, quindi nowe muzeum.",
+        "Non esistono articoli: «un buon caffè» e «il buon caffè» sono entrambi dobra kawa.",
+        "Dopo k e g non si scrive mai -y né -e semplice: polski, polskie, drogie, non «polsky» o «polske»."
+      ]
+    },
+    {
+      "id": "aggettivo-plurale-maschile-personale",
+      "title": "Il plurale: -e e il maschile personale (dobrzy, wysocy)",
+      "level": "A2",
+      "summary": "Al nominativo plurale l'aggettivo finisce in -e, ma con gli uomini prende -i/-y e cambia la consonante finale: nowy → nowi, dobry → dobrzy, wysoki → wysocy.",
+      "explanation": "Al plurale il polacco non distingue maschile e femminile come l'italiano, ma divide il mondo in due: gli uomini (genere maschile personale, anche un gruppo misto con un solo uomo) e tutto il resto (donne, bambini, animali, oggetti). Per tutto il resto la desinenza è -e: nowe domy, dobre książki, polskie miasta. Per gli uomini l'aggettivo prende -i e la consonante si ammorbidisce: nowy → nowi, mały → mali, młody → młodzi, bogaty → bogaci, zadowolony → zadowoleni, duży → duzi, cichy → cisi. Alcuni gruppi prendono -y: -ry → -rzy (dobry → dobrzy, stary → starzy), -ki → -cy (wysoki → wysocy, polski → polscy), -gi → -dzy (drogi → drodzy).",
+      "tables": [
+        {
+          "caption": "Nominativo plurale: uomini e tutto il resto",
+          "headers": ["singolare", "uomini (maschile personale)", "tutto il resto"],
+          "rows": [
+            ["nowy", "nowi studenci", "nowe domy"],
+            ["mały", "mali chłopcy", "małe dzieci"],
+            ["młody", "młodzi ludzie", "młode kobiety"],
+            ["bogaty", "bogaci panowie", "bogate miasta"],
+            ["zadowolony", "zadowoleni klienci", "zadowolone klientki"],
+            ["duży", "duzi mężczyźni", "duże psy"],
+            ["cichy", "cisi sąsiedzi", "ciche ulice"],
+            ["dobry", "dobrzy lekarze", "dobre książki"],
+            ["stary", "starzy znajomi", "stare samochody"],
+            ["wysoki", "wysocy koszykarze", "wysokie drzewa"],
+            ["polski", "polscy turyści", "polskie miasta"],
+            ["drogi", "drodzy przyjaciele", "drogie sklepy"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-e", "keyword": "ELICA", "stands_for": "plurale di donne, animali e cose" },
+        { "part": "-i", "keyword": "INDIANO", "stands_for": "uomini: nowi, mali, młodzi" },
+        { "part": "-rzy", "keyword": "GIRAFFA", "stands_for": "uomini, aggettivi in -ry: dobrzy" },
+        { "part": "-cy", "keyword": "ZIO", "stands_for": "uomini, aggettivi in -ki: wysocy, polscy" }
+      ],
+      "story": "Un'ELICA gigante spazza la piazza e fa volare via sedie, gatti e signore, che finiscono tutti in un unico mucchio. Un INDIANO resiste aggrappato al suo cavallo, ma l'elica lo lancia sul collo di una GIRAFFA, che starnutisce e lo scarica in braccio a uno ZIO baffuto. Quando il vento cala, ci sono due recinti: in uno gli uomini, nell'altro tutto il resto.",
+      "art_direction": "Town square, windy chaos. Setup: a giant propeller (ELICA) spins up and blows chairs, cats and ladies into one heap labelled -e. Beat 1: a Native American rider (INDIANO) clings on but is flung away. Beat 2: he lands on a giraffe's neck (GIRAFFA), which sneezes. Beat 3: he drops into the arms of a moustached uncle (ZIO). Punchline: two fenced pens: one with only men (labelled -i / -y), one with women, cats and chairs (labelled -e).",
+      "banner": "panowie -i/-y · reszta -e",
+      "examples": [
+        { "pl": "To są moi dobrzy przyjaciele.", "it": "Questi sono i miei buoni amici.", "highlight": "dobrzy" },
+        { "pl": "Polscy turyści są zadowoleni.", "it": "I turisti polacchi sono contenti.", "highlight": "Polscy" },
+        { "pl": "Polskie miasta są piękne.", "it": "Le città polacche sono belle.", "highlight": "piękne" },
+        { "pl": "Moi bracia są wysocy.", "it": "I miei fratelli sono alti.", "highlight": "wysocy" },
+        { "pl": "Ania i Marek są zmęczeni.", "it": "Ania e Marek sono stanchi.", "highlight": "zmęczeni" }
+      ],
+      "pitfalls": [
+        "Basta un uomo nel gruppo: Ania i Marek są zmęczeni, ma Ania i Ewa są zmęczone.",
+        "I nomi maschili di cose e animali vanno nel gruppo «tutto il resto»: nowe domy, duże psy, mai «nowi domy».",
+        "-ki diventa -cy e -gi diventa -dzy: wysocy, polscy, drodzy; non «wysoki ludzie» né «polskie turyści»."
+      ]
+    },
+    {
+      "id": "aggettivo-declinazione-singolare",
+      "title": "La declinazione dell'aggettivo al singolare",
+      "level": "A2",
+      "summary": "Maschile e neutro hanno -ego, -emu, -ym; il femminile ha solo tre forme: -a, -ej (genitivo, dativo, locativo) e -ą (accusativo, strumentale).",
+      "explanation": "L'aggettivo si declina con desinenze proprie, molto più regolari di quelle dei nomi, e quasi le stesse le prendono anche mój, twój, nasz e ten (tego, temu, tym, ma al femminile tę). Maschile e neutro sono uguali in tutti i casi tranne nominativo e accusativo: genitivo -ego, dativo -emu, strumentale e locativo -ym. All'accusativo il maschile animato copia il genitivo (widzę dobrego psa), quello inanimato il nominativo (mam dobry film); il neutro resta dobre. Il femminile è il più semplice: -a, -ej per genitivo, dativo e locativo, -ą per accusativo e strumentale. Dopo k, g e negli aggettivi molli si inserisce una i: polskiego, polskiej, polskim, taniego.",
+      "tables": [
+        {
+          "caption": "dobry, dobra, dobre al singolare",
+          "headers": ["caso", "maschile", "neutro", "femminile"],
+          "rows": [
+            ["nominativo", "dobry", "dobre", "dobra"],
+            ["genitivo", "dobrego", "dobrego", "dobrej"],
+            ["dativo", "dobremu", "dobremu", "dobrej"],
+            ["accusativo", "dobrego (animato) / dobry", "dobre", "dobrą"],
+            ["strumentale", "dobrym", "dobrym", "dobrą"],
+            ["locativo", "dobrym", "dobrym", "dobrej"]
+          ]
+        },
+        {
+          "caption": "Aggettivi in -ki, -gi: polski, polska, polskie",
+          "headers": ["caso", "maschile", "neutro", "femminile"],
+          "rows": [
+            ["nominativo", "polski", "polskie", "polska"],
+            ["genitivo", "polskiego", "polskiego", "polskiej"],
+            ["dativo", "polskiemu", "polskiemu", "polskiej"],
+            ["accusativo", "polskiego (animato) / polski", "polskie", "polską"],
+            ["strumentale", "polskim", "polskim", "polską"],
+            ["locativo", "polskim", "polskim", "polskiej"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-ego", "keyword": "LEGO", "stands_for": "genitivo maschile e neutro" },
+        { "part": "-emu", "keyword": "EMU", "stands_for": "dativo maschile e neutro" },
+        { "part": "-ym", "keyword": "IMBUTO", "stands_for": "strumentale e locativo maschile e neutro" },
+        { "part": "-ej", "keyword": "EIFFEL", "stands_for": "femminile: genitivo, dativo, locativo" }
+      ],
+      "story": "Un castello di LEGO alto tre metri crolla sulla testa di un EMU, che scappa urlando e si infila a testa in giù in un IMBUTO gigante. L'imbuto rotola per mezza Europa e si schianta contro la Torre EIFFEL. A ogni urto l'emu cambia situazione e il cartello «dobry» al suo collo cambia coda insieme a lui: dobrego, dobremu, dobrym, dobrej.",
+      "art_direction": "Fast road-movie cartoon. Setup: a three-metre toy-brick castle (LEGO) collapses. Beat 1: the bricks rain on a panicking emu (EMU). Beat 2: the emu dives head-first into a giant funnel (IMBUTO). Beat 3: the funnel rolls across Europe and crashes into the Eiffel Tower (EIFFEL). Punchline: at every crash the sign dobry round the emu's neck flips its ending, following the emu's new situation: dobrego, dobremu, dobrym, dobrej.",
+      "banner": "-ego · -emu · -ym · -ej · -ą",
+      "examples": [
+        { "pl": "Szukam dobrego lekarza.", "it": "Cerco un buon medico.", "highlight": "dobrego" },
+        { "pl": "Daję prezent młodszemu bratu.", "it": "Do un regalo al fratello minore.", "highlight": "młodszemu" },
+        { "pl": "Mieszkam w dużym mieście.", "it": "Abito in una grande città.", "highlight": "dużym" },
+        { "pl": "Nie mam czerwonej sukienki.", "it": "Non ho un vestito rosso.", "highlight": "czerwonej" },
+        { "pl": "Mam nową pracę.", "it": "Ho un nuovo lavoro.", "highlight": "nową" },
+        { "pl": "Rozmawiam z polskim studentem.", "it": "Parlo con uno studente polacco.", "highlight": "polskim" }
+      ],
+      "pitfalls": [
+        "Il maschile animato all'accusativo è uguale al genitivo: mam dobrego psa, ma mam dobry samochód.",
+        "Strumentale e locativo maschile e neutro sono identici (dobrym): w dużym mieście, z dużym psem.",
+        "Nel femminile -ej vale per tre casi: z dobrej szkoły, dobrej koleżance, w dobrej szkole."
+      ]
+    },
+    {
+      "id": "aggettivo-declinazione-plurale",
+      "title": "La declinazione dell'aggettivo al plurale",
+      "level": "B1",
+      "summary": "Al plurale l'aggettivo ha poche forme per tutti i generi: -ych (genitivo, locativo), -ym (dativo), -ymi (strumentale); solo nominativo e accusativo distinguono gli uomini.",
+      "explanation": "Al plurale le desinenze dell'aggettivo sono le stesse per tutti i generi: genitivo e locativo -ych, dativo -ym, strumentale -ymi; dopo k, g e negli aggettivi molli -ich, -im, -imi (polskich, polskim, polskimi). Le differenze stanno solo al nominativo e all'accusativo: per gli uomini il nominativo è dobrzy, polscy e l'accusativo copia il genitivo (znam dobrych lekarzy); per tutto il resto nominativo e accusativo sono uguali, -e (znam dobre książki). Attenzione: dobrym è sia dativo plurale sia strumentale e locativo singolare maschile; il contesto e il nome li distinguono.",
+      "tables": [
+        {
+          "caption": "dobry e polski al plurale",
+          "headers": ["caso", "dobry: uomini", "dobry: resto", "polski: uomini", "polski: resto"],
+          "rows": [
+            ["nominativo", "dobrzy", "dobre", "polscy", "polskie"],
+            ["genitivo", "dobrych", "dobrych", "polskich", "polskich"],
+            ["dativo", "dobrym", "dobrym", "polskim", "polskim"],
+            ["accusativo", "dobrych", "dobre", "polskich", "polskie"],
+            ["strumentale", "dobrymi", "dobrymi", "polskimi", "polskimi"],
+            ["locativo", "dobrych", "dobrych", "polskich", "polskich"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-ych", "keyword": "ICARO", "stands_for": "genitivo e locativo plurale" },
+        { "part": "-ym", "keyword": "IMPALA", "stands_for": "dativo plurale" },
+        { "part": "-ymi", "keyword": "IMITATORE", "stands_for": "strumentale plurale" }
+      ],
+      "story": "ICARO vola troppo vicino al sole, le ali di cera si sciolgono e lui precipita urlando in groppa a un'IMPALA. L'impala, spaventata, galoppa dritta contro un IMITATORE dispettoso che fotocopia Icaro, poi la copia, poi la copia della copia. In un attimo la savana è piena di Icari tutti uguali: uno solo è diventato tantissimi.",
+      "art_direction": "Mythological sky, comic. Setup: Icarus (ICARO) flaps too close to a grinning sun, his wax wings melt. Beat 1: he crash-lands screaming on the back of an antelope (IMPALA). Beat 2: the panicked impala gallops into a cheeky impersonator in a striped shirt (IMITATORE), who copies Icarus with a photocopier again and again. Punchline: dozens of identical Icaruses fill the savannah in rows: one became many, plural.",
+      "banner": "-ych · -ym · -ymi",
+      "examples": [
+        { "pl": "Mam dwóch dobrych przyjaciół.", "it": "Ho due buoni amici.", "highlight": "dobrych" },
+        { "pl": "Byłem w wielu polskich miastach.", "it": "Sono stato in molte città polacche.", "highlight": "polskich" },
+        { "pl": "Daję prezenty małym dzieciom.", "it": "Do dei regali ai bambini piccoli.", "highlight": "małym" },
+        { "pl": "Rozmawiam z nowymi sąsiadami.", "it": "Parlo con i nuovi vicini.", "highlight": "nowymi" },
+        { "pl": "Znam tych miłych studentów.", "it": "Conosco quegli studenti simpatici.", "highlight": "miłych" }
+      ],
+      "pitfalls": [
+        "L'accusativo plurale degli uomini è uguale al genitivo: widzę nowych studentów, ma widzę nowe studentki.",
+        "Dopo k e g la y diventa i in tutti i casi: polskich, polskim, polskimi, drogich."
+      ]
+    },
+    {
+      "id": "comparativo-superlativo",
+      "title": "Comparativo e superlativo: -szy, -ejszy, naj-",
+      "level": "A2",
+      "summary": "Il comparativo si forma con -szy (nowy → nowszy) o -ejszy dopo due consonanti (ładny → ładniejszy); il superlativo aggiunge naj- al comparativo.",
+      "explanation": "Dove l'italiano dice «più nuovo» e «il più nuovo», il polacco cambia la parola stessa. Si toglie la -y/-i e si aggiunge -szy quando il tema finisce in una sola consonante: nowy → nowszy, młody → młodszy, tani → tańszy. Il suffisso -k-, se c'è, cade (krótki → krótszy, wysoki → wyższy con s → ż), e g diventa ż: drogi → droższy. Se il tema finisce in due consonanti di solito si usa -ejszy, che ammorbidisce la consonante: ładny → ładniejszy, ciepły → cieplejszy, mądry → mądrzejszy. Il superlativo è naj- + comparativo: najnowszy, najładniejszy. Il comparativo si declina come un aggettivo normale (nowsza, nowsze); al plurale maschile personale -szy diventa -si: starsi, młodsi.",
+      "tables": [
+        {
+          "caption": "Comparativo e superlativo regolari",
+          "headers": ["tipo", "positivo", "comparativo", "superlativo"],
+          "rows": [
+            ["-szy", "nowy", "nowszy", "najnowszy"],
+            ["-szy", "młody", "młodszy", "najmłodszy"],
+            ["-szy", "stary", "starszy", "najstarszy"],
+            ["-szy", "tani", "tańszy", "najtańszy"],
+            ["-szy", "ciekawy", "ciekawszy", "najciekawszy"],
+            ["-szy, cade -k-", "krótki", "krótszy", "najkrótszy"],
+            ["-szy, cade -k-, s → ż", "wysoki", "wyższy", "najwyższy"],
+            ["-szy, g → ż", "drogi", "droższy", "najdroższy"],
+            ["-ejszy", "ładny", "ładniejszy", "najładniejszy"],
+            ["-ejszy", "trudny", "trudniejszy", "najtrudniejszy"],
+            ["-ejszy", "łatwy", "łatwiejszy", "najłatwiejszy"],
+            ["-ejszy, ł → l", "ciepły", "cieplejszy", "najcieplejszy"],
+            ["-ejszy, r → rz", "mądry", "mądrzejszy", "najmądrzejszy"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-szy", "keyword": "SCIMMIA", "stands_for": "comparativo (tema in una consonante)" },
+        { "part": "-ejszy", "keyword": "GEISHA", "stands_for": "comparativo dopo due consonanti" },
+        { "part": "naj-", "keyword": "NAIROBI", "stands_for": "superlativo" }
+      ],
+      "story": "Una SCIMMIA si arrampica sulla testa di una GEISHA e le fa le linguacce: adesso è lei la più alta. La geisha, offesa a morte, prende il primo aereo per NAIROBI e atterra in cima al grattacielo più alto della città. Dalla vetta guarda tutti dall'alto e strilla: prima PIÙ alta della scimmia, ora la PIÙ alta del mondo.",
+      "art_direction": "Comic contest of heights. Setup: a monkey (SCIMMIA) climbs onto a geisha's head (GEISHA) and sticks out its tongue; a height bar shows it is taller. Beat 2: the furious geisha boards a plane to Nairobi (NAIROBI). Beat 3: she lands on the city's tallest skyscraper. Punchline: way above everyone, she shrieks in triumph; a podium sign shows wyższy, then najwyższy.",
+      "banner": "-szy · -ejszy · naj-",
+      "examples": [
+        { "pl": "Mój brat jest starszy.", "it": "Mio fratello è più grande.", "highlight": "starszy" },
+        { "pl": "Ta książka jest ciekawsza.", "it": "Questo libro è più interessante.", "highlight": "ciekawsza" },
+        { "pl": "Polski jest trudniejszy niż włoski.", "it": "Il polacco è più difficile dell'italiano.", "highlight": "trudniejszy" },
+        { "pl": "To jest najwyższy budynek w mieście.", "it": "Questo è l'edificio più alto della città.", "highlight": "najwyższy" },
+        { "pl": "Kupiłem najtańszy bilet.", "it": "Ho comprato il biglietto più economico.", "highlight": "najtańszy" }
+      ],
+      "pitfalls": [
+        "Non si dice «więcej nowy» per «più nuovo»: si cambia la parola, nowszy.",
+        "Il superlativo non ha articolo: «il più bello» è semplicemente najładniejszy, e «della città» si dice w mieście, non con il genitivo.",
+        "Al plurale maschile personale: starsi, młodsi, najlepsi, non «starszy»."
+      ]
+    },
+    {
+      "id": "comparativo-irregolare-niz-od",
+      "title": "Comparativi irregolari, bardziej e il termine di paragone (niż, od)",
+      "level": "A2",
+      "summary": "Quattro comparativi irregolari: lepszy, gorszy, większy, mniejszy; con gli aggettivi lunghi si usa bardziej; il paragone si fa con niż + nominativo o od + genitivo.",
+      "explanation": "Come in italiano (buono → migliore, cattivo → peggiore), alcuni aggettivi molto usati hanno un comparativo irregolare: dobry → lepszy, zły → gorszy, duży → większy, mały → mniejszy; il superlativo si fa sempre con naj-: najlepszy, największy. Con gli aggettivi lunghi o che non formano -szy, soprattutto quelli in -ony e -ący, si usa bardziej (più) e najbardziej (il più): bardziej zmęczony, najbardziej interesujący; il contrario è mniej, najmniej. Il «di» italiano del paragone si rende con niż seguito dal nominativo (starszy niż Marek) oppure con od e il genitivo (starszy od Marka). Per il superlativo si usa w + locativo o z + genitivo: najlepszy w klasie, najlepszy z nas.",
+      "tables": [
+        {
+          "caption": "Comparativi irregolari",
+          "headers": ["positivo", "comparativo", "superlativo"],
+          "rows": [
+            ["dobry", "lepszy", "najlepszy"],
+            ["zły", "gorszy", "najgorszy"],
+            ["duży", "większy", "największy"],
+            ["mały", "mniejszy", "najmniejszy"]
+          ]
+        },
+        {
+          "caption": "Come si costruisce il paragone",
+          "headers": ["costruzione", "esempio", "traduzione"],
+          "rows": [
+            ["niż + nominativo", "Ewa jest starsza niż Marek.", "Ewa è più grande di Marek."],
+            ["od + genitivo", "Ewa jest starsza od Marka.", "Ewa è più grande di Marek."],
+            ["bardziej + aggettivo", "Jestem bardziej zmęczony.", "Sono più stanco."],
+            ["najbardziej + aggettivo", "To najbardziej znany film.", "È il film più famoso."],
+            ["mniej + aggettivo", "Ten film jest mniej ciekawy.", "Questo film è meno interessante."],
+            ["w + locativo", "Najlepszy uczeń w klasie.", "Il migliore alunno della classe."],
+            ["z + genitivo", "Najmłodszy z nas.", "Il più giovane di noi."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "lepszy", "keyword": "LEPRE", "stands_for": "migliore (da dobry)" },
+        { "part": "gorszy", "keyword": "GORILLA", "stands_for": "peggiore (da zły)" },
+        { "part": "większy", "keyword": "VIENNA", "stands_for": "più grande (da duży)" },
+        { "part": "mniejszy", "keyword": "MIGNOLO", "stands_for": "più piccolo (da mały)" }
+      ],
+      "story": "Una LEPRE vince la gara e si pavoneggia sul podio, finché un GORILLA invidioso la spinge in una pozzanghera di fango. Arriva in treno da VIENNA un cavallo gigantesco che li fa sembrare due formiche, ma un topolino non più grande di un MIGNOLO gli morde la coda e lo fa scappare. Il giudice li mette in fila e misura: chi è migliore, chi peggiore, chi più grande, chi più piccolo.",
+      "art_direction": "Sports day in a meadow. Setup: a smug hare (LEPRE) on a winner's podium. Beat 1: a jealous gorilla (GORILLA) shoves it into mud. Beat 2: a huge horse steps off a train with a Vienna sign (VIENNA), dwarfing them. Beat 3: a mouse no bigger than a little finger (MIGNOLO) bites its tail and the horse bolts. Punchline: a judge lines them up with a measuring stick and labels: lepszy, gorszy, większy, mniejszy.",
+      "banner": "lepszy · gorszy · niż / od",
+      "examples": [
+        { "pl": "Ten film jest lepszy niż książka.", "it": "Questo film è migliore del libro.", "highlight": "lepszy niż" },
+        { "pl": "Mój pokój jest mniejszy od twojego.", "it": "La mia stanza è più piccola della tua.", "highlight": "mniejszy od twojego" },
+        { "pl": "Dzisiaj pogoda jest gorsza niż wczoraj.", "it": "Oggi il tempo è peggiore di ieri.", "highlight": "gorsza" },
+        { "pl": "Kraków jest mniejszy od Warszawy.", "it": "Cracovia è più piccola di Varsavia.", "highlight": "od Warszawy" },
+        { "pl": "To najlepsza pizza w mieście.", "it": "È la pizza migliore della città.", "highlight": "najlepsza" },
+        { "pl": "Jestem bardziej zmęczony niż wczoraj.", "it": "Sono più stanco di ieri.", "highlight": "bardziej zmęczony" }
+      ],
+      "pitfalls": [
+        "Il «di» del paragone non è il genitivo semplice: si dice starszy niż Marek oppure starszy od Marka, mai «starszy Marka».",
+        "Davanti a un avverbio o a una frase si usa solo niż: lepiej niż wczoraj, niż myślałem.",
+        "Non mescolare le due forme: «bardziej lepszy» è sbagliato, come «più migliore».",
+        "Per dire «molto più» si usa o wiele o dużo: o wiele lepszy, dużo większy, non «bardzo lepszy»."
+      ]
+    },
+    {
+      "id": "avverbi-formazione",
+      "title": "Formare gli avverbi: -o e -e (szybko, dobrze)",
+      "level": "A1",
+      "summary": "L'avverbio si forma dall'aggettivo con -o (szybki → szybko) o con -e che ammorbidisce la consonante (dobry → dobrze, ładny → ładnie); risponde a jak?",
+      "explanation": "Dove l'italiano aggiunge -mente o usa bene e male, il polacco cambia la desinenza dell'aggettivo: l'avverbio risponde a jak? (come?). Con -o si formano soprattutto gli avverbi da aggettivi in -ki, -gi, -chy e molti in -ły, -wy: szybki → szybko, drogi → drogo, cichy → cicho, wesoły → wesoło, łatwy → łatwo. Con -e la consonante cambia come al locativo: ładny → ładnie, dobry → dobrze, mądry → mądrze, zły → źle. Non c'è una regola sicura per scegliere tra -o ed -e: vanno imparati con l'aggettivo. Le forme in -o servono anche nelle frasi impersonali: jest zimno, jest mi miło. Per le lingue si usa po + -sku: po polsku, po włosku.",
+      "tables": [
+        {
+          "caption": "Dall'aggettivo all'avverbio",
+          "headers": ["aggettivo", "avverbio", "significato"],
+          "rows": [
+            ["szybki", "szybko", "velocemente"],
+            ["wolny", "wolno", "lentamente"],
+            ["łatwy", "łatwo", "facilmente"],
+            ["głośny", "głośno", "ad alta voce"],
+            ["cichy", "cicho", "piano, in silenzio"],
+            ["zimny", "zimno", "freddo (jest zimno)"],
+            ["wesoły", "wesoło", "allegramente"],
+            ["częsty", "często", "spesso"],
+            ["ładny", "ładnie", "bene, in modo grazioso"],
+            ["dobry", "dobrze", "bene"],
+            ["zły", "źle", "male"],
+            ["mądry", "mądrze", "saggiamente"],
+            ["polski", "po polsku", "in polacco"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "jak?", "keyword": "YAK", "stands_for": "come? (la domanda dell'avverbio)" },
+        { "part": "-o", "keyword": "OCA", "stands_for": "avverbio: szybko, cicho, łatwo" },
+        { "part": "-e", "keyword": "ELMO", "stands_for": "avverbio con consonante molle: dobrze, ładnie" }
+      ],
+      "story": "Uno YAK lanciato al galoppo giù dalla montagna travolge un'OCA, che vola via starnazzando e atterra a testa in giù dentro un ELMO da cavaliere. Dal pubblico tutti chiedono: COME è successo? E lo yak, ansimando, risponde: velocissimamente, rumorosamente, malissimo!",
+      "art_direction": "Himalayan slope, slapstick. Setup: a shaggy yak (YAK) gallops downhill at full speed. Beat 1: it knocks a honking goose (OCA) into the air. Beat 2: the goose lands upside down inside a knight's helmet (ELMO). Punchline: spectators hold up signs with question marks; the panting yak answers with three speech bubbles: szybko, głośno, źle. It is all about HOW it happened.",
+      "banner": "jak? szybko · dobrze",
+      "examples": [
+        { "pl": "Mówisz bardzo szybko.", "it": "Parli molto velocemente.", "highlight": "szybko" },
+        { "pl": "Dobrze mówisz po polsku.", "it": "Parli bene polacco.", "highlight": "Dobrze" },
+        { "pl": "Dziś jest zimno.", "it": "Oggi fa freddo.", "highlight": "zimno" },
+        { "pl": "Ona ładnie śpiewa.", "it": "Lei canta bene.", "highlight": "ładnie" },
+        { "pl": "Czuję się źle.", "it": "Mi sento male.", "highlight": "źle" }
+      ],
+      "pitfalls": [
+        "Con i verbi si usa l'avverbio, non l'aggettivo: dobrze gotuje (cucina bene), non «dobry gotuje».",
+        "«Fa freddo, fa caldo» si dice con l'avverbio: jest zimno, jest ciepło; «ho freddo» è jest mi zimno.",
+        "«Parlo polacco» si dice mówię po polsku: po + avverbio in -sku, non l'aggettivo polski."
+      ]
+    },
+    {
+      "id": "avverbi-comparativo",
+      "title": "Comparativo e superlativo degli avverbi (szybciej, lepiej)",
+      "level": "A2",
+      "summary": "Il comparativo dell'avverbio finisce in -ej, spesso scritto -iej (szybciej, ładniej, dalej), il superlativo aggiunge naj-; irregolari: lepiej, gorzej, więcej, mniej.",
+      "explanation": "Il comparativo dell'avverbio si forma con -ej, che ammorbidisce la consonante e quindi spesso si scrive -iej: szybko → szybciej, ładnie → ładniej, łatwo → łatwiej, tanio → taniej. Se l'aggettivo perde -k- nel comparativo, lo perde anche l'avverbio, con le stesse alternanze: wysoko → wyżej, drogo → drożej, długo → dłużej, daleko → dalej. Il superlativo aggiunge naj-: najszybciej, najlepiej. Sono irregolari dobrze → lepiej, źle → gorzej, dużo → więcej, mało → mniej. Per la quantità si usa więcej (więcej czasu, più tempo), per l'intensità bardziej (bardziej lubię kawę, preferisco il caffè).",
+      "tables": [
+        {
+          "caption": "Comparativo e superlativo degli avverbi",
+          "headers": ["avverbio", "comparativo", "superlativo"],
+          "rows": [
+            ["szybko", "szybciej", "najszybciej"],
+            ["wolno", "wolniej", "najwolniej"],
+            ["łatwo", "łatwiej", "najłatwiej"],
+            ["ładnie", "ładniej", "najładniej"],
+            ["często", "częściej", "najczęściej"],
+            ["tanio", "taniej", "najtaniej"],
+            ["drogo", "drożej", "najdrożej"],
+            ["wysoko", "wyżej", "najwyżej"],
+            ["długo", "dłużej", "najdłużej"],
+            ["daleko", "dalej", "najdalej"],
+            ["dobrze", "lepiej", "najlepiej"],
+            ["źle", "gorzej", "najgorzej"],
+            ["dużo", "więcej", "najwięcej"],
+            ["mało", "mniej", "najmniej"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-iej", "keyword": "IENA", "stands_for": "comparativo dell'avverbio (szybciej)" },
+        { "part": "lepiej", "keyword": "LEPRE", "stands_for": "meglio (da dobrze)" },
+        { "part": "więcej", "keyword": "VIENNA", "stands_for": "di più, quantità (da dużo)" },
+        { "part": "naj-", "keyword": "NAIROBI", "stands_for": "superlativo: najszybciej, najlepiej" }
+      ],
+      "story": "Una IENA sghignazzante sfida una LEPRE: chi arriva prima? La lepre scatta, corre più veloce e la lascia nella polvere. La iena, furiosa, salta su un treno per VIENNA, poi su un razzo per NAIROBI, ma la lepre è già lì che fa colazione. Ha corso PIÙ veloce di tutti, anzi nel modo PIÙ veloce del mondo.",
+      "art_direction": "Cartoon race across the world. Setup: a cackling hyena (IENA) challenges a hare (LEPRE). Beat 1: the hare zooms off, leaving a dust cloud. Beat 2: the hyena jumps on a train marked Vienna (VIENNA). Beat 3: then a rocket to Nairobi (NAIROBI). Punchline: the hare is already sitting at a table in Nairobi eating breakfast; a sign shows szybciej, najszybciej.",
+      "banner": "szybciej · lepiej · naj-",
+      "examples": [
+        { "pl": "Mów wolniej, proszę.", "it": "Parla più lentamente, per favore.", "highlight": "wolniej" },
+        { "pl": "Lepiej późno niż wcale.", "it": "Meglio tardi che mai.", "highlight": "Lepiej" },
+        { "pl": "Potrzebuję więcej czasu.", "it": "Ho bisogno di più tempo.", "highlight": "więcej" },
+        { "pl": "Kto biega najszybciej?", "it": "Chi corre più veloce di tutti?", "highlight": "najszybciej" },
+        { "pl": "Bardziej lubię kawę niż herbatę.", "it": "Preferisco il caffè al tè.", "highlight": "Bardziej" }
+      ],
+      "pitfalls": [
+        "L'italiano «più» ha due traduzioni: więcej per la quantità (więcej pieniędzy) e bardziej per l'intensità (bardziej zmęczony, bardziej lubię).",
+        "Dopo więcej e mniej il nome va al genitivo: więcej czasu, mniej pracy.",
+        "Non confondere lepszy (aggettivo, migliore) e lepiej (avverbio, meglio): lepszy samochód, ma jeździ lepiej."
+      ]
+    },
+    {
+      "id": "aggettivi-sostantivati",
+      "title": "Aggettivi sostantivati e cognomi in -ski",
+      "level": "B1",
+      "summary": "Alcuni aggettivi fanno da nome (znajomy, chory, księgowa) e i cognomi in -ski, -cki si declinano come aggettivi: pan Kowalski, pani Kowalska, państwo Kowalscy.",
+      "explanation": "Molte parole che si usano come nomi sono in realtà aggettivi e quindi si declinano come aggettivi, anche se non accompagnano nessun nome: znajomy (un conoscente), chory (un malato), dorosły (un adulto), narzeczony e narzeczona (fidanzato, fidanzata), księgowa (la contabile), bliscy (i propri cari). Lo stesso vale per i cognomi in -ski, -cki, -dzki: Kowalski per lui, Kowalska per lei, Kowalscy per la famiglia, e nei casi Kowalskiego, Kowalskiej, Kowalskich. Anche alcuni nomi di luogo sono aggettivi neutri (Zakopane: w Zakopanem) e i nomi delle lingue (polski: uczę się polskiego). In italiano succede qualcosa di simile con «i giovani», «un malato».",
+      "tables": [
+        {
+          "caption": "Aggettivi che fanno da nome",
+          "headers": ["significato", "nominativo", "in un altro caso"],
+          "rows": [
+            ["conoscente (m.)", "znajomy", "Idę do znajomego."],
+            ["conoscente (f.)", "znajoma", "Dzwonię do znajomej."],
+            ["fidanzato", "narzeczony", "Jadę z narzeczonym."],
+            ["malato", "chory", "Lekarz bada chorego."],
+            ["contabile (f.)", "księgowa", "Rozmawiam z księgową."],
+            ["cognome di lui", "pan Kowalski", "Znam pana Kowalskiego."],
+            ["cognome di lei", "pani Kowalska", "Piszę do pani Kowalskiej."],
+            ["la famiglia", "państwo Kowalscy", "Byłem u państwa Kowalskich."],
+            ["città", "Zakopane", "Mieszkam w Zakopanem."],
+            ["lingua", "polski", "Uczę się polskiego."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-ski", "keyword": "SCHIENA", "stands_for": "cognome di un uomo (Kowalski)" },
+        { "part": "-ska", "keyword": "SCALA", "stands_for": "cognome di una donna (Kowalska)" },
+        { "part": "-ego", "keyword": "LEGO", "stands_for": "si declina come un aggettivo (Kowalskiego)" }
+      ],
+      "story": "Il signor Kowalski si blocca la SCHIENA mentre porta in braccio la moglie su per una SCALA ripidissima. Tutti e due ruzzolano giù e finiscono su un tappeto di mattoncini LEGO, urlando di dolore. Arriva il medico e chiede: «Dov'è il malato?» Nessuno dice un nome: l'aggettivo da solo è diventato una persona.",
+      "art_direction": "Apartment stairwell, slapstick. Setup: a man carries his wife up steep stairs. Beat 1: his back locks with a loud crack (SCHIENA). Beat 2: they tumble down the staircase (SCALA). Beat 3: they land on a carpet of toy bricks (LEGO) and howl. Punchline: a doctor bursts in, asks for the patient, and a door sign reads Kowalski / Kowalska; a label chory hangs over the man like a name.",
+      "banner": "Kowalski · Kowalska · -ego",
+      "examples": [
+        { "pl": "To mój znajomy z pracy.", "it": "È un mio conoscente del lavoro.", "highlight": "znajomy" },
+        { "pl": "Znam pana Kowalskiego.", "it": "Conosco il signor Kowalski.", "highlight": "Kowalskiego" },
+        { "pl": "Byliśmy u państwa Kowalskich.", "it": "Siamo stati dai Kowalski.", "highlight": "Kowalskich" },
+        { "pl": "Mieszkam w Zakopanem.", "it": "Abito a Zakopane.", "highlight": "Zakopanem" },
+        { "pl": "Uczę się polskiego.", "it": "Studio il polacco.", "highlight": "polskiego" }
+      ],
+      "pitfalls": [
+        "Il cognome cambia con il genere: la signora Kowalski è pani Kowalska, e i coniugi insieme sono państwo Kowalscy.",
+        "Zakopane è un aggettivo: il locativo è w Zakopanem, non «w Zakopanie».",
+        "I cognomi che non sono aggettivi (Nowak, Lis) non cambiano per la donna: pani Nowak, e al femminile non si declinano: z panią Nowak."
+      ]
+    },
+    {
+      "id": "aggettivi-forma-breve",
+      "title": "La forma breve: zdrów, gotów, pewien, ciekaw",
+      "level": "B2",
+      "summary": "Alcuni aggettivi hanno una forma breve, solo maschile singolare e solo come predicato: zdrów, gotów, pewien, ciekaw, winien, pełen.",
+      "explanation": "Un piccolo gruppo di aggettivi conserva un'antica forma breve, usata solo al maschile singolare e quasi sempre dopo być o in formule fisse: zdrów (zdrowy), gotów (gotowy), pewien (pewny), ciekaw (ciekawy), winien (winny), pełen (pełny), godzien (godny), świadom (świadomy). Un uomo può dire jestem gotów o jestem gotowy; nie jestem pewien è anzi più comune di pewny; il tono della forma breve è un po' più sostenuto. Una donna usa sempre la forma lunga: jestem gotowa, nie jestem pewna, ciekawa jestem. Attenzione: pewien davanti a un nome significa «un certo»: pewien człowiek, pewnego dnia.",
+      "tables": [
+        {
+          "caption": "Forme brevi (solo maschile singolare, come predicato)",
+          "headers": ["forma lunga", "forma breve", "esempio"],
+          "rows": [
+            ["zdrowy", "zdrów", "Bądź zdrów!"],
+            ["gotowy", "gotów", "Jestem gotów."],
+            ["pewny", "pewien", "Nie jestem pewien."],
+            ["ciekawy", "ciekaw", "Ciekaw jestem, co powie."],
+            ["winny", "winien", "Jestem ci winien sto złotych."],
+            ["pełny", "pełen", "Kosz jest pełen jabłek."],
+            ["godny", "godzien", "Nie jestem godzien."],
+            ["świadomy", "świadom", "Jestem świadom ryzyka."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "zdrów", "keyword": "SDRAIO", "stands_for": "sano (zdrowy)" },
+        { "part": "gotów", "keyword": "GOTI", "stands_for": "pronto (gotowy)" },
+        { "part": "pewien", "keyword": "PIEVE", "stands_for": "sicuro (pewny)" },
+        { "part": "ciekaw", "keyword": "CIECO", "stands_for": "curioso (ciekawy)" }
+      ],
+      "story": "Un signore sano come un pesce prende il sole su una SDRAIO, quando piombano i GOTI urlando, armati fino ai denti e pronti alla battaglia. Lo catapultano con tutta la sdraio sul campanile di una PIEVE, dove un CIECO curiosissimo gli tasta la faccia per capire chi è. Lui si alza in piedi e proclama di sé: «Sto benissimo, sono pronto, sono sicuro, e sono curioso di vedere che succede!»",
+      "art_direction": "Sunny countryside, mock-epic. Setup: a healthy man relaxing on a deckchair (SDRAIO). Beat 1: a horde of barbarian Goths (GOTI) charges in, ready for battle. Beat 2: they catapult him, deckchair and all, onto the bell tower of a little country church (PIEVE). Beat 3: a curious blind man (CIECO) feels his face. Punchline: the man stands tall and declares about himself, with bubbles: zdrów! gotów! pewien! ciekaw!",
+      "banner": "zdrów · gotów · pewien",
+      "examples": [
+        { "pl": "Jestem gotów.", "it": "Sono pronto.", "highlight": "gotów" },
+        { "pl": "Nie jestem pewien, czy przyjdzie.", "it": "Non sono sicuro che venga.", "highlight": "pewien" },
+        { "pl": "Ciekaw jestem, co powie.", "it": "Sono curioso di sapere che cosa dirà.", "highlight": "Ciekaw" },
+        { "pl": "Bądź zdrów!", "it": "Stammi bene!", "highlight": "zdrów" },
+        { "pl": "Pewnego dnia spotkałem starego przyjaciela.", "it": "Un giorno ho incontrato un vecchio amico.", "highlight": "Pewnego dnia" }
+      ],
+      "pitfalls": [
+        "La forma breve vale solo per un uomo: una donna dice jestem gotowa, nie jestem pewna, mai «gotów» o «pewien».",
+        "Non si usa davanti al nome con il significato di base: zdrowy człowiek, non «zdrów człowiek».",
+        "Pewien davanti al nome cambia senso: pewien człowiek è «un certo uomo», non «un uomo sicuro»."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,477 @@
+{
+  "id": "verbi-di-moto",
+  "title": "Verbi di moto",
+  "intro": "In polacco «andare» non è un verbo solo: si sceglie tra a piedi e con un mezzo, tra una direzione adesso e l'abitudine o l'andata e ritorno, e il prefisso dice se arrivi, esci, entri o attraversi. Sono tra i verbi più usati della lingua: qui li metti in ordine.",
+  "lessons": [
+    {
+      "id": "moto-isc-chodzic",
+      "title": "Iść e chodzić: andare a piedi ora o di solito",
+      "level": "A1",
+      "summary": "Iść è andare a piedi in una direzione, adesso; chodzić è andarci di solito, avanti e indietro, o camminare in generale.",
+      "explanation": "L'italiano ha un solo «andare»; il polacco ha due verbi per andare a piedi, tutti e due imperfettivi. Iść (idę, idziesz, idą) descrive un movimento in una sola direzione in un momento preciso: adesso, oppure in un piano già deciso (Jutro idę do kina). Chodzić (chodzę, chodzisz, chodzą) descrive il movimento ripetuto (codziennie, często, w soboty), l'andata e ritorno, il camminare senza meta e la capacità (Dziecko już chodzi). Domanda utile: c'è una sola freccia verso una meta, in questo momento? Allora iść; altrimenti chodzić. Chodzić do szkoły, na basen significa anche «frequentare».",
+      "tables": [
+        {
+          "caption": "Presente di iść e chodzić",
+          "headers": ["", "iść (ora, una direzione)", "chodzić (di solito, avanti e indietro)"],
+          "rows": [
+            ["ja", "idę", "chodzę"],
+            ["ty", "idziesz", "chodzisz"],
+            ["on, ona, ono", "idzie", "chodzi"],
+            ["my", "idziemy", "chodzimy"],
+            ["wy", "idziecie", "chodzicie"],
+            ["oni, one", "idą", "chodzą"],
+            ["esempio", "Idę do pracy. (sto andando)", "Chodzę do pracy. (ci vado di solito)"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "iść", "keyword": "BISCIA", "stands_for": "a piedi, una direzione, adesso" },
+        { "part": "chodzić", "keyword": "HOT DOG", "stands_for": "a piedi, di solito, avanti e indietro" }
+      ],
+      "story": "Una BISCIA striscia dritta verso il cinema: una sola freccia, adesso, senza mai voltarsi. Sbatte contro un HOT DOG gigante che fa avanti e indietro sul marciapiede tutti i giorni, casa-lavoro-casa, come un pendolo. La biscia, stordita, gli sale in groppa e da quel giorno fa la spola anche lei, ogni mattina e ogni sera.",
+      "art_direction": "City sidewalk, sunny, bold cartoon colours. Beat 1: a snake slithers in a perfectly straight line towards a cinema, one big arrow painted behind it, a clock showing NOW. Beat 2: it bonks into a giant walking hot dog that marches back and forth between a house and an office like a pendulum, calendar pages flipping. Punchline: the dizzy snake rides on the hot dog, both shuttling back and forth day after day, sun and moon alternating fast.",
+      "banner": "idę teraz · chodzę często",
+      "examples": [
+        { "pl": "Idę do domu.", "it": "Sto andando a casa.", "highlight": "Idę" },
+        { "pl": "Codziennie chodzę do pracy pieszo.", "it": "Ogni giorno vado al lavoro a piedi.", "highlight": "chodzę" },
+        { "pl": "Dokąd idziesz?", "it": "Dove stai andando?", "highlight": "idziesz" },
+        { "pl": "Moja córka chodzi do szkoły.", "it": "Mia figlia va a scuola (la frequenta).", "highlight": "chodzi" },
+        { "pl": "Lubię chodzić po górach.", "it": "Mi piace camminare in montagna.", "highlight": "chodzić" },
+        { "pl": "W soboty chodzimy na basen.", "it": "Il sabato andiamo in piscina.", "highlight": "chodzimy" }
+      ],
+      "pitfalls": [
+        "Con codziennie, często, zawsze, w soboty si usa chodzić: Codziennie chodzę do pracy, non «codziennie idę».",
+        "Chodź! (vieni!, dài!) e Chodźmy! (andiamo!) vengono da chodzić anche se l'azione è una sola: è l'imperativo d'uso.",
+        "O co chodzi? significa «di che si tratta?, che succede?»: il camminare non c'entra."
+      ]
+    },
+    {
+      "id": "moto-jechac-jezdzic",
+      "title": "Jechać e jeździć: andare con un mezzo",
+      "level": "A1",
+      "summary": "Con un veicolo si usa jechać per una direzione adesso e jeździć per l'abitudine o l'andata e ritorno; autobus, treno e auto vanno allo strumentale.",
+      "explanation": "Se ti muovi su qualcosa (auto, autobus, treno, bici, ma anche cavallo e sci) il polacco non usa iść ma jechać, anche quando in italiano diciamo solo «andare»: Jadę do Krakowa. Jechać (jadę, jedziesz, jadą) è il movimento in una direzione adesso o in un viaggio deciso; jeździć (jeżdżę, jeździsz, jeżdżą) è l'abitudine, l'andata e ritorno e la capacità (Umiesz jeździć na rowerze?). Il mezzo si dice con lo strumentale senza preposizione: autobusem, pociągiem, samochodem; per bici, cavallo e sci si usa na + locativo: na rowerze, na koniu, na nartach. Per andare in un'altra città si usa quasi sempre jechać, perché a piedi non ci si va.",
+      "tables": [
+        {
+          "caption": "Presente di jechać e jeździć",
+          "headers": ["", "jechać (ora, una direzione)", "jeździć (di solito, andata e ritorno)"],
+          "rows": [
+            ["ja", "jadę", "jeżdżę"],
+            ["ty", "jedziesz", "jeździsz"],
+            ["on, ona, ono", "jedzie", "jeździ"],
+            ["my", "jedziemy", "jeździmy"],
+            ["wy", "jedziecie", "jeździcie"],
+            ["oni, one", "jadą", "jeżdżą"]
+          ]
+        },
+        {
+          "caption": "Con che cosa?",
+          "headers": ["mezzo", "come si dice"],
+          "rows": [
+            ["autobus", "jechać autobusem"],
+            ["treno", "jechać pociągiem"],
+            ["auto", "jechać samochodem"],
+            ["tram", "jechać tramwajem"],
+            ["bicicletta", "jechać na rowerze"],
+            ["cavallo", "jechać na koniu"],
+            ["sci", "jeździć na nartach"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "jechać", "keyword": "IENA", "stands_for": "con un mezzo, una direzione, adesso" },
+        { "part": "jeździć", "keyword": "JESOLO", "stands_for": "con un mezzo, di solito o andata e ritorno" }
+      ],
+      "story": "Una IENA sfreccia in motorino verso il mare ridendo come una matta: una sola corsa, adesso, a tutto gas. Ma ogni sabato è la stessa storia: va e torna da JESOLO, va e torna, finché sull'asfalto resta un solco a forma di iena. Mai a piedi: sempre sul suo motorino.",
+      "art_direction": "Italian coastal road, summer, saturated colours. Beat 1: a laughing hyena on a red scooter zooms straight towards the sea, one arrow, speed lines. Beat 2: a road sign JESOLO; the hyena rides there and back, there and back, with weekend calendar pages flying, until the road shows a deep hyena-shaped groove. Punchline: the hyena never gets off the scooter, waving from the saddle: always by vehicle.",
+      "banner": "jadę autobusem · jeżdżę",
+      "examples": [
+        { "pl": "Jadę autobusem.", "it": "Vado in autobus (sono in viaggio).", "highlight": "Jadę" },
+        { "pl": "W weekend jeżdżę na rowerze.", "it": "Nel fine settimana vado in bici.", "highlight": "jeżdżę" },
+        { "pl": "Jutro jedziemy do Warszawy pociągiem.", "it": "Domani andiamo a Varsavia in treno.", "highlight": "jedziemy" },
+        { "pl": "Często jeździsz do Włoch?", "it": "Vai spesso in Italia?", "highlight": "jeździsz" },
+        { "pl": "Mój mąż jeździ do pracy samochodem.", "it": "Mio marito va al lavoro in macchina.", "highlight": "jeździ" }
+      ],
+      "pitfalls": [
+        "«Vado a Roma» è Jadę do Rzymu: Idę do Rzymu farebbe pensare a un viaggio a piedi.",
+        "Il mezzo è uno strumentale senza preposizione: jadę autobusem, non «z autobusem», che vorrebbe dire «insieme all'autobus».",
+        "Jeździć alterna ź/ż e dź/dż: jeździsz, jeździ, ma jeżdżę, jeżdżą.",
+        "Jechać vale anche per chi guida: Jedziesz za szybko! = vai troppo veloce! Saper guidare un'auto è invece prowadzić samochód."
+      ]
+    },
+    {
+      "id": "moto-latac-biegac-plywac",
+      "title": "Lecieć / latać, biec / biegać, płynąć / pływać",
+      "level": "A2",
+      "summary": "Anche volare, correre e nuotare hanno la coppia: lecieć, biec, płynąć per una direzione adesso; latać, biegać, pływać per abitudine, capacità e giri.",
+      "explanation": "La logica di iść / chodzić vale anche per altri movimenti. Il primo verbo della coppia (determinato) indica un movimento verso una meta, adesso: Samolot leci do Rzymu. Il secondo (indeterminato) indica l'abitudine, l'andata e ritorno, il muoversi qua e là e la capacità: Pingwiny nie latają. Riconoscerli è facile: gli indeterminati di questo gruppo finiscono in -ać e si coniugano come czytać (latam, biegam, pływam). Płynąć / pływać vale per chi nuota e per barche e navi. Lecieć si usa anche per il tempo che vola: Czas szybko leci.",
+      "tables": [
+        {
+          "caption": "Le coppie di volare, correre, nuotare",
+          "headers": ["", "una direzione, ora", "presente", "di solito, capacità", "presente"],
+          "rows": [
+            ["volare", "lecieć", "lecę, leci, lecą", "latać", "latam, lata, latają"],
+            ["correre", "biec", "biegnę, biegnie, biegną", "biegać", "biegam, biega, biegają"],
+            ["nuotare, navigare", "płynąć", "płynę, płynie, płyną", "pływać", "pływam, pływa, pływają"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "lecieć", "keyword": "LECCE", "stands_for": "volare verso una meta, adesso" },
+        { "part": "biec", "keyword": "BIETOLA", "stands_for": "correre verso una meta, adesso" },
+        { "part": "-ać", "keyword": "ACCIUGA", "stands_for": "di solito, capacità, giri: latać, biegać, pływać" }
+      ],
+      "story": "Un gabbiano vola dritto verso LECCE, una freccia nel cielo. Sotto di lui corre a perdifiato una BIETOLA con le gambe, decisa ad arrivare prima: tutti e due puntano a una meta, adesso. La bietola inciampa sul molo e piomba in mare addosso a un'ACCIUGA, che lì nuota avanti e indietro tutti i giorni e se la porta dietro nel solito giro.",
+      "art_direction": "Southern Italian harbour, baroque town on the horizon, bright blue sky. Beat 1: a seagull flies in a straight line towards a sign LECCE. Beat 2: below, a leafy chard with legs sprints along the pier racing the gull. Beat 3: the chard trips and splashes onto an anchovy. Punchline: the anchovy swims laps back and forth like in a pool, the chard riding on it, a little calendar of laps ticking: habit, round and round.",
+      "banner": "lecę/biegnę · latam/biegam",
+      "examples": [
+        { "pl": "Lecę do Rzymu.", "it": "Volo a Roma (sto per partire, sono in volo).", "highlight": "Lecę" },
+        { "pl": "Często latam samolotem.", "it": "Prendo spesso l'aereo.", "highlight": "latam" },
+        { "pl": "Biegnę, bo spóźnię się na autobus!", "it": "Corro, sennò perdo l'autobus!", "highlight": "Biegnę" },
+        { "pl": "Codziennie rano biegam w parku.", "it": "Ogni mattina corro al parco.", "highlight": "biegam" },
+        { "pl": "Umiesz pływać?", "it": "Sai nuotare?", "highlight": "pływać" },
+        { "pl": "Statek płynie do Gdańska.", "it": "La nave è diretta a Danzica.", "highlight": "płynie" }
+      ],
+      "pitfalls": [
+        "Nuotare in piscina è pływać, perché ci si muove avanti e indietro: Pływam w basenie. Płynąć vuole una meta: Płynę do brzegu.",
+        "L'infinito biec non ha la n, il presente sì: biegnę, biegniesz, biegną; al passato biegł, biegła.",
+        "Muszę lecieć! è colloquiale per «devo scappare», anche a piedi; Jak leci? significa «come va?»."
+      ]
+    },
+    {
+      "id": "moto-nosic-wozic",
+      "title": "Nieść / nosić e wieźć / wozić: portare",
+      "level": "B1",
+      "summary": "Portare a mano è nieść (ora, in una direzione) o nosić (di solito, e anche indossare); portare con un mezzo è wieźć o wozić.",
+      "explanation": "Il polacco distingue il «portare» come distingue l'«andare»: a piedi, tenendo in mano o in braccio, si usa nieść / nosić; con un veicolo si usa wieźć / wozić. Il primo verbo di ogni coppia è il movimento in una direzione, adesso (Niosę zakupy do domu); il secondo è l'abitudine (Listonosz codziennie nosi listy) o l'andata e ritorno. Nosić significa anche «indossare, portare abitualmente»: nosić okulary, nosić brodę. Tutti reggono l'accusativo: che cosa porto? I presenti hanno alternanze da imparare a memoria: niosę ma niesiesz, wiozę ma wieziesz, e noszę, wożę con sz e ż.",
+      "tables": [
+        {
+          "caption": "Portare: presente e passato",
+          "headers": ["", "io", "lui, lei", "loro", "passato (lui / lei)"],
+          "rows": [
+            ["nieść (a mano, ora)", "niosę", "niesie", "niosą", "niósł / niosła"],
+            ["nosić (a mano, di solito)", "noszę", "nosi", "noszą", "nosił / nosiła"],
+            ["wieźć (con un mezzo, ora)", "wiozę", "wiezie", "wiozą", "wiózł / wiozła"],
+            ["wozić (con un mezzo, di solito)", "wożę", "wozi", "wożą", "woził / woziła"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "nieść", "keyword": "NESSIE", "stands_for": "portare a mano, adesso, in una direzione" },
+        { "part": "nosić", "keyword": "NOCI", "stands_for": "portare a mano di solito; indossare" },
+        { "part": "wozić", "keyword": "VOLANTE", "stands_for": "portare con un mezzo (wieźć adesso, wozić di solito)" }
+      ],
+      "story": "NESSIE esce dal lago con un sacco enorme sulla schiena e lo porta di corsa al mercato, adesso, una volta sola. Dentro ci sono NOCI, e il giorno dopo deve portarne altre, e poi ancora, ogni santo giorno, finché la schiena scricchiola. Esasperata, si mette al VOLANTE di un camioncino, ci carica le noci e da allora le porta guidando, felice.",
+      "art_direction": "Scottish loch and a village market, misty green. Beat 1: the Loch Ness monster climbs out carrying a huge sack on its back, sweating, heading to the market. Beat 2: the sack is full of walnuts; calendar pages fly as she carries sack after sack, day after day, back creaking. Beat 3: she squeezes behind the steering wheel of a tiny van. Punchline: the van loaded with walnuts, Nessie driving and grinning: carrying by vehicle now.",
+      "banner": "niosę · noszę · wiozę · wożę",
+      "examples": [
+        { "pl": "Niosę zakupy.", "it": "Porto la spesa (sto portando).", "highlight": "Niosę" },
+        { "pl": "Codziennie noszę do pracy kanapki.", "it": "Ogni giorno mi porto i panini al lavoro.", "highlight": "noszę" },
+        { "pl": "Ona nosi okulary.", "it": "Lei porta gli occhiali.", "highlight": "nosi" },
+        { "pl": "Wiozę dzieci do szkoły.", "it": "Sto portando i bambini a scuola (in auto).", "highlight": "Wiozę" },
+        { "pl": "Mój tata wozi turystów po mieście.", "it": "Mio padre porta i turisti in giro per la città.", "highlight": "wozi" }
+      ],
+      "pitfalls": [
+        "Il «portare» che significa «portare qui» o «portare fino a» vuole un prefisso: Przynieś chleb! (porta il pane!), Zawiozę cię na dworzec (ti porto in stazione in auto).",
+        "Il passato maschile ha ó, il femminile no: niósł ma niosła, wiózł ma wiozła.",
+        "Accompagnare a piedi una persona è prowadzić / zaprowadzić: Zaprowadzę cię do hotelu. Nieść si usa per ciò che si tiene in mano o in braccio."
+      ]
+    },
+    {
+      "id": "moto-pojsc-pojechac",
+      "title": "Pójść e pojechać: andarci una volta (perfettivo)",
+      "level": "A2",
+      "summary": "Pójść e pojechać sono i perfettivi di iść e jechać: «partire, andare (una volta)»; al futuro dicono «andrò», al passato «è andato, è partito».",
+      "explanation": "Iść e jechać sono imperfettivi; i loro perfettivi si formano con po-: pójść (con ó) e pojechać, e allo stesso modo polecieć, pobiec, popłynąć. Il perfettivo guarda il viaggio come un fatto unico, a partire dalla partenza. Al passato Poszedł do sklepu significa «è andato al negozio» e di solito è ancora là; per un'andata e ritorno conclusa si dice Byłem w kinie o, con un mezzo, Jeździłem do Krakowa. Al futuro il perfettivo ha forme semplici: pójdę, pojadę (andrò, una volta); l'abitudine futura vuole l'imperfettivo: Będę chodzić na basen. Per un piano vicino basta anche il presente: Jutro idę do kina.",
+      "tables": [
+        {
+          "caption": "Le forme di pójść e pojechać",
+          "headers": ["", "pójść", "pojechać"],
+          "rows": [
+            ["futuro: io", "pójdę", "pojadę"],
+            ["futuro: tu", "pójdziesz", "pojedziesz"],
+            ["futuro: lui, lei", "pójdzie", "pojedzie"],
+            ["futuro: loro", "pójdą", "pojadą"],
+            ["passato: lui", "poszedł", "pojechał"],
+            ["passato: lei", "poszła", "pojechała"],
+            ["passato: loro (uomini)", "poszli", "pojechali"]
+          ]
+        },
+        {
+          "caption": "Andare: quale forma scegliere",
+          "headers": ["", "a piedi", "con un mezzo"],
+          "rows": [
+            ["adesso, verso una meta", "idę", "jadę"],
+            ["di solito", "chodzę", "jeżdżę"],
+            ["è partito (ed è là)", "poszedł", "pojechał"],
+            ["c'è stato ed è tornato", "był w kinie", "jeździł do Krakowa"],
+            ["andrò (una volta)", "pójdę", "pojadę"],
+            ["andrò di solito", "będę chodzić", "będę jeździć"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "po-", "keyword": "POMODORO", "stands_for": "perfettivo: partire, andare una volta" },
+        { "part": "poszedł", "keyword": "POSTINO", "stands_for": "è andato, è partito (spesso è ancora là)" }
+      ],
+      "story": "Un POMODORO gigante si stufa del frigo, salta giù e parte rotolando fuori dalla porta: via, una volta per tutte. Il POSTINO arriva, trova il frigo spalancato e vuoto e chiede dov'è finito. La nonna indica la collina e sospira: «Poszedł!». È partito, ed è ancora laggiù, piccolo piccolo all'orizzonte.",
+      "art_direction": "Cosy kitchen, then a hilly landscape, warm colours. Beat 1: a giant tomato jumps out of the fridge and rolls out of the door with a suitcase: departure, one time. Beat 2: a postman arrives with a letter, finds the fridge open and empty, puzzled. Punchline: grandma points out of the window at the tomato, tiny on a distant hill, still going: it has gone and is not back.",
+      "banner": "pójdę · poszedł · pojechał",
+      "examples": [
+        { "pl": "Pójdę do lekarza.", "it": "Andrò dal medico.", "highlight": "Pójdę" },
+        { "pl": "Gdzie jest Ania? Poszła do sklepu.", "it": "Dov'è Ania? È andata al negozio.", "highlight": "Poszła" },
+        { "pl": "Jutro pojadę do Gdańska.", "it": "Domani andrò a Danzica.", "highlight": "pojadę" },
+        { "pl": "Wczoraj poszliśmy do kina.", "it": "Ieri siamo andati al cinema.", "highlight": "poszliśmy" },
+        { "pl": "W sierpniu pojedziemy nad morze.", "it": "Ad agosto andremo al mare.", "highlight": "pojedziemy" }
+      ],
+      "pitfalls": [
+        "Pójść si scrive con ó e con j: pójdę, pójdziesz; il passato invece non ha né ó né j: poszedł, poszła, poszli.",
+        "Poszedł do domu dice che è partito verso casa; per dire che sei stato da qualche parte e sei tornato usa być: Byłem u babci.",
+        "Pochodzić non è il perfettivo di chodzić: vuol dire «camminare un po'» oppure «provenire»: Pochodzę z Włoch.",
+        "Il perfettivo non ha presente: pójdę e pojadę sono sempre futuro, mai «vado»."
+      ]
+    },
+    {
+      "id": "moto-prefissi-przy-wy-w",
+      "title": "Prefissi przy-, wy-, w(e)-: arrivare, uscire, entrare",
+      "level": "A2",
+      "summary": "Il prefisso dà la direzione: przy- è arrivare, wy- è uscire o partire, w(e)- è entrare (e, con na, salire sopra).",
+      "explanation": "Dove l'italiano cambia verbo (arrivare, uscire, entrare, partire), il polacco tiene il verbo di moto e cambia il prefisso: przyjść, wyjść, wejść; con un mezzo przyjechać, wyjechać, wjechać; e così przylecieć, wybiec, wlecieć. Con un prefisso iść diventa -jść e il verbo diventa perfettivo: przyjdę = arriverò. Il prefisso w- prende una e davanti a -jść: wejść, ma wjechać. Wyjechać vuol dire anche «partire per un viaggio»: Jutro wyjeżdżamy na urlop. W(e)- seguito da na + accusativo è salire sopra qualcosa: wejść na górę, wjechać na most.",
+      "tables": [
+        {
+          "caption": "Arrivare, uscire, entrare",
+          "headers": ["prefisso", "senso", "a piedi", "con un mezzo", "in volo", "preposizione"],
+          "rows": [
+            ["przy-", "arrivare, venire", "przyjść", "przyjechać", "przylecieć", "do + genitivo"],
+            ["wy-", "uscire, partire", "wyjść", "wyjechać", "wylecieć", "z + genitivo"],
+            ["w(e)-", "entrare", "wejść", "wjechać", "wlecieć", "do + genitivo"],
+            ["w(e)- … na", "salire sopra", "wejść na", "wjechać na", "—", "na + accusativo"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "przy-", "keyword": "PISCINA", "stands_for": "arrivare, venire" },
+        { "part": "wy-", "keyword": "VINO", "stands_for": "uscire, partire" },
+        { "part": "w(e)-", "keyword": "VESPA", "stands_for": "entrare" }
+      ],
+      "story": "Gli ospiti arrivano alla festa in PISCINA tuffandosi dal trampolino uno dopo l'altro. Il bagnino stappa una bottiglia e il VINO schizza fuori come un razzo, esce dalla bottiglia e vola oltre il cancello. Una VESPA ubriaca dal profumo entra a tutta velocità nella bottiglia vuota e ci si chiude dentro, soddisfatta: chi arriva, chi esce, chi entra.",
+      "art_direction": "Pool party, sunny, turquoise water. Beat 1: guests arrive one after another, diving into a swimming pool with big splashes. Beat 2: the lifeguard pops a bottle and the wine shoots out like a rocket, exiting the bottle and flying over the gate. Beat 3: a tipsy wasp zooms straight into the empty bottle. Punchline: three arrows on screen: one arriving at the pool, one going out of the bottle, one going into it.",
+      "banner": "przyjść · wyjść · wejść",
+      "examples": [
+        { "pl": "Wejdź!", "it": "Entra!", "highlight": "Wejdź" },
+        { "pl": "Autobus przyjeżdża o ósmej.", "it": "L'autobus arriva alle otto.", "highlight": "przyjeżdża" },
+        { "pl": "Wychodzę z domu o siódmej.", "it": "Esco di casa alle sette.", "highlight": "Wychodzę z domu" },
+        { "pl": "Ptak wleciał do pokoju.", "it": "Un uccello è entrato in camera.", "highlight": "wleciał do pokoju" },
+        { "pl": "Samolot przyleciał z Rzymu.", "it": "L'aereo è arrivato da Roma.", "highlight": "przyleciał" },
+        { "pl": "Jutro wyjeżdżamy na urlop.", "it": "Domani partiamo per le vacanze.", "highlight": "wyjeżdżamy" }
+      ],
+      "pitfalls": [
+        "«Entrare in» un luogo non si dice con w ma con do + genitivo: wejść do sklepu, wjechać do miasta. Wjechać w drzewo è invece «andare a sbattere contro un albero».",
+        "Wyjść è uscire a piedi da un posto; wyjechać è partire con un mezzo, spesso per un viaggio: Wyjechał do Niemiec = è partito per la Germania.",
+        "Przyjść è venire, arrivare dove sta chi parla: Przyjdź do mnie! = vieni da me! Ma quando ti chiamano «Arrivo!» è Już idę!, e «vieni con noi?» è Idziesz z nami?"
+      ]
+    },
+    {
+      "id": "moto-prefissi-do-od-prze-ob",
+      "title": "Prefissi do-, od-, prze-, ob-: raggiungere, allontanarsi, girare",
+      "level": "B1",
+      "summary": "Do- è arrivare fino alla meta, od(e)- è allontanarsi o partire, prze- è attraversare o passare oltre, ob(e)- è fare il giro intorno.",
+      "explanation": "Do- mette l'accento sul raggiungere la meta, spesso dopo un tragitto o con fatica: Jak dojść do dworca? (come si arriva alla stazione?). Od(e)- è allontanarsi da qualcosa o da qualcuno, e per treni e autobus è partire: Pociąg odjeżdża o piątej. Prze- è attraversare (przejść przez ulicę), ma anche passare oltre o percorrere un tratto: Przeszliśmy dziesięć kilometrów. Ob(e)- è girare intorno: obejść dom, objechać korek. Od- e ob- prendono una e davanti a -jść: odejść, obejść, ma odjechać, objechać.",
+      "tables": [
+        {
+          "caption": "Raggiungere, allontanarsi, attraversare, aggirare",
+          "headers": ["prefisso", "senso", "a piedi", "con un mezzo", "costruzione"],
+          "rows": [
+            ["do-", "raggiungere, arrivare fino a", "dojść", "dojechać", "do + genitivo"],
+            ["od(e)-", "allontanarsi, partire", "odejść", "odjechać", "od + genitivo"],
+            ["prze-", "attraversare, passare oltre", "przejść", "przejechać", "przez + accusativo"],
+            ["ob(e)-", "girare intorno, aggirare", "obejść", "objechać", "accusativo: obejść dom"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "do-", "keyword": "DOCCIA", "stands_for": "raggiungere la meta" },
+        { "part": "od-", "keyword": "ODISSEO", "stands_for": "allontanarsi, partire" },
+        { "part": "prze-", "keyword": "PESCE", "stands_for": "attraversare, passare oltre" },
+        { "part": "ob-", "keyword": "OBOE", "stands_for": "girare intorno" }
+      ],
+      "story": "Un pellegrino stremato raggiunge finalmente la DOCCIA in cima al monte, ma sotto il getto c'è già ODISSEO, che offeso se ne va lontano a grandi passi. Odisseo attraversa il fiume in groppa a un PESCE enorme, che lo scarica sull'altra riva. Il pesce, libero, si mette a nuotare in tondo intorno a un OBOE che galleggia, tre giri, suonandolo con la coda.",
+      "art_direction": "Mountain top and a river valley, epic but silly. Beat 1: an exhausted pilgrim crawls the last metre and reaches a shower on the summit. Beat 2: Odysseus, in helmet and towel, storms off away from it. Beat 3: he crosses the river riding a giant fish. Beat 4: the fish swims circles around a floating oboe. Punchline: four arrows over the map: up to the goal, away, across, around.",
+      "banner": "do- · od- · prze- · ob-",
+      "examples": [
+        { "pl": "Jak dojść do dworca?", "it": "Come si arriva alla stazione?", "highlight": "dojść do dworca" },
+        { "pl": "Pociąg odjeżdża o piątej.", "it": "Il treno parte alle cinque.", "highlight": "odjeżdża" },
+        { "pl": "Przejdź przez ulicę.", "it": "Attraversa la strada.", "highlight": "Przejdź przez ulicę" },
+        { "pl": "Dojechaliśmy do Krakowa w nocy.", "it": "Siamo arrivati a Cracovia di notte.", "highlight": "Dojechaliśmy" },
+        { "pl": "Odszedł od okna.", "it": "Si è allontanato dalla finestra.", "highlight": "Odszedł od okna" },
+        { "pl": "Obeszliśmy cały rynek.", "it": "Abbiamo fatto il giro di tutta la piazza.", "highlight": "Obeszliśmy" }
+      ],
+      "pitfalls": [
+        "Attraversare la strada è przejść przez ulicę: prze- nel verbo e przez + accusativo davanti al luogo.",
+        "Przejechać può essere «saltare»: Przejechałem swój przystanek = ho mancato la mia fermata; ma przejechać kota è «investire il gatto».",
+        "Odejść detto di persone è anche «lasciare»: Odeszła od męża = ha lasciato il marito.",
+        "Con le ore dochodzić significa «stare per essere»: Dochodzi szósta = sono quasi le sei."
+      ]
+    },
+    {
+      "id": "moto-prefissi-z-roz",
+      "title": "Prefissi z(e)- / s- e roz-: scendere, riunirsi, disperdersi",
+      "level": "B1",
+      "summary": "Z(e)- (s- nell'imperfettivo schodzić) è scendere giù da qualcosa e, con się, riunirsi; roz- con się è disperdersi in tutte le direzioni.",
+      "explanation": "Z(e)- indica il movimento verso il basso e via da una superficie: zejść ze schodów, zjechać windą, zbiec ze wzgórza. Nell'imperfettivo z + ch si scrive s: schodzić (ma zjeżdżać). Con się lo stesso prefisso significa riunirsi arrivando da più parti: Na święta zjechała się cała rodzina. Roz(e)- con się è il contrario: andare ognuno per la sua strada: Po koncercie ludzie rozeszli się do domów; detto di una coppia, rozejść się è separarsi. Tutti e due prendono la e davanti a -jść: zejść, rozejść się.",
+      "tables": [
+        {
+          "caption": "Scendere, riunirsi, disperdersi",
+          "headers": ["", "imperfettivo", "perfettivo", "esempio"],
+          "rows": [
+            ["scendere a piedi", "schodzić", "zejść", "Zejdź na dół!"],
+            ["scendere con un mezzo", "zjeżdżać", "zjechać", "Zjechaliśmy windą."],
+            ["riunirsi (a piedi)", "schodzić się", "zejść się", "Goście zeszli się o ósmej."],
+            ["arrivare tutti insieme", "zjeżdżać się", "zjechać się", "Zjechała się cała rodzina."],
+            ["disperdersi (a piedi)", "rozchodzić się", "rozejść się", "Ludzie się rozeszli."],
+            ["ripartire ognuno per sé", "rozjeżdżać się", "rozjechać się", "Goście się rozjechali."],
+            ["scappare in tutte le direzioni", "rozbiegać się", "rozbiec się", "Dzieci się rozbiegły."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "z(e)-", "keyword": "ZEBRA", "stands_for": "scendere; con się: riunirsi" },
+        { "part": "roz-", "keyword": "ROSA", "stands_for": "disperdersi in tutte le direzioni" }
+      ],
+      "story": "Una ZEBRA scende a rotta di collo da una collina su uno slittino, urlando di terrore con le strisce al vento. In fondo al pendio tutte le altre zebre accorrono e si radunano per guardarla, ma lei si schianta contro una ROSA gigante. I petali schizzano via in tutte le direzioni e il gruppo si sparpaglia per il prato fino all'orizzonte.",
+      "art_direction": "Green hill and meadow, spring, bright colours. Beat 1: a terrified zebra rockets down a steep hill on a sled, stripes flapping, big arrow pointing down. Beat 2: at the bottom a herd of zebras gathers from all sides to watch. Beat 3: she crashes into a giant rose. Punchline: petals burst like fireworks and the herd scatters in every direction across the meadow: down, gather, disperse.",
+      "banner": "zejść ↓ · rozejść się ↔",
+      "examples": [
+        { "pl": "Zejdź na dół!", "it": "Scendi giù!", "highlight": "Zejdź" },
+        { "pl": "Zjechaliśmy windą na parter.", "it": "Siamo scesi con l'ascensore al pianterreno.", "highlight": "Zjechaliśmy" },
+        { "pl": "Na święta zjechała się cała rodzina.", "it": "Per le feste si è riunita tutta la famiglia.", "highlight": "zjechała się" },
+        { "pl": "Po koncercie ludzie rozeszli się do domów.", "it": "Dopo il concerto la gente se n'è andata a casa.", "highlight": "rozeszli się" },
+        { "pl": "Dzieci rozbiegły się po parku.", "it": "I bambini si sono sparpagliati di corsa per il parco.", "highlight": "rozbiegły się" }
+      ],
+      "pitfalls": [
+        "Scendere dal treno o dall'autobus non è zejść ma wysiąść: Wysiadam na następnym przystanku.",
+        "Senza się, rozjechać significa «schiacciare con le ruote»: Samochód rozjechał rower.",
+        "Il prefisso z- si scrive s- davanti a p, t, k, f, ch: schodzić, spaść; davanti a sz resta z: zszedł. Non scrivere «zchodzić».",
+        "Detto di una notizia, rozejść się è «diffondersi»: Wiadomość szybko się rozeszła."
+      ]
+    },
+    {
+      "id": "moto-coppie-con-prefisso",
+      "title": "Coppie con prefisso: przychodzić / przyjść, przyjeżdżać / przyjechać",
+      "level": "B1",
+      "summary": "Prefisso + iść dà il perfettivo (przyjść), prefisso + chodzić l'imperfettivo (przychodzić); con un mezzo: przyjechać (perf.) e przyjeżdżać (imperf.).",
+      "explanation": "Il prefisso non aggiunge solo una direzione: decide anche l'aspetto. Attaccato al verbo di una direzione (iść, jechać, lecieć, nieść, wieźć) dà il perfettivo: przyjść, przyjechać, przylecieć, przynieść, przywieźć. Attaccato al verbo d'abitudine dà l'imperfettivo della coppia: przychodzić, przynosić, przywozić; per jechać e latać l'imperfettivo ha una forma nuova: przyjeżdżać, przylatywać. La differenza «una direzione / avanti e indietro» sparisce: przychodzić è il normale imperfettivo (arriva di solito, sta arrivando). Il perfettivo ha il futuro semplice (przyjdę, przyjadę), l'imperfettivo il presente (przychodzę, przyjeżdżam).",
+      "tables": [
+        {
+          "caption": "A piedi: prefisso + chodzić / prefisso + jść",
+          "headers": ["", "imperfettivo", "perfettivo", "futuro perf.", "passato perf. (lui)"],
+          "rows": [
+            ["arrivare", "przychodzić", "przyjść", "przyjdę", "przyszedł"],
+            ["uscire", "wychodzić", "wyjść", "wyjdę", "wyszedł"],
+            ["entrare", "wchodzić", "wejść", "wejdę", "wszedł"],
+            ["raggiungere", "dochodzić", "dojść", "dojdę", "doszedł"],
+            ["allontanarsi", "odchodzić", "odejść", "odejdę", "odszedł"],
+            ["attraversare", "przechodzić", "przejść", "przejdę", "przeszedł"],
+            ["scendere", "schodzić", "zejść", "zejdę", "zszedł"]
+          ]
+        },
+        {
+          "caption": "Con un mezzo: prefisso + jeżdżać / prefisso + jechać",
+          "headers": ["", "imperfettivo", "perfettivo", "futuro perf.", "passato perf. (lui)"],
+          "rows": [
+            ["arrivare", "przyjeżdżać", "przyjechać", "przyjadę", "przyjechał"],
+            ["partire", "wyjeżdżać", "wyjechać", "wyjadę", "wyjechał"],
+            ["entrare", "wjeżdżać", "wjechać", "wjadę", "wjechał"],
+            ["raggiungere", "dojeżdżać", "dojechać", "dojadę", "dojechał"],
+            ["allontanarsi, partire", "odjeżdżać", "odjechać", "odjadę", "odjechał"],
+            ["attraversare", "przejeżdżać", "przejechać", "przejadę", "przejechał"],
+            ["scendere", "zjeżdżać", "zjechać", "zjadę", "zjechał"]
+          ]
+        },
+        {
+          "caption": "Altri verbi di moto con prefisso",
+          "headers": ["", "imperfettivo", "perfettivo"],
+          "rows": [
+            ["arrivare in volo", "przylatywać", "przylecieć"],
+            ["arrivare di corsa", "przybiegać", "przybiec"],
+            ["arrivare a nuoto, in nave", "przypływać", "przypłynąć"],
+            ["portare qui (a mano)", "przynosić", "przynieść"],
+            ["portare qui (con un mezzo)", "przywozić", "przywieźć"],
+            ["uscire di corsa", "wybiegać", "wybiec"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-chodzić", "keyword": "HOT DOG", "stands_for": "imperfettivo: przychodzić, wychodzić" },
+        { "part": "-jść", "keyword": "BISCIA", "stands_for": "perfettivo: przyjść, wyjść" },
+        { "part": "-jeżdżać", "keyword": "JESOLO", "stands_for": "imperfettivo con un mezzo: przyjeżdżać" },
+        { "part": "-jechać", "keyword": "IENA", "stands_for": "perfettivo con un mezzo: przyjechać" }
+      ],
+      "story": "Un HOT DOG col cappello arriva in ufficio ogni mattina alle otto, sempre uguale, senza fine. Un giorno arriva una BISCIA, una volta sola, e se lo inghiotte in un boccone: FATTO. Fuori, il pullman per JESOLO arriva e riparte tutti i giorni, finché una IENA lo guida fino al capolinea e tira il freno a mano: arrivata, una volta per tutte.",
+      "art_direction": "Office building and a bus stop, comic-book style. Beat 1: a hot dog in a hat clocks in at 8:00, calendar pages flipping: same arrival every day. Beat 2: a snake in a hat slithers in once and swallows it in one gulp, a big green check mark appears. Beat 3: a bus marked JESOLO arrives and leaves again and again. Beat 4: a hyena grabs the wheel, parks it with a screech. Punchline: two green check marks: done, once.",
+      "banner": "przychodzę · przyjdę",
+      "examples": [
+        { "pl": "Przyjdę jutro.", "it": "Verrò domani.", "highlight": "Przyjdę" },
+        { "pl": "Zwykle przychodzę do pracy o ósmej.", "it": "Di solito arrivo al lavoro alle otto.", "highlight": "przychodzę" },
+        { "pl": "Pociąg przyjeżdża za pięć minut.", "it": "Il treno arriva tra cinque minuti.", "highlight": "przyjeżdża" },
+        { "pl": "Kiedy przyjedziesz?", "it": "Quando arriverai?", "highlight": "przyjedziesz" },
+        { "pl": "Wyszedł z domu bez kurtki.", "it": "È uscito di casa senza giacca.", "highlight": "Wyszedł" },
+        { "pl": "Przynieś mi szklankę wody.", "it": "Portami un bicchiere d'acqua.", "highlight": "Przynieś" }
+      ],
+      "pitfalls": [
+        "Con i prefissi di direzione l'imperfettivo non è prefisso + jeździć ma prefisso + jeżdżać: przyjeżdżać, wyjeżdżać, odjeżdżać.",
+        "Przyjść si scrive con j, il passato no: przyszedł, przyszła, przyszli.",
+        "W- e z- al passato: wszedł, weszła; zszedł, zeszła.",
+        "Przychodzę è «arrivo (di solito) / sto arrivando»; per «arriverò» serve il perfettivo przyjdę."
+      ]
+    },
+    {
+      "id": "moto-preposizioni-dokad-skad",
+      "title": "Dokąd? Skąd? Le preposizioni dopo i verbi di moto",
+      "level": "A2",
+      "summary": "Verso un luogo: do + genitivo o na + accusativo; da un luogo: z + genitivo; verso o da una persona: do e od + genitivo.",
+      "explanation": "Dopo i verbi di moto la preposizione dipende dalla domanda: dokąd? (verso dove) o skąd? (da dove). Verso edifici, città e paesi si usa do + genitivo (do kina, do Polski); verso eventi, uffici e luoghi aperti che vogliono na si usa na + accusativo (na koncert, na pocztę, na plażę). Al ritorno le due strade si incontrano: z + genitivo (z kina, z koncertu, z Polski). Con le persone si va do (do lekarza, do babci) e si torna od (od lekarza, od babci); od è anche il punto da cui ci si allontana: odejść od okna. Regola pratica: se il luogo si dice con w (w kinie) si va do; se si dice con na (na poczcie) si va na; in entrambi i casi si torna z.",
+      "tables": [
+        {
+          "caption": "Dove? Verso dove? Da dove?",
+          "headers": ["gdzie? (dove sono)", "dokąd? (verso)", "skąd? (da)"],
+          "rows": [
+            ["w kinie", "do kina", "z kina"],
+            ["w Polsce", "do Polski", "z Polski"],
+            ["w domu", "do domu", "z domu"],
+            ["na koncercie", "na koncert", "z koncertu"],
+            ["na poczcie", "na pocztę", "z poczty"],
+            ["na dworcu", "na dworzec", "z dworca"],
+            ["u lekarza", "do lekarza", "od lekarza"],
+            ["u babci", "do babci", "od babci"],
+            ["nad morzem", "nad morze", "znad morza"],
+            ["w górach", "w góry", "z gór"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "do", "keyword": "DOCCIA", "stands_for": "verso edifici, città, persone (+ genitivo)" },
+        { "part": "na", "keyword": "NAVE", "stands_for": "verso eventi e luoghi aperti (+ accusativo)" },
+        { "part": "z", "keyword": "ZEBRA", "stands_for": "da dove si esce o si torna (+ genitivo)" },
+        { "part": "od", "keyword": "ODISSEO", "stands_for": "via da una persona o da un oggetto" }
+      ],
+      "story": "Un marinaio corre verso la DOCCIA, ci entra, e il getto è così forte che lo spara fuori dalla finestra, dritto sul ponte di una NAVE. Dalla stiva della nave esce al galoppo una ZEBRA con la valigia, che torna a casa dalle vacanze. Sul molo la zebra incontra ODISSEO, si spaventa dei suoi racconti infiniti e si allontana da lui di corsa: ogni direzione ha la sua parolina.",
+      "art_direction": "Harbour town, sunny, lively. Beat 1: a sailor runs into a shower cabin; the jet blasts him out of the window. Beat 2: he lands on the deck of a ship. Beat 3: a zebra with a suitcase gallops out of the ship's hold, heading home. Beat 4: on the pier Odysseus starts a long story and the zebra runs away from him. Punchline: labelled arrows: into the shower, onto the ship, out of the hold, away from Odysseus.",
+      "banner": "do · na → | ← z · od",
+      "examples": [
+        { "pl": "Idę do kina.", "it": "Vado al cinema.", "highlight": "do kina" },
+        { "pl": "Jedziemy na koncert.", "it": "Andiamo al concerto.", "highlight": "na koncert" },
+        { "pl": "Wracam z pracy.", "it": "Torno dal lavoro.", "highlight": "z pracy" },
+        { "pl": "Przyjechałem z Włoch.", "it": "Sono arrivato dall'Italia.", "highlight": "z Włoch" },
+        { "pl": "Jutro idę do lekarza.", "it": "Domani vado dal medico.", "highlight": "do lekarza" },
+        { "pl": "Odszedł od stołu bez słowa.", "it": "Si è alzato da tavola senza dire una parola.", "highlight": "od stołu" }
+      ],
+      "pitfalls": [
+        "«Vado da Marco» è Idę do Marka: od è il ritorno o l'allontanarsi: Wracam od Marka.",
+        "Mare e montagna hanno preposizioni proprie: jechać nad morze, w góry; al ritorno znad morza, z gór.",
+        "La z di provenienza vuole il genitivo (z Polski, z pracy); con lo strumentale z significa «con» (z bratem).",
+        "Anche le attività vogliono na + accusativo: iść na spacer, na zakupy, na lekcję."
+      ]
+    }
+  ]
+}

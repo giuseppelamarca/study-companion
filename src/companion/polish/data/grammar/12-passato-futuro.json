@@ -1,0 +1,807 @@
+{
+  "id": "passato-futuro",
+  "title": "Passato e futuro",
+  "intro": "Il polacco ha un solo passato e due futuri. Il passato si riconosce dalla ł e dice sempre se parla un uomo o una donna; il futuro è będę + verbo per le azioni in corso, una parola sola per quelle concluse. Qui trovi tutte le forme e come rendere imperfetto, passato prossimo e trapassato.",
+  "lessons": [
+    {
+      "id": "passato-terza-singolare",
+      "title": "Il passato: był, była, było (czas przeszły)",
+      "level": "A1",
+      "summary": "Il passato regolare si fa dall'infinito: togli -ć e metti -ł per lui, -ła per lei, -ło per il neutro (być → był, była, było).",
+      "explanation": "Il polacco ha un solo tempo passato; a dire se l'azione era in corso o conclusa pensa l'aspetto del verbo. Si forma dall'infinito, non dal presente: togli -ć e aggiungi -ł (czytać → czytał, robić → robił, kupować → kupował). La forma si accorda in genere con il soggetto, come il nostro participio in «è andato / è andata», ma con tutti i verbi e senza ausiliare: on czytał, ona czytała, dziecko czytało. La ł finale suona come una u breve: czytał si legge «citau», był «biu». Il neutro -ło serve anche per le frasi impersonali: padało (pioveva), było zimno (faceva freddo).",
+      "tables": [
+        {
+          "caption": "Dall'infinito alla terza persona singolare",
+          "headers": ["infinito", "on (lui)", "ona (lei)", "ono (neutro)"],
+          "rows": [
+            ["być", "był", "była", "było"],
+            ["czytać", "czytał", "czytała", "czytało"],
+            ["mieszkać", "mieszkał", "mieszkała", "mieszkało"],
+            ["pisać", "pisał", "pisała", "pisało"],
+            ["robić", "robił", "robiła", "robiło"],
+            ["mówić", "mówił", "mówiła", "mówiło"],
+            ["kupować", "kupował", "kupowała", "kupowało"],
+            ["pić", "pił", "piła", "piło"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-ł", "keyword": "COWBOY", "stands_for": "lui (on): czytał suona «citau», come cow-" },
+        { "part": "-ła", "keyword": "IGUANA", "stands_for": "lei (ona): była, czytała" },
+        { "part": "-ło", "keyword": "UOVO", "stands_for": "neutro (ono) e frasi impersonali: było" }
+      ],
+      "story": "Ieri il COWBOY ballava sul tavolo del saloon: è caduto lui. È caduto proprio sopra l'IGUANA che dormiva lì sotto: è scappata lei, strillando. Scappando ha urtato con la coda l'UOVO, che è rotolato giù e si è rotto. Oggi nel saloon restano solo un cappello, un fiocco rosa e un guscio: tutto è GIÀ SUCCESSO.",
+      "art_direction": "Wild-west saloon, warm colours; a calendar page marked 'yesterday' flips away at the start. Beat 1: a cowboy dances on a table and falls off. Beat 2: he lands on a sleeping iguana with a pink bow, who bolts away shrieking. Beat 3: her tail knocks an egg off a shelf; it rolls and cracks. Punchline: today, empty saloon: only a hat (he), a pink bow (she) and a broken shell (it) remain, each with its label: it all already happened.",
+      "banner": "on -ł · ona -ła · ono -ło",
+      "examples": [
+        { "pl": "On był w pracy, a ona była w domu.", "it": "Lui era al lavoro e lei era a casa.", "highlight": "była" },
+        { "pl": "Marek czytał gazetę.", "it": "Marek leggeva il giornale.", "highlight": "czytał" },
+        { "pl": "Anna kupiła chleb.", "it": "Anna ha comprato il pane.", "highlight": "kupiła" },
+        { "pl": "Dziecko spało całą noc.", "it": "Il bambino ha dormito tutta la notte.", "highlight": "spało" },
+        { "pl": "Wczoraj padało i było zimno.", "it": "Ieri pioveva e faceva freddo.", "highlight": "było" }
+      ],
+      "pitfalls": [
+        "Il passato parte dall'infinito, non dal presente: kupować → kupował (non «kupujał»), pisać → pisał (non «piszał»).",
+        "-ło è neutro, non maschile: la o italiana inganna. Marek był, mai «Marek było».",
+        "Non c'è ausiliare: «ha letto» è solo czytał. Forme come «on jest czytał» non esistono.",
+        "Conta il genere del sostantivo polacco: książka leżała na stole (il libro era sul tavolo), auto stało przed domem (l'auto era davanti a casa)."
+      ]
+    },
+    {
+      "id": "passato-io-tu",
+      "title": "Io e tu al passato: -łem / -łam, -łeś / -łaś",
+      "level": "A1",
+      "summary": "Alla ł del passato si attacca la persona: -em e -eś se si parla di un uomo (byłem, byłeś), -am e -aś se si parla di una donna (byłam, byłaś).",
+      "explanation": "Chi parla al passato dice sempre se è uomo o donna: un uomo dice byłem (sono stato), una donna byłam (sono stata). Lo stesso vale per il tu: byłeś a un uomo, byłaś a una donna. In pratica alla forma di lui o di lei si aggiungono -m per io e -ś per tu: była + m → byłam; al maschile entra una e di appoggio: był + em → byłem. Il pronome non serve, la desinenza dice già tutto: Byłem w domu. L'italiano fa questa distinzione solo con essere (sono andato / sono andata); il polacco con tutti i verbi: czytałem / czytałam, kupiłeś / kupiłaś.",
+      "tables": [
+        {
+          "caption": "Il passato singolare di być",
+          "headers": ["", "uomo", "donna", "neutro"],
+          "rows": [
+            ["ja", "byłem", "byłam", "—"],
+            ["ty", "byłeś", "byłaś", "—"],
+            ["on / ona / ono", "był", "była", "było"]
+          ]
+        },
+        {
+          "caption": "Altri verbi",
+          "headers": ["infinito", "ja (uomo)", "ja (donna)", "ty (uomo)", "ty (donna)"],
+          "rows": [
+            ["robić", "robiłem", "robiłam", "robiłeś", "robiłaś"],
+            ["czytać", "czytałem", "czytałam", "czytałeś", "czytałaś"],
+            ["mówić", "mówiłem", "mówiłam", "mówiłeś", "mówiłaś"],
+            ["kupić", "kupiłem", "kupiłam", "kupiłeś", "kupiłaś"],
+            ["pracować", "pracowałem", "pracowałam", "pracowałeś", "pracowałaś"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-em", "keyword": "EMIRO", "stands_for": "io, se parla un uomo: byłem" },
+        { "part": "-am", "keyword": "AMAZZONE", "stands_for": "io, se parla una donna: byłam" },
+        { "part": "-eś", "keyword": "MARESCIALLO", "stands_for": "tu, detto a un uomo: byłeś" },
+        { "part": "-aś", "keyword": "MASHA", "stands_for": "tu, detto a una donna: byłaś" }
+      ],
+      "story": "La torta è sparita. L'EMIRO si lecca i baffi: «Sono stato io!». L'AMAZZONE lo butta giù dal cammello: «No, sono stata io!». Poi tutti e due puntano il dito contro il MARESCIALLO, sporco di panna: «Sei stato tu!». E lui, rosso in faccia, indica MASHA che russa con la pancia piena: «Sei stata tu!». La torta è GIÀ finita, e da ogni frase si sente se è stato un lui o una lei.",
+      "art_direction": "A kitchen, an empty cake plate with crumbs. Beat 1: a proud emir on a camel licks his moustache and points at himself. Beat 2: an amazon warrior shoves him off the camel and thumps her own chest. Beat 3: both point at a carabinieri marshal with cream on his moustache. Beat 4: the blushing marshal points at a little girl in a pink headscarf, snoring with a full belly. Punchline: the empty plate between two men and two women: the deed is done, and each ending tells who did it.",
+      "banner": "-łem / -łam · -łeś / -łaś",
+      "examples": [
+        { "pl": "Wczoraj byłem w kinie.", "it": "Ieri sono stato al cinema (parla un uomo).", "highlight": "byłem" },
+        { "pl": "Byłam bardzo zmęczona.", "it": "Ero molto stanca.", "highlight": "Byłam" },
+        { "pl": "Gdzie byłeś, Marku?", "it": "Dove sei stato, Marek?", "highlight": "byłeś" },
+        { "pl": "Co robiłaś w sobotę, Aniu?", "it": "Che cosa hai fatto sabato, Ania?", "highlight": "robiłaś" },
+        { "pl": "Kupiłem chleb i mleko.", "it": "Ho comprato pane e latte.", "highlight": "Kupiłem" },
+        { "pl": "Nie wiedziałam o tym.", "it": "Non lo sapevo (parla una donna).", "highlight": "wiedziałam" }
+      ],
+      "pitfalls": [
+        "Una donna non dice mai byłem: byłam, robiłam, kupiłam. Quando fai una domanda, guarda a chi parli: byłeś? a un uomo, byłaś? a una donna.",
+        "Con la forma di cortesia il verbo va alla terza persona: Gdzie pan był? Gdzie pani była? (non «byłeś», «byłaś»).",
+        "Non confondere -łam (passato, donna) con il presente in -am: czytam = leggo, czytałam = leggevo, ho letto.",
+        "L'accento resta sulla penultima sillaba: BYłem, roBIłem, czyTAłam."
+      ]
+    },
+    {
+      "id": "passato-plurale-li-ly",
+      "title": "Passato plurale: byli (uomini) e były (tutto il resto)",
+      "level": "A2",
+      "summary": "Al plurale -li vale per i gruppi con almeno un uomo (oni byli), -ły per donne, bambini, animali e cose (one były).",
+      "explanation": "Il plurale non distingue maschile e femminile, ma «maschile personale» e tutto il resto. Se nel gruppo c'è almeno una persona di sesso maschile, il verbo finisce in -li: Marek i Anna byli w kinie. Se ci sono solo donne, bambini, animali o cose, finisce in -ły: Anna i Ewa były w kinie, psy były głodne, książki leżały na stole. È la stessa divisione dei pronomi oni / one. Davanti a -li la ł del tema diventa l: był → byli, robił → robili, czytał → czytali; davanti a -ły resta ł: były, robiły, czytały.",
+      "tables": [
+        {
+          "caption": "Dal singolare al plurale",
+          "headers": ["infinito", "on", "oni (-li)", "one (-ły)"],
+          "rows": [
+            ["być", "był", "byli", "były"],
+            ["robić", "robił", "robili", "robiły"],
+            ["czytać", "czytał", "czytali", "czytały"],
+            ["mówić", "mówił", "mówili", "mówiły"],
+            ["kupić", "kupił", "kupili", "kupiły"],
+            ["pracować", "pracował", "pracowali", "pracowały"]
+          ]
+        },
+        {
+          "caption": "Chi è il soggetto?",
+          "headers": ["soggetto", "desinenza", "esempio"],
+          "rows": [
+            ["uomini", "-li", "Panowie czekali."],
+            ["uomini e donne insieme", "-li", "Rodzice czekali."],
+            ["solo donne", "-ły", "Kobiety czekały."],
+            ["bambini", "-ły", "Dzieci czekały."],
+            ["animali", "-ły", "Psy czekały."],
+            ["cose", "-ły", "Taksówki czekały."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-li", "keyword": "PUGILI", "stands_for": "maschile personale (oni): almeno un uomo" },
+        { "part": "-ły", "keyword": "KIWI", "stands_for": "tutto il resto (one): donne, bambini, animali, cose" }
+      ],
+      "story": "Ieri sul ring sono saliti i PUGILI, tutti uomini con i baffi, e hanno preso a pugni una montagna di KIWI. I kiwi sono schizzati dappertutto: sulle signore, sui cani, sulle sedie. Oggi il ring è vuoto e appiccicoso: è GIÀ SUCCESSO. Da una parte c'erano loro, gli uomini; dall'altra tutto il resto, con la sua desinenza diversa.",
+      "art_direction": "A boxing ring, comic style. Beat 1: a team of moustached boxers climbs into the ring. Beat 2: they punch a mountain of kiwi fruit; kiwis splat everywhere, on ladies in the audience, on dogs, on chairs. Punchline: next day, empty sticky ring; on the left the boxers' silhouettes under a big '-li', on the right ladies, dogs, chairs and kiwis under a big '-ły': men on one side, everything else on the other.",
+      "banner": "oni -li · one -ły",
+      "examples": [
+        { "pl": "Chłopcy grali w piłkę.", "it": "I ragazzi giocavano a pallone.", "highlight": "grali" },
+        { "pl": "Dziewczyny grały w siatkówkę.", "it": "Le ragazze giocavano a pallavolo.", "highlight": "grały" },
+        { "pl": "Marek i Anna byli wczoraj w teatrze.", "it": "Marek e Anna ieri sono stati a teatro.", "highlight": "byli" },
+        { "pl": "Dzieci spały, a psy szczekały.", "it": "I bambini dormivano e i cani abbaiavano.", "highlight": "spały" },
+        { "pl": "Sklepy były zamknięte.", "it": "I negozi erano chiusi.", "highlight": "były" },
+        { "pl": "Moi rodzice mieszkali w Krakowie.", "it": "I miei genitori abitavano a Cracovia.", "highlight": "mieszkali" }
+      ],
+      "pitfalls": [
+        "Sklepy, psy, koty sono maschili ma non sono persone: vogliono -ły. Sklepy były zamknięte, non «byli».",
+        "Basta un uomo nel gruppo per avere -li: Anna, Ewa i Marek byli. Anche ludzie, rodzice, państwo vogliono -li.",
+        "Dzieci e osoby vogliono -ły anche quando si parla di maschi: dzieci były, te osoby były.",
+        "Davanti a i si scrive e si pronuncia l, non ł: byli, robili (mai «byłi»)."
+      ]
+    },
+    {
+      "id": "passato-noi-voi",
+      "title": "Noi e voi al passato: -liśmy / -łyśmy, -liście / -łyście",
+      "level": "A2",
+      "summary": "A -li / -ły si aggiungono -śmy per noi e -ście per voi: byliśmy, byliście (con uomini), byłyśmy, byłyście (solo donne).",
+      "explanation": "Per noi e voi si parte dalla forma di «loro» e si aggiunge la persona: byli + śmy → byliśmy (siamo stati), byli + ście → byliście (siete stati). Un gruppo di sole donne parte da były: byłyśmy, byłyście. Il pronome my / wy di solito si omette. Attenzione all'accento: nel polacco curato -śmy e -ście non contano come sillaba, perciò l'accento resta dov'era in byli, robili: BYliśmy, roBIliście. Nel parlato di tutti i giorni si sente spesso anche byLIśmy.",
+      "tables": [
+        {
+          "caption": "Il passato plurale di być",
+          "headers": ["", "con uomini", "senza uomini"],
+          "rows": [
+            ["my", "byliśmy", "byłyśmy"],
+            ["wy", "byliście", "byłyście"],
+            ["oni / one", "byli", "były"]
+          ]
+        },
+        {
+          "caption": "Altri verbi",
+          "headers": ["infinito", "my (con uomini)", "my (solo donne)", "wy (con uomini)", "wy (solo donne)"],
+          "rows": [
+            ["robić", "robiliśmy", "robiłyśmy", "robiliście", "robiłyście"],
+            ["czytać", "czytaliśmy", "czytałyśmy", "czytaliście", "czytałyście"],
+            ["mówić", "mówiliśmy", "mówiłyśmy", "mówiliście", "mówiłyście"],
+            ["kupić", "kupiliśmy", "kupiłyśmy", "kupiliście", "kupiłyście"],
+            ["mieszkać", "mieszkaliśmy", "mieszkałyśmy", "mieszkaliście", "mieszkałyście"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-śmy", "keyword": "SCIMITARRA", "stands_for": "noi (my): byliśmy, byłyśmy" },
+        { "part": "-ście", "keyword": "SCIENZIATO", "stands_for": "voi (wy): byliście, byłyście" }
+      ],
+      "story": "Stanotte la statua del sindaco ha perso la testa. «Siamo stati NOI!» gridano fieri i pirati, agitando la SCIMITARRA. Poi puntano la lama contro lo SCIENZIATO e i suoi colleghi, che nascondono una testa di marmo nello zaino: «No, siete stati VOI!». La testa rotola in mezzo alla piazza: ormai è GIÀ successo, resta solo da decidere tra noi e voi.",
+      "art_direction": "Town square at dawn, a headless statue. Beat 1: a gang of pirates proudly wave a scimitar and point at themselves: 'we did it'. Beat 2: they swing the blade towards a scientist in a lab coat and his colleagues, who hide a marble head in a backpack: 'you did it'. Punchline: the marble head rolls out between the two groups; 'my' glows over the pirates, 'wy' over the scientists, the statue stays headless: it already happened.",
+      "banner": "my -śmy · wy -ście",
+      "examples": [
+        { "pl": "Byliśmy nad morzem.", "it": "Siamo stati al mare.", "highlight": "Byliśmy" },
+        { "pl": "Gdzie byliście wczoraj?", "it": "Dove siete stati ieri?", "highlight": "byliście" },
+        { "pl": "Byłyśmy z Ewą na zakupach.", "it": "Io ed Ewa siamo andate a fare spese (parla una donna).", "highlight": "Byłyśmy" },
+        { "pl": "Kupiliśmy nowe mieszkanie.", "it": "Abbiamo comprato un appartamento nuovo.", "highlight": "Kupiliśmy" },
+        { "pl": "Dziewczyny, co robiłyście w weekend?", "it": "Ragazze, che cosa avete fatto nel fine settimana?", "highlight": "robiłyście" },
+        { "pl": "Długo czekaliście?", "it": "Avete aspettato a lungo?", "highlight": "czekaliście" }
+      ],
+      "pitfalls": [
+        "Byłyśmy lo dice solo un gruppo di sole donne; marito e moglie insieme dicono byliśmy.",
+        "A più persone a cui si dà del lei si parla con państwo e la terza persona plurale: Gdzie państwo byli?",
+        "Si scrive -śmy con ś e y: byliśmy, non «bylismy» né «byliśmi».",
+        "Non confondere -liście (voi, passato) con il presente in -cie: robicie = fate, robiliście = avete fatto."
+      ]
+    },
+    {
+      "id": "passato-verbi-in-ec",
+      "title": "Verbi in -eć: miał, miała, ma mieli",
+      "level": "A2",
+      "summary": "I verbi in -eć hanno -ał nel passato (mieć → miał, miała, miały), ma tornano alla e davanti a -li: mieli, widzieli, chcieli.",
+      "explanation": "Nei verbi in -eć la e dell'infinito diventa a davanti a ł: mieć → miał, miała, miało, miały; widzieć → widział; chcieć → chciał; musieć → musiał; wiedzieć → wiedział; rozumieć → rozumiał. Solo davanti a -li, cioè nel maschile personale plurale, la e ritorna: mieli, widzieli, chcieli, musieli, wiedzieli, rozumieli. Quindi un gruppo con uomini dice mieliśmy, un gruppo di sole donne miałyśmy. Sono verbi usatissimi: conviene impararli a coppie, miał / mieli.",
+      "tables": [
+        {
+          "caption": "Verbi in -eć: a davanti a ł, e davanti a -li",
+          "headers": ["infinito", "on", "ona", "oni (-eli)", "one"],
+          "rows": [
+            ["mieć", "miał", "miała", "mieli", "miały"],
+            ["chcieć", "chciał", "chciała", "chcieli", "chciały"],
+            ["widzieć", "widział", "widziała", "widzieli", "widziały"],
+            ["wiedzieć", "wiedział", "wiedziała", "wiedzieli", "wiedziały"],
+            ["musieć", "musiał", "musiała", "musieli", "musiały"],
+            ["rozumieć", "rozumiał", "rozumiała", "rozumieli", "rozumiały"],
+            ["myśleć", "myślał", "myślała", "myśleli", "myślały"],
+            ["słyszeć", "słyszał", "słyszała", "słyszeli", "słyszały"],
+            ["leżeć", "leżał", "leżała", "leżeli", "leżały"],
+            ["zapomnieć", "zapomniał", "zapomniała", "zapomnieli", "zapomniały"]
+          ]
+        },
+        {
+          "caption": "Il passato di mieć, tutte le persone",
+          "headers": ["", "uomo / con uomini", "donna / senza uomini"],
+          "rows": [
+            ["ja", "miałem", "miałam"],
+            ["ty", "miałeś", "miałaś"],
+            ["on / ona", "miał", "miała"],
+            ["my", "mieliśmy", "miałyśmy"],
+            ["wy", "mieliście", "miałyście"],
+            ["oni / one", "mieli", "miały"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "miał", "keyword": "MIAO", "stands_for": "lui aveva: -eć diventa -ał" },
+        { "part": "mieli", "keyword": "MIELE", "stands_for": "loro (uomini) avevano: davanti a -li torna la e" }
+      ],
+      "story": "Ieri notte il gatto, da solo sul tetto, aveva una fame tremenda: «MIAO!», fino all'alba. I padroni, marito e moglie in pigiama, per farlo tacere gli hanno rovesciato addosso tutto il MIELE che avevano. Stamattina il gatto è una palla dorata, appiccicosa e zitta. Lui AVEVA fame, loro AVEVANO il miele: uno solo fa miao, in gruppo si passa al miele.",
+      "art_direction": "Night, a small house. Beat 1: a lone hungry cat on the roof wails MIAO at the moon, an empty bowl beside him. Beat 2: husband and wife in pyjamas lean out of the window and together tip a huge jar of honey over him. Punchline: morning: the cat is a silent, sticky golden ball; label 'miał' over the single cat, 'mieli' over the couple holding the empty jar: he had hunger, they had honey.",
+      "banner": "miał · miała · mieli",
+      "examples": [
+        { "pl": "Nie miałem czasu.", "it": "Non avevo tempo.", "highlight": "miałem" },
+        { "pl": "Nie mieliśmy pieniędzy.", "it": "Non avevamo soldi.", "highlight": "mieliśmy" },
+        { "pl": "Ona chciała iść do kina, a oni chcieli zostać w domu.", "it": "Lei voleva andare al cinema, loro invece volevano restare a casa.", "highlight": "chcieli" },
+        { "pl": "Widziałaś ten film?", "it": "Hai visto questo film? (a una donna)", "highlight": "Widziałaś" },
+        { "pl": "Rodzice nic o tym nie wiedzieli.", "it": "I genitori non ne sapevano niente.", "highlight": "wiedzieli" },
+        { "pl": "Dziewczyny musiały wracać.", "it": "Le ragazze dovevano tornare.", "highlight": "musiały" }
+      ],
+      "pitfalls": [
+        "La e torna solo con -li: mieli, mieliśmy, mieliście. Il plurale non maschile resta in a: miały, miałyśmy (non «mieły»).",
+        "Il passato si fa dall'infinito: mieć → miałem, niente a che vedere con mam, masz del presente. Così chcieć → chciałem (presente chcę).",
+        "Umrzeć (morire) fa umarł, umarła, umarli: qui la a resta anche davanti a -li.",
+        "Wziąć, zacząć e gli altri verbi in -ąć seguono un'altra regola: li trovi nella lezione che segue."
+      ]
+    },
+    {
+      "id": "passato-verbi-in-nasale",
+      "title": "Verbi in -ąć e -nąć: zaczął, ma zaczęła, zaczęli",
+      "level": "B1",
+      "summary": "Nei verbi in -ąć la ą resta solo nel maschile singolare (wziął, zaczął); in tutte le altre forme diventa ę: wzięła, wzięli, zaczęły.",
+      "explanation": "Wziąć, zacząć, zdjąć, zająć, minąć, zamknąć, płynąć: tutti i verbi in -ąć e -nąć alternano le due nasali. Davanti alla ł che chiude la parola o precede -em, -eś c'è ą: wziął, wziąłem, wziąłeś. Davanti a -ła, -ło, -li, -ły c'è ę: wzięła, wzięłam, wzięło, wzięli, wzięły, wzięliśmy. Davanti a ł e l le nasali perdono la nasalità e si leggono come semplici o, e: zaczął suona «zàciou», zaczęli «zacèli». Alcuni verbi in -nąć perdono del tutto -ną- nel passato: zmarznąć → zmarzł, zmarzła; schudnąć → schudł, schudła; rosnąć → rósł, rosła.",
+      "tables": [
+        {
+          "caption": "ą solo per lui, ę per tutti gli altri",
+          "headers": ["infinito", "on (ą)", "ona (ę)", "oni (ę)", "one (ę)"],
+          "rows": [
+            ["wziąć", "wziął", "wzięła", "wzięli", "wzięły"],
+            ["zacząć", "zaczął", "zaczęła", "zaczęli", "zaczęły"],
+            ["zdjąć", "zdjął", "zdjęła", "zdjęli", "zdjęły"],
+            ["zająć", "zajął", "zajęła", "zajęli", "zajęły"],
+            ["odpocząć", "odpoczął", "odpoczęła", "odpoczęli", "odpoczęły"],
+            ["zamknąć", "zamknął", "zamknęła", "zamknęli", "zamknęły"],
+            ["krzyknąć", "krzyknął", "krzyknęła", "krzyknęli", "krzyknęły"],
+            ["minąć", "minął", "minęła", "minęli", "minęły"],
+            ["płynąć", "płynął", "płynęła", "płynęli", "płynęły"]
+          ]
+        },
+        {
+          "caption": "Il passato di wziąć, tutte le persone",
+          "headers": ["", "uomo / con uomini", "donna / senza uomini"],
+          "rows": [
+            ["ja", "wziąłem", "wzięłam"],
+            ["ty", "wziąłeś", "wzięłaś"],
+            ["on / ona", "wziął", "wzięła"],
+            ["my", "wzięliśmy", "wzięłyśmy"],
+            ["wy", "wzięliście", "wzięłyście"],
+            ["oni / one", "wzięli", "wzięły"]
+          ]
+        },
+        {
+          "caption": "Verbi in -nąć che perdono -ną-",
+          "headers": ["infinito", "on", "ona", "oni"],
+          "rows": [
+            ["zmarznąć", "zmarzł", "zmarzła", "zmarzli"],
+            ["schudnąć", "schudł", "schudła", "schudli"],
+            ["zmoknąć", "zmókł", "zmokła", "zmokli"],
+            ["rosnąć", "rósł", "rosła", "rośli"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-ął", "keyword": "BOWLING", "stands_for": "solo lui: wziął, zaczął (suona «ou»)" },
+        { "part": "-ęli", "keyword": "ELICOTTERO", "stands_for": "tutti gli altri con ę: wzięła, wzięli, wzięły" }
+      ],
+      "story": "Ieri al BOWLING lui, da solo, ha preso la palla e ha cominciato a tirare, con un «ou!» a ogni birillo. Un tiro troppo forte ha bucato il tetto e ha centrato un ELICOTTERO: dentro c'erano lei, loro e tutte le altre, che sono scesi giù gridando «eee!». Lui solo con la sua «ou», tutti gli altri con la «e»: la partita è GIÀ finita.",
+      "art_direction": "Bowling alley, neon colours. Beat 1: a lone man grabs a ball and starts bowling, shouting 'ou!' at every strike. Beat 2: one throw goes through the roof and hits a helicopter full of passengers, a woman, a mixed group, some girls, all yelling 'eee!' as it wobbles down. Punchline: the man alone under a big 'ą' with his trophy, everyone else climbing out of the helicopter under a big 'ę': game over.",
+      "banner": "wziął · wzięła · wzięli",
+      "examples": [
+        { "pl": "Wziąłem parasol.", "it": "Ho preso l'ombrello.", "highlight": "Wziąłem" },
+        { "pl": "Anna wzięła taksówkę.", "it": "Anna ha preso un taxi.", "highlight": "wzięła" },
+        { "pl": "Film zaczął się o ósmej.", "it": "Il film è cominciato alle otto.", "highlight": "zaczął" },
+        { "pl": "Lekcja zaczęła się punktualnie.", "it": "La lezione è cominciata puntuale.", "highlight": "zaczęła" },
+        { "pl": "Zamknęliśmy sklep o szóstej.", "it": "Abbiamo chiuso il negozio alle sei.", "highlight": "Zamknęliśmy" },
+        { "pl": "Zmarzłam na przystanku.", "it": "Mi sono congelata alla fermata.", "highlight": "Zmarzłam" }
+      ],
+      "pitfalls": [
+        "La ą vale solo per il maschile singolare: wziąłem, wziąłeś, wziął. Una donna dice wzięłam, mai «wziąłam».",
+        "Anche il plurale con uomini ha ę: wzięli, zaczęli, zamknęli (non «wziąli»).",
+        "Davanti a ł e l la nasale non si sente: zaczął si legge «zàciou», zaczęła «zacèua», zaczęli «zacèli».",
+        "Płynąć, minąć, zamknąć tengono la nasale (płynął, płynęła); zmarznąć, schudnąć, zmoknąć la perdono (zmarzł, schudł, zmókł): va imparato verbo per verbo."
+      ]
+    },
+    {
+      "id": "passato-isc-szedl",
+      "title": "Il passato di iść: szedł, szła, szli",
+      "level": "A2",
+      "summary": "Iść ha un passato tutto suo: szedł per lui, ma szła, szło, szli, szły senza la e; così anche pójść (poszedł, poszła) e gli altri composti.",
+      "explanation": "Il passato di iść (andare a piedi) non assomiglia all'infinito. Solo il maschile singolare ha la e: szedłem, szedłeś, szedł. In tutte le altre forme la e cade: szłam, szłaś, szła, szło, szliśmy, szli, szły. Lo stesso vale per tutti i composti, che sono i verbi che userai di più: pójść → poszedł, poszła, poszli (è andato); przyjść → przyszedł, przyszła (è venuto); wyjść → wyszedł, wyszła (è uscito); wejść → wszedł, weszła (è entrato). Quando racconti dove sei andato, quasi sempre ti serve poszedłem o poszłam.",
+      "tables": [
+        {
+          "caption": "Il passato di iść",
+          "headers": ["", "uomo / con uomini", "donna / senza uomini"],
+          "rows": [
+            ["ja", "szedłem", "szłam"],
+            ["ty", "szedłeś", "szłaś"],
+            ["on / ona / ono", "szedł", "szła / szło"],
+            ["my", "szliśmy", "szłyśmy"],
+            ["wy", "szliście", "szłyście"],
+            ["oni / one", "szli", "szły"]
+          ]
+        },
+        {
+          "caption": "I composti di iść",
+          "headers": ["infinito", "on", "ona", "oni", "one"],
+          "rows": [
+            ["pójść", "poszedł", "poszła", "poszli", "poszły"],
+            ["przyjść", "przyszedł", "przyszła", "przyszli", "przyszły"],
+            ["wyjść", "wyszedł", "wyszła", "wyszli", "wyszły"],
+            ["wejść", "wszedł", "weszła", "weszli", "weszły"],
+            ["przejść", "przeszedł", "przeszła", "przeszli", "przeszły"],
+            ["dojść", "doszedł", "doszła", "doszli", "doszły"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "szedł", "keyword": "SCETTRO", "stands_for": "lui andava a piedi (suona «scet»)" },
+        { "part": "szła", "keyword": "ASCIUGAMANO", "stands_for": "lei andava: la e cade (suona «sciua»)" },
+        { "part": "szli", "keyword": "SLITTA", "stands_for": "loro andavano: szli, szły" }
+      ],
+      "story": "Ieri il re camminava da solo, battendo lo SCETTRO per terra a ogni passo. Con la punta ha infilzato l'ASCIUGAMANO della regina, che camminava davanti a lui verso la spiaggia: strappo, urlo, inseguimento. Alla fine camminavano insieme nella neve, tirandosi dietro una SLITTA carica di asciugamani nuovi. Lui andava, lei andava, loro andavano: tutti A PIEDI, ed è acqua passata.",
+      "art_direction": "Storybook kingdom. Beat 1: a king walks alone, tapping his sceptre at every step, footprints behind him. Beat 2: the sceptre spears the queen's beach towel as she walks ahead of him; rip, scream, a chase on foot. Beat 3: later both trudge through snow pulling a sledge loaded with new towels. Punchline: three trails of footprints in the snow, his, hers and theirs, leading out of the frame: they went on foot, and it is over.",
+      "banner": "szedł · szła · szli",
+      "examples": [
+        { "pl": "Szedłem do domu pieszo.", "it": "Andavo a casa a piedi.", "highlight": "Szedłem" },
+        { "pl": "Anna szła bardzo szybko.", "it": "Anna camminava molto in fretta.", "highlight": "szła" },
+        { "pl": "Szliśmy przez park i rozmawialiśmy.", "it": "Camminavamo per il parco e chiacchieravamo.", "highlight": "Szliśmy" },
+        { "pl": "Marek poszedł do sklepu po chleb.", "it": "Marek è andato al negozio a prendere il pane.", "highlight": "poszedł" },
+        { "pl": "Dlaczego nie przyszłaś wczoraj?", "it": "Perché ieri non sei venuta?", "highlight": "przyszłaś" },
+        { "pl": "Dzieci wyszły ze szkoły o drugiej.", "it": "I bambini sono usciti da scuola alle due.", "highlight": "wyszły" }
+      ],
+      "pitfalls": [
+        "Una donna non dice «szedłam» né «poszedłam»: szłam, poszłam, przyszłam. La e c'è solo in szedłem, szedłeś, szedł.",
+        "Al plurale: szli, poszli (con uomini), szły, poszły (tutto il resto); mai «szedli».",
+        "Wejść ha una e mobile nel prefisso: wszedł, ma weszła, weszli. Così zejść: zszedł, zeszła.",
+        "Szedłem = andavo, stavo andando; «sono andato» come fatto compiuto è poszedłem. Con un mezzo di trasporto serve jechać: jechałem, pojechałem."
+      ]
+    },
+    {
+      "id": "passato-tema-consonante",
+      "title": "Passati irregolari: jadł, mógł, niósł",
+      "level": "B1",
+      "summary": "I verbi in -ść, -źć e -c hanno nel passato un tema in consonante: jeść → jadł (ma jedli), móc → mógł (mogła), nieść → niósł (niosła, nieśli).",
+      "explanation": "Quando l'infinito finisce in -ść, -źć o -c, davanti a ł riappare la vera consonante del tema: jeść → jad-ł, kłaść → kład-ł, móc → móg-ł, piec → piek-ł, biec → bieg-ł, nieść → niós-ł, wieźć → wióz-ł, znaleźć → znalaz-ł. Le alternanze da ricordare sono tre. In mógł, niósł, wiózł la ó c'è solo nella terza persona maschile: mogłem, mogła, niosła, wiozła. In jadł, usiadł, znalazł la a diventa e davanti a -li: jedli, usiedli, znaleźli (ma kładli, upadli, ukradli tengono la a). In niósł e wiózł davanti a -li la o diventa e e la consonante si ammorbidisce: nieśli, wieźli. La ł finale dopo consonante quasi non si sente: mógł suona «muk», jadł «iat», niósł «gnus».",
+      "tables": [
+        {
+          "caption": "Passati con tema in consonante",
+          "headers": ["infinito", "on", "ona", "oni", "one"],
+          "rows": [
+            ["jeść", "jadł", "jadła", "jedli", "jadły"],
+            ["móc", "mógł", "mogła", "mogli", "mogły"],
+            ["pomóc", "pomógł", "pomogła", "pomogli", "pomogły"],
+            ["nieść", "niósł", "niosła", "nieśli", "niosły"],
+            ["wieźć", "wiózł", "wiozła", "wieźli", "wiozły"],
+            ["znaleźć", "znalazł", "znalazła", "znaleźli", "znalazły"],
+            ["usiąść", "usiadł", "usiadła", "usiedli", "usiadły"],
+            ["kłaść", "kładł", "kładła", "kładli", "kładły"],
+            ["upaść", "upadł", "upadła", "upadli", "upadły"],
+            ["ukraść", "ukradł", "ukradła", "ukradli", "ukradły"],
+            ["biec", "biegł", "biegła", "biegli", "biegły"],
+            ["piec", "piekł", "piekła", "piekli", "piekły"]
+          ]
+        },
+        {
+          "caption": "La ó c'è solo in «on»",
+          "headers": ["infinito", "ja (uomo)", "ja (donna)", "on"],
+          "rows": [
+            ["móc", "mogłem", "mogłam", "mógł"],
+            ["pomóc", "pomogłem", "pomogłam", "pomógł"],
+            ["nieść", "niosłem", "niosłam", "niósł"],
+            ["wieźć", "wiozłem", "wiozłam", "wiózł"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "jadł", "keyword": "PIATTO", "stands_for": "mangiava (jeść): suona «iat»" },
+        { "part": "mógł", "keyword": "MUCCA", "stands_for": "poteva (móc): suona «muk»" },
+        { "part": "niósł", "keyword": "GNU", "stands_for": "portava (nieść): suona «gnus»" }
+      ],
+      "story": "Ieri lui ha mangiato tutto e ha leccato pure il PIATTO: così pieno, non riusciva più ad alzarsi. Solo la MUCCA poteva sollevarlo, con le corna; e subito lo ha caricato in groppa a uno GNU, che lo ha portato fino a casa sbuffando. Ha mangiato, ha potuto, ha portato: tutto GIÀ FATTO, ieri.",
+      "art_direction": "Countryside trattoria. Beat 1: a fat man finishes a huge meal and licks the plate clean; he is so full he cannot get up. Beat 2: a cow lifts him with her horns: only she could do it. Beat 3: she loads him onto a gnu, which carries him home, puffing. Punchline: the man asleep in bed; plate, cow and gnu lined up with green check marks: ate, could, carried, all done yesterday.",
+      "banner": "jadł · mógł · niósł",
+      "examples": [
+        { "pl": "Nie mogłem spać.", "it": "Non riuscivo a dormire.", "highlight": "mogłem" },
+        { "pl": "Co jadłeś na śniadanie?", "it": "Che cosa hai mangiato a colazione?", "highlight": "jadłeś" },
+        { "pl": "Zjedliśmy obiad w restauracji.", "it": "Abbiamo pranzato al ristorante.", "highlight": "Zjedliśmy" },
+        { "pl": "Kelner przyniósł zupę.", "it": "Il cameriere ha portato la zuppa.", "highlight": "przyniósł" },
+        { "pl": "Ewa znalazła klucze, a chłopcy znaleźli portfel.", "it": "Ewa ha trovato le chiavi e i ragazzi hanno trovato il portafoglio.", "highlight": "znaleźli" },
+        { "pl": "Sąsiedzi bardzo nam pomogli.", "it": "I vicini ci hanno aiutato molto.", "highlight": "pomogli" }
+      ],
+      "pitfalls": [
+        "Mógł, niósł, wiózł hanno ó solo nella terza persona maschile: mogłem, mogłeś, mogła, mogli (non «mógłem»).",
+        "Jeść: jadłem, jadła, ma jedli, jedliśmy; il plurale non maschile resta jadły, jadłyśmy.",
+        "Nieść e wieźć al maschile personale: nieśli, wieźli (non «niosli», «wiozli»).",
+        "Non costruire il passato sull'infinito: «jeścił», «mócł» non esistono. Impara questi verbi insieme alla terza persona: jeść, jadł; móc, mógł."
+      ]
+    },
+    {
+      "id": "passato-desinenze-mobili",
+      "title": "Desinenze mobili e accento: gdzieście byli? BYliśmy",
+      "level": "B2",
+      "summary": "Le desinenze -m, -ś, -śmy, -ście possono staccarsi dal verbo e attaccarsi a una parola che lo precede (gdzieście byli?); per questo non contano per l'accento: BYliśmy.",
+      "explanation": "Le desinenze personali del passato erano in origine forme di być, e si comportano ancora da ospiti: possono lasciare il verbo e attaccarsi a una parola che lo precede, di solito la prima della frase. Gdzie byliście? = Gdzieście byli? Co zrobiłeś? = Coś zrobił? My byliśmy = Myśmy byli. Dopo una consonante entra una e di appoggio: Jakeś to zrobił? Le forme staccate sono colloquiali, enfatiche o letterarie, frequenti dopo że (żeście, żeśmy); la forma neutra resta quella con la desinenza sul verbo. Dalla stessa origine viene l'accento: -śmy e -ście non contano come sillaba, quindi nel polacco curato si dice BYliśmy, roBIliście, czyTAłyśmy.",
+      "tables": [
+        {
+          "caption": "La stessa frase in due modi",
+          "headers": ["desinenza sul verbo (neutro)", "desinenza mobile (colloquiale, enfatico)", "italiano"],
+          "rows": [
+            ["Gdzie byliście?", "Gdzieście byli?", "Dove siete stati?"],
+            ["Co ty zrobiłeś?", "Coś ty zrobił?", "Che cosa hai combinato?"],
+            ["My to zrobiliśmy.", "Myśmy to zrobili.", "Siamo stati noi a farlo."],
+            ["Dawno się nie widzieliśmy.", "Dawnośmy się nie widzieli.", "È tanto che non ci vediamo."],
+            ["Dobrze zrobiłeś.", "Dobrześ zrobił.", "Hai fatto bene."],
+            ["Kiedy przyjechaliście?", "Kiedyście przyjechali?", "Quando siete arrivati?"],
+            ["Jak to zrobiłeś?", "Jakeś to zrobił?", "Come hai fatto?"]
+          ]
+        },
+        {
+          "caption": "L'accento nella pronuncia curata (sillaba forte in maiuscolo)",
+          "headers": ["forma", "pronuncia", "perché"],
+          "rows": [
+            ["byliśmy", "BY-li-śmy", "come byli"],
+            ["byliście", "BY-li-ście", "come byli"],
+            ["robiliśmy", "ro-BI-li-śmy", "come robili"],
+            ["czytałyście", "czy-TA-ły-ście", "come czytały"],
+            ["byłem, byłaś", "BY-łem, BY-łaś", "regolare: penultima"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "-ś", "keyword": "SCIMMIA", "stands_for": "tu: coś zrobił = co zrobiłeś" },
+        { "part": "-ście", "keyword": "SCIENZIATO", "stands_for": "voi: gdzieście byli = gdzie byliście" },
+        { "part": "-śmy", "keyword": "SCIMITARRA", "stands_for": "noi: myśmy byli = my byliśmy" }
+      ],
+      "story": "In fondo al treno, sull'ultimo vagone, viaggia una SCIMMIA. Stufa di stare in coda, salta di tetto in tetto fino alla locomotiva e si tira dietro per il camice lo SCIENZIATO, che atterra in testa anche lui. Dall'ultimo vagone gli lanciano dietro una SCIMITARRA, che va a piantarsi sulla locomotiva. Il treno è sempre lo stesso, ma la coda adesso viaggia DAVANTI.",
+      "art_direction": "A toy train crossing a plain. Beat 1: a bored monkey rides on the last wagon. Beat 2: it leaps along the roofs to the locomotive, dragging a scientist in a white coat by the sleeve up to the front. Beat 3: a scimitar thrown from the last wagon flies over the train and sticks into the locomotive too. Punchline: the same train rolls on, but its tail now travels up front on the first car: the ending has moved onto the first word.",
+      "banner": "gdzie byliście = gdzieście",
+      "examples": [
+        { "pl": "Coś ty zrobił?", "it": "Che cosa hai combinato?", "highlight": "Coś" },
+        { "pl": "Gdzieście byli tak długo?", "it": "Dove siete stati così a lungo?", "highlight": "Gdzieście" },
+        { "pl": "Dawnośmy się nie widzieli!", "it": "Quanto tempo che non ci vediamo!", "highlight": "Dawnośmy" },
+        { "pl": "Myślałem, żeście już wyjechali.", "it": "Pensavo che foste già partiti.", "highlight": "żeście" },
+        { "pl": "Dobrześ zrobił.", "it": "Hai fatto bene.", "highlight": "Dobrześ" },
+        { "pl": "Byliśmy w domu.", "it": "Eravamo a casa (accento curato: BYliśmy).", "highlight": "Byliśmy" }
+      ],
+      "pitfalls": [
+        "In Coś ty zrobił? coś non è «qualcosa»: è co + -ś (tu). Lo capisci dal verbo rimasto senza desinenza: zrobił, non zrobiłeś.",
+        "La desinenza si mette una volta sola: Gdzieście byli?, non «Gdzieście byliście?».",
+        "È un tratto colloquiale o letterario: devi saperlo riconoscere, ma puoi sempre dire Gdzie byliście? Co zrobiłeś?",
+        "L'accento sulla penultima (byLIśmy) si sente spesso ed è tollerato nel parlato; la pronuncia curata è BYliśmy, BYliście. Al singolare niente di speciale: roBIłem."
+      ]
+    },
+    {
+      "id": "futuro-byc",
+      "title": "Il futuro di być: będę, będziesz, będzie",
+      "level": "A1",
+      "summary": "Być ha un futuro proprio: będę, będziesz, będzie, będziemy, będziecie, będą (sarò, sarai, sarà…).",
+      "explanation": "Być è l'unico verbo polacco con una forma di futuro tutta sua. Si coniuga come un presente e non distingue il genere: będę, będziesz, będzie, będziemy, będziecie, będą. Da solo significa «sarò, ci sarò»: Jutro będę w domu. Serve anche per «ci sarà» (Jutro będzie koncert) e per il tempo che farà (Będzie zimno); al negativo «non ci sarà» vuole il genitivo: Jutro nie będzie lekcji. È inoltre l'ausiliare con cui si costruisce il futuro dei verbi imperfettivi, che trovi nella prossima lezione. Pronuncia: będę suona «bende», będzie «bèngie», będą «bèndon».",
+      "tables": [
+        {
+          "caption": "Il futuro di być",
+          "headers": ["", "polacco", "italiano"],
+          "rows": [
+            ["ja", "będę", "sarò"],
+            ["ty", "będziesz", "sarai"],
+            ["on / ona / ono", "będzie", "sarà"],
+            ["my", "będziemy", "saremo"],
+            ["wy", "będziecie", "sarete"],
+            ["oni / one", "będą", "saranno"]
+          ]
+        },
+        {
+          "caption": "Ieri, oggi, domani",
+          "headers": ["", "ieri", "oggi", "domani"],
+          "rows": [
+            ["ja (uomo)", "byłem", "jestem", "będę"],
+            ["ja (donna)", "byłam", "jestem", "będę"],
+            ["on", "był", "jest", "będzie"],
+            ["ona", "była", "jest", "będzie"],
+            ["oni", "byli", "są", "będą"],
+            ["one", "były", "są", "będą"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "będę", "keyword": "BENDA", "stands_for": "io sarò (suona «bende»)" },
+        { "part": "będzie", "keyword": "BENZINA", "stands_for": "lui / lei sarà (suona «bèngie»)" },
+        { "part": "będą", "keyword": "TENDONE", "stands_for": "loro saranno (suona «bèndon»)" }
+      ],
+      "story": "La maga si toglie la BENDA dagli occhi e guarda nella sfera di cristallo: domani la benda cadrà in una tanica di BENZINA, la benzina spingerà un razzo fino in cielo e il razzo atterrerà sotto un enorme TENDONE da circo, con tutto il paese a ballare. Oggi la piazza è vuota e silenziosa: tutto questo SARÀ domani.",
+      "art_direction": "A fortune-teller's tent, purple and gold. Beat 1: the fortune teller lifts a bandage from her eyes and stares into the crystal ball. Beat 2 (inside the ball, dreamy tint): the bandage drops into a petrol can, which fires up a rocket. Beat 3: the rocket lands under a huge circus tent where the whole village dances. Punchline: back to today: the square is empty and silent, a calendar shows 'tomorrow' circled in red: it WILL be.",
+      "banner": "będę · będzie · będą",
+      "examples": [
+        { "pl": "Jutro będę w domu.", "it": "Domani sarò a casa.", "highlight": "będę" },
+        { "pl": "Będziesz jutro w pracy?", "it": "Domani sarai al lavoro?", "highlight": "Będziesz" },
+        { "pl": "Jutro będzie ładna pogoda.", "it": "Domani farà bel tempo.", "highlight": "będzie" },
+        { "pl": "W sobotę będziemy u babci.", "it": "Sabato saremo dalla nonna.", "highlight": "będziemy" },
+        { "pl": "Wszystko będzie dobrze.", "it": "Andrà tutto bene.", "highlight": "będzie" },
+        { "pl": "Jutro nie będzie lekcji.", "it": "Domani non ci sarà lezione.", "highlight": "nie będzie" }
+      ],
+      "pitfalls": [
+        "Będę non cambia con il genere: uomo e donna dicono tutti e due będę. Il genere torna solo se segue una forma in -ł (będę czytał / czytała).",
+        "«Ci sarà» è będzie; al negativo il soggetto passa al genitivo: Będzie czas → Nie będzie czasu.",
+        "Będę da solo non significa «farò»: per il futuro degli altri verbi serve będę + un verbo imperfettivo, oppure un verbo perfettivo.",
+        "La ę finale si legge quasi come una semplice e: będę = «bende», non «benden»."
+      ]
+    },
+    {
+      "id": "futuro-imperfettivo-composto",
+      "title": "Futuro imperfettivo: będę robić / będę robił",
+      "level": "A2",
+      "summary": "Il futuro dei verbi imperfettivi è composto: będę + infinito (będę czytać) oppure będę + forma in -ł accordata (będę czytał / czytała); il senso è lo stesso.",
+      "explanation": "Per dire che un'azione futura durerà, si ripeterà o sarà in corso, si usa będę con un verbo imperfettivo. Le costruzioni sono due e si equivalgono. Con l'infinito: będę czytać, będziesz czytać, będą czytać. Con la terza persona del passato, accordata in genere e numero con il soggetto: będę czytał (uomo), będę czytała (donna), będziemy czytali, będziemy czytały. La seconda è molto comune al singolare e dice anche il genere; con i modali si usa quasi solo questa: będę mógł, będę musiała, będziesz chciał. La persona la porta soltanto będę: mai «będę czytałem». E będę non si combina mai con un verbo perfettivo.",
+      "tables": [
+        {
+          "caption": "Le due costruzioni (czytać)",
+          "headers": ["", "będę + infinito", "będę + -ł (uomo / con uomini)", "będę + -ł (donna / senza uomini)"],
+          "rows": [
+            ["ja", "będę czytać", "będę czytał", "będę czytała"],
+            ["ty", "będziesz czytać", "będziesz czytał", "będziesz czytała"],
+            ["on / ona / ono", "będzie czytać", "będzie czytał", "będzie czytała / czytało"],
+            ["my", "będziemy czytać", "będziemy czytali", "będziemy czytały"],
+            ["wy", "będziecie czytać", "będziecie czytali", "będziecie czytały"],
+            ["oni / one", "będą czytać", "będą czytali", "będą czytały"]
+          ]
+        },
+        {
+          "caption": "Con i modali: la forma in -ł",
+          "headers": ["infinito", "uomo", "donna", "noi (con uomini)"],
+          "rows": [
+            ["móc", "będę mógł", "będę mogła", "będziemy mogli"],
+            ["musieć", "będę musiał", "będę musiała", "będziemy musieli"],
+            ["chcieć", "będę chciał", "będę chciała", "będziemy chcieli"],
+            ["umieć", "będę umiał", "będę umiała", "będziemy umieli"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "będę", "keyword": "BENDA", "stands_for": "l'ausiliare del futuro" },
+        { "part": "-ć", "keyword": "CIPOLLA", "stands_for": "con l'infinito: będę robić" },
+        { "part": "-ł", "keyword": "COWBOY", "stands_for": "oppure con la forma in -ł: będę robił (uomo)" },
+        { "part": "-ła", "keyword": "IGUANA", "stands_for": "będę robiła (donna)" }
+      ],
+      "story": "Una lunga BENDA srotolata studia l'agenda di domani: lavorerà tutto il giorno, senza finire mai. Per allenarsi si avvolge attorno a una CIPOLLA, che la fa piangere; allora prende al lazo il COWBOY, che rotola via come una mummia e travolge l'IGUANA, bendata anche lei. Cipolla, cowboy o iguana, la scelta è libera: domani la benda STARÀ lì ad avvolgere per ore e ore.",
+      "art_direction": "A desk with a diary open on 'tomorrow', clock hands spinning through a whole day. Beat 1: a long living bandage reads the diary and flexes. Beat 2: it winds around an onion and bursts into tears. Beat 3: it lassoes a cowboy, who rolls off like a mummy. Beat 4: the rolling cowboy bowls over an iguana, who gets bandaged too. Punchline: 'tomorrow' panel: the bandage still wrapping, hour after hour, never done: an ongoing future action, whichever partner it picks.",
+      "banner": "będę robić = będę robił/a",
+      "examples": [
+        { "pl": "Jutro będę pracować.", "it": "Domani lavorerò.", "highlight": "będę pracować" },
+        { "pl": "Wieczorem będę oglądał mecz.", "it": "Stasera guarderò la partita (parla un uomo).", "highlight": "będę oglądał" },
+        { "pl": "Co będziesz robiła w weekend?", "it": "Che cosa farai nel fine settimana? (a una donna)", "highlight": "będziesz robiła" },
+        { "pl": "Będziemy czekać na was przed kinem.", "it": "Vi aspetteremo davanti al cinema.", "highlight": "Będziemy czekać" },
+        { "pl": "Nie będę mogła przyjść.", "it": "Non potrò venire (parla una donna).", "highlight": "będę mogła" },
+        { "pl": "Cały dzień będzie padać.", "it": "Pioverà tutto il giorno.", "highlight": "będzie padać" }
+      ],
+      "pitfalls": [
+        "Mai będę + perfettivo: «będę zrobić», «będę napisał» sono errori. Il perfettivo ha già il suo futuro: zrobię, napiszę.",
+        "Dopo będę la forma in -ł resta alla terza persona: będę czytał, będziesz czytała, będziemy czytali; non «będę czytałem», «będziemy czytaliśmy».",
+        "Con móc, musieć, chcieć, umieć preferisci la forma in -ł: będę mógł, będę musiała; «będę móc» si sente, ma è meno curato.",
+        "Tra będę e il verbo possono entrare altre parole: Jutro będę cały dzień pracował."
+      ]
+    },
+    {
+      "id": "futuro-perfettivo-semplice",
+      "title": "Futuro perfettivo: zrobię, napiszę, kupię",
+      "level": "A2",
+      "summary": "Il futuro di un verbo perfettivo è una parola sola: le desinenze del presente attaccate al verbo perfettivo (zrobię = farò, napiszę = scriverò).",
+      "explanation": "Un verbo perfettivo non può descrivere ciò che succede adesso; perciò la sua forma «di presente» vale come futuro: robię = faccio, zrobię = farò (e porterò a termine). Le desinenze sono quelle che conosci già: se sai coniugare piszę, piszesz, sai coniugare anche napiszę, napiszesz. Si usa per un fatto unico e concluso nel futuro: promesse, decisioni, risultati. Jutro napiszę ten mail: domani la mail sarà scritta. Alcuni perfettivi molto comuni hanno un futuro da imparare a memoria: dać → dam, dadzą; wziąć → wezmę; powiedzieć → powiem, powiedzą; pójść → pójdę; zacząć → zacznę; zjeść → zjem, zjedzą.",
+      "tables": [
+        {
+          "caption": "Presente dell'imperfettivo, futuro del perfettivo",
+          "headers": ["", "robić (presente)", "zrobić (futuro)", "pisać (presente)", "napisać (futuro)"],
+          "rows": [
+            ["ja", "robię", "zrobię", "piszę", "napiszę"],
+            ["ty", "robisz", "zrobisz", "piszesz", "napiszesz"],
+            ["on / ona", "robi", "zrobi", "pisze", "napisze"],
+            ["my", "robimy", "zrobimy", "piszemy", "napiszemy"],
+            ["wy", "robicie", "zrobicie", "piszecie", "napiszecie"],
+            ["oni / one", "robią", "zrobią", "piszą", "napiszą"]
+          ]
+        },
+        {
+          "caption": "Futuri perfettivi da sapere a memoria",
+          "headers": ["infinito", "ja", "ty", "oni / one", "italiano"],
+          "rows": [
+            ["dać", "dam", "dasz", "dadzą", "darò"],
+            ["wziąć", "wezmę", "weźmiesz", "wezmą", "prenderò"],
+            ["powiedzieć", "powiem", "powiesz", "powiedzą", "dirò"],
+            ["pójść", "pójdę", "pójdziesz", "pójdą", "andrò (a piedi)"],
+            ["przyjść", "przyjdę", "przyjdziesz", "przyjdą", "verrò"],
+            ["zjeść", "zjem", "zjesz", "zjedzą", "mangerò"],
+            ["zacząć", "zacznę", "zaczniesz", "zaczną", "comincerò"],
+            ["pomóc", "pomogę", "pomożesz", "pomogą", "aiuterò"],
+            ["zobaczyć", "zobaczę", "zobaczysz", "zobaczą", "vedrò"],
+            ["kupić", "kupię", "kupisz", "kupią", "comprerò"],
+            ["wrócić", "wrócę", "wrócisz", "wrócą", "tornerò"],
+            ["zostać", "zostanę", "zostaniesz", "zostaną", "resterò"]
+          ]
+        },
+        {
+          "caption": "I due futuri a confronto",
+          "headers": ["", "imperfettivo", "perfettivo"],
+          "rows": [
+            ["forma", "będę pisać / będę pisał", "napiszę"],
+            ["che cosa dice", "scriverò, starò scrivendo (per un po', più volte)", "scriverò e finirò (una volta, con un risultato)"],
+            ["esempio", "Jutro będę pisać raport.", "Jutro napiszę raport."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "zrobię", "keyword": "ZORRO", "stands_for": "farò e finirò: una parola sola" },
+        { "part": "kupię", "keyword": "CUPIDO", "stands_for": "comprerò: desinenze del presente" },
+        { "part": "będę", "keyword": "BENDA", "stands_for": "mai con un perfettivo" }
+      ],
+      "story": "Domani ZORRO sistemerà tutto con un colpo solo: una Z sul muro, lavoro finito. Con la punta della spada sveglierà CUPIDO, che volerà dritto al negozio e tornerà con il regalo già incartato. Una lunga BENDA proverà ad avvolgerli per rallentarli, ma Zorro la taglierà in due: qui non serve. Domani sera sarà tutto FATTO.",
+      "art_direction": "Night town, comic style, a calendar showing 'tomorrow'. Beat 1: Zorro slashes one Z on a wall: job done, green check mark. Beat 2: his sword tip pokes sleeping Cupid, who flies to a shop and comes back with a wrapped gift. Beat 3: a long bandage tries to wrap them both; Zorro cuts it in two and it drops away. Punchline: tomorrow evening: the Z, the gift, a row of green check marks, the bandage in the bin: it will all be done.",
+      "banner": "zrobię · napiszę · kupię",
+      "examples": [
+        { "pl": "Zaraz to zrobię.", "it": "Lo faccio subito.", "highlight": "zrobię" },
+        { "pl": "Jutro napiszę do ciebie.", "it": "Domani ti scrivo.", "highlight": "napiszę" },
+        { "pl": "Kupisz chleb po drodze?", "it": "Compri il pane strada facendo?", "highlight": "Kupisz" },
+        { "pl": "Zadzwonię do ciebie wieczorem.", "it": "Ti chiamo stasera.", "highlight": "Zadzwonię" },
+        { "pl": "Powiem ci jutro.", "it": "Te lo dico domani.", "highlight": "Powiem" },
+        { "pl": "Kiedy wrócisz, zjemy kolację.", "it": "Quando tornerai, ceneremo.", "highlight": "wrócisz" }
+      ],
+      "pitfalls": [
+        "Mai «będę zrobić» o «będę napisać»: będę va solo con gli imperfettivi.",
+        "Zrobię non è un presente: «sto facendo» è robię. Dove l'italiano usa il presente per il futuro (lo faccio subito, ti chiamo domani), il polacco usa il perfettivo: zaraz to zrobię, zadzwonię jutro.",
+        "Attento alle terze plurali: dadzą, powiedzą, zjedzą. Dają esiste, ma è il presente di dawać (danno).",
+        "Wziąć: wezmę e wezmą, ma weźmiesz, weźmie, weźmiemy, weźmiecie."
+      ]
+    },
+    {
+      "id": "tempi-imperfetto-passato-prossimo",
+      "title": "Imperfetto o passato prossimo? Decide l'aspetto",
+      "level": "B1",
+      "summary": "Il polacco ha un solo passato: l'imperfetto italiano si rende con l'imperfettivo (czytałem), il passato prossimo di un fatto concluso con il perfettivo (przeczytałem).",
+      "explanation": "Imperfetto, passato prossimo, passato remoto: in polacco c'è un solo tempo passato, e la differenza la fa l'aspetto. Azione in corso, sfondo, abitudine (leggevo, stavo leggendo, leggevo sempre): passato imperfettivo, czytałem. Fatto unico e concluso (ho letto tutto, lessi): passato perfettivo, przeczytałem. La corrispondenza però non è automatica: il passato prossimo con una durata (ho letto per due ore), con il senso di «mai, qualche volta», o di un'azione senza risultato chiede l'imperfettivo: Czytałem dwie godziny. Czytałeś tę książkę? In un racconto lo sfondo va all'imperfettivo, i fatti che fanno avanzare la storia al perfettivo.",
+      "tables": [
+        {
+          "caption": "Dall'italiano al polacco",
+          "headers": ["italiano", "polacco", "aspetto"],
+          "rows": [
+            ["Leggevo quando hai chiamato.", "Czytałem, kiedy zadzwoniłeś.", "imperfettivo + perfettivo"],
+            ["Da bambino leggevo molto.", "W dzieciństwie dużo czytałem.", "imperfettivo (abitudine)"],
+            ["Ho letto il libro (tutto).", "Przeczytałem książkę.", "perfettivo (risultato)"],
+            ["Ho letto per due ore.", "Czytałem dwie godziny.", "imperfettivo (durata)"],
+            ["Ieri ho lavorato tutto il giorno.", "Wczoraj cały dzień pracowałem.", "imperfettivo (durata)"],
+            ["Hai mai letto questo libro?", "Czytałeś kiedyś tę książkę?", "imperfettivo (esperienza)"],
+            ["Lesse la lettera e uscì.", "Przeczytał list i wyszedł.", "perfettivo (fatti in fila)"]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "czytałem", "keyword": "CITTÀ", "stands_for": "leggevo, stavo leggendo: imperfettivo" },
+        { "part": "prze-", "keyword": "PESCE", "stands_for": "przeczytałem: ho letto tutto, perfettivo" }
+      ],
+      "story": "In CITTÀ lui leggeva, leggeva, leggeva: stessa panchina, stesso libro, giorno dopo giorno, senza arrivare mai in fondo. Finché dalla fontana è saltato fuori un PESCE che con un solo morso si è mangiato il libro fino all'ultima pagina. Prima c'era lo sfondo, uno che LEGGEVA; poi il fatto: libro FINITO.",
+      "art_direction": "A city square with a fountain. Beat 1: a man on a bench reads the same book while days and seasons change around him: endless background. Beat 2: a fish jumps out of the fountain and swallows the book in one bite, down to the last page. Punchline: left panel, grey and looping: the man reading (he was reading); right panel, bright, with a check mark: the fish with a full belly and the back cover of the book (finished).",
+      "banner": "czytałem ≠ przeczytałem",
+      "examples": [
+        { "pl": "Czytałem, kiedy zadzwoniłeś.", "it": "Stavo leggendo quando hai chiamato.", "highlight": "Czytałem" },
+        { "pl": "Przeczytałem tę książkę w weekend.", "it": "Ho letto questo libro nel fine settimana (tutto).", "highlight": "Przeczytałem" },
+        { "pl": "Kiedy byłam mała, mieszkaliśmy na wsi.", "it": "Quando ero piccola abitavamo in campagna.", "highlight": "mieszkaliśmy" },
+        { "pl": "Wczoraj pracowałem do północy.", "it": "Ieri ho lavorato fino a mezzanotte.", "highlight": "pracowałem" },
+        { "pl": "Wstał, ubrał się i wyszedł.", "it": "Si alzò, si vestì e uscì.", "highlight": "wyszedł" },
+        { "pl": "Widziałeś już ten film?", "it": "Hai già visto questo film?", "highlight": "Widziałeś" }
+      ],
+      "pitfalls": [
+        "Passato prossimo non vuol dire perfettivo: «ho dormito otto ore», «ho lavorato tutto il giorno», «ho abitato lì due anni» sono imperfettivi: spałem, pracowałem, mieszkałem.",
+        "Il passato remoto non ha una forma a parte: «andò», «disse» = poszedł, powiedział.",
+        "«Stavo facendo» non si costruisce con być: basta robiłem, se serve con właśnie (Właśnie jadłem = stavo giusto mangiando).",
+        "Con być, mieć, wiedzieć, musieć non c'è scelta: hanno solo l'imperfettivo, quindi byłem vale «ero» e «sono stato», miałem «avevo» e «ho avuto»."
+      ]
+    },
+    {
+      "id": "trapassato-non-serve",
+      "title": "Il trapassato non serve: już + passato",
+      "level": "B1",
+      "summary": "Il polacco non usa il trapassato: «avevo fatto» si rende con il normale passato, e l'anteriorità la dicono już, wcześniej, przedtem, zanim o il contesto.",
+      "explanation": "Avevo mangiato, era partita, avevamo finito: in polacco è il passato di sempre, di solito perfettivo. Quando sono arrivato, lei era già uscita = Kiedy przyszedłem, ona już wyszła. L'ordine dei fatti si capisce da parole come już (già), wcześniej (prima), przedtem (in precedenza), jeszcze nie (non ancora), zanim (prima che). Due perfettivi in fila si leggono come una sequenza: Zjadł i wyszedł; per dire che un fatto era avvenuto prima basta aggiungere już o wcześniej. Se l'azione anteriore era una durata o un'esperienza, resta imperfettiva: Mieszkałem tam wcześniej przez wiele lat. Un trapassato antico esiste (zrobiłem był), ma oggi è solo un vezzo letterario.",
+      "tables": [
+        {
+          "caption": "Dal trapassato italiano al polacco",
+          "headers": ["italiano", "polacco"],
+          "rows": [
+            ["Quando sono arrivato, il treno era già partito.", "Kiedy przyszedłem, pociąg już odjechał."],
+            ["Non avevo fame perché avevo già mangiato.", "Nie byłem głodny, bo już jadłem."],
+            ["Ha detto che aveva perso le chiavi.", "Powiedział, że zgubił klucze."],
+            ["Non l'avevo mai vista prima.", "Nigdy wcześniej jej nie widziałem."],
+            ["Dopo che ebbe finito, uscì.", "Kiedy skończył, wyszedł."],
+            ["Prima avevo abitato a Roma.", "Przedtem mieszkałem w Rzymie."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "już", "keyword": "USCIO", "stands_for": "già: il fatto era avvenuto prima" },
+        { "part": "zanim", "keyword": "ZANZARA", "stands_for": "prima che (zanim przyszedł)" }
+      ],
+      "story": "Quando lui è arrivato di corsa, l'USCIO era già sbattuto: lei era uscita un attimo prima, e sulla porta restava solo il suo profumo. In cucina, prima che lui potesse sedersi, una ZANZARA gigante si era già bevuta tutta la bottiglia di vino e russava sul tavolo. Tutto passato, ma successo PRIMA del suo arrivo: basta dire già.",
+      "art_direction": "A cosy house at dusk. Beat 1: a man runs up to the front door just after it has slammed; only a cloud of perfume and a swinging 'gone out' sign remain. Beat 2: in the kitchen, before he can sit down, a giant mosquito lies snoring on the table next to an empty wine bottle. Punchline: a timeline with two flags: 'earlier' over the door and the empty bottle, 'then' over the man arriving: both are past, one came first.",
+      "banner": "już + passato = trapassato",
+      "examples": [
+        { "pl": "Kiedy przyszedłem, ona już wyszła.", "it": "Quando sono arrivato, lei era già uscita.", "highlight": "już wyszła" },
+        { "pl": "Powiedział, że zgubił klucze.", "it": "Ha detto che aveva perso le chiavi.", "highlight": "zgubił" },
+        { "pl": "Nie byłam głodna, bo wcześniej zjadłam obiad.", "it": "Non avevo fame perché prima avevo pranzato.", "highlight": "wcześniej zjadłam" },
+        { "pl": "Zanim przyjechała policja, złodziej uciekł.", "it": "Prima che arrivasse la polizia, il ladro era scappato.", "highlight": "Zanim" },
+        { "pl": "Nigdy przedtem nie widziałem morza.", "it": "Non avevo mai visto il mare prima.", "highlight": "przedtem nie widziałem" },
+        { "pl": "Film już się zaczął, kiedy weszliśmy do kina.", "it": "Il film era già cominciato quando siamo entrati al cinema.", "highlight": "już się zaczął" }
+      ],
+      "pitfalls": [
+        "Non cercare un ausiliare: «avevo fatto» è semplicemente (już) zrobiłem. Attenzione: miałem zrobić esiste, ma significa «dovevo fare».",
+        "Senza już o wcześniej due perfettivi si leggono in sequenza: Kiedy przyszedłem, ona wyszła = quando sono arrivato, lei è uscita (dopo).",
+        "Il vecchio trapassato (zrobiłem był, poszła była) si incontra nei libri: riconoscilo, non usarlo."
+      ]
+    },
+    {
+      "id": "tempi-dopo-ze",
+      "title": "Niente concordanza dei tempi: powiedział, że jest chory",
+      "level": "B1",
+      "summary": "Dopo «ha detto che», «pensavo che», «sapevo che» il polacco tiene il tempo della frase originale: presente per ciò che era contemporaneo, futuro per ciò che doveva venire.",
+      "explanation": "L'italiano sposta i tempi dopo un verbo al passato: «sono malato» diventa «ha detto che era malato», «verrò» diventa «ha detto che sarebbe venuto». Il polacco no: il tempo resta quello che la persona ha usato o pensato in quel momento. Powiedział, że jest chory (ha detto che era malato: lo era allora). Powiedział, że przyjdzie (ha detto che sarebbe venuto). Powiedział, że był chory (ha detto che era stato malato: prima). Vale dopo tutti i verbi di dire, pensare, sapere, vedere, sentire, chiedere: mówić, myśleć, wiedzieć, widzieć, słyszeć, pytać. Niente congiuntivo e niente condizionale: il «futuro nel passato» è un normale futuro.",
+      "tables": [
+        {
+          "caption": "Il tempo resta quello di partenza",
+          "headers": ["frase di partenza", "polacco", "italiano"],
+          "rows": [
+            ["Jestem chory.", "Powiedział, że jest chory.", "Ha detto che era malato."],
+            ["Byłem chory.", "Powiedział, że był chory.", "Ha detto che era stato malato."],
+            ["Przyjdę jutro.", "Powiedział, że przyjdzie jutro.", "Ha detto che sarebbe venuto l'indomani."],
+            ["Będę pracować.", "Powiedziała, że będzie pracować.", "Ha detto che avrebbe lavorato."],
+            ["Pada.", "Widziałem, że pada.", "Vedevo che pioveva."],
+            ["Czy on wie?", "Zapytałem, czy on wie.", "Ho chiesto se lo sapeva."]
+          ]
+        }
+      ],
+      "chain": [
+        { "part": "że", "keyword": "GARAGE", "stands_for": "«che», dopo dire, pensare, sapere" },
+        { "part": "jest", "keyword": "SIESTA", "stands_for": "il presente resta presente (era)" },
+        { "part": "będzie", "keyword": "BENZINA", "stands_for": "il futuro resta futuro (italiano: condizionale passato)" }
+      ],
+      "story": "Ieri il nonno si è chiuso in GARAGE e da lì ha urlato: «Faccio la SIESTA! Dopo metto la BENZINA nella moto!». Oggi la nonna lo racconta ai vicini con le sue parole TALI E QUALI: «ha detto che fa la siesta, che metterà la benzina». Le parole di ieri non cambiano tempo: restano com'erano.",
+      "art_direction": "A backyard. Beat 1 (yesterday, sepia): grandpa locks himself in the garage and shouts through the door; speech bubbles show a hammock for his siesta now and a petrol can for later. Beat 2: he snores in the hammock. Beat 3 (today, full colour): grandma repeats to the neighbours the very same bubbles, unchanged, pointing at the garage; a motorbike roars inside. Punchline: yesterday's bubbles and today's bubbles overlap perfectly: the words stay exactly as they were said.",
+      "banner": "powiedział, że jest / będzie",
+      "examples": [
+        { "pl": "Powiedział, że jest chory.", "it": "Ha detto che era malato.", "highlight": "jest" },
+        { "pl": "Myślałam, że masz czas.", "it": "Pensavo che avessi tempo.", "highlight": "masz" },
+        { "pl": "Obiecała, że zadzwoni.", "it": "Ha promesso che avrebbe chiamato.", "highlight": "zadzwoni" },
+        { "pl": "Nie wiedziałem, że mieszkasz w Krakowie.", "it": "Non sapevo che abitassi a Cracovia.", "highlight": "mieszkasz" },
+        { "pl": "Zapytał, czy będę jutro w pracy.", "it": "Ha chiesto se l'indomani sarei stato al lavoro.", "highlight": "będę" },
+        { "pl": "Mówiła, że była w Rzymie dwa razy.", "it": "Diceva di essere stata a Roma due volte.", "highlight": "była" }
+      ],
+      "pitfalls": [
+        "Powiedział, że był chory non vuol dire «ha detto che era malato» in quel momento, ma «che era stato malato» prima. Per la contemporaneità serve il presente: że jest chory.",
+        "«Ha detto che sarebbe venuto» non vuole il condizionale: Powiedział, że przyjdzie. Con przyszedłby diventa un'ipotesi (verrebbe, se…).",
+        "Dopo myślałem, że… niente congiuntivo: Myślałem, że jesteś w domu (pensavo che fossi a casa).",
+        "La frase con że si separa con una virgola, che in italiano non metteremmo: Wiem, że… Powiedział, że…"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,543 @@
+{
+  "id": "numerali",
+  "title": "Numerali",
+  "intro": "In polacco contare non è solo dire un numero: il numerale decide il caso del nome e perfino la forma del verbo. Con 2, 3, 4 il nome sta al nominativo, da 5 in su al genitivo; gli uomini hanno forme proprie. Qui impari anche le date, gli ordinali e a dire l'ora.",
+  "lessons": [
+    {
+      "id": "numeri-cardinali",
+      "title": "I numeri cardinali (liczebniki główne)",
+      "level": "A1",
+      "summary": "Da 11 a 19 i numeri finiscono in -naście, 20-40 in -dzieści, 50-90 in -dziesiąt, le centinaia in -sta, -set o -ście.",
+      "explanation": "I numeri da 0 a 10 si imparano a memoria. Da 11 a 19 si aggiunge -naście, che vuol dire «sopra dieci»: jedenaście, dwanaście, piętnaście (alcune forme si accorciano: czternaście, szesnaście). Le decine sono dwadzieścia, trzydzieści, czterdzieści e poi, da 50 a 90, -dziesiąt: pięćdziesiąt, sześćdziesiąt. Le centinaia: sto, dwieście, trzysta, czterysta e da 500 -set: pięćset. I numeri composti si dicono come in italiano, ma staccati: dwadzieścia trzy (23), sto czterdzieści pięć (145). Tysiąc (mille) e milion si comportano come nomi: dwa tysiące, pięć tysięcy.",
+      "tables": [
+        {
+          "caption": "Da 0 a 13",
+          "headers": ["numero", "polacco"],
+          "rows": [["0", "zero"], ["1", "jeden"], ["2", "dwa"], ["3", "trzy"], ["4", "cztery"], ["5", "pięć"], ["6", "sześć"], ["7", "siedem"], ["8", "osiem"], ["9", "dziewięć"], ["10", "dziesięć"], ["11", "jedenaście"], ["12", "dwanaście"], ["13", "trzynaście"]]
+        },
+        {
+          "caption": "Da 14 a 19 e le decine",
+          "headers": ["numero", "polacco"],
+          "rows": [["14", "czternaście"], ["15", "piętnaście"], ["16", "szesnaście"], ["17", "siedemnaście"], ["18", "osiemnaście"], ["19", "dziewiętnaście"], ["20", "dwadzieścia"], ["30", "trzydzieści"], ["40", "czterdzieści"], ["50", "pięćdziesiąt"], ["60", "sześćdziesiąt"], ["70", "siedemdziesiąt"], ["80", "osiemdziesiąt"], ["90", "dziewięćdziesiąt"]]
+        },
+        {
+          "caption": "Centinaia, migliaia, milioni",
+          "headers": ["numero", "polacco"],
+          "rows": [["100", "sto"], ["200", "dwieście"], ["300", "trzysta"], ["400", "czterysta"], ["500", "pięćset"], ["600", "sześćset"], ["700", "siedemset"], ["800", "osiemset"], ["900", "dziewięćset"], ["1000", "tysiąc"], ["2000", "dwa tysiące"], ["5000", "pięć tysięcy"], ["1 000 000", "milion"]]
+        }
+      ],
+      "chain": [
+        {"part": "-naście", "keyword": "NASCONDINO", "stands_for": "da 11 a 19"},
+        {"part": "-dzieści", "keyword": "GESSETTO", "stands_for": "20, 30, 40"},
+        {"part": "sto", "keyword": "STOFFA", "stands_for": "cento"}
+      ],
+      "story": "Undici bambini giocano a NASCONDINO e quello che conta, per non sbagliare, scrive ogni numero sul muro con un GESSETTO. Conta così a lungo che il muro finisce e deve continuare su un rotolo di STOFFA lungo come la strada. Quando arriva a cento si gira: ha CONTATO tutto, ma i bambini sono tornati a casa.",
+      "art_direction": "Courtyard, late afternoon, playful mood. Setup: a kid covers his eyes against a wall, other kids scatter to hide (NASCONDINO). Beat 1: he scribbles numbers on the wall with a chalk stick (GESSETTO), faster and faster. Beat 2: the wall is full, he unrolls a huge roll of fabric (STOFFA) down the street and keeps writing. Punchline: he reaches 100, turns around triumphantly, the courtyard is empty; giant numbers everywhere: counting.",
+      "banner": "-naście · -dzieści · sto",
+      "examples": [
+        {"pl": "Mam dwadzieścia trzy lata.", "it": "Ho ventitré anni.", "highlight": "dwadzieścia trzy"},
+        {"pl": "Mój numer to sześćset dwanaście.", "it": "Il mio numero è seicentododici.", "highlight": "sześćset dwanaście"},
+        {"pl": "Ten pokój kosztuje sto pięćdziesiąt złotych.", "it": "Questa camera costa centocinquanta złoty.", "highlight": "sto pięćdziesiąt"},
+        {"pl": "W mieście mieszka milion ludzi.", "it": "In città vive un milione di persone.", "highlight": "milion"}
+      ],
+      "pitfalls": [
+        "Non confondere dwanaście (12) con dwadzieścia (20), né piętnaście (15) con pięćdziesiąt (50).",
+        "200 è dwieście, non «dwasta»; 300 e 400 sono trzysta e czterysta, da 500 si usa -set.",
+        "Nei numeri lunghi ogni parte è separata e senza «e»: tysiąc dziewięćset osiemdziesiąt (1980).",
+        "Tysiąc e milion sono nomi: dwa tysiące, pięć tysięcy, dwa miliony, pięć milionów."
+      ]
+    },
+    {
+      "id": "jeden-jedna-jedno",
+      "title": "Uno: jeden, jedna, jedno",
+      "level": "A1",
+      "summary": "Il numero uno si accorda come un aggettivo: jeden col maschile, jedna col femminile, jedno col neutro, e si declina.",
+      "explanation": "Jeden è l'unico numero che si comporta come un aggettivo: prende il genere del nome e il nome resta al singolare (jeden dom, jedna kawa, jedno piwo). Si declina come un aggettivo: all'accusativo jednego con i maschili animati, jedną col femminile (Poproszę jedną kawę). Attenzione: il polacco non ha articoli, quindi jeden non traduce «un» qualsiasi, ma solo quando conti davvero (uno, non due): «ho un fratello» è semplicemente mam brata, oppure mam jednego brata se sottolinei che è uno solo. Al plurale jedni / jedne vuol dire «alcuni» (jedni... inni, «alcuni... altri») e si usa con i nomi solo plurali: jedne drzwi.",
+      "tables": [
+        {
+          "caption": "Le forme di jeden",
+          "headers": ["", "maschile", "femminile", "neutro"],
+          "rows": [
+            ["nominativo", "jeden bilet", "jedna kawa", "jedno piwo"],
+            ["accusativo", "jeden bilet / jednego brata", "jedną kawę", "jedno piwo"],
+            ["genitivo", "jednego biletu", "jednej kawy", "jednego piwa"],
+            ["dativo", "jednemu", "jednej", "jednemu"],
+            ["strumentale", "jednym", "jedną", "jednym"],
+            ["locativo", "jednym", "jednej", "jednym"]
+          ]
+        }
+      ],
+      "chain": [
+        {"part": "jeden", "keyword": "IENA", "stands_for": "uno, maschile"},
+        {"part": "jedna", "keyword": "NAVE", "stands_for": "una, femminile"},
+        {"part": "jedno", "keyword": "NONNO", "stands_for": "uno, neutro"}
+      ],
+      "story": "Una IENA ghignante sale di nascosto su una NAVE da crociera e annusa ogni cabina finché trova un NONNO con una sola caramella in mano. La iena la vuole, il nonno la stringe al petto e strilla: «Ne ho UNA, una sola, e resta mia!».",
+      "art_direction": "Cruise ship deck, sunny, comic chase. Setup: a laughing hyena (IENA) climbs up a rope. Beat 1: it sneaks along the deck of a big ship (NAVE), sniffing every door. Beat 2: it finds a grandpa (NONNO) holding a single candy. Punchline: tug of war, the grandpa raises ONE finger and one candy high: just one, a single one.",
+      "banner": "jeden · jedna · jedno",
+      "examples": [
+        {"pl": "Poproszę jedną kawę.", "it": "Un caffè, per favore.", "highlight": "jedną"},
+        {"pl": "Jeden bilet do Krakowa, proszę.", "it": "Un biglietto per Cracovia, per favore.", "highlight": "Jeden"},
+        {"pl": "Zostało tylko jedno wolne miejsce.", "it": "È rimasto un solo posto libero.", "highlight": "jedno"},
+        {"pl": "Mam tylko jednego brata.", "it": "Ho un solo fratello.", "highlight": "jednego"},
+        {"pl": "Jedni lubią kawę, inni herbatę.", "it": "Ad alcuni piace il caffè, ad altri il tè.", "highlight": "Jedni"}
+      ],
+      "pitfalls": [
+        "Non usare jeden come articolo: «ho una macchina» è mam samochód, non «mam jeden samochód» (che vuol dire: ne ho una sola).",
+        "All'accusativo femminile la desinenza è -ą: jedną kawę, jedną noc, mai «jedna kawę».",
+        "Nei numeri composti jeden non cambia mai: dwadzieścia jeden kobiet, dwadzieścia jeden lat."
+      ]
+    },
+    {
+      "id": "due-tre-quattro",
+      "title": "2, 3, 4 con il nominativo plurale: dwa / dwie, trzy, cztery",
+      "level": "A1",
+      "summary": "Dopo dwa (maschile e neutro), dwie (femminile), trzy e cztery il nome va al nominativo plurale e il verbo al plurale.",
+      "explanation": "Con 2, 3 e 4 il nome sta al nominativo plurale, la stessa forma che useresti senza numero: dwa koty, trzy siostry, cztery okna. Il due ha due forme: dwa per maschile e neutro (dwa domy, dwa okna), dwie per il femminile (dwie kawy). Trzy e cztery valgono per tutti i generi. Il verbo va al plurale, come in italiano: dwa koty śpią, trzy kobiety przyszły. Dopo un verbo che regge l'accusativo non cambia nulla, perché per questi nomi accusativo e nominativo plurale coincidono: mam dwa bilety, kupuję trzy bułki. Questo vale per i nomi che non indicano uomini: per gli uomini c'è una regola a parte.",
+      "tables": [
+        {
+          "caption": "2, 3, 4 + nominativo plurale",
+          "headers": ["", "2", "3", "4"],
+          "rows": [
+            ["maschile (cosa, animale)", "dwa koty", "trzy domy", "cztery psy"],
+            ["femminile", "dwie kawy", "trzy siostry", "cztery bułki"],
+            ["neutro", "dwa okna", "trzy jabłka", "cztery piwa"],
+            ["giorni, anni", "dwa dni", "trzy lata", "cztery dni"],
+            ["soldi", "dwa złote", "trzy złote", "cztery złote"]
+          ]
+        }
+      ],
+      "chain": [
+        {"part": "dwa", "keyword": "DIVA", "stands_for": "due, maschile e neutro"},
+        {"part": "dwie", "keyword": "DIVIETO", "stands_for": "due, femminile"},
+        {"part": "trzy", "keyword": "TRICHECO", "stands_for": "tre, tutti i generi"},
+        {"part": "cztery", "keyword": "CETRIOLO", "stands_for": "quattro, tutti i generi"}
+      ],
+      "story": "Una DIVA in pelliccia ignora un cartello di DIVIETO e parcheggia la limousine sulla spiaggia, proprio sulla coda di un TRICHECO. Il tricheco, furioso, le lancia addosso un CETRIOLO dopo l'altro. Lei li raccoglie e li CONTA ad alta voce: due, tre, quattro cetrioli, poca roba, li tiene in mano tutti.",
+      "art_direction": "Beach, glamorous and silly. Setup: a diva in fur coat and sunglasses (DIVA) drives a limousine. Beat 1: she ignores a big red no-parking sign (DIVIETO). Beat 2: she parks on the tail of a walrus (TRICHECO), who howls. Beat 3: the walrus throws cucumbers (CETRIOLO) at her one by one. Punchline: she catches them and counts on her fingers 2, 3, 4: a small number, held in one hand.",
+      "banner": "dwa / dwie · trzy · cztery",
+      "examples": [
+        {"pl": "Poproszę dwie kawy.", "it": "Due caffè, per favore.", "highlight": "dwie kawy"},
+        {"pl": "Mam dwa koty.", "it": "Ho due gatti.", "highlight": "dwa koty"},
+        {"pl": "Mam trzy siostry.", "it": "Ho tre sorelle.", "highlight": "trzy siostry"},
+        {"pl": "To kosztuje cztery złote.", "it": "Costa quattro złoty.", "highlight": "cztery złote"},
+        {"pl": "Dwie kobiety czekały na przystanku.", "it": "Due donne aspettavano alla fermata.", "highlight": "Dwie kobiety czekały"}
+      ],
+      "pitfalls": [
+        "Con i nomi femminili serve dwie, non dwa: dwie kawy, dwie siostry, dwie godziny.",
+        "Non mettere il genitivo dopo 2, 3, 4: si dice trzy bilety, non «trzy biletów».",
+        "Con gli uomini queste forme non bastano: dwaj panowie o dwóch panów, non «dwa panowie»."
+      ]
+    },
+    {
+      "id": "da-cinque-in-su",
+      "title": "Da 5 in su: genitivo plurale e verbo al neutro",
+      "level": "A2",
+      "summary": "Da pięć in su il nome va al genitivo plurale e il verbo al singolare, al passato neutro: pięć kobiet przyszło.",
+      "explanation": "Da 5 in su il polacco tratta il numero come una quantità, come «un mucchio di»: il nome va al genitivo plurale (pięć kotów, sześć kobiet, dziesięć okien). Il soggetto grammaticale diventa il numero stesso, perciò il verbo va alla terza persona singolare e al passato prende il neutro in -ło: pięć kobiet przyszło, jest dziesięć osób. Lo stesso vale per 11-19, per le decine, per le centinaia e per le parole di quantità come kilka, parę, kilkanaście, dużo, wiele: kilka osób czekało. Pensa all'italiano «c'era un gruppo di cinque donne»: singolare e «di».",
+      "tables": [
+        {
+          "caption": "Da 2-4 a 5+",
+          "headers": ["", "2-4 (nominativo)", "5+ (genitivo plurale)"],
+          "rows": [
+            ["maschile", "dwa koty", "pięć kotów"],
+            ["femminile", "dwie kobiety", "pięć kobiet"],
+            ["femminile in -ka", "trzy książki", "siedem książek"],
+            ["neutro", "dwa okna", "sześć okien"],
+            ["giorni", "cztery dni", "osiem dni"],
+            ["anni", "trzy lata", "dziesięć lat"],
+            ["soldi", "dwa złote", "pięć złotych"],
+            ["passato", "dwie kobiety przyszły", "pięć kobiet przyszło"],
+            ["presente", "trzy osoby czekają", "pięć osób czeka"]
+          ]
+        }
+      ],
+      "chain": [
+        {"part": "pięć", "keyword": "PENTOLA", "stands_for": "cinque e oltre"},
+        {"part": "-ów", "keyword": "UFO", "stands_for": "genitivo plurale maschile"},
+        {"part": "-ło", "keyword": "UOVO", "stands_for": "verbo al passato neutro singolare"}
+      ],
+      "story": "In piazza bolle una PENTOLA gigantesca, quando un UFO ci atterra dentro schizzando brodo ovunque. Dal disco escono cinque alieni, ognuno stringe un UOVO e lo depone sul bordo della pentola. Il cuoco li guarda e balbetta: «È arrivato un mucchio DI alieni!».",
+      "art_direction": "Village square, steamy, chaotic and funny. Setup: a cook stirs a giant cooking pot (PENTOLA). Beat 1: a flying saucer (UFO) lands right inside, splash. Beat 2: five little aliens climb out, each holding an egg (UOVO), and line the eggs up on the rim. Punchline: the cook, stunned, sees a big crowd: 5 aliens become a heap of aliens, counted as one mass.",
+      "banner": "pięć kotów · kobiet przyszło",
+      "examples": [
+        {"pl": "Poproszę pięć bułek.", "it": "Cinque panini, per favore.", "highlight": "pięć bułek"},
+        {"pl": "To kosztuje dziesięć złotych.", "it": "Costa dieci złoty.", "highlight": "dziesięć złotych"},
+        {"pl": "Pięć kobiet czekało na autobus.", "it": "Cinque donne aspettavano l'autobus.", "highlight": "Pięć kobiet czekało"},
+        {"pl": "W klasie jest dwanaście osób.", "it": "In classe ci sono dodici persone.", "highlight": "jest dwanaście osób"},
+        {"pl": "Kilka osób przyszło za wcześnie.", "it": "Alcune persone sono arrivate troppo presto.", "highlight": "Kilka osób przyszło"}
+      ],
+      "pitfalls": [
+        "Il verbo non va al plurale: pięć osób czeka, non «pięć osób czekają»; al passato przyszło, non «przyszły».",
+        "Per gli anni: dwa lata, ma pięć lat. Per i soldi: dwa złote, ma pięć złotych.",
+        "11-19 seguono la regola del 5: dwanaście kotów, czternaście lat, anche se finiscono con «due» o «quattro»."
+      ]
+    },
+    {
+      "id": "numeri-composti",
+      "title": "22, 23, 24... tornano al nominativo",
+      "level": "A2",
+      "summary": "Nei numeri composti decide l'ultima cifra: se è 2, 3 o 4 il nome va al nominativo (22 lata), se no al genitivo (25 lat).",
+      "explanation": "Nei numeri composti il caso del nome lo decide solo l'ultima parola. Se il numero finisce con dwa / dwie, trzy o cztery, il nome torna al nominativo plurale e il verbo al plurale: dwadzieścia dwa lata, trzydzieści cztery osoby są. Con tutte le altre finali il nome va al genitivo plurale: dwadzieścia pięć lat, sto dziesięć złotych. Eccezioni da ricordare: 12, 13 e 14 (dwanaście, trzynaście, czternaście) vogliono il genitivo, perché sono numeri in -naście; e jeden in fondo a un composto non cambia mai e vuole il genitivo plurale: dwadzieścia jeden lat, trzydzieści jeden kobiet.",
+      "tables": [
+        {
+          "caption": "Quale caso? Guarda l'ultima parola",
+          "headers": ["numero", "esempio", "caso del nome"],
+          "rows": [
+            ["21", "dwadzieścia jeden lat", "genitivo"],
+            ["22", "dwadzieścia dwa lata", "nominativo"],
+            ["23", "dwadzieścia trzy lata", "nominativo"],
+            ["24", "dwadzieścia cztery lata", "nominativo"],
+            ["25", "dwadzieścia pięć lat", "genitivo"],
+            ["12", "dwanaście lat", "genitivo"],
+            ["32 (femm.)", "trzydzieści dwie kobiety", "nominativo"],
+            ["102", "sto dwa złote", "nominativo"],
+            ["112", "sto dwanaście złotych", "genitivo"],
+            ["131", "sto trzydzieści jeden złotych", "genitivo"]
+          ]
+        }
+      ],
+      "chain": [
+        {"part": "dwa", "keyword": "DIVA", "stands_for": "finale in 2, 3, 4: nominativo"},
+        {"part": "-naście", "keyword": "NASCONDINO", "stands_for": "12, 13, 14: genitivo"},
+        {"part": "jeden", "keyword": "IENA", "stands_for": "21, 31...: jeden invariabile, genitivo"}
+      ],
+      "story": "Una DIVA festeggia ventidue anni e soffia sulle candeline, ma ventidue ospiti stanno giocando a NASCONDINO nel giardino e la torta resta sola. Dal cespuglio sbuca una IENA che divora la torta e tutte le candeline tranne l'ultima. Sul tabellone del 22 resta acceso solo il secondo 2: decide l'ULTIMA cifra.",
+      "art_direction": "Garden birthday party, pastel colours, slapstick. Setup: a cake with 22 candles. Beat 1: a diva (DIVA) in a sparkling gown blows the candles. Beat 2: the guests are all hiding behind trees and bushes playing hide-and-seek (NASCONDINO). Beat 3: a hyena (IENA) jumps out of a bush and gobbles the cake and all candles but the last one. Punchline: on a scoreboard '22' only the last 2 still glows, next to '22 lata': the last digit decides.",
+      "banner": "22 lata · 25 lat · 21 lat",
+      "examples": [
+        {"pl": "Mam dwadzieścia dwa lata.", "it": "Ho ventidue anni.", "highlight": "dwadzieścia dwa lata"},
+        {"pl": "Mam dwadzieścia pięć lat.", "it": "Ho venticinque anni.", "highlight": "dwadzieścia pięć lat"},
+        {"pl": "Ona ma trzydzieści jeden lat.", "it": "Lei ha trentun anni.", "highlight": "trzydzieści jeden lat"},
+        {"pl": "W grupie są dwadzieścia trzy osoby.", "it": "Nel gruppo ci sono ventitré persone.", "highlight": "są dwadzieścia trzy osoby"},
+        {"pl": "Bilet kosztuje sto dwanaście złotych.", "it": "Il biglietto costa centododici złoty.", "highlight": "sto dwanaście złotych"}
+      ],
+      "pitfalls": [
+        "Dopo jeden in un composto non usare il singolare: dwadzieścia jeden lat, non «dwadzieścia jeden rok».",
+        "12, 13, 14 vogliono il genitivo anche se finiscono «come» due, tre, quattro: czternaście lat.",
+        "Il due femminile vale anche nei composti: dwadzieścia dwie kobiety, trzydzieści dwie godziny."
+      ]
+    },
+    {
+      "id": "maschile-personale-numerali",
+      "title": "Numerali con gli uomini: dwaj, dwóch, trzech, pięciu",
+      "level": "A2",
+      "summary": "Con i nomi di uomini si usa dwaj, trzej, czterej + nominativo e verbo plurale, oppure dwóch, trzech, pięciu + genitivo e verbo neutro.",
+      "explanation": "Quando si contano uomini o gruppi con almeno un uomo (il maschile personale), i numerali hanno forme proprie. Per 2, 3, 4 ci sono due costruzioni: dwaj, trzej, czterej + nominativo plurale e verbo al plurale (dwaj panowie przyszli), oppure, più comune nella lingua parlata, dwóch, trzech, czterech + genitivo plurale e verbo al singolare neutro (dwóch panów przyszło). Da 5 in su c'è solo la seconda: pięciu studentów, sześciu kolegów, dziesięciu mężczyzn, e il verbo è sempre neutro singolare. Allo stesso modo si dice kilku, paru, wielu, ilu: kilku kolegów, ilu gości? Anche «entrambi» ha la sua forma: obaj bracia oppure obu braci.",
+      "tables": [
+        {
+          "caption": "Contare gli uomini",
+          "headers": ["numero", "con il nominativo", "con il genitivo"],
+          "rows": [
+            ["2", "dwaj panowie przyszli", "dwóch panów przyszło"],
+            ["3", "trzej studenci", "trzech studentów"],
+            ["4", "czterej synowie", "czterech synów"],
+            ["5", "—", "pięciu kolegów"],
+            ["6", "—", "sześciu mężczyzn"],
+            ["7, 8", "—", "siedmiu, ośmiu lekarzy"],
+            ["10, 20", "—", "dziesięciu, dwudziestu ludzi"],
+            ["100", "—", "stu żołnierzy"],
+            ["alcuni, molti", "—", "kilku, wielu Polaków"],
+            ["entrambi", "obaj bracia", "obu braci"]
+          ]
+        }
+      ],
+      "chain": [
+        {"part": "-aj", "keyword": "AIUOLA", "stands_for": "dwaj, trzej, czterej: verbo plurale"},
+        {"part": "trzech", "keyword": "TRECCIA", "stands_for": "-ech, -óch: con il genitivo"},
+        {"part": "pięciu", "keyword": "CIUCCIO", "stands_for": "-iu: da 5 in su per gli uomini"}
+      ],
+      "story": "Tre signori baffuti dormono sdraiati in un'AIUOLA del parco, finché una bambina scavalca la siepe e li solletica sul naso con la sua TRECCIA. Loro si svegliano di colpo, strillano come neonati e la mamma della bambina mette in bocca a ciascuno un CIUCCIO. Arriva una guardia che li conta su un registro speciale, solo per UOMINI: trzech panów, non trzy.",
+      "art_direction": "City park, sunny, absurd comedy. Setup: three moustached men in suits snore in a flower bed (AIUOLA). Beat 1: a little girl tickles their noses with her long braid (TRECCIA). Beat 2: they wake up wailing like babies; her mother pops a pacifier (CIUCCIO) into each mouth. Punchline: a guard counts them in a special 'men only' ledger and writes 'trzech panów': counting men has its own forms.",
+      "banner": "dwaj · dwóch · pięciu panów",
+      "examples": [
+        {"pl": "Przyszło dwóch kolegów.", "it": "Sono arrivati due colleghi.", "highlight": "dwóch kolegów"},
+        {"pl": "Dwaj bracia grają w piłkę.", "it": "Due fratelli giocano a pallone.", "highlight": "Dwaj bracia"},
+        {"pl": "Mam trzech synów.", "it": "Ho tre figli.", "highlight": "trzech synów"},
+        {"pl": "Pięciu studentów zdało egzamin.", "it": "Cinque studenti hanno superato l'esame.", "highlight": "Pięciu studentów zdało"},
+        {"pl": "Ilu gości przyszło?", "it": "Quanti ospiti sono venuti?", "highlight": "Ilu gości przyszło"}
+      ],
+      "pitfalls": [
+        "Non mescolare le costruzioni: dwaj panowie przyszli oppure dwóch panów przyszło, mai «dwóch panowie» o «dwaj panów».",
+        "Con gli uomini non si dice «pięć studentów»: la forma corretta è pięciu studentów.",
+        "Basta un uomo nel gruppo: trzech studentów può essere due ragazze e un ragazzo; per i gruppi misti si usano anche i collettivi (troje studentów).",
+        "All'accusativo si usano le forme in -ch e -iu: Widzę dwóch panów, znam pięciu Polaków."
+      ]
+    },
+    {
+      "id": "numerali-collettivi",
+      "title": "Numerali collettivi: dwoje, troje, czworo",
+      "level": "B1",
+      "summary": "Dwoje, troje, czworo, pięcioro + genitivo plurale si usano per i bambini, i gruppi misti uomo-donna e i nomi solo plurali come drzwi.",
+      "explanation": "I collettivi contano insieme di persone o cose che formano un gruppo. Si usano in tre casi: con dzieci e con i nomi di cuccioli (dwoje dzieci, troje kociąt), con gruppi misti di uomini e donne (dwoje studentów: uno studente e una studentessa) e con alcuni nomi solo plurali o di coppie (dwoje drzwi, dwoje oczu, dwoje uszu). Al nominativo e all'accusativo il nome va al genitivo plurale e il verbo al singolare neutro: troje dzieci bawiło się. Le forme sono dwoje, troje, czworo, pięcioro, sześcioro e così via; si declinano: genitivo dwojga, trojga (matka trojga dzieci), strumentale dwojgiem (z dwojgiem dzieci). In italiano non c'è nulla di simile: pensa a «una coppia di», «un terzetto di».",
+      "tables": [
+        {
+          "caption": "I collettivi",
+          "headers": ["numero", "collettivo", "esempio", "genitivo"],
+          "rows": [
+            ["2", "dwoje", "dwoje dzieci", "dwojga"],
+            ["3", "troje", "troje drzwi", "trojga"],
+            ["4", "czworo", "czworo studentów", "czworga"],
+            ["5", "pięcioro", "pięcioro kociąt", "pięciorga"],
+            ["6", "sześcioro", "sześcioro dzieci", "sześciorga"]
+          ]
+        }
+      ],
+      "chain": [
+        {"part": "-oje", "keyword": "SOIA", "stands_for": "dwoje, troje: collettivo"},
+        {"part": "-oro", "keyword": "ORO", "stands_for": "czworo, pięcioro: collettivo"}
+      ],
+      "story": "Un cuoco inciampa e rovescia un sacco enorme di SOIA sul pavimento della cucina. Dal mucchio di fagioli, come per magia, spuntano un bambino e una bambina coperti di polvere d'ORO, mano nella mano. Il cuoco li guarda a bocca aperta: è una COPPIA mista, e sono pure bambini.",
+      "art_direction": "Restaurant kitchen, warm light, magical and funny. Setup: a clumsy cook carries a huge sack. Beat 1: he trips, soybeans (SOIA) pour everywhere. Beat 2: from the pile pop up a little boy and a little girl, sparkling with gold dust (ORO). Punchline: they stand hand in hand as a pair, boy and girl together; the cook drops his ladle: a mixed group of children.",
+      "banner": "dwoje · troje dzieci · -oro",
+      "examples": [
+        {"pl": "Mam dwoje dzieci.", "it": "Ho due figli.", "highlight": "dwoje dzieci"},
+        {"pl": "Troje dzieci bawiło się w parku.", "it": "Tre bambini giocavano nel parco.", "highlight": "Troje dzieci bawiło"},
+        {"pl": "W tym pokoju jest dwoje drzwi.", "it": "In questa stanza ci sono due porte.", "highlight": "dwoje drzwi"},
+        {"pl": "Przyszło dwoje studentów: Marek i Ania.", "it": "Sono venuti due studenti: Marek e Ania.", "highlight": "dwoje studentów"},
+        {"pl": "Jest matką czworga dzieci.", "it": "È madre di quattro figli.", "highlight": "czworga"}
+      ],
+      "pitfalls": [
+        "Con dzieci non si dice «dwa dzieci» né «dwie dzieci»: l'unica forma è dwoje dzieci.",
+        "Il verbo va al neutro singolare: troje dzieci bawiło się, non «bawiły się».",
+        "Per i pantaloni e le forbici si dice di solito dwie pary spodni, trzy pary nożyczek.",
+        "Dwoje ludzi o dwoje studentów indica una coppia mista; due uomini sono dwóch studentów."
+      ]
+    },
+    {
+      "id": "declinazione-numerali",
+      "title": "Declinare i numeri: dwóch, trzem, pięcioma",
+      "level": "B1",
+      "summary": "Nei casi obliqui anche i numeri si declinano (dwóch, trzem, dwoma, pięciu) e il nome prende il caso richiesto: z pięcioma kolegami.",
+      "explanation": "La regola «5 + genitivo» vale solo per nominativo e accusativo. Quando una preposizione o un verbo vogliono un altro caso, il numero si declina e il nome va in quel caso: od dwóch godzin (genitivo), z trzema kolegami (strumentale), w pięciu miastach (locativo). Genitivo e locativo sono uguali: dwóch, trzech, czterech, pięciu. Al dativo si ha dwóm, trzem, czterem, pięciu; allo strumentale dwoma (col femminile anche dwiema), trzema, czterema, pięcioma. Da 5 in su genitivo, dativo e locativo finiscono in -u / -iu: sześciu, dziesięciu, dwudziestu, stu; lo strumentale in -oma o -u: pięcioma, dwudziestoma.",
+      "tables": [
+        {
+          "caption": "La declinazione dei numeri",
+          "headers": ["caso", "2", "3", "4", "5"],
+          "rows": [
+            ["nominativo", "dwa / dwie", "trzy", "cztery", "pięć"],
+            ["genitivo", "dwóch", "trzech", "czterech", "pięciu"],
+            ["dativo", "dwóm", "trzem", "czterem", "pięciu"],
+            ["accusativo", "dwa / dwie", "trzy", "cztery", "pięć"],
+            ["strumentale", "dwoma / dwiema", "trzema", "czterema", "pięcioma"],
+            ["locativo", "dwóch", "trzech", "czterech", "pięciu"]
+          ]
+        }
+      ],
+      "chain": [
+        {"part": "trzech", "keyword": "TRECCIA", "stands_for": "genitivo e locativo: dwóch, trzech, czterech"},
+        {"part": "-iu", "keyword": "CIUFFO", "stands_for": "da 5 in su: pięciu, dziesięciu"},
+        {"part": "-ma", "keyword": "MAGO", "stands_for": "strumentale: dwoma, trzema, pięcioma"}
+      ],
+      "story": "Una ragazza si taglia la lunga TRECCIA e la lancia dalla finestra; la treccia atterra sulla testa di un vecchio e diventa un CIUFFO ritto come un'antenna. Il ciuffo capta un incantesimo e dal nulla compare un MAGO che, CON tre bacchette e CON cinque cappelli, trasforma tutti in conigli.",
+      "art_direction": "Old town street, fairytale colours, wacky. Setup: a girl at a window cuts her long braid (TRECCIA) and throws it out. Beat 1: it lands on a bald old man and sticks up as a tuft (CIUFFO), sparking like an antenna. Beat 2: lightning, a wizard (MAGO) appears. Punchline: he juggles three wands and five hats and zaps everyone into rabbits: numbers change form with every case: z trzema, z pięcioma.",
+      "banner": "dwóch · trzem · pięcioma",
+      "examples": [
+        {"pl": "Czekam od dwóch godzin.", "it": "Aspetto da due ore.", "highlight": "od dwóch godzin"},
+        {"pl": "Rozmawiałem z trzema kolegami.", "it": "Ho parlato con tre colleghi.", "highlight": "z trzema kolegami"},
+        {"pl": "Mieszkałam w pięciu miastach.", "it": "Ho vissuto in cinque città.", "highlight": "w pięciu miastach"},
+        {"pl": "Brakuje mi czterech złotych.", "it": "Mi mancano quattro złoty.", "highlight": "czterech złotych"},
+        {"pl": "Byłam tam z dwiema koleżankami.", "it": "Ci sono stata con due amiche.", "highlight": "z dwiema koleżankami"}
+      ],
+      "pitfalls": [
+        "Dopo una preposizione non lasciare il numero al nominativo: od pięciu lat, non «od pięć lat».",
+        "Nei casi obliqui il nome non resta al genitivo: z pięcioma kolegami (strumentale), non «z pięcioma kolegów».",
+        "Con il femminile allo strumentale la forma curata è dwiema: z dwiema siostrami; nel parlato si sente anche dwoma."
+      ]
+    },
+    {
+      "id": "numerali-ordinali",
+      "title": "Numerali ordinali (liczebniki porządkowe)",
+      "level": "A1",
+      "summary": "Gli ordinali (pierwszy, drugi, trzeci...) sono aggettivi: si accordano in genere, numero e caso col nome.",
+      "explanation": "Gli ordinali dicono il posto in una serie, come primo, secondo, terzo in italiano, e si declinano esattamente come aggettivi: pierwszy dzień, pierwsza lekcja, pierwsze piętro; na trzecim piętrze. I primi vanno imparati a memoria (pierwszy, drugi, trzeci, czwarty); poi la maggior parte si forma dal cardinale con -ty o -y: piąty, szósty, siódmy, ósmy, dziesiąty, dwudziesty, setny. Nei composti fino a 99 entrambe le parole sono ordinali: dwudziesty pierwszy, trzydziesty piąty. Nei numeri più lunghi diventano ordinali solo le decine e le unità, il resto resta cardinale: tysiąc dziewięćset osiemdziesiąty.",
+      "tables": [
+        {
+          "caption": "Gli ordinali",
+          "headers": ["numero", "maschile", "femminile", "neutro"],
+          "rows": [
+            ["1.", "pierwszy", "pierwsza", "pierwsze"],
+            ["2.", "drugi", "druga", "drugie"],
+            ["3.", "trzeci", "trzecia", "trzecie"],
+            ["4.", "czwarty", "czwarta", "czwarte"],
+            ["5.", "piąty", "piąta", "piąte"],
+            ["6.", "szósty", "szósta", "szóste"],
+            ["7.", "siódmy", "siódma", "siódme"],
+            ["8.", "ósmy", "ósma", "ósme"],
+            ["9.", "dziewiąty", "dziewiąta", "dziewiąte"],
+            ["10.", "dziesiąty", "dziesiąta", "dziesiąte"],
+            ["11.", "jedenasty", "jedenasta", "jedenaste"],
+            ["20.", "dwudziesty", "dwudziesta", "dwudzieste"],
+            ["21.", "dwudziesty pierwszy", "dwudziesta pierwsza", "dwudzieste pierwsze"],
+            ["100.", "setny", "setna", "setne"]
+          ]
+        }
+      ],
+      "chain": [
+        {"part": "pierwszy", "keyword": "PERSICO", "stands_for": "primo"},
+        {"part": "drugi", "keyword": "DRUIDO", "stands_for": "secondo"},
+        {"part": "trzeci", "keyword": "TRECCIA", "stands_for": "terzo"}
+      ],
+      "story": "Alla gara di nuoto del lago un pesce PERSICO taglia il traguardo per primo, ma subito dopo un vecchio DRUIDO arriva secondo nuotando a rana con la barba bagnata. Terza arriva una ragazza trainata dalla sua TRECCIA come da una corda. Sul podio ognuno sale al suo POSTO: primo, secondo, terzo.",
+      "art_direction": "Lake swimming race, bright and sporty. Setup: start line, whistle. Beat 1: a perch fish (PERSICO) shoots across the finish line first. Beat 2: an old druid (DRUIDO) with soaked beard arrives second doing breaststroke. Beat 3: a girl is pulled in third by her own long braid (TRECCIA) like a tow rope. Punchline: podium with big numbers 1, 2, 3: everyone on their place in the order.",
+      "banner": "pierwszy · drugi · trzeci",
+      "examples": [
+        {"pl": "To mój pierwszy dzień w pracy.", "it": "È il mio primo giorno di lavoro.", "highlight": "pierwszy"},
+        {"pl": "Mieszkam na trzecim piętrze.", "it": "Abito al terzo piano.", "highlight": "trzecim"},
+        {"pl": "Druga lekcja jest trudniejsza.", "it": "La seconda lezione è più difficile.", "highlight": "Druga"},
+        {"pl": "Żyjemy w dwudziestym pierwszym wieku.", "it": "Viviamo nel ventunesimo secolo.", "highlight": "dwudziestym pierwszym"}
+      ],
+      "pitfalls": [
+        "Nei composti fino a 99 si declinano tutte e due le parole: w dwudziestym pierwszym wieku, non «w dwudziesty pierwszym».",
+        "Attenzione alla ó di szósty, siódmy, ósmy: nei cardinali c'è sześć, siedem, osiem.",
+        "Gli ordinali si scrivono in cifre con il punto: 3. piętro, XXI wiek."
+      ]
+    },
+    {
+      "id": "la-data",
+      "title": "La data: pierwszy maja, w 2026 roku",
+      "level": "A2",
+      "summary": "La data usa l'ordinale e il mese al genitivo: jest pierwszy maja; «quando?» va al genitivo senza preposizione: pierwszego maja.",
+      "explanation": "Per dire che giorno è si usa l'ordinale maschile (sottinteso dzień) con il mese al genitivo: dzisiaj jest pierwszy maja, «oggi è il primo di maggio». Per dire quando succede qualcosa basta mettere tutto al genitivo, senza preposizione: pierwszego maja, piątego czerwca (l'italiano «il 5 giugno»). L'anno è un ordinale con rok: w którym roku? w dwa tysiące dwudziestym szóstym roku (locativo); nella data completa va al genitivo: szóstego grudnia dwa tysiące dwudziestego szóstego roku. Dell'anno si declinano solo decine e unità, migliaia e centinaia restano fisse. Per il mese intero si usa w + locativo: w maju, we wrześniu.",
+      "tables": [
+        {
+          "caption": "I mesi",
+          "headers": ["mese", "nominativo", "il 1° (genitivo)", "nel mese (w + locativo)"],
+          "rows": [
+            ["gennaio", "styczeń", "pierwszego stycznia", "w styczniu"],
+            ["febbraio", "luty", "pierwszego lutego", "w lutym"],
+            ["marzo", "marzec", "pierwszego marca", "w marcu"],
+            ["aprile", "kwiecień", "pierwszego kwietnia", "w kwietniu"],
+            ["maggio", "maj", "pierwszego maja", "w maju"],
+            ["giugno", "czerwiec", "pierwszego czerwca", "w czerwcu"],
+            ["luglio", "lipiec", "pierwszego lipca", "w lipcu"],
+            ["agosto", "sierpień", "pierwszego sierpnia", "w sierpniu"],
+            ["settembre", "wrzesień", "pierwszego września", "we wrześniu"],
+            ["ottobre", "październik", "pierwszego października", "w październiku"],
+            ["novembre", "listopad", "pierwszego listopada", "w listopadzie"],
+            ["dicembre", "grudzień", "pierwszego grudnia", "w grudniu"]
+          ]
+        },
+        {
+          "caption": "Giorno e anno",
+          "headers": ["domanda", "risposta"],
+          "rows": [
+            ["Który dzisiaj jest?", "Dzisiaj jest szósty grudnia."],
+            ["Kiedy?", "Szóstego grudnia."],
+            ["W którym roku?", "W dwa tysiące dwudziestym szóstym roku."],
+            ["Data completa", "szóstego grudnia dwa tysiące dwudziestego szóstego roku"]
+          ]
+        }
+      ],
+      "chain": [
+        {"part": "-ego", "keyword": "LEGO", "stands_for": "quando? il giorno al genitivo"},
+        {"part": "maja", "keyword": "MAIALE", "stands_for": "il mese al genitivo"},
+        {"part": "-ym roku", "keyword": "IMBUTO", "stands_for": "in che anno? locativo"}
+      ],
+      "story": "Un gigantesco castello di LEGO crolla con un fracasso tremendo addosso a un MAIALE che dormiva lì accanto. Il maiale scappa terrorizzato e finisce con la testa infilata in un IMBUTO. Il contadino, ridendo, scrive sul calendario QUANDO è successo: giorno, mese e anno.",
+      "art_direction": "Farmyard, sunny, slapstick. Setup: a towering castle built of toy bricks (LEGO). Beat 1: it collapses with a crash onto a sleeping pig (MAIALE). Beat 2: the pig runs off and gets its head stuck in a funnel (IMBUTO). Punchline: the laughing farmer circles a date on a wall calendar, '1 maja 2026' big: the day it happened.",
+      "banner": "1 maja · w ...ym roku",
+      "examples": [
+        {"pl": "Dzisiaj jest pierwszy maja.", "it": "Oggi è il primo maggio.", "highlight": "pierwszy maja"},
+        {"pl": "Przyjadę piątego czerwca.", "it": "Arriverò il 5 giugno.", "highlight": "piątego czerwca"},
+        {"pl": "Urodziłem się w tysiąc dziewięćset dziewięćdziesiątym roku.", "it": "Sono nato nel 1990.", "highlight": "dziewięćdziesiątym roku"},
+        {"pl": "Mieszkam w Polsce od dwa tysiące dwudziestego roku.", "it": "Vivo in Polonia dal 2020.", "highlight": "dwudziestego roku"},
+        {"pl": "W maju jedziemy nad morze.", "it": "A maggio andiamo al mare.", "highlight": "W maju"}
+      ],
+      "pitfalls": [
+        "Il giorno è un ordinale, non un cardinale: pierwszy maja, non «jeden maj».",
+        "«Il 5 giugno» come momento non vuole preposizioni: piątego czerwca, non «w piąty czerwiec».",
+        "I mesi polacchi si scrivono con la minuscola, come in italiano: 1 maja, w styczniu.",
+        "Nell'anno si declinano solo le ultime parole: w dwa tysiące dwudziestym szóstym roku, non «w dwóch tysiącach»."
+      ]
+    },
+    {
+      "id": "ora-piena",
+      "title": "Che ore sono? Jest druga, o drugiej",
+      "level": "A1",
+      "summary": "L'ora è un ordinale femminile (sottinteso godzina): jest druga; «a che ora?» è o + locativo: o drugiej.",
+      "explanation": "In polacco l'ora si dice con l'ordinale femminile, perché si sottintende godzina (ora): Która jest godzina? Jest pierwsza, jest druga, jest dwunasta, cioè «è la prima, la seconda ora». Per dire a che ora succede qualcosa si usa o + locativo: o pierwszej, o drugiej, o ósmej. Con od... do (dalle... alle) l'ordinale va al genitivo, che al femminile ha la stessa forma del locativo: od dziewiątej do piątej. Negli orari ufficiali si usano le 24 ore e i minuti col cardinale: o czternastej trzydzieści.",
+      "tables": [
+        {
+          "caption": "L'ora piena",
+          "headers": ["ora", "che ore sono?", "a che ora?"],
+          "rows": [
+            ["1:00", "jest pierwsza", "o pierwszej"],
+            ["2:00", "jest druga", "o drugiej"],
+            ["3:00", "jest trzecia", "o trzeciej"],
+            ["4:00", "jest czwarta", "o czwartej"],
+            ["5:00", "jest piąta", "o piątej"],
+            ["7:00", "jest siódma", "o siódmej"],
+            ["8:00", "jest ósma", "o ósmej"],
+            ["12:00", "jest dwunasta", "o dwunastej"],
+            ["14:30", "jest czternasta trzydzieści", "o czternastej trzydzieści"],
+            ["21:00", "jest dwudziesta pierwsza", "o dwudziestej pierwszej"]
+          ]
+        }
+      ],
+      "chain": [
+        {"part": "-a", "keyword": "ANATRA", "stands_for": "che ore sono? jest druga"},
+        {"part": "o", "keyword": "OCA", "stands_for": "a che ora?"},
+        {"part": "-ej", "keyword": "GEISHA", "stands_for": "o + locativo femminile: o drugiej"}
+      ],
+      "story": "Un'ANATRA con una sveglia legata al collo starnazza per tutto il cortile: sono le due! Sveglia un'OCA, che si agita, scivola e va a sbattere contro una GEISHA che serviva il tè con calma. La geisha, per niente turbata, indica l'orologio: il tè si serve ALLE due in punto.",
+      "art_direction": "Japanese-style garden mixed with a farmyard, funny. Setup: a clock shows 2:00. Beat 1: a duck (ANATRA) with an alarm clock around its neck quacks loudly. Beat 2: a goose (OCA) wakes up, panics and slips. Beat 3: it crashes into a calm geisha (GEISHA) pouring tea. Punchline: the geisha points to the clock with a serene smile: tea AT two o'clock sharp.",
+      "banner": "jest druga · o drugiej",
+      "examples": [
+        {"pl": "Jest druga.", "it": "Sono le due.", "highlight": "druga"},
+        {"pl": "Spotkajmy się o ósmej.", "it": "Vediamoci alle otto.", "highlight": "o ósmej"},
+        {"pl": "Pracuję od dziewiątej do piątej.", "it": "Lavoro dalle nove alle cinque.", "highlight": "od dziewiątej do piątej"},
+        {"pl": "Pociąg odjeżdża o czternastej trzydzieści.", "it": "Il treno parte alle 14:30.", "highlight": "o czternastej trzydzieści"},
+        {"pl": "Która jest godzina?", "it": "Che ore sono?", "highlight": "Która"}
+      ],
+      "pitfalls": [
+        "L'ora non è un cardinale: jest druga, non «jest dwa»; o drugiej, non «o dwa».",
+        "Il verbo è al singolare: jest trzecia, mentre in italiano si dice «sono le tre».",
+        "L'una è jest pierwsza: niente «jest jedna»."
+      ]
+    },
+    {
+      "id": "ora-minuti",
+      "title": "Mezz'ora e minuti: wpół do trzeciej, za pięć trzecia",
+      "level": "A2",
+      "summary": "Wpół do + genitivo indica la mezza prima dell'ora (2:30 = wpół do trzeciej), za + minuti «meno», minuti + po + locativo «e».",
+      "explanation": "Nel parlato i minuti si dicono con tre costruzioni. Dopo l'ora: minuti + po + locativo, pięć po trzeciej (3:05), kwadrans po drugiej (2:15). Prima dell'ora: za + minuti + ora al nominativo, za pięć trzecia (2:55), za kwadrans szósta (5:45). La mezza si dice guardando l'ora che sta per arrivare, come in tedesco: wpół do trzeciej, «a metà verso le tre», cioè le 2:30. Per dire «alle» davanti a queste forme si può aggiungere o: o wpół do dziewiątej; con po e za si usano di solito senza o: spotkajmy się pięć po ósmej.",
+      "tables": [
+        {
+          "caption": "Minuti nel parlato",
+          "headers": ["ora", "polacco", "letteralmente"],
+          "rows": [
+            ["3:05", "pięć po trzeciej", "cinque dopo la terza"],
+            ["2:15", "kwadrans po drugiej", "un quarto dopo la seconda"],
+            ["8:20", "dwadzieścia po ósmej", "venti dopo l'ottava"],
+            ["2:30", "wpół do trzeciej", "a metà verso la terza"],
+            ["8:30", "wpół do dziewiątej", "a metà verso la nona"],
+            ["5:45", "za kwadrans szósta", "fra un quarto la sesta"],
+            ["2:55", "za pięć trzecia", "fra cinque la terza"],
+            ["11:50", "za dziesięć dwunasta", "fra dieci la dodicesima"]
+          ]
+        }
+      ],
+      "chain": [
+        {"part": "wpół do", "keyword": "PULCE", "stands_for": "la mezza prima dell'ora: 2:30"},
+        {"part": "za", "keyword": "ZAINO", "stands_for": "meno: mancano minuti"},
+        {"part": "po", "keyword": "POMODORO", "stands_for": "e: minuti dopo l'ora"}
+      ],
+      "story": "Una PULCE salta sul quadrante di un orologio da stazione e si ferma a metà strada verso le tre, a metà proprio come la lancetta. Da lì spicca un balzo dentro lo ZAINO di un viaggiatore in ritardo, che corre al treno. Lo zaino si apre e ne rotola fuori un POMODORO, che si spiaccica sul binario cinque minuti dopo: l'ORA esatta, minuto per minuto.",
+      "art_direction": "Railway station, big clock, frantic comedy. Setup: clock hands at 2:30. Beat 1: a flea (PULCE) hops onto the clock face and sits halfway towards the 3. Beat 2: it jumps into the backpack (ZAINO) of a man running late. Beat 3: the backpack bursts open, a tomato (POMODORO) rolls out and splats on the platform as the clock shows 3:05. Punchline: the clock face with 'za', 'po', 'wpół do' marking minutes before, after and half.",
+      "banner": "wpół do 3 · za 5 · 5 po",
+      "examples": [
+        {"pl": "Jest wpół do trzeciej.", "it": "Sono le due e mezza.", "highlight": "wpół do trzeciej"},
+        {"pl": "Jest za pięć trzecia.", "it": "Sono le tre meno cinque.", "highlight": "za pięć trzecia"},
+        {"pl": "Jest pięć po trzeciej.", "it": "Sono le tre e cinque.", "highlight": "pięć po trzeciej"},
+        {"pl": "Spotkamy się kwadrans po ósmej.", "it": "Ci vediamo alle otto e un quarto.", "highlight": "kwadrans po ósmej"},
+        {"pl": "Film zaczyna się o wpół do dziewiątej.", "it": "Il film comincia alle otto e mezza.", "highlight": "o wpół do dziewiątej"}
+      ],
+      "pitfalls": [
+        "Wpół do trzeciej sono le 2:30, non le 3:30: si guarda sempre all'ora che viene.",
+        "Dopo za l'ora resta al nominativo (za pięć trzecia), dopo po va al locativo (pięć po trzeciej).",
+        "Negli orari di treni e negozi si usa la forma ufficiale: o czternastej trzydzieści, o ósmej piętnaście."
+      ]
+    }
+  ]
+}
