@@ -97,6 +97,23 @@ CREATE TABLE IF NOT EXISTS study_messages (
     effort     TEXT
 );
 CREATE INDEX IF NOT EXISTS study_messages_session ON study_messages (session_id, id);
+
+-- What the reader marks while studying. `kind` says what a mark is and `anchor` (JSON)
+-- where it sits, so later kinds fit in this same table, each with its own anchor: 'text'
+-- is a passage of a web page, found again by its quote plus the text just before and
+-- after it ({"prefix": ..., "suffix": ...}); pen strokes and PDF pages come later.
+CREATE TABLE IF NOT EXISTS study_marks (
+    id         INTEGER PRIMARY KEY,
+    session_id TEXT NOT NULL REFERENCES study_sessions (id) ON DELETE CASCADE,
+    kind       TEXT NOT NULL,                -- 'text' (later: pen strokes, PDF marks)
+    quote      TEXT NOT NULL DEFAULT '',     -- the marked text exactly; empty for a drawing
+    anchor     TEXT NOT NULL DEFAULT '{}',   -- JSON: how to find the place again
+    color      TEXT NOT NULL,                -- 'yellow' | 'green' | 'blue' | 'pink'
+    note       TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS study_marks_session ON study_marks (session_id, id);
 """
 
 DEFAULT_WORDS_PER_DAY = 5

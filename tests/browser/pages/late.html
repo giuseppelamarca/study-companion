@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>Late page</title></head>
+<body><div id="app">Loading…</div>
+<script>
+setTimeout(() => {
+  const p = document.createElement("p");
+  p.textContent = "This text arrives late, after the script has run.";
+  document.getElementById("app").replaceChildren(p);
+}, 2500);
+</script>
+</body></html>

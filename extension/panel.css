@@ -10,6 +10,10 @@
   --danger-bg: #fbe9e7;
   --danger-text: #8a2c1d;
   --code: #efede6;
+  --mark-yellow: #e6bf00;
+  --mark-green: #2fa85a;
+  --mark-blue: #3d84e6;
+  --mark-pink: #e0559b;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -24,6 +28,10 @@
     --danger-bg: #3b211d;
     --danger-text: #f3b4a8;
     --code: #2a2e34;
+    --mark-yellow: #ffd400;
+    --mark-green: #4cc77a;
+    --mark-blue: #6ea6ff;
+    --mark-pink: #ff7ab8;
   }
 }
 * { box-sizing: border-box; }
@@ -83,6 +91,30 @@ button.link { border: none; background: none; padding: 6px 0 0; color: var(--acc
 
 .source { display: block; padding: 8px 12px; font-size: 12px; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .source:hover { color: var(--accent); }
+/* Marks on the studied page */
+.marks { flex: none; border-bottom: 1px solid var(--line); background: var(--surface); }
+.marks > summary { padding: 7px 12px; cursor: pointer; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.marks[open] > summary, .marks > summary:hover { color: var(--accent); }
+.marks-help { margin: 0 12px 8px; font-size: 12px; color: var(--muted); }
+.marks-list { list-style: none; margin: 0; padding: 0 12px 10px; display: flex; flex-direction: column; gap: 6px; max-height: 38vh; overflow-y: auto; }
+.mark { border-left: 4px solid var(--mark); background: var(--bg); border-radius: 6px; padding: 6px 8px; }
+.mark-quote { all: unset; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; font-size: 13px; overflow-wrap: anywhere; }
+.mark-quote:hover { color: var(--accent); }
+.mark.missing .mark-quote { color: var(--muted); }
+.mark-status { margin: 3px 0 0; font-size: 11.5px; color: var(--danger-text); }
+.mark-note { margin: 5px 0 0; padding-left: 8px; border-left: 2px solid var(--line); font-size: 12.5px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.mark-edit textarea { display: block; width: 100%; margin-top: 6px; resize: vertical; border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px; background: var(--surface); font-size: 13px; }
+.mark-edit-buttons { display: flex; gap: 6px; margin-top: 5px; }
+.mark-edit-buttons button, .mark-actions button { font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+.mark-actions { display: flex; align-items: center; gap: 5px; margin-top: 6px; flex-wrap: wrap; }
+.mark-actions .swatch { width: 16px; height: 16px; padding: 0; border-radius: 50%; border: 2px solid var(--surface); background: var(--swatch); box-shadow: 0 0 0 1px var(--line); }
+.mark-actions .swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--text); }
+.mark-actions .spacer { flex: 1; }
+.mark-actions .mark-delete { border: none; background: none; color: var(--muted); }
+.ask-about { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; padding: 5px 4px 5px 8px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 6px; font-size: 12.5px; }
+.ask-about span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ask-about .icon { font-size: 13px; padding: 0 4px; }
+
 .messages { flex: 1; min-height: 0; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
 .message { max-width: 100%; }
 .message.assistant { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px 12px 8px; }

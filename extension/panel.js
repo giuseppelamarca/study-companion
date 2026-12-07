@@ -171,6 +171,7 @@ async function showHome() {
     remove.addEventListener("click", async () => {
       if (!confirm(`Delete "${session.title}"?`)) return;
       try { await api(`/api/study/sessions/${session.id}`, { method: "DELETE" }); } catch (error) { notify(error.message); }
+      refreshPage(session); // its marks leave the page
       showHome();
     });
     item.append(open, remove);
@@ -220,6 +221,7 @@ function renderSession(session) {
   const firstRender = !current || current.id !== session.id;
   const hadMessages = current && current.id === session.id ? current.messages.length : 0;
   current = session;
+  if (firstRender) openMarks(session);
   $("heading").textContent = session.title;
   $("session-link").textContent = session.url;
   $("session-link").href = /^https?:/.test(session.url) ? session.url : "#";
@@ -324,7 +326,9 @@ async function study(selectionOnly) {
 async function sendTurn(kind, text = "") {
   if (!current) return;
   let quote = "";
-  if (kind === "question") {
+  if (kind === "question" && askQuote) {
+    quote = askQuote.slice(0, 8000); // "Ask" on a mark
+  } else if (kind === "question") {
     // A selection counts as "the passage I mean" only if it is on the page being studied.
     const page = await capture().catch(() => null);
     if (page && page.url === current.url) quote = page.selection.slice(0, 8000);
@@ -332,6 +336,7 @@ async function sendTurn(kind, text = "") {
   try {
     const session = await api(`/api/study/sessions/${current.id}/turns`, { method: "POST", body: { kind, text, quote } });
     $("notice").hidden = true;
+    if (kind === "question") clearAsk();
     renderSession(session);
     return true;
   } catch (error) {
@@ -340,6 +345,284 @@ async function sendTurn(kind, text = "") {
     return false;
   }
 }
+
+// ---------- marks ----------
+// marks.js paints the marks on the page and adds new ones (through background.js). Here
+// the open session lists them: click one to scroll the page to it, add a note, ask about
+// it, change its colour or delete it. The panel asks the page which marks it found.
+
+const MARK_COLORS = ["yellow", "green", "blue", "pink"];
+let marks = []; // the open session's marks
+let markStatus = { onPage: false, ready: false, found: [] };
+let editing = null; // { id, draft } while a note is being written
+let askQuote = ""; // the marked passage the next question is about
+let statusTimer = null;
+
+const withoutHash = (url) => String(url || "").split("#")[0];
+const samePage = (a, b) => Boolean(a && b) && (a === b || withoutHash(a) === withoutHash(b));
+
+// Runs `func` in every frame of the tab (or the top frame, if some frames refuse).
+async function inFrames(tabId, func, args = []) {
+  try {
+    return await chrome.scripting.executeScript({ target: { tabId, allFrames: true }, func, args });
+  } catch {
+    try {
+      return await chrome.scripting.executeScript({ target: { tabId }, func, args });
+    } catch {
+      return [];
+    }
+  }
+}
+
+// marks.js is declared for every page, but tabs that were open before the extension was
+// installed or reloaded do not have it yet.
+async function ensureMarker(tabId) {
+  const frames = await inFrames(tabId, () => Boolean(globalThis.__studyCompanionMarks?.alive()));
+  const missing = frames.filter((frame) => !frame.result).map((frame) => frame.frameId);
+  if (!missing.length) return;
+  try {
+    await chrome.scripting.insertCSS({ target: { tabId, frameIds: missing }, files: ["marks.css"] });
+    await chrome.scripting.executeScript({ target: { tabId, frameIds: missing }, files: ["marks.js"] });
+  } catch {
+    // a frame that does not let extensions in
+  }
+}
+
+// If the tab in front shows this session's page, make it load its marks again. With
+// `prefer`, marks made on that page go to this session even if the page has several.
+async function refreshPage(session, { prefer = false } = {}) {
+  const tab = await targetTab().catch(() => null);
+  if (!tab || !session || !samePage(tab.url, session.url)) return;
+  if (prefer) {
+    const { preferred = {} } = await chrome.storage.session.get("preferred");
+    preferred[withoutHash(tab.url)] = session.id;
+    await chrome.storage.session.set({ preferred });
+  }
+  await ensureMarker(tab.id);
+  chrome.tabs.sendMessage(tab.id, { type: "marks:refresh", fresh: true }).catch(() => {});
+}
+
+async function openMarks(session) {
+  marks = [];
+  markStatus = { onPage: false, ready: false, found: [] };
+  editing = null;
+  clearAsk();
+  renderMarks();
+  await refreshPage(session, { prefer: true });
+  loadMarks();
+}
+
+async function loadMarks() {
+  const id = current?.id;
+  if (!id) return;
+  let list;
+  try {
+    list = await api(`/api/study/sessions/${id}/marks`);
+  } catch (error) {
+    notify(error.message);
+    return;
+  }
+  if (current?.id !== id) return;
+  marks = list;
+  renderMarks();
+  refreshMarkStatus();
+}
+
+// Which marks the page found, in page order (from every frame).
+async function refreshMarkStatus() {
+  const id = current?.id;
+  const url = current?.url;
+  if (!id) return;
+  const tab = await targetTab().catch(() => null);
+  let status = { onPage: false, ready: false, found: [] };
+  if (tab && samePage(tab.url, url)) {
+    const frames = await inFrames(tab.id, () => globalThis.__studyCompanionMarks?.state() || null);
+    const mine = frames.map((frame) => frame.result).filter((state) => state && state.sessionId === id);
+    status = { onPage: true, ready: mine.length > 0, found: mine.flatMap((state) => state.found) };
+  }
+  if (current?.id !== id) return;
+  markStatus = status;
+  renderMarks();
+}
+
+function scheduleMarkStatus() {
+  clearTimeout(statusTimer);
+  statusTimer = setTimeout(refreshMarkStatus, 250);
+}
+
+function renderMarks() {
+  $("marks-count").textContent = marks.length ? `(${marks.length})` : "";
+  $("marks-help").hidden = marks.length > 0;
+  $("marks-elsewhere").hidden = !marks.length || markStatus.onPage;
+  // Keep a note being written, and the cursor in it, across redraws.
+  const typing = document.activeElement?.classList.contains("mark-note-input") ? document.activeElement : null;
+  const caret = typing ? [typing.selectionStart, typing.selectionEnd] : null;
+  const place = new Map(markStatus.found.map((id, index) => [id, index]));
+  const rank = (mark) => (place.has(mark.id) ? place.get(mark.id) : Infinity);
+  const sorted = [...marks].sort((a, b) => rank(a) - rank(b) || a.id - b.id);
+  $("marks-list").replaceChildren(...sorted.map(markItem));
+  if (caret) {
+    const input = $("marks-list").querySelector(".mark-note-input");
+    if (input) {
+      input.focus();
+      input.setSelectionRange(...caret);
+    }
+  }
+}
+
+function button(label, onClick, className = "") {
+  const element = Object.assign(document.createElement("button"), { type: "button", textContent: label, className });
+  element.addEventListener("click", onClick);
+  return element;
+}
+
+function markItem(mark) {
+  const item = document.createElement("li");
+  item.className = "mark";
+  item.style.setProperty("--mark", `var(--mark-${MARK_COLORS.includes(mark.color) ? mark.color : "yellow"})`);
+  const missing = markStatus.onPage && markStatus.ready && !markStatus.found.includes(mark.id);
+  item.classList.toggle("missing", missing);
+
+  const quote = button(mark.quote, () => revealMark(mark), "mark-quote");
+  quote.title = missing ? "Not found on the page" : "Show it on the page";
+  item.append(quote);
+  if (missing) {
+    const status = document.createElement("p");
+    status.className = "mark-status";
+    status.textContent = "Not found on the page any more";
+    item.append(status);
+  }
+
+  if (editing && editing.id === mark.id) {
+    const box = document.createElement("div");
+    box.className = "mark-edit";
+    const input = document.createElement("textarea");
+    input.className = "mark-note-input";
+    input.rows = 3;
+    input.maxLength = 4000;
+    input.placeholder = "Your note";
+    input.setAttribute("aria-label", "Note for this mark");
+    input.value = editing.draft;
+    input.addEventListener("input", () => { editing.draft = input.value; });
+    const save = () => changeMark(mark, { note: input.value });
+    const cancel = () => { editing = null; renderMarks(); };
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) save();
+      if (event.key === "Escape") cancel();
+    });
+    const row = document.createElement("div");
+    row.className = "mark-edit-buttons";
+    row.append(button("Save note", save, "primary"), button("Cancel", cancel));
+    box.append(input, row);
+    item.append(box);
+  } else if (mark.note) {
+    const note = document.createElement("p");
+    note.className = "mark-note";
+    note.textContent = mark.note;
+    item.append(note);
+  }
+
+  const actions = document.createElement("div");
+  actions.className = "mark-actions";
+  const ask = button("Ask", () => askAbout(mark));
+  ask.title = "Ask a question about this passage";
+  const note = button(mark.note ? "Edit note" : "Add note", () => {
+    editing = { id: mark.id, draft: mark.note };
+    renderMarks();
+    $("marks-list").querySelector(".mark-note-input")?.focus();
+  });
+  const swatches = MARK_COLORS.map((color) => {
+    const swatch = button("", () => { if (color !== mark.color) changeMark(mark, { color }); }, "swatch");
+    swatch.style.setProperty("--swatch", `var(--mark-${color})`);
+    swatch.title = `Colour: ${color}`;
+    swatch.setAttribute("aria-label", `Colour ${color}`);
+    swatch.setAttribute("aria-pressed", String(color === mark.color));
+    return swatch;
+  });
+  const spacer = document.createElement("span");
+  spacer.className = "spacer";
+  const remove = button("✕", () => deleteMark(mark), "mark-delete");
+  remove.title = "Delete this mark";
+  remove.setAttribute("aria-label", "Delete this mark");
+  actions.append(ask, note, ...swatches, spacer, remove);
+  item.append(actions);
+  return item;
+}
+
+async function revealMark(mark) {
+  const session = current;
+  if (!session) return;
+  const tab = await targetTab().catch(() => null);
+  if (!tab || !samePage(tab.url, session.url)) {
+    notify("Open this session's page to see the mark on it.");
+    return;
+  }
+  const frames = await inFrames(tab.id, (id) => Boolean(globalThis.__studyCompanionMarks?.reveal(id)), [mark.id]);
+  if (frames.some((frame) => frame.result)) {
+    $("notice").hidden = true;
+  } else if (!markStatus.ready) {
+    notify("The page has not loaded its marks. Reload the page and try again.");
+  } else {
+    notify("This passage is not on the page any more. The mark stays here with its note.");
+  }
+}
+
+async function changeMark(mark, change) {
+  const id = current?.id;
+  let saved;
+  try {
+    saved = await api(`/api/study/sessions/${id}/marks/${mark.id}`, { method: "PATCH", body: change });
+  } catch (error) {
+    notify(error.message);
+    return;
+  }
+  if (current?.id !== id) return;
+  marks = marks.map((item) => (item.id === saved.id ? saved : item));
+  if ("note" in change) editing = null;
+  renderMarks();
+  if ("color" in change) refreshPage(current);
+}
+
+async function deleteMark(mark) {
+  if (mark.note && !confirm("Delete this mark and its note?")) return;
+  const id = current?.id;
+  try {
+    await api(`/api/study/sessions/${id}/marks/${mark.id}`, { method: "DELETE" });
+  } catch (error) {
+    notify(error.message);
+    if (error.status !== 404) return;
+  }
+  if (current?.id !== id) return;
+  marks = marks.filter((item) => item.id !== mark.id);
+  if (editing?.id === mark.id) editing = null;
+  renderMarks();
+  refreshPage(current);
+}
+
+// "Ask" on a mark: the next question is about that passage, as with a selection.
+function askAbout(mark) {
+  askQuote = mark.quote;
+  const short = mark.quote.length > 140 ? `${mark.quote.slice(0, 140)}…` : mark.quote;
+  $("ask-about-text").textContent = `About your mark: “${short}”`;
+  $("ask-about").hidden = false;
+  $("question").focus();
+}
+
+function clearAsk() {
+  askQuote = "";
+  $("ask-about").hidden = true;
+}
+
+$("ask-about-clear").addEventListener("click", clearAsk);
+$("marks").addEventListener("toggle", () => chrome.storage.local.set({ marksOpen: $("marks").open }));
+chrome.storage.local.get("marksOpen").then((stored) => { $("marks").open = Boolean(stored.marksOpen); });
+
+// From marks.js (what it found changed) and background.js (a mark was made on the page).
+chrome.runtime.onMessage.addListener((message) => {
+  if (!message || !current || views.session.hidden) return;
+  if (message.type === "marks:changed" && message.sessionId === current.id) loadMarks();
+  else if (message.type === "marks:painted") scheduleMarkStatus();
+});
 
 // ---------- settings ----------
 
@@ -456,9 +739,13 @@ $("question").addEventListener("keydown", (event) => {
 });
 
 // Keep the "This page" card in step with the tab in front.
-chrome.tabs.onActivated.addListener(() => { if (!views.home.hidden) showHome(); });
+chrome.tabs.onActivated.addListener(() => {
+  if (!views.home.hidden) showHome();
+  else if (!views.session.hidden) scheduleMarkStatus();
+});
 chrome.tabs.onUpdated.addListener((_id, change, tab) => {
   if (tab.active && (change.title || change.url) && !views.home.hidden) refreshPageCard();
+  if (tab.active && (change.status === "complete" || change.url) && !views.session.hidden) scheduleMarkStatus();
 });
 // Coming back to the panel: another computer may have moved the session on.
 document.addEventListener("visibilitychange", () => {

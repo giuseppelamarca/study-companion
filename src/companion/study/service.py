@@ -23,6 +23,8 @@ log = logging.getLogger(__name__)
 
 JOB_NAME = "study"
 KINDS = ("deeper", "question", "add", "mindmap")
+# Requests that carry the reader's marks (an added screen is new material, not a question).
+WITH_MARKS = ("deeper", "question", "mindmap")
 MAX_QUESTION_CHARS = 4000
 
 
@@ -131,6 +133,9 @@ class StudyService:
             prompt = prompts.question_prompt(text, quote)
             shown = (f"> {quote}\n\n" if quote else "") + text
             store.update_session(self.conn, session_id, status="working", error=None)
+        if kind in WITH_MARKS:
+            # Both backends get the same prompt text, so this is all it takes for either.
+            prompt += prompts.marks_section(store.marks(self.conn, session_id))
         store.add_message(self.conn, session_id, "user", kind, shown)
         self._spawn(session_id, prompt, kind)
 

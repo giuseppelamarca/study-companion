@@ -1,7 +1,9 @@
-"""SQLite records for study sessions: what the side panel lists and shows."""
+"""SQLite records for study sessions: what the side panel lists and shows, and the marks
+the reader makes on the page."""
 
 from __future__ import annotations
 
+import json
 import sqlite3
 import uuid
 from datetime import datetime, timezone
@@ -70,6 +72,106 @@ def messages(conn: sqlite3.Connection, session_id: str) -> list[sqlite3.Row]:
     return conn.execute(
         "SELECT * FROM study_messages WHERE session_id = ? ORDER BY id", (session_id,)
     ).fetchall()
+
+
+def session_urls(conn: sqlite3.Connection) -> list[sqlite3.Row]:
+    """Every session's address, newest first: how the extension knows a page is studied."""
+    return conn.execute(
+        "SELECT id, url FROM study_sessions ORDER BY updated_at DESC, rowid DESC"
+    ).fetchall()
+
+
+# --- marks -------------------------------------------------------------------
+
+MARK_KINDS = ("text",)
+MARK_COLORS = ("yellow", "green", "blue", "pink")
+MAX_MARKS = 1000  # per session
+
+
+def _touch(conn: sqlite3.Connection, session_id: str, now: str) -> None:
+    conn.execute("UPDATE study_sessions SET updated_at = ? WHERE id = ?", (now, session_id))
+
+
+def add_mark(
+    conn: sqlite3.Connection,
+    session_id: str,
+    kind: str,
+    quote: str,
+    anchor: dict[str, Any],
+    color: str,
+    note: str = "",
+) -> int:
+    if kind not in MARK_KINDS:
+        raise ValueError(f"kind must be one of {MARK_KINDS}")
+    if color not in MARK_COLORS:
+        raise ValueError(f"color must be one of {MARK_COLORS}")
+    now = _now()
+    cur = conn.execute(
+        "INSERT INTO study_marks (session_id, kind, quote, anchor, color, note, created_at, "
+        "updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        (session_id, kind, quote, json.dumps(anchor, ensure_ascii=False), color, note, now, now),
+    )
+    _touch(conn, session_id, now)
+    conn.commit()
+    return int(cur.lastrowid)
+
+
+def marks(conn: sqlite3.Connection, session_id: str) -> list[sqlite3.Row]:
+    """A session's marks in the order they were made."""
+    return conn.execute(
+        "SELECT * FROM study_marks WHERE session_id = ? ORDER BY id", (session_id,)
+    ).fetchall()
+
+
+def count_marks(conn: sqlite3.Connection, session_id: str) -> int:
+    row = conn.execute("SELECT COUNT(*) FROM study_marks WHERE session_id = ?", (session_id,))
+    return int(row.fetchone()[0])
+
+
+def get_mark(conn: sqlite3.Connection, session_id: str, mark_id: int) -> sqlite3.Row | None:
+    return conn.execute(
+        "SELECT * FROM study_marks WHERE session_id = ? AND id = ?", (session_id, mark_id)
+    ).fetchone()
+
+
+def update_mark(
+    conn: sqlite3.Connection,
+    session_id: str,
+    mark_id: int,
+    *,
+    note: str | None = None,
+    color: str | None = None,
+) -> bool:
+    """Change a mark's note and/or colour. False if the session has no such mark."""
+    if get_mark(conn, session_id, mark_id) is None:
+        return False
+    fields: dict[str, Any] = {}
+    if note is not None:
+        fields["note"] = note
+    if color is not None:
+        if color not in MARK_COLORS:
+            raise ValueError(f"color must be one of {MARK_COLORS}")
+        fields["color"] = color
+    if fields:
+        now = fields["updated_at"] = _now()
+        assignments = ", ".join(f"{name} = ?" for name in fields)
+        conn.execute(
+            f"UPDATE study_marks SET {assignments} WHERE session_id = ? AND id = ?",
+            (*fields.values(), session_id, mark_id),
+        )
+        _touch(conn, session_id, now)
+        conn.commit()
+    return True
+
+
+def delete_mark(conn: sqlite3.Connection, session_id: str, mark_id: int) -> bool:
+    cur = conn.execute(
+        "DELETE FROM study_marks WHERE session_id = ? AND id = ?", (session_id, mark_id)
+    )
+    if cur.rowcount:
+        _touch(conn, session_id, _now())
+    conn.commit()
+    return cur.rowcount == 1
 
 
 def fail_interrupted(conn: sqlite3.Connection) -> int:

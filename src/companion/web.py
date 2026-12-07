@@ -49,6 +49,29 @@ class NewTurn(BaseModel):
     quote: str = Field(default="", max_length=8000)
 
 
+MarkColor = Literal["yellow", "green", "blue", "pink"]
+
+
+class TextAnchor(BaseModel):
+    """Where a text mark sits: the page text just before and just after the quote."""
+
+    prefix: str = Field(default="", max_length=200)
+    suffix: str = Field(default="", max_length=200)
+
+
+class NewPageMark(BaseModel):
+    kind: Literal["text"] = "text"
+    quote: str = Field(max_length=5000)
+    anchor: TextAnchor = Field(default_factory=TextAnchor)
+    color: MarkColor = "yellow"
+    note: str = Field(default="", max_length=4000)
+
+
+class PageMarkChange(BaseModel):
+    color: MarkColor | None = None
+    note: str | None = Field(default=None, max_length=4000)
+
+
 class Mark(BaseModel):
     word: str = Field(max_length=200)
     mark: Literal["knew", "shaky", "forgot"]
@@ -208,6 +231,19 @@ def _session_json(row: Any, messages: list[Any] | None = None) -> dict[str, Any]
             for m in messages
         ]
     return data
+
+
+def _mark_json(row: Any) -> dict[str, Any]:
+    return {
+        "id": row["id"],
+        "kind": row["kind"],
+        "quote": row["quote"],
+        "anchor": json.loads(row["anchor"] or "{}"),
+        "color": row["color"],
+        "note": row["note"],
+        "created_at": row["created_at"],
+        "updated_at": row["updated_at"],
+    }
 
 
 def create_app(
@@ -535,7 +571,66 @@ def create_app(
         row = session_or_404(service, session_id)
         if row["status"] == "working":
             raise HTTPException(409, "Still writing an answer. Try again when it is done.")
-        store.delete_session(service.conn, session_id)
+        store.delete_session(service.conn, session_id)  # its marks go with it
         shutil.rmtree(settings.study_dir / session_id, ignore_errors=True)
+
+    # ---------- marks on the studied page ----------
+
+    @app.get("/api/study/urls", dependencies=[Depends(authorize)])
+    async def studied_urls(service: StudyService = Depends(study)) -> list[dict[str, Any]]:
+        # The extension asks for the whole list now and then and looks pages up itself, so
+        # the addresses you browse are never sent here one by one.
+        return [{"id": row["id"], "url": row["url"]} for row in store.session_urls(service.conn)]
+
+    def mark_or_404(service: StudyService, session_id: str, mark_id: int) -> Any:
+        row = store.get_mark(service.conn, session_id, mark_id)
+        if row is None:
+            raise HTTPException(404, "No such mark.")
+        return row
+
+    @app.get("/api/study/sessions/{session_id}/marks", dependencies=[Depends(authorize)])
+    async def list_marks(session_id: str, service: StudyService = Depends(study)) -> list[dict[str, Any]]:
+        session_or_404(service, session_id)
+        return [_mark_json(row) for row in store.marks(service.conn, session_id)]
+
+    @app.post(
+        "/api/study/sessions/{session_id}/marks", status_code=201, dependencies=[Depends(authorize)]
+    )
+    async def add_mark(
+        session_id: str, body: NewPageMark, service: StudyService = Depends(study)
+    ) -> dict[str, Any]:
+        session_or_404(service, session_id)
+        quote = body.quote.strip()
+        if not quote:
+            raise HTTPException(422, "The marked text is empty.")
+        if store.count_marks(service.conn, session_id) >= store.MAX_MARKS:
+            raise HTTPException(422, f"This session already has {store.MAX_MARKS} marks.")
+        mark_id = store.add_mark(
+            service.conn, session_id, body.kind, quote, body.anchor.model_dump(), body.color,
+            body.note.strip(),
+        )
+        return _mark_json(mark_or_404(service, session_id, mark_id))
+
+    @app.patch(
+        "/api/study/sessions/{session_id}/marks/{mark_id}", dependencies=[Depends(authorize)]
+    )
+    async def change_mark(
+        session_id: str, mark_id: int, body: PageMarkChange, service: StudyService = Depends(study)
+    ) -> dict[str, Any]:
+        session_or_404(service, session_id)
+        note = body.note.strip() if body.note is not None else None
+        if not store.update_mark(service.conn, session_id, mark_id, note=note, color=body.color):
+            raise HTTPException(404, "No such mark.")
+        return _mark_json(mark_or_404(service, session_id, mark_id))
+
+    @app.delete(
+        "/api/study/sessions/{session_id}/marks/{mark_id}",
+        status_code=204,
+        dependencies=[Depends(authorize)],
+    )
+    async def delete_mark(session_id: str, mark_id: int, service: StudyService = Depends(study)) -> None:
+        session_or_404(service, session_id)
+        if not store.delete_mark(service.conn, session_id, mark_id):
+            raise HTTPException(404, "No such mark.")
 
     return app

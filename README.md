@@ -10,7 +10,9 @@ phase.
 | 1 · Polish words, text only: daily job, word cards, word memory in SQLite | Done |
 | 2 · Words page in the browser, animated pictures drawn by Claude, prompt caching | Done |
 | 3 · Study companion in Chrome: side panel, overview, more detail, questions | Done |
-| 4 · PDFs | Next |
+| 3a · Marks: highlight passages on a web page, with notes, kept with the session | Done |
+| 3b · Pen layer: draw over a page with mouse or pen | Next |
+| 4 · PDFs: a viewer inside the extension, with marks and the pen | After the pen layer |
 | 5 · Mind maps, linking the two tools | Later |
 
 ## What it does
@@ -25,8 +27,10 @@ you already have are never picked again. A second tab teaches the grammar the sa
 The study companion is a Chrome side panel. "Study this page" sends the page text to the
 mini PC, which answers with a short overview: what the topic is, the key terms, what to
 expect. "More detail" goes one level deeper each time. You can ask a question, and if you
-select a passage on the page first, the question is about that passage. Sessions are kept
-on the mini PC, so any computer with the extension sees them and can carry on.
+select a passage on the page first, the question is about that passage. While you read
+the page itself you can mark passages, add notes to them, and find them again days later.
+Sessions and marks are kept on the mini PC, so any computer with the extension sees them
+and can carry on.
 
 ## The words page
 
@@ -209,6 +213,40 @@ Install the extension on each computer:
 3. Click the extension's icon to open the side panel. The first time, it asks for the mini
    PC's address (`http://<Tailscale address>:8765`) and the access token.
 
+After pulling a new version (`git pull`), update the extension on each computer: open
+`chrome://extensions` and press the reload arrow on the Study Companion card. Then reload
+the pages you have open, so they get the new page script (marks); the panel also adds it
+to a page when you open that page's session. The version on the card shows which one you
+run (0.4.0 brings marks).
+
+### Marks
+
+Once a page has a study session, select text on the page and a small bar appears next to
+it: press "Mark", or a colour, and the passage is painted and saved with the session. The
+next time you open the page, a day or a week later, on this computer or another, the marks
+are painted again. Nothing needs to be open for that: a small script (`extension/marks.js`)
+runs on every page, stays idle unless the page has a session, and paints with the
+browser's Custom Highlight API, so the page itself is never changed.
+
+The session view in the side panel lists the marks under "Marks", in page order. Click a
+mark to scroll the page to it; each one can get a note, a different colour, a question
+("Ask" sends the passage like a selection) or be deleted. A mark whose text is no longer
+on the page stays in the list, shown as not found. Every "More detail", question and mind
+map sends the marked passages and their notes along, so the answers lean on what you
+found important.
+
+How a mark is found again: it is stored as the exact text plus about 60 characters before
+and after it. On each visit the page text is searched for the quote, and where it appears
+more than once, the place whose surroundings match best wins. If the page changed so much
+that the quote is gone, the mark is listed as not found. Pages that load their text late
+are searched again as they change.
+
+To know whether a page has a session, the extension fetches the list of studied addresses
+(`/api/study/urls`) at most once a minute and looks the page up itself, so the mini PC is
+not told every page you open. Marks of one page live in `study_marks` in the database,
+with a `kind` and a JSON `anchor` so pen strokes and PDF pages can be added later; deleting
+a session deletes its marks.
+
 The study companion runs on your Claude plan by default (`STUDY_BACKEND=subscription`),
 signed in with the same `CLAUDE_CODE_OAUTH_TOKEN` as the Polish job: nothing is billed per
 request, and each turn counts against your plan's usage limits, shared with Claude Code.
@@ -219,7 +257,8 @@ instead; then the cap applies.
 
 Limits of this version: PDFs are not read yet (phase 4); a page over 400,000 characters is
 refused, so select the part you want and use "Study only the text I selected"; one session
-answers one request at a time.
+answers one request at a time. Marks work on web pages only (not on PDFs, not inside text
+fields or editors), and need Chrome 105 or later to be painted.
 
 ## Daily use
 
@@ -287,3 +326,9 @@ The tests never call the real API. Most use a scripted fake client or agent. Two
 the real SDKs against a local stand-in server: `test_sdk_roundtrip.py` (Messages API) and
 `test_agent_sdk_roundtrip.py` (Agent SDK, which starts its bundled Claude Code program, so
 it takes a few seconds).
+
+`tests/browser/run.sh` checks the marks in a real (headless) Chrome with the unpacked
+extension: painting, finding marks again after a reload or a page change, the Mark bar,
+and the panel's list. It runs entirely in Docker against a throwaway server with seeded
+sessions, never the real one, and needs the image (`docker compose build web`) and
+`ghcr.io/puppeteer/puppeteer`.

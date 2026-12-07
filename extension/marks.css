@@ -1,0 +1,10 @@
+/* Study Companion marks, painted with the CSS Custom Highlight API (see marks.js): the
+   page's own elements are never changed. Only these named highlights are styled. */
+::highlight(study-companion-yellow) { background-color: rgba(255, 212, 0, 0.45); }
+::highlight(study-companion-green) { background-color: rgba(60, 200, 110, 0.38); }
+::highlight(study-companion-blue) { background-color: rgba(70, 150, 255, 0.36); }
+::highlight(study-companion-pink) { background-color: rgba(255, 90, 170, 0.36); }
+::highlight(study-companion-focus) {
+  background-color: rgba(255, 140, 0, 0.55);
+  text-decoration: underline 3px rgb(230, 100, 0);
+}

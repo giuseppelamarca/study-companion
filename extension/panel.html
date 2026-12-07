@@ -33,6 +33,12 @@
   <!-- One study session -->
   <main id="view-session" hidden>
     <a id="session-link" class="source" target="_blank" rel="noopener noreferrer"></a>
+    <details id="marks" class="marks">
+      <summary>Marks <span id="marks-count"></span></summary>
+      <p id="marks-help" class="marks-help">Select text on the page and press Mark. Your marks and notes go with "More detail", your questions and the mind map.</p>
+      <p id="marks-elsewhere" class="marks-help" hidden>Open this session's page to see where the marks are.</p>
+      <ul id="marks-list" class="marks-list"></ul>
+    </details>
     <div id="messages" class="messages"></div>
     <div id="working" class="working" hidden><span class="spinner"></span><span id="working-text">Reading the page…</span></div>
     <div id="session-error" class="notice" role="alert" hidden></div>
@@ -41,6 +47,10 @@
         <button id="deeper" type="button" class="primary">More detail</button>
         <button id="add-screen" type="button" title="For courses shown one screen at a time: add the screen in front of you to this session">Add this screen</button>
         <button id="make-map" type="button" title="Turn everything in this session into a mind map">Mind map</button>
+      </div>
+      <div id="ask-about" class="ask-about" hidden>
+        <span id="ask-about-text"></span>
+        <button id="ask-about-clear" type="button" class="icon" title="Ask about something else" aria-label="Do not ask about this mark">&#10005;</button>
       </div>
       <textarea id="question" rows="2" placeholder="Ask a question. Select text on the page first to ask about that passage."></textarea>
       <button id="ask" type="submit">Ask</button>

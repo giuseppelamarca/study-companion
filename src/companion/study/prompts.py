@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any, Iterable, Mapping
+
 # Rough guard against sending a whole book by accident. About 100k tokens of English.
 MAX_SOURCE_CHARS = 400_000
 
@@ -62,6 +64,45 @@ def add_part_prompt(title: str, url: str, text: str) -> str:
         "came before. From now on, \"more detail\" and my questions cover all the parts "
         "so far.\n\n"
         f"Title: {title}\nAddress: {url}\n\n<page>\n{text}\n</page>"
+    )
+
+
+MAX_MARKS_CHARS = 8000  # all marks together, per request
+MAX_MARK_QUOTE_CHARS = 1200  # one marked passage
+
+
+def marks_section(marks: Iterable[Mapping[str, Any]]) -> str:
+    """The passages the reader marked on the page, with their notes, to add to a request.
+
+    Sent with every "more detail", question and mind map, so the answer can lean on what
+    the reader found important. Empty when there are no text marks.
+    """
+    entries: list[str] = []
+    used = left_out = 0
+    for mark in marks:
+        if mark["kind"] != "text":
+            continue
+        quote = " ".join(mark["quote"].split())
+        if not quote:
+            continue
+        if len(quote) > MAX_MARK_QUOTE_CHARS:
+            quote = quote[:MAX_MARK_QUOTE_CHARS] + "…"
+        entry = f'- "{quote}"'
+        note = " ".join((mark["note"] or "").split())
+        if note:
+            entry += f"\n  My note: {note}"
+        if used + len(entry) > MAX_MARKS_CHARS:
+            left_out += 1
+            continue
+        entries.append(entry)
+        used += len(entry)
+    if not entries:
+        return ""
+    more = f"\n({left_out} more marks left out for length.)" if left_out else ""
+    return (
+        "\n\nWhile reading, I marked these passages on the page (some with a note). They "
+        "show what I found important or hard: lean on them where they fit, without simply "
+        "repeating them.\n<marks>\n" + "\n".join(entries) + more + "\n</marks>"
     )
 
 

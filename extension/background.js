@@ -1,2 +1,129 @@
-// Clicking the toolbar icon opens the side panel. Everything else happens in panel.js.
+// Clicking the toolbar icon opens the side panel; panel.js does the studying.
+//
+// This worker also serves marks.js, the script that marks passages on pages. It looks up
+// the study session for the tab's address and talks to the mini PC for it, so the page
+// script never holds the address or the token. It looks the address up in a list of all
+// studied addresses fetched now and then, so the mini PC is not told every page you open.
 chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(console.error);
+
+const PAGES_TTL_MS = 60_000;
+const MARKS_TTL_MS = 3_000; // the frames of one page ask together
+
+let pagesRequest = null; // { at, promise } for the list of studied addresses
+const marksRequests = new Map(); // session id -> { at, promise }
+
+async function api(path, { method = "GET", body } = {}) {
+  const { config } = await chrome.storage.local.get("config");
+  if (!config || !config.server) throw new Error("Open the Study Companion panel and set the mini PC address first.");
+  let response;
+  try {
+    response = await fetch(config.server.replace(/\/+$/, "") + path, {
+      method,
+      headers: {
+        "X-Companion": "1",
+        ...(body ? { "Content-Type": "application/json" } : {}),
+        ...(config.token ? { Authorization: `Bearer ${config.token}` } : {}),
+      },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    throw new Error("Cannot reach the mini PC.");
+  }
+  if (response.status === 204) return null;
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : `The server answered ${response.status}.`);
+  return data;
+}
+
+const RETRY_MS = 15_000; // after a failure (mini PC off or out of reach)
+
+// Remember a request for a while; a failed one only briefly, so pages opened while the
+// mini PC is unreachable do not each try again.
+function cached(entry, ttl, fresh, start) {
+  if (!fresh && entry && Date.now() - entry.at < ttl) return entry;
+  const promise = start();
+  const next = { at: Date.now(), promise };
+  promise.catch(() => { next.at = Date.now() - ttl + Math.min(ttl, RETRY_MS); });
+  return next;
+}
+
+// The worker sleeps when idle and forgets everything, so the list also goes to session storage.
+async function studiedPages(fresh) {
+  if (!fresh && !pagesRequest) {
+    const { studied } = await chrome.storage.session.get("studied");
+    if (studied && Date.now() - studied.at < PAGES_TTL_MS) pagesRequest = { at: studied.at, promise: Promise.resolve(studied.pages) };
+  }
+  const before = pagesRequest;
+  pagesRequest = cached(pagesRequest, PAGES_TTL_MS, fresh, () => api("/api/study/urls"));
+  if (pagesRequest !== before) {
+    const { at, promise } = pagesRequest;
+    promise.then((pages) => chrome.storage.session.set({ studied: { at, pages } })).catch(() => {});
+  }
+  return pagesRequest.promise;
+}
+
+const withoutHash = (url) => String(url || "").split("#")[0];
+
+// The session for a page: same address, else same address without the #part. With more
+// than one, the one last opened in the panel for this page, else the most recent.
+async function sessionFor(url, fresh) {
+  if (!/^(https?|file):/i.test(url || "")) return null;
+  const pages = await studiedPages(fresh);
+  const exact = pages.filter((page) => page.url === url);
+  const same = exact.length ? exact : pages.filter((page) => withoutHash(page.url) === withoutHash(url));
+  if (!same.length) return null;
+  const { preferred = {} } = await chrome.storage.session.get("preferred");
+  return same.find((page) => page.id === preferred[withoutHash(url)]) || same[0];
+}
+
+function marksOf(sessionId, fresh) {
+  const entry = cached(marksRequests.get(sessionId), MARKS_TTL_MS, fresh,
+    () => api(`/api/study/sessions/${encodeURIComponent(sessionId)}/marks`));
+  marksRequests.set(sessionId, entry);
+  return entry.promise;
+}
+
+const text = (value, max) => String(value || "").slice(0, max);
+
+async function handle(message, sender) {
+  // The session always comes from the tab's own address, never from the message.
+  const url = sender.tab && sender.tab.url;
+  if (message.type === "marks:load") {
+    const session = await sessionFor(url, message.fresh);
+    if (!session) return { session: null, marks: [] };
+    return { session: { id: session.id }, marks: await marksOf(session.id, message.fresh) };
+  }
+  if (message.type === "marks:add") {
+    const session = await sessionFor(url, false);
+    if (!session) throw new Error("This page has no study session.");
+    const mark = message.mark || {};
+    const saved = await api(`/api/study/sessions/${encodeURIComponent(session.id)}/marks`, {
+      method: "POST",
+      body: {
+        kind: "text",
+        quote: text(mark.quote, 5000),
+        anchor: { prefix: text(mark.anchor && mark.anchor.prefix, 200), suffix: text(mark.anchor && mark.anchor.suffix, 200) },
+        color: mark.color,
+      },
+    });
+    marksRequests.delete(session.id);
+    // For the side panel, if it is open.
+    chrome.runtime.sendMessage({ type: "marks:changed", sessionId: session.id }).catch(() => {});
+    return { mark: saved };
+  }
+  return undefined;
+}
+
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (!message || (message.type !== "marks:load" && message.type !== "marks:add")) return false;
+  handle(message, sender).then(
+    (reply) => sendResponse({ ok: true, ...reply }),
+    (error) => sendResponse({ ok: false, error: error.message }),
+  );
+  return true; // answering later
+});
+
+// Single-page sites change the address without loading a new page: look again.
+chrome.tabs.onUpdated.addListener((tabId, change) => {
+  if (change.url) chrome.tabs.sendMessage(tabId, { type: "marks:refresh" }).catch(() => {});
+});
