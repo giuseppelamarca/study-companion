@@ -15,6 +15,14 @@ from companion.config import Settings  # noqa: E402
 TODAY = date(2026, 12, 7)
 
 
+@pytest.fixture(autouse=True)
+def no_shipped_pool(tmp_path, monkeypatch):
+    """Tests script which words Claude answers with, so the real word pool stays out."""
+    from companion.polish import content
+
+    monkeypatch.setattr(content, "POOL_DIR", tmp_path / "no-pool")
+
+
 @pytest.fixture
 def conn():
     connection = db.connect(":memory:")

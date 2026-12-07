@@ -14,7 +14,7 @@ from typing import Any, Callable
 
 from .. import costs, db
 from ..config import Settings
-from . import art, pipeline, subscription
+from . import art, grammar, pipeline, subscription
 
 log = logging.getLogger(__name__)
 
@@ -109,6 +109,60 @@ class PolishJobs:
         finally:
             self._set(finished_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
             conn.close()
+
+    def wait(self, timeout: float | None = None) -> None:
+        thread = self._thread
+        if thread is not None:
+            thread.join(timeout)
+
+
+class GrammarArtJobs:
+    """Draw one grammar lesson's cartoon when the page asks for it, one at a time."""
+
+    def __init__(
+        self,
+        settings: Settings,
+        client_factory: Callable[[], Any] = default_client,
+        today: Callable[[], date] = date.today,
+    ) -> None:
+        self.settings = settings
+        self.client_factory = client_factory
+        self.today = today
+        self._lock = threading.Lock()
+        self._thread: threading.Thread | None = None
+        self._status: dict[str, Any] = {"state": "idle", "lesson": None, "message": ""}
+
+    def status(self) -> dict[str, Any]:
+        with self._lock:
+            return dict(self._status)
+
+    def start(self, lesson_id: str) -> bool:
+        """Start drawing. False if a cartoon is already being drawn."""
+        with self._lock:
+            if self._status["state"] == "running":
+                return False
+            self._status = {"state": "running", "lesson": lesson_id, "message": "Drawing the cartoon…"}
+            self._thread = threading.Thread(target=self._run, args=(lesson_id,), daemon=True)
+            self._thread.start()
+            return True
+
+    def _run(self, lesson_id: str) -> None:
+        conn = db.connect(self.settings.db_path)
+        try:
+            client = self.client_factory() if self.settings.polish_backend == "api" else None
+            result = grammar.draw_lessons(conn, client, self.settings, self.today(), only=[lesson_id])
+            if result.drawn:
+                state, message = "done", "The cartoon is ready."
+            else:
+                state, message = "error", result.failed.get(lesson_id, "No cartoon was drawn.")
+        except Exception as exc:  # noqa: BLE001 - the page must always learn how it ended
+            if not isinstance(exc, (costs.BudgetExceeded, subscription.SubscriptionError)):
+                log.exception("Grammar cartoon failed")
+            state, message = "error", describe_error(exc)
+        finally:
+            conn.close()
+        with self._lock:
+            self._status = {"state": state, "lesson": lesson_id, "message": message}
 
     def wait(self, timeout: float | None = None) -> None:
         thread = self._thread

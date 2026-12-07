@@ -258,7 +258,7 @@ def scene_request(card: sqlite3.Row) -> str:
     )
 
 
-def call_claude(client: Any, settings: Settings, card: sqlite3.Row) -> Any:
+def call_claude(client: Any, settings: Settings, prompt: str) -> Any:
     request: dict[str, Any] = {
         "model": settings.art_model,
         "max_tokens": MAX_TOKENS,
@@ -267,7 +267,7 @@ def call_claude(client: Any, settings: Settings, card: sqlite3.Row) -> Any:
         "system": [
             {"type": "text", "text": ART_SYSTEM_PROMPT, "cache_control": {"type": "ephemeral"}}
         ],
-        "messages": [{"role": "user", "content": scene_request(card)}],
+        "messages": [{"role": "user", "content": prompt}],
         "thinking": {"type": "adaptive"},
         "output_config": {"effort": settings.art_effort, "format": OUTPUT_FORMAT},
     }
@@ -277,12 +277,17 @@ def call_claude(client: Any, settings: Settings, card: sqlite3.Row) -> Any:
 
 
 def ask_on_api(
-    conn: sqlite3.Connection, client: Any, settings: Settings, card: sqlite3.Row, today: date
+    conn: sqlite3.Connection,
+    client: Any,
+    settings: Settings,
+    prompt: str,
+    today: date,
+    job: str = JOB_NAME,
 ) -> tuple[Any, float]:
     """The drawing request on the Messages API. Returns (parsed answer, cost)."""
-    response = call_claude(client, settings, card)
+    response = call_claude(client, settings, prompt)
     cost = costs.record_usage(
-        conn, day=today, job=JOB_NAME, requested_model=settings.art_model, response=response
+        conn, day=today, job=job, requested_model=settings.art_model, response=response
     )
     if response.stop_reason == "refusal":
         raise ArtError("Claude declined to draw this scene.")
@@ -296,21 +301,54 @@ def ask_on_api(
 
 
 def ask_on_plan(
-    conn: sqlite3.Connection, settings: Settings, card: sqlite3.Row, today: date
+    conn: sqlite3.Connection, settings: Settings, prompt: str, today: date, job: str = JOB_NAME
 ) -> tuple[Any, float]:
     """The drawing request through Claude Code on the Claude plan. Returns (answer, cost)."""
     try:
         answer = subscription.ask(
             settings,
             system_prompt=ART_SYSTEM_PROMPT,
-            prompt=scene_request(card),
+            prompt=prompt,
             schema=OUTPUT_FORMAT["schema"],
             model=settings.art_model,
             effort=settings.art_effort,
         )
     except subscription.AnswerError as exc:
         raise ArtError(str(exc)) from exc
-    return answer.data, subscription.record(conn, day=today, job=JOB_NAME, answer=answer)
+    return answer.data, subscription.record(conn, day=today, job=job, answer=answer)
+
+
+def draw_cartoon(
+    conn: sqlite3.Connection,
+    client: Any,
+    settings: Settings,
+    prompt: str,
+    relative: str,
+    today: date,
+    job: str = JOB_NAME,
+) -> tuple[str, str | None, float]:
+    """Ask for one cartoon and save it under images/<relative>.
+
+    Returns (alt text, soundtrack as JSON or None, cost). Raises ArtError for a failed
+    drawing; subscription.SubscriptionError when Claude Code cannot work at all.
+    """
+    if settings.polish_backend == "subscription":
+        # No money cap on the plan: it bills nothing per request.
+        answer, cost = ask_on_plan(conn, settings, prompt, today, job)
+    else:
+        costs.check_budget(conn, today, settings.daily_budget_usd)
+        answer, cost = ask_on_api(conn, client, settings, prompt, today, job)
+    try:
+        svg = sanitize(answer["svg"])
+    except (ValueError, KeyError, TypeError) as exc:
+        raise ArtError(f"Unusable drawing: {exc}") from exc
+    soundtrack = clean_soundtrack(answer.get("soundtrack"))
+    path = images_dir(settings) / relative
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(svg, encoding="utf-8")
+    tmp.replace(path)  # never leave a half-written picture behind
+    return str(answer.get("alt", ""))[:300], json.dumps(soundtrack) if soundtrack else None, cost
 
 
 def draw_card(
@@ -321,32 +359,13 @@ def draw_card(
     Raises ArtError for a failed drawing; subscription.SubscriptionError when Claude Code
     cannot work at all, which stops the run.
     """
-    if settings.polish_backend == "subscription":
-        # No money cap on the plan: it bills nothing per request.
-        answer, cost = ask_on_plan(conn, settings, card, today)
-    else:
-        costs.check_budget(conn, today, settings.daily_budget_usd)
-        answer, cost = ask_on_api(conn, client, settings, card, today)
-    try:
-        svg = sanitize(answer["svg"])
-    except (ValueError, KeyError, TypeError) as exc:
-        raise ArtError(f"Unusable drawing: {exc}") from exc
-    soundtrack = clean_soundtrack(answer.get("soundtrack"))
-
     relative = f"polish/{card['id']}.svg"
-    path = images_dir(settings) / relative
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(svg, encoding="utf-8")
-    tmp.replace(path)  # never leave a half-written picture behind
+    alt, soundtrack, cost = draw_cartoon(
+        conn, client, settings, scene_request(card), relative, today
+    )
     conn.execute(
         "UPDATE words SET image_path = ?, image_alt = ?, image_sound = ? WHERE id = ?",
-        (
-            relative,
-            str(answer.get("alt", ""))[:300],
-            json.dumps(soundtrack) if soundtrack else None,
-            card["id"],
-        ),
+        (relative, alt, soundtrack, card["id"]),
     )
     conn.commit()
     return cost

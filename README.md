@@ -15,12 +15,12 @@ phase.
 
 ## What it does
 
-Each morning `companion polish run` asks Claude for your new words. Claude answers by
-calling one tool, `save_word_card`, once per word. Each card has the word, translation,
-part of speech, an example sentence, a sound-alike keyword from a language you speak, a
-mnemonic scene that ties the keyword to the meaning, and an image prompt (stored now,
-drawn in phase 2). Cards go into SQLite, and words you already have are never picked
-again.
+Each morning `companion polish run` asks Claude for the cards of your new words. Each card
+has the word, translation, part of speech, an example sentence, and a mnemonic: the word is
+split into its spoken parts, each part gets a keyword from a language you speak that
+sounds like it, and a little story meets the keywords in order and ends on the meaning.
+Claude then draws the story as a short cartoon with sound. Cards go into SQLite, and words
+you already have are never picked again. A second tab teaches the grammar the same way.
 
 The study companion is a Chrome side panel. "Study this page" sends the page text to the
 mini PC, which answers with a short overview: what the topic is, the key terms, what to
@@ -55,6 +55,33 @@ naming sounds from a fixed list (`AMBIENCES` and `EFFECTS` in `polish/art.py`), 
 page synthesises them in the browser (`static/sound.js`); the spoken words use your
 phone's own voices, so install the Polish and Italian voices in its settings if they are
 missing. The server drops any sound name that is not on the list.
+
+### Where the daily words come from
+
+The app ships with a pool of several hundred words chosen in advance, with their level
+(B1, B2, C1) and an Italian gloss: `src/companion/polish/data/pool/`, one file per level
+and theme. Each day the job takes the next words at your level from the pool, as many as
+the words-per-day slider says, and Claude writes their cards: the keyword chain (a
+sound-alike for every part of the word), the story and the cartoon. When the pool has no
+words left at your level, Claude chooses the words itself, as before. `companion polish
+pool` shows how many are waiting.
+
+### The grammar tab
+
+The second tab, **Gramatyka**, teaches the grammar with the same idea. Each lesson is one
+rule: a one-line summary, a short explanation, tables of forms, examples you can hear, the
+typical traps for an Italian speaker, and the mnemonic: a chain of keywords that sound
+like the endings or particles to remember, a story that meets them in order and ends by
+showing what the rule is for, and a cartoon of that story with sound. The story is hidden
+until you tap the round button, which also reads it aloud. Knew it / Shaky / Forgot work
+as for the words, and "★ To review" in the section list collects the lessons whose day
+has come.
+
+The lessons ship with the app as files (`src/companion/polish/data/grammar/`, one per
+section, written in Italian), so they cost nothing to show. Only the cartoons are drawn on
+your mini PC: `companion grammar draw` draws the missing ones, and the daily job draws five
+more each morning until every lesson has one. `python3 src/companion/polish/content.py`
+checks every lesson and pool file after you edit them.
 
 ### Open it from your phone or another computer
 
@@ -202,9 +229,13 @@ systemd, run `sudo -u companion env COMPANION_DATA_DIR=/var/lib/study-companion
 
 | Command | What it does |
 | --- | --- |
-| `companion polish run` | Generate today's words and draw their pictures. Safe to repeat: a complete day is skipped, a half-finished day is topped up |
+| `companion polish run` | Generate today's words and draw their pictures, plus up to five grammar cartoons. Safe to repeat: a complete day is skipped, a half-finished day is topped up |
 | `companion polish draw` | Draw pictures for any cards that have none (for example after a failed run) |
 | `companion polish draw --word uparty` | Draw a word's cartoon again, even if it has one (repeat `--word` for more) |
+| `companion polish remake` | Write again, with a keyword chain, every card that has none, and draw its new cartoon; the review progress stays. `--word uparty` remakes one card |
+| `companion polish pool` | How many pool words are waiting at each level, and the next ones |
+| `companion grammar list` | The grammar sections, their lessons (`--lessons`) and how many have a cartoon |
+| `companion grammar draw` | Draw the cartoons of the lessons that have none (`--section ID`, `--limit N`; `--lesson ID` draws one again) |
 | `companion polish run --extra 3` | Three more words today |
 | `companion polish today` | Today's cards and the words due for review |
 | `companion polish mark herbata knew` | Record a review: `knew`, `shaky` or `forgot` |

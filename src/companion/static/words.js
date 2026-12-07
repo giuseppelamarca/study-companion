@@ -117,7 +117,8 @@
     return box;
   }
 
-  function markButtons(container, card, after) {
+  // `send` posts the mark; the grammar tab passes its own (grammar.js).
+  function markButtons(container, card, after, send = (mark) => api("/api/polish/mark", { method: "POST", body: { word: card.polish, mark } })) {
     const buttons = container.querySelectorAll("[data-mark]");
     const note = document.createElement("p");
     note.className = "next";
@@ -130,7 +131,7 @@
       button.addEventListener("click", async () => {
         buttons.forEach((b) => (b.disabled = true));
         try {
-          const result = await api("/api/polish/mark", { method: "POST", body: { word: card.polish, mark: button.dataset.mark } });
+          const result = await send(button.dataset.mark);
           card.last_mark = result.mark;
           card.due_on = result.next_review;
           show(result.mark, result.next_review);
@@ -418,12 +419,16 @@
   $("next").addEventListener("click", () => go($("next").dataset.day));
   $("today").addEventListener("click", () => go(today));
   document.addEventListener("keydown", (event) => {
-    if (event.target.closest("input, select, textarea")) return;
+    if (event.target.closest("input, select, textarea") || location.hash.startsWith("#g")) return;
     if (event.key === "ArrowLeft" && !$("prev").disabled) go($("prev").dataset.day);
     if (event.key === "ArrowRight" && !$("next").disabled) go($("next").dataset.day);
   });
   const fromHash = () => (/^#\d{4}-\d{2}-\d{2}$/.test(location.hash) ? location.hash.slice(1) : "");
-  window.addEventListener("hashchange", () => showDay(fromHash() || today));
+  window.addEventListener("hashchange", () => {
+    if (!location.hash.startsWith("#g")) showDay(fromHash() || today); // #g... is the grammar tab
+  });
+  // What the grammar tab (grammar.js) reuses.
+  window.Slowka = { api, notify, picture, storyToggle, markButtons, speak, canSpeak };
 
   (async function start() {
     const local = new Date();

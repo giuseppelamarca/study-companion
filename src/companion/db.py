@@ -6,6 +6,7 @@ import json
 import sqlite3
 import unicodedata
 from datetime import date
+from typing import Any
 from pathlib import Path
 
 SCHEMA = """
@@ -40,6 +41,18 @@ CREATE TABLE IF NOT EXISTS words (
 );
 CREATE INDEX IF NOT EXISTS words_added_on ON words (added_on);
 CREATE INDEX IF NOT EXISTS words_due_on ON words (due_on);
+
+-- What the app keeps for each grammar lesson (the lessons themselves ship as files, see
+-- polish/content.py): its cartoon and the learner's reviews.
+CREATE TABLE IF NOT EXISTS grammar_state (
+    lesson_id   TEXT PRIMARY KEY,
+    image_path  TEXT,
+    image_alt   TEXT,
+    image_sound TEXT,
+    box         INTEGER NOT NULL DEFAULT 0,
+    due_on      TEXT,
+    last_mark   TEXT
+);
 
 -- One row per API call, so the cost guard can add up today's spend.
 CREATE TABLE IF NOT EXISTS usage_log (
@@ -247,6 +260,41 @@ def add_card(conn: sqlite3.Connection, card: dict[str, str], today: date) -> boo
     )
     conn.commit()
     return cur.rowcount == 1
+
+
+def update_card(conn: sqlite3.Connection, word_id: int, card: dict[str, Any]) -> None:
+    """Replace a card's text, keeping the word, its day and its review progress.
+
+    The picture belongs to the old story, so it is dropped; the next drawing run makes a
+    new one from the new story.
+    """
+    conn.execute(
+        "UPDATE words SET translation = ?, part_of_speech = ?, example_pl = ?, "
+        "example_translation = ?, sound_alike = ?, sound_parts = ?, sound_alike_language = ?, "
+        "scene = ?, image_prompt = ?, story_language = ?, image_path = NULL, image_alt = NULL, "
+        "image_sound = NULL WHERE id = ?",
+        (
+            card["translation"],
+            card["part_of_speech"],
+            card["example_pl"],
+            card["example_translation"],
+            card["sound_alike"],
+            json.dumps(card["sound_parts"], ensure_ascii=False) if card.get("sound_parts") else None,
+            card["sound_alike_language"],
+            card["scene"],
+            card["image_prompt"],
+            card.get("story_language"),
+            word_id,
+        ),
+    )
+    conn.commit()
+
+
+def cards_without_chain(conn: sqlite3.Connection) -> list[sqlite3.Row]:
+    """Daily cards made before the keyword chain: one keyword for the whole word."""
+    return conn.execute(
+        "SELECT * FROM words WHERE source = 'daily' AND sound_parts IS NULL ORDER BY id"
+    ).fetchall()
 
 
 def import_known_words(conn: sqlite3.Connection, words: list[str], today: date) -> int:

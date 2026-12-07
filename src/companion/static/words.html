@@ -17,9 +17,15 @@
       <button id="today" class="pill" hidden>Today</button>
     </nav>
     <button id="sound" class="nav sound" type="button" aria-label="Sound for the cartoons" aria-pressed="true">🔊</button>
+    <nav class="tabs" aria-label="What to study">
+      <button id="tab-words" class="tab" type="button" aria-pressed="true">Słówka <span>words</span></button>
+      <button id="tab-grammar" class="tab" type="button" aria-pressed="false">Gramatyka <span>grammar</span></button>
+    </nav>
   </header>
 
   <p id="notice" class="notice" role="status" hidden></p>
+
+  <div id="words-view">
 
   <section id="review" class="band review" hidden>
     <h2>To review <span id="review-count" class="count"></span></h2>
@@ -60,6 +66,55 @@
     <p class="meta"><span id="spend"></span><span id="signout"> · <button id="logout" class="link">Sign out</button></span></p>
   </footer>
 
+  </div>
+
+  <div id="grammar-view" hidden>
+    <section class="band g-nav">
+      <div class="row">
+        <button id="g-prev" class="nav" type="button" aria-label="Previous section">&#8249;</button>
+        <select id="g-section" aria-label="Grammar section"></select>
+        <button id="g-next" class="nav" type="button" aria-label="Next section">&#8250;</button>
+      </div>
+      <p id="g-intro" class="hint"></p>
+      <p id="g-progress" class="meta"></p>
+    </section>
+    <main class="band">
+      <div id="g-lessons" class="cards"></div>
+      <div id="g-empty" class="empty" hidden><p>No grammar lessons here.</p></div>
+    </main>
+  </div>
+
+  <template id="lesson-template">
+    <article class="card lesson">
+      <div class="art"></div>
+      <div class="body">
+        <div class="word-row">
+          <h3 class="title"></h3>
+          <span class="pos level"></span>
+        </div>
+        <p class="summary"></p>
+        <p class="explanation"></p>
+        <div class="tables"></div>
+        <div class="sounds">
+          <p><span class="label">To remember</span> <span class="alike"></span></p>
+          <button class="story-toggle" type="button" aria-expanded="false" aria-label="Show the story" title="Show the story">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="story" hidden>
+          <p class="scene"></p>
+        </div>
+        <ul class="examples"></ul>
+        <ul class="pitfalls"></ul>
+        <div class="marks" role="group" aria-label="How well do you know this rule?">
+          <button data-mark="knew">Knew it</button>
+          <button data-mark="shaky">Shaky</button>
+          <button data-mark="forgot">Forgot</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
   <template id="card-template">
     <article class="card">
       <div class="art"></div>
@@ -92,5 +147,6 @@
 
   <script src="/static/sound.js"></script>
   <script src="/static/words.js"></script>
+  <script src="/static/grammar.js"></script>
 </body>
 </html>

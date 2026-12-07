@@ -125,3 +125,39 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .error { color: var(--red); margin: 4px 0 0; }
 
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
+
+/* ---------- tabs and the grammar tab ---------- */
+.top { flex-wrap: wrap; row-gap: 8px; }
+.days[hidden] + .sound { margin-left: auto; }
+.tabs { flex-basis: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tab { min-height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-weight: 650; }
+.tab span { color: var(--muted); font-weight: 400; font-size: 13px; }
+.tab[aria-pressed="true"] { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+.g-nav { padding-bottom: 0; }
+.g-nav .row { align-items: center; }
+.g-nav select { flex: 1; min-width: 0; }
+.g-nav .hint { margin: 10px 0 2px; }
+.lesson .title { margin: 0; font-size: clamp(20px, 5vw, 24px); line-height: 1.15; font-weight: 750; flex: 1; }
+.lesson .summary { margin: 0; font-size: 17px; font-weight: 600; }
+.lesson .explanation { margin: 0; }
+.lesson .sounds .chunk { display: block; white-space: normal; }
+.lesson .sounds .chunk i { color: var(--muted); font-size: 14px; }
+.tables { display: flex; flex-direction: column; gap: 10px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+.table-wrap table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.table-wrap caption { text-align: left; padding: 6px 10px; color: var(--muted); font-size: 13px; }
+.table-wrap th, .table-wrap td { padding: 6px 10px; text-align: left; border-top: 1px solid var(--line); vertical-align: top; }
+.table-wrap thead th { background: var(--soft); font-size: 13px; color: var(--muted); font-weight: 600; }
+.table-wrap tbody th { font-weight: 600; color: var(--muted); font-size: 14px; }
+.examples, .pitfalls { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.examples li { display: grid; grid-template-columns: 36px 1fr; column-gap: 8px; align-items: start; }
+.examples .say { grid-row: 1 / span 2; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--red); display: grid; place-items: center; padding: 0; }
+.examples .say svg { width: 18px; height: 18px; }
+.examples .pl { font-weight: 550; }
+.examples .pl mark { background: var(--red-soft); color: var(--red); font-weight: 700; border-radius: 4px; padding: 0 2px; }
+.examples .it { color: var(--muted); font-style: italic; font-size: 15px; }
+.pitfalls li { padding: 6px 10px; border-left: 3px solid var(--yellow); background: var(--soft); border-radius: 0 8px 8px 0; font-size: 15px; }
+.art.empty { aspect-ratio: auto; padding: 10px; }
+.art .draw { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px dashed var(--line); background: var(--surface); color: var(--muted); font-size: 14px; }
+.art .draw:disabled { opacity: 0.6; cursor: default; }
+.examples .gap { grid-row: 1 / span 2; }

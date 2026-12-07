@@ -11,7 +11,7 @@ from pathlib import Path
 
 from . import costs, db
 from .config import Settings, load_env_file
-from .polish import art, pipeline, review, subscription
+from .polish import art, content, grammar, pipeline, review, subscription
 
 
 def _print_card(row: sqlite3.Row) -> None:
@@ -71,7 +71,130 @@ def cmd_polish_run(conn: sqlite3.Connection, settings: Settings, args: argparse.
     if args.no_pictures or not settings.art:
         return 0
     # Every card still without a picture, including any left over from earlier days.
-    return _draw(conn, client, settings, today, day=None)
+    code = _draw(conn, client, settings, today, day=None)
+    # And a few grammar cartoons a day, until every lesson has one.
+    _draw_grammar(conn, client, settings, today, limit=GRAMMAR_CARTOONS_PER_RUN, quiet=True)
+    return code
+
+
+GRAMMAR_CARTOONS_PER_RUN = 5
+
+
+def _draw_grammar(
+    conn: sqlite3.Connection,
+    client,
+    settings: Settings,
+    today: date,
+    section: str | None = None,
+    only: list[str] | None = None,
+    limit: int | None = None,
+    quiet: bool = False,
+) -> int:
+    import anthropic
+
+    try:
+        pictures = grammar.draw_lessons(
+            conn, client, settings, today, section=section, only=only, limit=limit,
+            progress=None if quiet else lambda lesson_id: print(f"  drew {lesson_id}", flush=True),
+        )
+    except costs.BudgetExceeded as exc:
+        print(f"Grammar cartoons paused: {exc}")
+        return 0
+    except (anthropic.APIError, subscription.SubscriptionError) as exc:
+        print(f"Grammar cartoons failed: {exc}", file=sys.stderr)
+        return 1
+    if pictures.drawn:
+        print(f"Drew {len(pictures.drawn)} grammar cartoon(s), about ${pictures.cost_usd:.4f}.")
+    for lesson_id, reason in pictures.failed.items():
+        print(f"No cartoon for {lesson_id}: {reason}", file=sys.stderr)
+    if not pictures.drawn and not pictures.failed and not quiet:
+        print("Every lesson already has a cartoon.")
+    return 1 if pictures.failed and not pictures.drawn else 0
+
+
+def cmd_grammar_list(conn: sqlite3.Connection, settings: Settings, args: argparse.Namespace) -> int:
+    state = grammar.states(conn)
+    total = drawn = 0
+    for section in grammar.sections():
+        ids = [lesson["id"] for lesson in section["lessons"]]
+        have = sum(1 for i in ids if i in state and state[i]["image_path"])
+        total, drawn = total + len(ids), drawn + have
+        print(f"  {section['id']:<24} {len(ids):>3} lessons, {have:>3} with a cartoon   {section['title']}")
+        if args.lessons:
+            for lesson in section["lessons"]:
+                print(f"      {lesson['id']:<36} {lesson['level']}  {lesson['title']}")
+    print(f"{total} lessons, {drawn} with a cartoon.")
+    return 0
+
+
+def cmd_grammar_draw(conn: sqlite3.Connection, settings: Settings, args: argparse.Namespace) -> int:
+    if args.limit is not None and args.limit < 1:
+        print("--limit must be 1 or more", file=sys.stderr)
+        return 2
+    known = [section["id"] for section in grammar.sections()]
+    if args.section and args.section not in known:
+        print(f"No section '{args.section}'. Sections: {', '.join(known)}", file=sys.stderr)
+        return 2
+    return _draw_grammar(
+        conn, _client(settings), settings, date.today(),
+        section=args.section, only=args.lesson, limit=args.limit,
+    )
+
+
+def cmd_polish_pool(conn: sqlite3.Connection, settings: Settings, args: argparse.Namespace) -> int:
+    known = set(db.known_words(conn))
+    pool = content.load_pool()
+    level = db.get_level(conn)
+    for name in content.LEVELS:
+        words = [w for w in pool if w["level"] == name]
+        if words:
+            waiting = sum(1 for w in words if w["polish"] not in known)
+            mark = "  <- your level" if name == level else ""
+            print(f"  {name}: {waiting} waiting of {len(words)}{mark}")
+    upcoming = pipeline.pick_from_pool(conn, args.next)
+    if upcoming:
+        print("Next: " + ", ".join(w["polish"] for w in upcoming))
+    else:
+        print(f"No pool words left at level {level}: Claude chooses the daily words.")
+    return 0
+
+
+def cmd_polish_remake(conn: sqlite3.Connection, settings: Settings, args: argparse.Namespace) -> int:
+    import anthropic
+
+    words = args.word or [row["polish"] for row in db.cards_without_chain(conn)]
+    if not words:
+        print("Every card already has a keyword chain. Use --word WORD to remake one anyway.")
+        return 0
+    if args.batch < 1:
+        print("--batch must be 1 or more", file=sys.stderr)
+        return 2
+    client = _client(settings)
+    today = date.today()
+    failed = 0
+    print(f"Remaking {len(words)} card(s), {args.batch} at a time.", flush=True)
+    for start in range(0, len(words), args.batch):
+        batch = words[start : start + args.batch]
+        try:
+            result = pipeline.remake_cards(conn, client, settings, batch, today)
+        except costs.BudgetExceeded as exc:
+            print(f"Paused: {exc}")
+            return 0
+        except (pipeline.PipelineError, anthropic.APIError, subscription.SubscriptionError) as exc:
+            print(f"Remake failed at {', '.join(batch)}: {exc}", file=sys.stderr)
+            return 1
+        for word in result.remade:
+            row = db.get_word(conn, word)
+            print(f"  {word}: {row['sound_alike']}", flush=True)
+        for word, reason in result.failed.items():
+            failed += 1
+            print(f"  {word}: not remade ({reason})", file=sys.stderr)
+        if settings.art and not args.no_pictures and result.remade:
+            # A cartoon that fails here is not lost: the card has no picture now, so the
+            # next daily run draws it. Keep going with the other cards.
+            if _draw(conn, client, settings, today, day=None, words=result.remade):
+                failed += 1
+    return 1 if failed else 0
 
 
 def _client(settings: Settings):
@@ -275,6 +398,30 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_import.add_argument("file")
     p_import.set_defaults(func=cmd_polish_import_known)
+
+    p_pool = polish.add_parser("pool", help="show the words waiting in the pool, by level")
+    p_pool.add_argument("--next", type=int, default=10, metavar="N", help="show the next N words")
+    p_pool.set_defaults(func=cmd_polish_pool)
+
+    p_remake = polish.add_parser(
+        "remake", help="write cards again with a keyword chain (default: every card without one)"
+    )
+    p_remake.add_argument("--word", action="append", metavar="WORD", help="remake this card (repeatable)")
+    p_remake.add_argument("--batch", type=int, default=4, metavar="N", help="cards per request")
+    p_remake.add_argument("--no-pictures", action="store_true", help="do not draw the new cartoons")
+    p_remake.set_defaults(func=cmd_polish_remake)
+
+    grammar_cmd = sub.add_parser("grammar", help="the grammar lessons").add_subparsers(
+        dest="grammar_command", required=True
+    )
+    g_list = grammar_cmd.add_parser("list", help="sections, lessons and how many have a cartoon")
+    g_list.add_argument("--lessons", action="store_true", help="list every lesson")
+    g_list.set_defaults(func=cmd_grammar_list)
+    g_draw = grammar_cmd.add_parser("draw", help="draw the cartoons of lessons that have none")
+    g_draw.add_argument("--section", metavar="ID", help="only this section (not used with --lesson)")
+    g_draw.add_argument("--lesson", action="append", metavar="ID", help="draw this lesson again (repeatable)")
+    g_draw.add_argument("--limit", type=int, metavar="N", help="at most N cartoons")
+    g_draw.set_defaults(func=cmd_grammar_draw)
 
     return parser
 

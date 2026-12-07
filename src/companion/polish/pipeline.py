@@ -20,6 +20,7 @@ same cards are asked for through Claude Code on the Claude plan instead: see
 
 from __future__ import annotations
 
+import json
 import logging
 import sqlite3
 from dataclasses import dataclass, field
@@ -30,7 +31,7 @@ from pydantic import ValidationError
 
 from .. import costs, db
 from ..config import Settings
-from . import subscription
+from . import content, subscription
 from .cards import CARDS_SCHEMA, SAVE_WORD_CARD_TOOL, WordCard
 
 log = logging.getLogger(__name__)
@@ -137,10 +138,64 @@ class RunResult:
     cost_usd: float = 0.0
 
 
+def pick_from_pool(
+    conn: sqlite3.Connection, count: int, skip: frozenset[str] | set[str] = frozenset()
+) -> list[dict[str, str]]:
+    """The next `count` words of the pool, at the learner's level, that they do not have yet.
+
+    The pool (data/pool/*.json) is a list of words chosen in advance. While it has words at
+    the learner's level the daily job teaches those, in order; after that Claude chooses.
+    """
+    level = db.get_level(conn)
+    known = set(db.known_words(conn))
+    failures = pool_failures(conn)
+    waiting = [
+        w
+        for w in content.load_pool()
+        if w["level"] == level
+        and w["polish"] not in known
+        and w["polish"] not in skip
+        and failures.get(w["polish"], 0) < POOL_MAX_FAILURES
+    ]
+    return waiting[:count]
+
+
+# A pool word whose card keeps being rejected (Claude cannot split it, or changes its form)
+# must not block the daily job: after this many failed runs it is passed over for good.
+POOL_FAILURES_KEY = "polish.pool_failures"
+POOL_MAX_FAILURES = 2
+POOL_TRIES_PER_RUN = 2
+
+
+def pool_failures(conn: sqlite3.Connection) -> dict[str, int]:
+    try:
+        data = json.loads(db.get_setting(conn, POOL_FAILURES_KEY, "{}") or "{}")
+    except ValueError:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def note_pool_failures(conn: sqlite3.Connection, words: list[str]) -> None:
+    if not words:
+        return
+    failures = pool_failures(conn)
+    for word in words:
+        failures[word] = int(failures.get(word, 0)) + 1
+        log.warning("Pool word %r could not be saved (%d of %d)", word, failures[word], POOL_MAX_FAILURES)
+    db.set_setting(conn, POOL_FAILURES_KEY, json.dumps(failures, ensure_ascii=False))
+
+
 def build_request(
-    count: int, known: list[str], settings: Settings, level: str = db.DEFAULT_LEVEL
+    count: int,
+    known: list[str],
+    settings: Settings,
+    level: str = db.DEFAULT_LEVEL,
+    assigned: list[dict[str, str]] | None = None,
 ) -> str:
-    """The user message: today's target, the learner's level and languages, known words."""
+    """The user message: today's target, the learner's level and languages, known words.
+
+    `assigned` are words taken from the pool: Claude writes their cards instead of choosing.
+    """
     parts = [
         f"Save {count} new Polish word card{'s' if count != 1 else ''} for today.",
         f"The learner's level is {level} ({db.LEVELS[level]}).",
@@ -157,6 +212,17 @@ def build_request(
         )
     else:
         parts.append("The learner has not saved any words in this app yet.")
+    if assigned:
+        listed = "\n".join(
+            f"- {w['polish']} ({w['part_of_speech']}): {w['translation']}" for w in assigned
+        )
+        parts.append(
+            "Write the cards for exactly these words, which were chosen for the learner. Keep "
+            "each word as given, in its dictionary form; the gloss after it only tells you "
+            "which meaning is meant, so write the translation yourself:\n" + listed
+        )
+        if count > len(assigned):
+            parts.append(f"Choose the remaining {count - len(assigned)} yourself.")
     return "\n\n".join(parts)
 
 
@@ -187,6 +253,7 @@ def handle_save_word_card(
     saved: list[str],
     count: int,
     story_language: str | None = None,
+    allowed: set[str] | None = None,
 ) -> tuple[str, bool]:
     """Run one save_word_card call. Returns (result text for Claude, is_error).
 
@@ -200,6 +267,12 @@ def handle_save_word_card(
     except ValidationError as exc:
         problems = "; ".join(f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in exc.errors())
         return f"Invalid card ({problems}). Fix it and call the tool again.", True
+    if allowed is not None and db.normalize_word(card.polish) not in allowed:
+        return (
+            f"'{card.polish}' is not one of the words you were given. Write the cards for "
+            "exactly the listed words, each kept in the form it was given.",
+            True,
+        )
     if not db.add_card(conn, card.model_dump() | {"story_language": story_language}, today):
         return (
             f"'{card.polish}' is already in the learner's word list. Choose a different word.",
@@ -214,8 +287,16 @@ def generate_cards(
 ) -> RunResult:
     """Run the tool loop until `count` new cards are saved for `today`."""
     result = RunResult(day=today, target=count)
+    assigned = pick_from_pool(conn, count)
+    # With enough pool words for the whole run, no other word is accepted.
+    allowed = {w["polish"] for w in assigned} if len(assigned) >= count else None
     messages: list[dict[str, Any]] = [
-        {"role": "user", "content": build_request(count, db.known_words(conn), settings, db.get_level(conn))}
+        {
+            "role": "user",
+            "content": build_request(
+                count, db.known_words(conn), settings, db.get_level(conn), assigned
+            ),
+        }
     ]
 
     for _turn in range(MAX_TURNS):
@@ -264,7 +345,8 @@ def generate_cards(
         for block in tool_uses:
             if block.name == SAVE_WORD_CARD_TOOL["name"]:
                 text, is_error = handle_save_word_card(
-                    conn, block.input, today, result.saved, count, settings.translation_language
+                    conn, block.input, today, result.saved, count,
+                    settings.translation_language, allowed,
                 )
             else:
                 text, is_error = f"Unknown tool: {block.name}", True
@@ -284,6 +366,7 @@ def generate_cards(
             break
         messages.append({"role": "user", "content": tool_results})
     else:
+        note_pool_failures(conn, [w["polish"] for w in assigned if w["polish"] not in result.saved])
         raise PipelineError(
             f"Stopped after {MAX_TURNS} turns with {len(result.saved)} of {count} cards saved."
         )
@@ -307,13 +390,20 @@ def generate_cards_on_plan(
     ask = ask or subscription.ask
     result = RunResult(day=today, target=count)
     rejected: list[str] = []
+    tries: dict[str, int] = {}  # pool words asked for in this run and not saved
     for _round in range(MAX_PLAN_ROUNDS):
         missing = count - len(result.saved)
         if missing <= 0:
             break
         # No money cap here: the plan bills nothing per request. The worst case is reaching
         # the plan's usage limit, which stops the job with a SubscriptionError.
-        prompt = build_request(missing, db.known_words(conn), settings, db.get_level(conn))
+        # A pool word that failed twice in this run gives way to the next one.
+        stuck = {w for w, n in tries.items() if n >= POOL_TRIES_PER_RUN}
+        assigned = pick_from_pool(conn, missing, skip=stuck)
+        allowed = {w["polish"] for w in assigned} if len(assigned) >= missing else None
+        prompt = build_request(
+            missing, db.known_words(conn), settings, db.get_level(conn), assigned
+        )
         if rejected:
             prompt += "\n\nThese earlier cards were rejected:\n- " + "\n- ".join(rejected)
         try:
@@ -337,11 +427,17 @@ def generate_cards_on_plan(
             if len(result.saved) >= count:
                 break
             text, is_error = handle_save_word_card(
-                conn, item, today, result.saved, count, settings.translation_language
+                conn, item, today, result.saved, count, settings.translation_language, allowed
             )
             log.info("card -> %s", text)
             if is_error:
                 rejected.append(text)
+        for word in assigned:
+            if word["polish"] in result.saved:
+                tries.pop(word["polish"], None)
+            else:
+                tries[word["polish"]] = tries.get(word["polish"], 0) + 1
+    note_pool_failures(conn, [w for w, n in tries.items() if n >= POOL_TRIES_PER_RUN])
     if len(result.saved) < count:
         raise PipelineError(
             f"Stopped after {MAX_PLAN_ROUNDS} rounds with {len(result.saved)} of {count} cards saved."
@@ -370,3 +466,135 @@ def run_daily(
     if settings.polish_backend == "subscription":
         return generate_cards_on_plan(conn, settings, today, count)
     return generate_cards(conn, client, settings, today, count)
+
+
+# ---------- remaking cards the learner already has ----------
+
+REMAKE_JOB = "polish-remake"
+REMAKE_ROUNDS = 2
+
+
+@dataclass
+class RemakeResult:
+    remade: list[str] = field(default_factory=list)
+    failed: dict[str, str] = field(default_factory=dict)
+    cost_usd: float = 0.0
+
+
+def _cards_on_api(
+    conn: sqlite3.Connection, client: Any, settings: Settings, prompt: str, today: date
+) -> tuple[Any, float]:
+    """One Messages API request that answers with cards as structured output."""
+    costs.check_budget(conn, today, settings.daily_budget_usd)
+    request: dict[str, Any] = {
+        "model": settings.polish_model,
+        "max_tokens": MAX_TOKENS,
+        "system": PLAN_SYSTEM_PROMPT,
+        "messages": [{"role": "user", "content": prompt}],
+        "thinking": {"type": "adaptive"},
+        "output_config": {
+            "effort": settings.polish_effort,
+            "format": {"type": "json_schema", "schema": CARDS_SCHEMA},
+        },
+    }
+    if settings.fallbacks:
+        response = client.beta.messages.create(betas=[FALLBACK_BETA], fallbacks="default", **request)
+    else:
+        response = client.messages.create(**request)
+    cost = costs.record_usage(
+        conn, day=today, job=REMAKE_JOB, requested_model=settings.polish_model, response=response
+    )
+    if response.stop_reason in ("refusal", "max_tokens"):
+        raise PipelineError(f"Claude did not finish the cards (stop_reason: {response.stop_reason}).")
+    text = next((b.text for b in response.content if b.type == "text"), "")
+    try:
+        return json.loads(text), cost
+    except ValueError as exc:
+        raise PipelineError(f"Unusable answer: {exc}") from exc
+
+
+def remake_cards(
+    conn: sqlite3.Connection,
+    client: Any,
+    settings: Settings,
+    words: list[str],
+    today: date,
+    ask: Any = None,
+) -> RemakeResult:
+    """Write these cards again under the current rules (keyword chain, story, language).
+
+    The word itself, the day it was added and its review progress stay; the text of the
+    card is replaced and its picture is dropped, to be drawn again from the new story.
+    """
+    ask = ask or subscription.ask
+    result = RemakeResult()
+    rows = {}
+    for word in words:
+        row = db.get_word(conn, word)
+        if row is None or row["source"] != "daily":
+            result.failed[word] = "not a daily card in the word list"
+        else:
+            rows[row["polish"]] = row
+    todo = dict(rows)
+    rejected: list[str] = []
+    for _round in range(REMAKE_ROUNDS):
+        if not todo:
+            break
+        listed = "\n".join(
+            f"- {r['polish']} ({r['part_of_speech']}): {r['translation']}" for r in todo.values()
+        )
+        prompt = "\n\n".join(
+            [
+                f"Write new cards for these {len(todo)} Polish words, which the learner is "
+                "already studying. Keep each word exactly as given; the gloss after it only "
+                "tells you which meaning is meant:\n" + listed,
+                f"The learner's level is {db.get_level(conn)}.",
+                f"Write translations and stories in {settings.translation_language}.",
+                f"Take keywords from these languages, which the learner speaks: "
+                f"{settings.mnemonic_languages}.",
+            ]
+            + (["These earlier cards were rejected:\n- " + "\n- ".join(rejected)] if rejected else [])
+        )
+        if settings.polish_backend == "subscription":
+            try:
+                answer = ask(
+                    settings,
+                    system_prompt=PLAN_SYSTEM_PROMPT,
+                    prompt=prompt,
+                    schema=CARDS_SCHEMA,
+                    model=settings.polish_model,
+                    effort=settings.polish_effort,
+                )
+            except subscription.AnswerError as exc:
+                raise PipelineError(str(exc)) from exc
+            data = answer.data
+            result.cost_usd += subscription.record(conn, day=today, job=REMAKE_JOB, answer=answer)
+        else:
+            data, cost = _cards_on_api(conn, client, settings, prompt, today)
+            result.cost_usd += cost
+        cards = data.get("cards") if isinstance(data, dict) else None
+        if not isinstance(cards, list):
+            raise PipelineError("The answer had no list of cards.")
+        for item in cards:
+            try:
+                card = WordCard.model_validate(item)
+            except ValidationError as exc:
+                problems = "; ".join(f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in exc.errors())
+                name = item.get("polish") if isinstance(item, dict) else "?"
+                rejected.append(f"'{name}': invalid card ({problems})")
+                continue
+            row = todo.pop(db.normalize_word(card.polish), None)
+            if row is None:
+                if db.normalize_word(card.polish) not in rows:  # (a word sent twice is just skipped)
+                    rejected.append(
+                        f"'{card.polish}' is not one of the words asked for: keep each word "
+                        "exactly as given, in the same form"
+                    )
+                continue
+            db.update_card(
+                conn, row["id"], card.model_dump() | {"story_language": settings.translation_language}
+            )
+            result.remade.append(row["polish"])
+    for word in todo:
+        result.failed[word] = "no valid card after two tries"
+    return result

@@ -26,8 +26,8 @@ from pydantic import BaseModel, Field
 
 from . import __version__, costs, db
 from .config import Settings
-from .polish import art, review
-from .polish.jobs import PolishJobs
+from .polish import art, content, grammar, review
+from .polish.jobs import GrammarArtJobs, PolishJobs
 from .study import store
 from .study.agent import SdkStudyAgent, StudyAgent
 from .study.service import SessionBusy, SessionNotFound, SourceTooLong, StudyService
@@ -51,6 +51,15 @@ class NewTurn(BaseModel):
 class Mark(BaseModel):
     word: str = Field(max_length=200)
     mark: Literal["knew", "shaky", "forgot"]
+
+
+class LessonMark(BaseModel):
+    lesson: str = Field(max_length=60)
+    mark: Literal["knew", "shaky", "forgot"]
+
+
+class LessonDraw(BaseModel):
+    lesson: str = Field(max_length=60)
 
 
 class PolishSettings(BaseModel):
@@ -86,10 +95,12 @@ STATIC_FILES = {
     "words.css": "text/css; charset=utf-8",
     "words.js": "text/javascript; charset=utf-8",
     "sound.js": "text/javascript; charset=utf-8",
+    "grammar.js": "text/javascript; charset=utf-8",
     "login.js": "text/javascript; charset=utf-8",
     "icon.svg": "image/svg+xml",
 }
 PICTURE_NAME = re.compile(r"^[0-9]{1,10}\.svg$")
+LESSON_PICTURE_NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*\.svg$")
 
 
 def static_file(name: str) -> bytes:
@@ -199,10 +210,14 @@ def _session_json(row: Any, messages: list[Any] | None = None) -> dict[str, Any]
 
 
 def create_app(
-    settings: Settings, agent: StudyAgent | None = None, polish_jobs: PolishJobs | None = None
+    settings: Settings,
+    agent: StudyAgent | None = None,
+    polish_jobs: PolishJobs | None = None,
+    grammar_jobs: GrammarArtJobs | None = None,
 ) -> FastAPI:
     check_exposure(settings)
     jobs = polish_jobs or PolishJobs(settings)
+    lesson_art = grammar_jobs or GrammarArtJobs(settings)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -211,6 +226,7 @@ def create_app(
         app.state.conn = conn
         app.state.study = StudyService(conn, settings, agent or SdkStudyAgent(settings))
         app.state.jobs = jobs
+        app.state.lesson_art = lesson_art
         yield
         await app.state.study.wait_idle()
         conn.close()
@@ -303,11 +319,13 @@ def create_app(
         response.delete_cookie(COOKIE)
         return response
 
-    @app.get("/media/polish/{name}", dependencies=[Depends(authorize)], include_in_schema=False)
-    async def picture(name: str) -> Response:
-        if not PICTURE_NAME.match(name):
+    @app.get("/media/{kind}/{name}", dependencies=[Depends(authorize)], include_in_schema=False)
+    async def picture(kind: str, name: str) -> Response:
+        # Word cartoons are named by card number, lesson cartoons by lesson id.
+        pattern = {"polish": PICTURE_NAME, "grammar": LESSON_PICTURE_NAME}.get(kind)
+        if pattern is None or len(name) > 60 or not pattern.match(name):
             raise HTTPException(404)
-        path = art.images_dir(settings) / "polish" / name
+        path = art.images_dir(settings) / kind / name
         if not path.is_file():
             raise HTTPException(404)
         return FileResponse(
@@ -361,6 +379,44 @@ def create_app(
         except LookupError as exc:
             raise HTTPException(404, str(exc)) from exc
         return {"word": body.word, "mark": body.mark, "next_review": due.isoformat()}
+
+    # ---------- grammar ----------
+
+    @app.get("/api/grammar", dependencies=[Depends(authorize)])
+    async def grammar_lessons(request: Request) -> dict[str, Any]:
+        return {
+            "language": content.LANGUAGE,
+            "today": date.today().isoformat(),
+            "sections": grammar.overview(request.app.state.conn),
+        }
+
+    @app.post("/api/grammar/mark", dependencies=[Depends(authorize)])
+    async def grammar_mark(body: LessonMark, request: Request) -> dict[str, Any]:
+        try:
+            due = grammar.mark_lesson(request.app.state.conn, body.lesson, body.mark, date.today())
+        except LookupError as exc:
+            raise HTTPException(404, str(exc)) from exc
+        return {"lesson": body.lesson, "mark": body.mark, "next_review": due.isoformat()}
+
+    @app.get("/api/grammar/draw", dependencies=[Depends(authorize)])
+    async def grammar_draw_status(request: Request) -> dict[str, Any]:
+        return request.app.state.lesson_art.status()
+
+    @app.post("/api/grammar/draw", status_code=202, dependencies=[Depends(authorize)])
+    async def grammar_draw(body: LessonDraw, request: Request) -> dict[str, Any]:
+        """Draw (or draw again) one lesson's cartoon in the background."""
+        if grammar.find(body.lesson) is None:
+            raise HTTPException(404, f"'{body.lesson}' is not a grammar lesson")
+        if not settings.art:
+            raise HTTPException(409, "Pictures are switched off (POLISH_ART=off).")
+        if settings.polish_backend == "api":  # the plan bills nothing per request: no cap
+            try:
+                costs.check_budget(request.app.state.conn, date.today(), settings.daily_budget_usd)
+            except costs.BudgetExceeded as exc:
+                raise HTTPException(429, str(exc)) from exc
+        if not request.app.state.lesson_art.start(body.lesson):
+            raise HTTPException(409, "Another cartoon is being drawn. Try again in a minute.")
+        return request.app.state.lesson_art.status()
 
     @app.get("/api/polish/settings", dependencies=[Depends(authorize)])
     async def polish_settings(request: Request) -> dict[str, Any]:
