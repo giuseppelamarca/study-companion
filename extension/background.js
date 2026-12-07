@@ -1,9 +1,10 @@
 // Clicking the toolbar icon opens the side panel; panel.js does the studying.
 //
-// This worker also serves marks.js, the script that marks passages on pages. It looks up
-// the study session for the tab's address and talks to the mini PC for it, so the page
-// script never holds the address or the token. It looks the address up in a list of all
-// studied addresses fetched now and then, so the mini PC is not told every page you open.
+// This worker also serves marks.js and ink.js, the scripts that mark passages and draw on
+// pages. It looks up the study session for the tab's address and talks to the mini PC for
+// it, so the page scripts never hold the address or the token. It looks the address up in
+// a list of all studied addresses fetched now and then, so the mini PC is not told every
+// page you open.
 chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(console.error);
 
 const PAGES_TTL_MS = 60_000;
@@ -31,7 +32,10 @@ async function api(path, { method = "GET", body } = {}) {
   }
   if (response.status === 204) return null;
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : `The server answered ${response.status}.`);
+  if (!response.ok) {
+    const detail = typeof data.detail === "string" ? data.detail : `The server answered ${response.status}.`;
+    throw Object.assign(new Error(detail), { status: response.status });
+  }
   return data;
 }
 
@@ -97,25 +101,42 @@ async function handle(message, sender) {
     const session = await sessionFor(url, false);
     if (!session) throw new Error("This page has no study session.");
     const mark = message.mark || {};
-    const saved = await api(`/api/study/sessions/${encodeURIComponent(session.id)}/marks`, {
-      method: "POST",
-      body: {
+    const body = mark.kind === "ink"
+      ? { kind: "ink", quote: text(mark.quote, 1000), anchor: mark.anchor, color: mark.color } // the server checks the stroke
+      : {
         kind: "text",
         quote: text(mark.quote, 5000),
         anchor: { prefix: text(mark.anchor && mark.anchor.prefix, 200), suffix: text(mark.anchor && mark.anchor.suffix, 200) },
         color: mark.color,
-      },
-    });
+      };
+    const saved = await api(`/api/study/sessions/${encodeURIComponent(session.id)}/marks`, { method: "POST", body });
     marksRequests.delete(session.id);
     // For the side panel, if it is open.
-    chrome.runtime.sendMessage({ type: "marks:changed", sessionId: session.id }).catch(() => {});
+    chrome.runtime.sendMessage({ type: "marks:changed", sessionId: session.id, added: saved }).catch(() => {});
     return { mark: saved };
+  }
+  if (message.type === "marks:delete") {
+    // The eraser and undo on the page. Only marks of the tab's own session.
+    const session = await sessionFor(url, false);
+    if (!session) throw new Error("This page has no study session.");
+    const id = Number(message.id);
+    if (!Number.isInteger(id)) throw new Error("No such mark.");
+    try {
+      await api(`/api/study/sessions/${encodeURIComponent(session.id)}/marks/${id}`, { method: "DELETE" });
+    } catch (error) {
+      if (error.status !== 404) throw error; // already gone is fine
+    }
+    marksRequests.delete(session.id);
+    chrome.runtime.sendMessage({ type: "marks:changed", sessionId: session.id, removed: id }).catch(() => {});
+    return {};
   }
   return undefined;
 }
 
+const HANDLED = new Set(["marks:load", "marks:add", "marks:delete"]);
+
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || (message.type !== "marks:load" && message.type !== "marks:add")) return false;
+  if (!message || !HANDLED.has(message.type)) return false;
   handle(message, sender).then(
     (reply) => sendResponse({ ok: true, ...reply }),
     (error) => sendResponse({ ok: false, error: error.message }),
@@ -126,4 +147,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 // Single-page sites change the address without loading a new page: look again.
 chrome.tabs.onUpdated.addListener((tabId, change) => {
   if (change.url) chrome.tabs.sendMessage(tabId, { type: "marks:refresh" }).catch(() => {});
+});
+
+// The keyboard shortcut for draw mode (Alt+Shift+D unless changed in chrome://extensions/shortcuts).
+chrome.commands.onCommand.addListener((command, tab) => {
+  if (command === "toggle-draw" && tab && tab.id != null) {
+    chrome.tabs.sendMessage(tab.id, { type: "ink:mode" }, { frameId: 0 }).catch(() => {});
+  }
 });

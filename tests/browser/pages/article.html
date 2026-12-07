@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>Photosynthesis</title></head>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>Photosynthesis</title>
+<style>main { max-width: 560px; margin: 0 auto; font: 16px/1.5 sans-serif; } #pic { display: block; }</style></head>
 <body>
 <main>
 <h1>Photosynthesis</h1>
@@ -7,6 +8,13 @@
 <p id="p2">Water enters through the roots and climbs to the leaf, where it is split.</p>
 <p id="p3">Carbon dioxide reaches the leaf through tiny pores called <em>stomata</em>. They open by day.</p><p id="p4">At night the pores close to keep water in. The plant breathes slowly.</p>
 <ul><li id="l1">Light reactions</li><li id="l2">Calvin cycle</li></ul>
+<p id="p5">In the Calvin cycle the enzyme rubisco fixes carbon dioxide onto ribulose bisphosphate, and the products are reduced with the energy captured earlier to make sugars that the plant can store or burn.</p>
+<img id="pic" src="pic.svg" width="300" height="150" alt="A leaf, drawn">
+<p><button id="counter" type="button" data-n="0">Clicked 0 times</button></p>
+<script>
+  const counter = document.getElementById("counter");
+  counter.addEventListener("click", () => { counter.dataset.n = String(Number(counter.dataset.n) + 1); counter.textContent = `Clicked ${counter.dataset.n} times`; });
+</script>
 <div style="height:3000px"></div>
 <p id="far">A far passage near the bottom of the page.</p>
 </main>

@@ -32,12 +32,17 @@
 
   <!-- One study session -->
   <main id="view-session" hidden>
-    <a id="session-link" class="source" target="_blank" rel="noopener noreferrer"></a>
+    <div class="session-bar">
+      <a id="session-link" class="source" href="#" title="Go to this page"></a>
+      <button id="draw" type="button" class="draw" aria-pressed="false" title="Draw on the page with a pen, the mouse or a finger (Alt+Shift+D). Esc stops.">&#9998; Draw</button>
+    </div>
     <details id="marks" class="marks">
       <summary>Marks <span id="marks-count"></span></summary>
-      <p id="marks-help" class="marks-help">Select text on the page and press Mark. Your marks and notes go with "More detail", your questions and the mind map.</p>
-      <p id="marks-elsewhere" class="marks-help" hidden>Open this session's page to see where the marks are.</p>
+      <p id="marks-help" class="marks-help">Select text on the page and press Mark, or press Draw to write on the page. Your marks, notes and the text by your drawings go with "More detail", your questions and the mind map.</p>
+      <p id="marks-elsewhere" class="marks-help" hidden>Click a mark to go to the page and see it there.</p>
       <ul id="marks-list" class="marks-list"></ul>
+      <p id="ink-label" class="marks-sub" hidden>Drawings</p>
+      <ul id="ink-list" class="marks-list"></ul>
     </details>
     <div id="messages" class="messages"></div>
     <div id="working" class="working" hidden><span class="spinner"></span><span id="working-text">Reading the page…</span></div>

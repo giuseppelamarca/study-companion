@@ -162,7 +162,14 @@ async function showHome() {
       meta.prepend(here);
     }
     open.append(title, meta);
-    open.addEventListener("click", () => openSession(session.id));
+    open.title = "Open this session and go to its page";
+    open.addEventListener("click", () => openSession(session.id, { page: true }));
+    const only = document.createElement("button");
+    only.className = "notes-only";
+    only.textContent = "💬";
+    only.title = "Open the conversation only, without going to the page";
+    only.setAttribute("aria-label", `Open the conversation of ${session.title} without going to the page`);
+    only.addEventListener("click", () => openSession(session.id));
     const remove = document.createElement("button");
     remove.className = "remove";
     remove.textContent = "✕";
@@ -174,7 +181,7 @@ async function showHome() {
       refreshPage(session); // its marks leave the page
       showHome();
     });
-    item.append(open, remove);
+    item.append(open, only, remove);
     list.append(item);
   }
   $("no-sessions").hidden = sessions.length > 0;
@@ -224,7 +231,7 @@ function renderSession(session) {
   if (firstRender) openMarks(session);
   $("heading").textContent = session.title;
   $("session-link").textContent = session.url;
-  $("session-link").href = /^https?:/.test(session.url) ? session.url : "#";
+  $("session-link").href = /^(https?|file):/.test(session.url) ? session.url : "#";
 
   const box = $("messages");
   if (firstRender) box.replaceChildren();
@@ -295,15 +302,36 @@ async function refreshSession(id) {
   }
 }
 
-async function openSession(id) {
+// With `page`, also go to the session's page (its tab, if open) so its marks and ink show.
+async function openSession(id, { page = false } = {}) {
   try {
     const session = await api(`/api/study/sessions/${id}`);
+    if (page) await openPage(session).catch(() => null);
     current = null;
     show("session");
     renderSession(session);
   } catch (error) {
     notify(error.message);
   }
+}
+
+const canOpen = (url) => /^(https?|file):/i.test(url || "");
+
+// Bring the session's page to the front: its tab in this window if it is open, else a new
+// tab. Its marks and ink are painted there by marks.js and ink.js.
+async function openPage(session) {
+  if (!canOpen(session.url)) return null;
+  // The page shows this session's marks even if it has others too.
+  const { preferred = {} } = await chrome.storage.session.get("preferred");
+  preferred[withoutHash(session.url)] = session.id;
+  await chrome.storage.session.set({ preferred });
+  const tabs = await chrome.tabs.query({ currentWindow: true });
+  const open = tabs.find((tab) => tab.url === session.url) || tabs.find((tab) => samePage(tab.url, session.url));
+  if (open) {
+    if (!open.active) await chrome.tabs.update(open.id, { active: true });
+    return open;
+  }
+  return chrome.tabs.create({ url: session.url, active: true });
 }
 
 async function study(selectionOnly) {
@@ -357,6 +385,9 @@ let markStatus = { onPage: false, ready: false, found: [] };
 let editing = null; // { id, draft } while a note is being written
 let askQuote = ""; // the marked passage the next question is about
 let statusTimer = null;
+let renderTimer = null;
+let drawOn = false; // draw mode on the session's page
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const withoutHash = (url) => String(url || "").split("#")[0];
 const samePage = (a, b) => Boolean(a && b) && (a === b || withoutHash(a) === withoutHash(b));
@@ -374,18 +405,72 @@ async function inFrames(tabId, func, args = []) {
   }
 }
 
-// marks.js is declared for every page, but tabs that were open before the extension was
-// installed or reloaded do not have it yet.
+// marks.js and ink.js are declared for every page, but tabs that were open before the
+// extension was installed or reloaded do not have them yet.
 async function ensureMarker(tabId) {
-  const frames = await inFrames(tabId, () => Boolean(globalThis.__studyCompanionMarks?.alive()));
-  const missing = frames.filter((frame) => !frame.result).map((frame) => frame.frameId);
-  if (!missing.length) return;
+  const frames = await inFrames(tabId, () => ({
+    marks: Boolean(globalThis.__studyCompanionMarks?.alive()),
+    ink: Boolean(globalThis.__studyCompanionInk?.alive()),
+  }));
+  const missing = frames.filter((frame) => !frame.result?.marks).map((frame) => frame.frameId);
   try {
-    await chrome.scripting.insertCSS({ target: { tabId, frameIds: missing }, files: ["marks.css"] });
-    await chrome.scripting.executeScript({ target: { tabId, frameIds: missing }, files: ["marks.js"] });
+    if (missing.length) {
+      await chrome.scripting.insertCSS({ target: { tabId, frameIds: missing }, files: ["marks.css"] });
+      await chrome.scripting.executeScript({ target: { tabId, frameIds: missing }, files: ["marks.js"] });
+    }
+    const top = frames.find((frame) => frame.frameId === 0);
+    if (top && !top.result?.ink) await chrome.scripting.executeScript({ target: { tabId, frameIds: [0] }, files: ["ink.js"] });
   } catch {
     // a frame that does not let extensions in
   }
+}
+
+// What the page found of this session's marks (null if it has not loaded them).
+async function pageState(tabId) {
+  const frames = await inFrames(tabId, () => {
+    const marks = globalThis.__studyCompanionMarks?.state() || null;
+    const ink = globalThis.__studyCompanionInk?.state() || null;
+    return marks ? { ...marks, ink } : null;
+  });
+  return frames.map((frame) => frame.result).filter(Boolean);
+}
+
+// Wait until the session's page (just opened, perhaps still loading) shows its marks.
+async function pageReady(tabId, session, wait = 15000) {
+  const until = Date.now() + wait;
+  let nudged = false;
+  while (Date.now() < until) {
+    const tab = await chrome.tabs.get(tabId).catch(() => null);
+    if (!tab) return false;
+    if (tab.status === "complete") {
+      const states = await pageState(tabId);
+      if (states.some((state) => state.sessionId === session.id && state.ink)) return true;
+      if (!nudged) {
+        nudged = true; // not there yet: add the scripts if missing, and load the session afresh
+        await ensureMarker(tabId);
+        await refreshPage(session, { prefer: true });
+      }
+    }
+    await sleep(300);
+  }
+  return false;
+}
+
+// The session's page in front, ready: the tab, or null with a notice.
+async function sessionTab(session) {
+  let tab = await targetTab().catch(() => null);
+  if (!tab || !samePage(tab.url, session.url)) {
+    tab = await openPage(session);
+    if (!tab) {
+      notify("This session has no web page to go to.");
+      return null;
+    }
+  }
+  if (!(await pageReady(tab.id, session))) {
+    notify("The page has not loaded its marks. Reload the page and try again.");
+    return null;
+  }
+  return tab;
 }
 
 // If the tab in front shows this session's page, make it load its marks again. With
@@ -404,7 +489,8 @@ async function refreshPage(session, { prefer = false } = {}) {
 
 async function openMarks(session) {
   marks = [];
-  markStatus = { onPage: false, ready: false, found: [] };
+  markStatus = { onPage: false, ready: false, found: [], ink: null };
+  setDrawButton(false);
   editing = null;
   clearAsk();
   renderMarks();
@@ -434,15 +520,21 @@ async function refreshMarkStatus() {
   const url = current?.url;
   if (!id) return;
   const tab = await targetTab().catch(() => null);
-  let status = { onPage: false, ready: false, found: [] };
+  let status = { onPage: false, ready: false, found: [], ink: null };
   if (tab && samePage(tab.url, url)) {
-    const frames = await inFrames(tab.id, () => globalThis.__studyCompanionMarks?.state() || null);
-    const mine = frames.map((frame) => frame.result).filter((state) => state && state.sessionId === id);
-    status = { onPage: true, ready: mine.length > 0, found: mine.flatMap((state) => state.found) };
+    const mine = (await pageState(tab.id)).filter((state) => state.sessionId === id);
+    const ink = mine.map((state) => state.ink).find((state) => state && state.sessionId === id) || null;
+    status = { onPage: true, ready: mine.length > 0, found: mine.flatMap((state) => state.found), ink };
   }
   if (current?.id !== id) return;
   markStatus = status;
+  setDrawButton(Boolean(status.ink?.on));
   renderMarks();
+}
+
+function scheduleRender() {
+  clearTimeout(renderTimer);
+  renderTimer = setTimeout(renderMarks, 120);
 }
 
 function scheduleMarkStatus() {
@@ -451,15 +543,23 @@ function scheduleMarkStatus() {
 }
 
 function renderMarks() {
-  $("marks-count").textContent = marks.length ? `(${marks.length})` : "";
+  clearTimeout(renderTimer);
+  const textMarks = marks.filter((mark) => mark.kind !== "ink");
+  const drawings = groupInk(marks.filter((mark) => mark.kind === "ink"));
+  const counts = [];
+  if (textMarks.length) counts.push(String(textMarks.length));
+  if (drawings.length) counts.push(`${drawings.length} drawing${drawings.length === 1 ? "" : "s"}`);
+  $("marks-count").textContent = counts.length ? `(${counts.join(" · ")})` : "";
   $("marks-help").hidden = marks.length > 0;
   $("marks-elsewhere").hidden = !marks.length || markStatus.onPage;
+  $("ink-label").hidden = !drawings.length;
+  $("ink-list").replaceChildren(...drawings.map(drawingItem));
   // Keep a note being written, and the cursor in it, across redraws.
   const typing = document.activeElement?.classList.contains("mark-note-input") ? document.activeElement : null;
   const caret = typing ? [typing.selectionStart, typing.selectionEnd] : null;
   const place = new Map(markStatus.found.map((id, index) => [id, index]));
   const rank = (mark) => (place.has(mark.id) ? place.get(mark.id) : Infinity);
-  const sorted = [...marks].sort((a, b) => rank(a) - rank(b) || a.id - b.id);
+  const sorted = [...textMarks].sort((a, b) => rank(a) - rank(b) || a.id - b.id);
   $("marks-list").replaceChildren(...sorted.map(markItem));
   if (caret) {
     const input = $("marks-list").querySelector(".mark-note-input");
@@ -549,13 +649,141 @@ function markItem(mark) {
   return item;
 }
 
+// Strokes drawn within a minute of each other, and near each other on the page (when the
+// page is open to say where they are), make one drawing. Drawings are listed in page order.
+function groupInk(list) {
+  const strokes = new Map((markStatus.ink?.strokes || []).map((stroke) => [stroke.id, stroke]));
+  const groups = [];
+  for (const mark of [...list].sort((a, b) => a.id - b.id)) {
+    const at = Date.parse(mark.created_at) || 0;
+    const y = strokes.get(mark.id)?.y;
+    const last = groups[groups.length - 1];
+    const close = y == null || last?.y == null || Math.abs(y - last.y) <= 300;
+    if (last && at - last.until <= 60_000 && close) {
+      last.marks.push(mark);
+      last.until = at;
+      if (y != null) last.y = y;
+    } else {
+      groups.push({ marks: [mark], until: at, y });
+    }
+  }
+  for (const group of groups) {
+    const seen = group.marks.map((mark) => strokes.get(mark.id)).filter(Boolean);
+    group.y = Math.min(...seen.map((stroke) => (stroke.y == null ? Infinity : stroke.y)), Infinity);
+    group.hidden = seen.length > 0 && seen.every((stroke) => stroke.hidden);
+    group.approx = seen.some((stroke) => stroke.approx);
+  }
+  return groups.sort((a, b) => a.y - b.y || a.marks[0].id - b.marks[0].id);
+}
+
+function drawingItem(group) {
+  const item = document.createElement("li");
+  item.className = "mark drawing";
+  const count = group.marks.length;
+  const colors = [...new Set(group.marks.map((mark) => mark.color))];
+  const title = button("", () => revealInk(group), "mark-quote");
+  title.title = "Show it on the page";
+  for (const color of colors) {
+    const dot = document.createElement("span");
+    dot.className = "ink-dot";
+    dot.style.setProperty("--ink", `var(--ink-${["red", "blue", "green", "black"].includes(color) ? color : "red"})`);
+    title.append(dot);
+  }
+  title.append(document.createTextNode(`Drawing · ${count} stroke${count === 1 ? "" : "s"}`));
+  item.append(title);
+  const quote = group.marks.map((mark) => mark.quote).find(Boolean);
+  if (quote) {
+    const near = document.createElement("p");
+    near.className = "near";
+    near.textContent = `By “${quote}”`;
+    item.append(near);
+  }
+  if (markStatus.onPage && (group.hidden || group.approx)) {
+    const status = document.createElement("p");
+    status.className = "mark-status";
+    status.textContent = group.hidden
+      ? "Hidden on the page now: the text it is by is not shown."
+      : "The text it was drawn by has changed: shown where it was on the page.";
+    item.append(status);
+  }
+  const actions = document.createElement("div");
+  actions.className = "mark-actions";
+  const spacer = document.createElement("span");
+  spacer.className = "spacer";
+  const remove = button("✕", () => deleteDrawing(group), "mark-delete");
+  remove.title = "Delete this drawing";
+  remove.setAttribute("aria-label", "Delete this drawing");
+  actions.append(button("Show", () => revealInk(group)), spacer, remove);
+  item.append(actions);
+  return item;
+}
+
+async function revealInk(group) {
+  const session = current;
+  if (!session) return;
+  const tab = await sessionTab(session);
+  if (!tab || current?.id !== session.id) return;
+  const ids = group.marks.map((mark) => mark.id);
+  const [frame] = await chrome.scripting.executeScript({
+    target: { tabId: tab.id, frameIds: [0] },
+    func: (list) => Boolean(globalThis.__studyCompanionInk?.reveal(list)),
+    args: [ids],
+  }).catch(() => []);
+  if (frame?.result) $("notice").hidden = true;
+  else notify("This drawing is not shown on the page now.");
+}
+
+async function deleteDrawing(group) {
+  const count = group.marks.length;
+  if (count > 1 && !confirm(`Delete this drawing (${count} strokes)?`)) return;
+  const id = current?.id;
+  const results = await Promise.allSettled(group.marks.map((mark) =>
+    api(`/api/study/sessions/${id}/marks/${mark.id}`, { method: "DELETE" }).catch((error) => {
+      if (error.status !== 404) throw error;
+    })));
+  const failed = results.find((result) => result.status === "rejected");
+  if (failed) notify(failed.reason.message);
+  if (current?.id !== id) return;
+  const gone = new Set(group.marks.filter((_, i) => results[i].status === "fulfilled").map((mark) => mark.id));
+  marks = marks.filter((mark) => !gone.has(mark.id));
+  renderMarks();
+  refreshPage(current);
+}
+
+function setDrawButton(on) {
+  drawOn = on;
+  $("draw").setAttribute("aria-pressed", String(on));
+  $("draw").textContent = on ? "✎ Drawing…" : "✎ Draw";
+}
+
+// Draw mode on the session's page, going there first if needed.
+async function toggleDraw() {
+  const session = current;
+  if (!session) return;
+  $("draw").disabled = true;
+  try {
+    const tab = await sessionTab(session);
+    if (!tab || current?.id !== session.id) return;
+    const reply = await chrome.tabs.sendMessage(tab.id, { type: "ink:mode", on: !drawOn }, { frameId: 0 }).catch(() => null);
+    if (!reply) notify("The page did not answer. Reload it and try again.");
+    else if (!reply.ok) notify(reply.error);
+    else {
+      $("notice").hidden = true;
+      setDrawButton(reply.on);
+    }
+  } finally {
+    $("draw").disabled = false;
+  }
+}
+
 async function revealMark(mark) {
   const session = current;
   if (!session) return;
-  const tab = await targetTab().catch(() => null);
+  let tab = await targetTab().catch(() => null);
   if (!tab || !samePage(tab.url, session.url)) {
-    notify("Open this session's page to see the mark on it.");
-    return;
+    tab = await sessionTab(session); // go to the page first
+    if (!tab || current?.id !== session.id) return;
+    await refreshMarkStatus();
   }
   const frames = await inFrames(tab.id, (id) => Boolean(globalThis.__studyCompanionMarks?.reveal(id)), [mark.id]);
   if (frames.some((frame) => frame.result)) {
@@ -614,14 +842,32 @@ function clearAsk() {
 }
 
 $("ask-about-clear").addEventListener("click", clearAsk);
+$("draw").addEventListener("click", toggleDraw);
+$("session-link").addEventListener("click", (event) => {
+  event.preventDefault();
+  if (current) openPage(current).catch((error) => notify(error.message));
+});
 $("marks").addEventListener("toggle", () => chrome.storage.local.set({ marksOpen: $("marks").open }));
 chrome.storage.local.get("marksOpen").then((stored) => { $("marks").open = Boolean(stored.marksOpen); });
 
-// From marks.js (what it found changed) and background.js (a mark was made on the page).
+// From marks.js and ink.js (what they show changed, draw mode went on or off) and
+// background.js (a mark or stroke was made or rubbed out on the page).
 chrome.runtime.onMessage.addListener((message) => {
   if (!message || !current || views.session.hidden) return;
-  if (message.type === "marks:changed" && message.sessionId === current.id) loadMarks();
-  else if (message.type === "marks:painted") scheduleMarkStatus();
+  if (message.type === "marks:changed" && message.sessionId === current.id) {
+    if (message.added) {
+      if (!marks.some((mark) => mark.id === message.added.id)) marks.push(message.added);
+      scheduleRender();
+      scheduleMarkStatus();
+    } else if (message.removed != null) {
+      marks = marks.filter((mark) => mark.id !== message.removed);
+      scheduleRender();
+    } else {
+      loadMarks();
+    }
+  } else if (message.type === "marks:painted" || message.type === "ink:state") {
+    scheduleMarkStatus();
+  }
 });
 
 // ---------- settings ----------

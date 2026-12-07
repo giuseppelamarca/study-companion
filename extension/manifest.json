@@ -1,15 +1,19 @@
 {
   "manifest_version": 3,
   "name": "Study Companion",
-  "version": "0.4.0",
-  "description": "Study the page you are reading: a quick overview first, more detail when you ask, answers about any passage, and marks that stay with the page.",
+  "version": "0.5.0",
+  "description": "Study the page you are reading: a quick overview first, more detail when you ask, answers about any passage, and marks and pen notes that stay with the page.",
   "permissions": ["sidePanel", "scripting", "storage"],
   "host_permissions": ["<all_urls>"],
   "background": { "service_worker": "background.js" },
   "side_panel": { "default_path": "panel.html" },
   "content_scripts": [
-    { "matches": ["<all_urls>"], "js": ["marks.js"], "css": ["marks.css"], "all_frames": true, "run_at": "document_idle" }
+    { "matches": ["<all_urls>"], "js": ["marks.js"], "css": ["marks.css"], "all_frames": true, "run_at": "document_idle" },
+    { "matches": ["<all_urls>"], "js": ["ink.js"], "run_at": "document_idle" }
   ],
+  "commands": {
+    "toggle-draw": { "suggested_key": { "default": "Alt+Shift+D" }, "description": "Draw on the studied page (on or off)" }
+  },
   "action": { "default_title": "Open Study Companion" },
   "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
 }

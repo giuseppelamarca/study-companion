@@ -83,9 +83,17 @@ def session_urls(conn: sqlite3.Connection) -> list[sqlite3.Row]:
 
 # --- marks -------------------------------------------------------------------
 
-MARK_KINDS = ("text",)
-MARK_COLORS = ("yellow", "green", "blue", "pink")
-MAX_MARKS = 1000  # per session
+MARK_KINDS = ("text", "ink")
+MARK_COLORS = ("yellow", "green", "blue", "pink")  # highlighter colours, for text marks
+INK_COLORS = ("red", "blue", "green", "black")  # pen colours, for ink strokes
+COLORS_BY_KIND = {"text": MARK_COLORS, "ink": INK_COLORS}
+MAX_MARKS = 3000  # per session; every pen stroke is one
+
+
+def _check_color(kind: str, color: str) -> None:
+    allowed = COLORS_BY_KIND[kind]
+    if color not in allowed:
+        raise ValueError(f"A {kind} mark's colour must be one of {', '.join(allowed)}.")
 
 
 def _touch(conn: sqlite3.Connection, session_id: str, now: str) -> None:
@@ -103,8 +111,7 @@ def add_mark(
 ) -> int:
     if kind not in MARK_KINDS:
         raise ValueError(f"kind must be one of {MARK_KINDS}")
-    if color not in MARK_COLORS:
-        raise ValueError(f"color must be one of {MARK_COLORS}")
+    _check_color(kind, color)
     now = _now()
     cur = conn.execute(
         "INSERT INTO study_marks (session_id, kind, quote, anchor, color, note, created_at, "
@@ -143,14 +150,14 @@ def update_mark(
     color: str | None = None,
 ) -> bool:
     """Change a mark's note and/or colour. False if the session has no such mark."""
-    if get_mark(conn, session_id, mark_id) is None:
+    row = get_mark(conn, session_id, mark_id)
+    if row is None:
         return False
     fields: dict[str, Any] = {}
     if note is not None:
         fields["note"] = note
     if color is not None:
-        if color not in MARK_COLORS:
-            raise ValueError(f"color must be one of {MARK_COLORS}")
+        _check_color(row["kind"], color)
         fields["color"] = color
     if fields:
         now = fields["updated_at"] = _now()

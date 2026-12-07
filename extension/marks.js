@@ -8,6 +8,10 @@
 // changed. The only element added is the small "Mark" button, in a closed shadow root
 // outside <body>. A mark is found again by its quoted text plus the text just before and
 // after it, in a whitespace-normalised copy of the page text.
+//
+// Ink (pen strokes) is drawn by ink.js in the top frame. This script loads all of the
+// session's marks and hands ink.js the strokes, the text marks that have a note, and the
+// page-text helpers, through the object it leaves on globalThis.
 
 (() => {
   const KEY = "__studyCompanionMarks";
@@ -298,6 +302,13 @@
     }
     paint();
     report();
+    inkSync();
+  }
+
+  // Tell ink.js (top frame only) that the session or its marks changed.
+  function inkSync() {
+    const ink = globalThis.__studyCompanionInk;
+    if (ink && ink.alive()) ink.sync();
   }
 
   const squash = (value) => String(value || "").replace(/\s+/g, "");
@@ -308,6 +319,7 @@
     checkTimer = null;
     if (!alive()) return teardown();
     const stale = marks.some((mark) => {
+      if (mark.kind !== "text") return false;
       const range = ranges.get(mark.id);
       return !range || range.collapsed || !range.startContainer.isConnected ||
         !range.endContainer.isConnected || squash(range.toString()) !== squash(mark.quote);
@@ -373,9 +385,9 @@
     session = reply.session || null;
     marks = session ? reply.marks || [] : [];
     listen(Boolean(session));
-    watch(Boolean(session && marks.length));
+    watch(Boolean(session && marks.some((mark) => mark.kind === "text")));
     if (!session) hide();
-    anchorAll();
+    anchorAll(); // tells ink.js too
   }
 
   // ---------- the Mark button ----------
@@ -519,6 +531,7 @@
       paint();
       report();
       watch(true);
+      inkSync();
       toolbar.busy = false;
       const selection = getSelection();
       if (selection) selection.removeAllRanges();
@@ -590,8 +603,27 @@
     if (globalThis[KEY] === api) delete globalThis[KEY];
   }
 
-  // What the side panel calls through chrome.scripting.executeScript.
-  const api = { alive, state, reveal, teardown };
+  // For ink.js: the session, its marks, and the text marks that have a note (with where
+  // they are), so notes can be shown on the page. Strokes saved or erased by ink.js are
+  // added to or taken from the list here, so it stays the one list of the page's marks.
+  function snapshot() {
+    const noted = marks
+      .filter((mark) => mark.kind === "text" && mark.note && ranges.has(mark.id))
+      .map((mark) => ({ id: mark.id, note: mark.note, color: mark.color, range: ranges.get(mark.id) }));
+    return { session, marks: marks.slice(), noted };
+  }
+  const adopt = (mark) => {
+    if (!marks.some((item) => item.id === mark.id)) marks.push(mark);
+  };
+  const forget = (id) => {
+    marks = marks.filter((item) => item.id !== id);
+  };
+
+  // What the side panel calls through chrome.scripting.executeScript, and ink.js directly.
+  const api = {
+    alive, state, reveal, teardown, snapshot, adopt, forget,
+    text: { buildIndex, locate, rangeFor, offsetOf, normalize, isSpace },
+  };
   globalThis[KEY] = api;
   reported = JSON.stringify(state()); // an idle page has nothing to report
 

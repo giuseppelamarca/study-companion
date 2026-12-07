@@ -66,7 +66,13 @@ def test_store_keeps_kind_anchor_and_note_and_bumps_the_session(conn):
     with pytest.raises(ValueError):
         store.update_mark(conn, session_id, mark_id, color="purple")
     with pytest.raises(ValueError):
-        store.add_mark(conn, session_id, "ink", "", {}, "blue")
+        store.add_mark(conn, session_id, "pen", "", {}, "blue")
+    with pytest.raises(ValueError):
+        store.add_mark(conn, session_id, "ink", "", {}, "yellow")  # a highlighter colour
+    ink_id = store.add_mark(conn, session_id, "ink", "", {"points": []}, "red")
+    with pytest.raises(ValueError):
+        store.update_mark(conn, session_id, ink_id, color="pink")
+    store.delete_mark(conn, session_id, ink_id)
 
     assert store.delete_mark(conn, session_id, mark_id)
     assert not store.delete_mark(conn, session_id, mark_id)
@@ -152,6 +158,67 @@ def test_mark_input_checks(client, session_id):
     assert client.post(marks_url("nope"), json={"quote": "a"}).status_code == 404
     assert client.patch(marks_url("nope", mark_id), json={"note": "x"}).status_code == 404
     assert client.delete(marks_url("nope", mark_id)).status_code == 404
+
+
+INK = {
+    "kind": "ink",
+    "quote": "  tiny   pores ",
+    "color": "blue",
+    "anchor": {
+        "width": 3,
+        "points": [0, 0, 0.5, 10.5, 2, 0.6, 20, 4, 0.7],
+        "text": {"exact": "pores", "prefix": "tiny ", "suffix": " called", "at": 2,
+                 "dx": -4, "dy": 12.5, "h": 18},
+        "doc": {"x": 120, "y": 340, "vw": 1280},
+    },
+}
+
+
+def test_ink_strokes_are_marks_of_their_own_kind(client, session_id):
+    added = client.post(marks_url(session_id), json=INK)
+    assert added.status_code == 201, added.text
+    stroke = added.json()
+    assert (stroke["kind"], stroke["quote"], stroke["color"]) == ("ink", "tiny pores", "blue")
+    assert stroke["anchor"]["points"] == INK["anchor"]["points"]
+    assert stroke["anchor"]["surface"] == "page" and "element" not in stroke["anchor"]
+    assert stroke["anchor"]["text"]["exact"] == "pores" and stroke["anchor"]["doc"]["y"] == 340
+
+    on_image = INK | {"quote": "", "anchor": INK["anchor"] | {
+        "text": None, "element": {"tag": "img", "src": "https://example.org/a.png", "index": 2,
+                                  "path": "main > figure:nth-of-type(1) > img", "dx": 5, "dy": 6, "w": 640}}}
+    image_stroke = client.post(marks_url(session_id), json=on_image)
+    assert image_stroke.status_code == 201, image_stroke.text
+    assert image_stroke.json()["quote"] == "" and "text" not in image_stroke.json()["anchor"]
+
+    kinds = [(m["kind"], m["id"]) for m in client.get(marks_url(session_id)).json()]
+    assert kinds == [("ink", stroke["id"]), ("ink", image_stroke.json()["id"])]
+    assert client.patch(marks_url(session_id, stroke["id"]), json={"color": "black"}).json()["color"] == "black"
+    assert client.patch(marks_url(session_id, stroke["id"]), json={"color": "yellow"}).status_code == 422
+    assert client.delete(marks_url(session_id, stroke["id"])).status_code == 204
+
+
+def test_ink_input_checks(client, session_id):
+    def refused(change):
+        return client.post(marks_url(session_id), json=INK | change).status_code == 422
+
+    anchor = INK["anchor"]
+    assert refused({"color": "yellow"})  # a highlighter colour
+    assert refused({"anchor": anchor | {"points": [0, 0]}})  # not whole points
+    assert refused({"anchor": anchor | {"points": [0, 0, 0.5, 1]}})
+    assert refused({"anchor": anchor | {"points": [0, 0, 0.5] * 2001}})
+    assert refused({"anchor": anchor | {"width": 0}})
+    assert refused({"anchor": {k: v for k, v in anchor.items() if k != "doc"}})
+    assert refused({"anchor": anchor | {"surface": "elsewhere"}})
+    assert refused({"anchor": anchor | {"text": anchor["text"] | {"h": 0}}})
+    assert refused({"anchor": anchor | {"text": anchor["text"] | {"exact": ""}}})
+    assert refused({"quote": "q" * 1001})
+    assert refused({"kind": "pen"})
+    assert refused({"anchor": anchor | {"points": [None, 0, 0.5]}})  # NaN, as JSON.stringify sends it
+    assert refused({"anchor": anchor | {"points": [1e7, 0, 0.5]}})
+    assert client.get(marks_url(session_id)).json() == []
+    # A stroke near no text is fine: only the document position.
+    bare = INK | {"quote": "", "anchor": {"width": 2, "points": [1, 1, 0.5], "doc": {"x": 5, "y": 5}}}
+    assert client.post(marks_url(session_id), json=bare).status_code == 201
 
 
 def test_a_mark_cannot_be_reached_through_another_session(client, session_id):
@@ -265,3 +332,18 @@ def test_marks_section_is_kept_to_a_size(monkeypatch):
     assert "x" * 100 not in section and "(1 more marks left out for length.)" in section
     assert "drawing" not in section and "empty quote" not in section
     assert prompts.marks_section([]) == ""
+
+
+def test_ink_reaches_the_agent_once_per_passage():
+    marks = [
+        {"kind": "text", "quote": "Plants make sugar", "note": ""},
+        {"kind": "ink", "quote": "tiny pores", "note": ""},
+        {"kind": "ink", "quote": "tiny  pores", "note": ""},  # the next stroke of the same word
+        {"kind": "ink", "quote": "tiny pores", "note": "ask about this"},
+        {"kind": "ink", "quote": "", "note": ""},  # drawn far from any text
+    ]
+    section = prompts.marks_section(marks)
+    assert section.count('Pen drawing on or next to: "tiny pores"') == 2
+    assert "My note: ask about this" in section
+    assert "not the drawing itself" in section
+    assert "not the drawing itself" not in prompts.marks_section(marks[:1])

@@ -11,8 +11,9 @@ phase.
 | 2 · Words page in the browser, animated pictures drawn by Claude, prompt caching | Done |
 | 3 · Study companion in Chrome: side panel, overview, more detail, questions | Done |
 | 3a · Marks: highlight passages on a web page, with notes, kept with the session | Done |
-| 3b · Pen layer: draw over a page with mouse or pen | Next |
-| 4 · PDFs: a viewer inside the extension, with marks and the pen | After the pen layer |
+| 3b · Pen layer: draw on a page with a pen, the mouse or a finger; sessions open their page | Done |
+| 3c · A saved copy of each page, for when the live page is gone or needs a login | Next |
+| 4 · PDFs: a viewer inside the extension, with marks and the pen | With the saved copy |
 | 5 · Mind maps, linking the two tools | Later |
 
 ## What it does
@@ -28,9 +29,10 @@ The study companion is a Chrome side panel. "Study this page" sends the page tex
 mini PC, which answers with a short overview: what the topic is, the key terms, what to
 expect. "More detail" goes one level deeper each time. You can ask a question, and if you
 select a passage on the page first, the question is about that passage. While you read
-the page itself you can mark passages, add notes to them, and find them again days later.
-Sessions and marks are kept on the mini PC, so any computer with the extension sees them
-and can carry on.
+the page itself you can mark passages, add notes to them, draw on it with a pen, the mouse
+or a finger, and find it all again days later: clicking a session takes you back to its
+page with your marks and ink on it. Sessions, marks and ink are kept on the mini PC, so any
+computer with the extension sees them and can carry on.
 
 ## The words page
 
@@ -215,9 +217,9 @@ Install the extension on each computer:
 
 After pulling a new version (`git pull`), update the extension on each computer: open
 `chrome://extensions` and press the reload arrow on the Study Companion card. Then reload
-the pages you have open, so they get the new page script (marks); the panel also adds it
-to a page when you open that page's session. The version on the card shows which one you
-run (0.4.0 brings marks).
+the pages you have open, so they get the new page scripts (marks and ink); the panel also
+adds them to a page when you open that page's session. The version on the card shows which
+one you run (0.4.0 brought marks, 0.5.0 brings the pen).
 
 ### Marks
 
@@ -244,8 +246,58 @@ are searched again as they change.
 To know whether a page has a session, the extension fetches the list of studied addresses
 (`/api/study/urls`) at most once a minute and looks the page up itself, so the mini PC is
 not told every page you open. Marks of one page live in `study_marks` in the database,
-with a `kind` and a JSON `anchor` so pen strokes and PDF pages can be added later; deleting
-a session deletes its marks.
+with a `kind` (`text` or `ink`) and a JSON `anchor`; deleting a session deletes its marks
+and ink.
+
+### The pen
+
+Once a page has a session, a small ✎ tab sits at its right edge. Press it, the Draw button
+in the side panel, or Alt+Shift+D (change it at `chrome://extensions/shortcuts`), and draw
+mode is on: the pointer draws, with a mouse, a pen (its pressure sets the line's width) or
+a finger. A bar at the top of the page has four ink colours, a fine and a bold line, an
+eraser that rubs out whole strokes, Undo (or Ctrl+Z) and Done (or Esc). The mouse wheel
+still scrolls. With draw mode off the ink stays on the page but takes no clicks: links,
+buttons and selecting text work as before. Every stroke is saved with the session as soon
+as it is drawn and is drawn again on every later visit, on any computer.
+
+A text mark with a note gets a small "note" tag at the end of its passage on the page:
+point at it or click it to read the note there.
+
+Clicking a session in the panel's list now takes you to its page: its tab if it is open in
+this window, else a new tab, with the marks and ink on it. The 💬 button next to it opens
+only the conversation, and the address at the top of a session goes to the page too. The
+panel lists the ink under "Drawings" (strokes made within a minute of each other make one
+drawing), with the text they are by: Show scrolls the page to one and makes it glow, ✕
+deletes it. "More detail", questions and mind maps get the text next to each drawing
+("Pen drawing on or next to …") with your marks; the drawing itself is not sent.
+
+How ink stays in place: web pages reflow (a narrower window, a zoom, a different font
+size), so a stroke is not stored as page coordinates. Its points are kept relative to one
+origin, and the origin is tied to what the stroke was drawn on: the character of the page
+text nearest to the middle of the stroke (found again on later visits like a text mark),
+scaled with that character's height; or, for a stroke on a picture, video, canvas or
+drawing, that element, scaled with its width. Only when neither is there does a stroke use
+its position in the document. Checked in headless Chrome: a circle round a word stays round
+it when the window gets narrow and the word moves to another line; a stroke on a picture
+shrinks with the picture.
+
+Where it still drifts:
+
+- A stroke follows one character. Circles round a word, ticks and margin notes follow well.
+  A long underline or a box round a whole paragraph follows its middle: when the lines
+  break differently it no longer covers the same words. A margin note stays beside its
+  line, so when the window gets so narrow that the margin is gone, it lands over the text.
+- If the text a stroke is tied to is gone from the page, the stroke is drawn where it was
+  in the document, and the panel says so.
+- On pages that scroll inside a box rather than as a whole (app-like pages), the ink
+  catches up one frame late while scrolling. Ink is only clipped to such a box when the
+  box fills a good part of the window, so ink near a small scrolling box (a code block)
+  can show over the page when the box scrolls.
+- Ink drawn over an iframe (a course player from another site) is tied to the frame as a
+  whole and does not follow the frame's own scrolling. Draw mode works in the top page
+  only.
+- Pages drawn on a canvas (Google Docs, some viewers) have no text to tie strokes to:
+  strokes keep their place on the canvas element and scale with it, nothing finer.
 
 The study companion runs on your Claude plan by default (`STUDY_BACKEND=subscription`),
 signed in with the same `CLAUDE_CODE_OAUTH_TOKEN` as the Polish job: nothing is billed per
@@ -257,8 +309,8 @@ instead; then the cap applies.
 
 Limits of this version: PDFs are not read yet (phase 4); a page over 400,000 characters is
 refused, so select the part you want and use "Study only the text I selected"; one session
-answers one request at a time. Marks work on web pages only (not on PDFs, not inside text
-fields or editors), and need Chrome 105 or later to be painted.
+answers one request at a time. Marks and ink work on web pages only (not on PDFs; marks not
+inside text fields or editors), and marks need Chrome 105 or later to be painted.
 
 ## Daily use
 
@@ -327,8 +379,10 @@ the real SDKs against a local stand-in server: `test_sdk_roundtrip.py` (Messages
 `test_agent_sdk_roundtrip.py` (Agent SDK, which starts its bundled Claude Code program, so
 it takes a few seconds).
 
-`tests/browser/run.sh` checks the marks in a real (headless) Chrome with the unpacked
-extension: painting, finding marks again after a reload or a page change, the Mark bar,
-and the panel's list. It runs entirely in Docker against a throwaway server with seeded
+`tests/browser/run.sh` checks the marks and the pen in a real (headless) Chrome with the
+unpacked extension: painting, finding marks again after a reload or a page change, the Mark
+bar, drawing with the mouse and a pen with pressure, strokes tied to text and pictures,
+undo, the eraser, clicks going through the ink with draw mode off, ink after a reload and
+in a narrower window, and the panel's list, Draw button and sessions that open their page. It runs entirely in Docker against a throwaway server with seeded
 sessions, never the real one, and needs the image (`docker compose build web`) and
 `ghcr.io/puppeteer/puppeteer`.

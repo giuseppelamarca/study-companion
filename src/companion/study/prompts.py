@@ -79,30 +79,45 @@ def marks_section(marks: Iterable[Mapping[str, Any]]) -> str:
     """
     entries: list[str] = []
     used = left_out = 0
+    inked: set[str] = set()  # a handwritten word is many strokes by the same text
+    any_ink = False
     for mark in marks:
-        if mark["kind"] != "text":
+        if mark["kind"] not in ("text", "ink"):
             continue
         quote = " ".join(mark["quote"].split())
         if not quote:
             continue
         if len(quote) > MAX_MARK_QUOTE_CHARS:
             quote = quote[:MAX_MARK_QUOTE_CHARS] + "…"
-        entry = f'- "{quote}"'
         note = " ".join((mark["note"] or "").split())
+        if mark["kind"] == "ink":
+            if quote in inked and not note:
+                continue
+            inked.add(quote)
+            entry = f'- Pen drawing on or next to: "{quote}"'
+        else:
+            entry = f'- "{quote}"'
         if note:
             entry += f"\n  My note: {note}"
         if used + len(entry) > MAX_MARKS_CHARS:
             left_out += 1
             continue
+        any_ink = any_ink or mark["kind"] == "ink"
         entries.append(entry)
         used += len(entry)
     if not entries:
         return ""
     more = f"\n({left_out} more marks left out for length.)" if left_out else ""
+    pen = (
+        " Where I drew with the pen (circles, underlines, handwritten notes) you only get "
+        "the text next to the drawing, not the drawing itself."
+        if any_ink
+        else ""
+    )
     return (
         "\n\nWhile reading, I marked these passages on the page (some with a note). They "
         "show what I found important or hard: lean on them where they fit, without simply "
-        "repeating them.\n<marks>\n" + "\n".join(entries) + more + "\n</marks>"
+        "repeating them." + pen + "\n<marks>\n" + "\n".join(entries) + more + "\n</marks>"
     )
 
 

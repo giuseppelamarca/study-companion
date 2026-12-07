@@ -18,12 +18,12 @@ import shutil
 from contextlib import asynccontextmanager
 from datetime import date
 from importlib import resources
-from typing import Any, Literal
+from typing import Annotated, Any, Literal, Union
 
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, RedirectResponse, Response
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Discriminator, Field, Tag, field_validator
 
 from . import __version__, costs, db
 from .config import Settings
@@ -67,8 +67,86 @@ class NewPageMark(BaseModel):
     note: str = Field(default="", max_length=4000)
 
 
+# Ink: one pen stroke per mark. Its points are relative to an origin, and the anchors say
+# where that origin goes on a later visit: next to a character of the page text (so the
+# stroke follows the text when the page reflows), at a picture or other element (so it
+# follows the element), or, failing both, at the same place in the document.
+InkColor = Literal["red", "blue", "green", "black"]
+Coord = Annotated[float, Field(allow_inf_nan=False, ge=-1_000_000, le=1_000_000)]
+MAX_INK_POINTS = 2000  # per stroke; the extension thins longer strokes
+
+
+class InkTextRef(BaseModel):
+    """The character the stroke is tied to: found again like a text mark."""
+
+    exact: str = Field(min_length=1, max_length=80)  # the word it is in
+    prefix: str = Field(default="", max_length=200)
+    suffix: str = Field(default="", max_length=200)
+    at: int = Field(default=0, ge=0, le=80)  # which character of the word
+    dx: Coord  # the stroke's origin from that character's top left corner, CSS pixels
+    dy: Coord
+    h: float = Field(gt=0, le=2000)  # the character's height then: the stroke scales with the text
+
+
+class InkElementRef(BaseModel):
+    """A picture, video, canvas or drawing the stroke is on: it scales with its width."""
+
+    tag: str = Field(min_length=1, max_length=40)
+    path: str = Field(default="", max_length=1000)
+    src: str = Field(default="", max_length=2000)
+    index: int = Field(default=0, ge=0, le=100_000)
+    dx: Coord
+    dy: Coord
+    w: float = Field(gt=0, le=100_000)
+
+
+class InkDocRef(BaseModel):
+    """The stroke's origin in document coordinates: used when nothing else is found."""
+
+    x: Coord
+    y: Coord
+    vw: float = Field(default=0, ge=0, le=100_000)  # the width of the window then
+
+
+class InkAnchor(BaseModel):
+    surface: Literal["page"] = "page"
+    width: float = Field(ge=0.5, le=40)
+    # x, y, pressure for every point, relative to the origin; pressure 0..1.
+    points: list[Coord] = Field(min_length=3, max_length=3 * MAX_INK_POINTS)
+    text: InkTextRef | None = None
+    element: InkElementRef | None = None
+    doc: InkDocRef
+
+    @field_validator("points")
+    @classmethod
+    def whole_points(cls, points: list[float]) -> list[float]:
+        if len(points) % 3:
+            raise ValueError("points come in threes: x, y and pressure")
+        return points
+
+
+class NewInkMark(BaseModel):
+    kind: Literal["ink"]
+    quote: str = Field(default="", max_length=1000)  # the text the stroke is drawn on or by
+    anchor: InkAnchor
+    color: InkColor = "red"
+    note: str = Field(default="", max_length=4000)
+
+
+def _mark_kind(value: Any) -> str:
+    kind = value.get("kind", "text") if isinstance(value, dict) else getattr(value, "kind", "text")
+    return "ink" if kind == "ink" else "text"  # anything else fails as a text mark
+
+
+NewMark = Annotated[
+    Union[Annotated[NewPageMark, Tag("text")], Annotated[NewInkMark, Tag("ink")]],
+    Discriminator(_mark_kind),
+]
+
+
 class PageMarkChange(BaseModel):
-    color: MarkColor | None = None
+    # Highlighter colours for text marks, pen colours for ink: the store checks which.
+    color: Literal["yellow", "green", "blue", "pink", "red", "black"] | None = None
     note: str | None = Field(default=None, max_length=4000)
 
 
@@ -597,17 +675,17 @@ def create_app(
         "/api/study/sessions/{session_id}/marks", status_code=201, dependencies=[Depends(authorize)]
     )
     async def add_mark(
-        session_id: str, body: NewPageMark, service: StudyService = Depends(study)
+        session_id: str, body: NewMark, service: StudyService = Depends(study)
     ) -> dict[str, Any]:
         session_or_404(service, session_id)
-        quote = body.quote.strip()
-        if not quote:
+        quote = " ".join(body.quote.split()) if body.kind == "ink" else body.quote.strip()
+        if body.kind == "text" and not quote:
             raise HTTPException(422, "The marked text is empty.")
         if store.count_marks(service.conn, session_id) >= store.MAX_MARKS:
             raise HTTPException(422, f"This session already has {store.MAX_MARKS} marks.")
         mark_id = store.add_mark(
-            service.conn, session_id, body.kind, quote, body.anchor.model_dump(), body.color,
-            body.note.strip(),
+            service.conn, session_id, body.kind, quote, body.anchor.model_dump(exclude_none=True),
+            body.color, body.note.strip(),
         )
         return _mark_json(mark_or_404(service, session_id, mark_id))
 
@@ -619,7 +697,11 @@ def create_app(
     ) -> dict[str, Any]:
         session_or_404(service, session_id)
         note = body.note.strip() if body.note is not None else None
-        if not store.update_mark(service.conn, session_id, mark_id, note=note, color=body.color):
+        try:
+            changed = store.update_mark(service.conn, session_id, mark_id, note=note, color=body.color)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        if not changed:
             raise HTTPException(404, "No such mark.")
         return _mark_json(mark_or_404(service, session_id, mark_id))
 
