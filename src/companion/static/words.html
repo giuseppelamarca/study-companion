@@ -71,9 +71,16 @@
           </button>
         </div>
         <p class="meaning"><span class="pos"></span> <span class="translation"></span></p>
-        <p class="sounds"><span class="label">Sounds like</span> <strong class="alike"></strong> <span class="lang"></span></p>
-        <p class="scene"></p>
-        <p class="example"><span class="pl" lang="pl"></span><span class="en"></span></p>
+        <div class="sounds">
+          <p><span class="label">Sounds like</span> <strong class="alike"></strong> <span class="lang"></span></p>
+          <button class="story-toggle" type="button" aria-expanded="false" aria-label="Show the story" title="Show the story">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="story" hidden>
+          <p class="scene"></p>
+          <p class="example"><span class="pl" lang="pl"></span><span class="en"></span></p>
+        </div>
         <div class="marks" role="group" aria-label="How well did you know it?">
           <button data-mark="knew">Knew it</button>
           <button data-mark="shaky">Shaky</button>

@@ -43,8 +43,11 @@ on the Polish word in a banner. It plays silently when its card scrolls into vie
 it to play it with sound**: a background for the place, sound effects timed to the
 action, the keyword spoken in its language when it appears and the Polish word spoken
 when it lands in the banner. The 🔊 button at the top switches sound off and on for that
-device. With "reduce motion" turned on in your phone or browser you see the last frame
-only. The drawings are cleaned before they are stored (no scripts, no links), and the page
+device. The story and the example sentence start hidden, so you can first try to recall
+them: the round button in the "Sounds like" box shows them and reads them aloud, the story
+with its keywords slower and higher and its exclamations livelier, then the example in
+Polish and its translation. With "reduce motion" turned on in your phone or browser you
+see the last frame only. The drawings are cleaned before they are stored (no scripts, no links), and the page
 shows them only as images.
 
 The sound needs no audio files either. Claude writes a short soundtrack with each cartoon,

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from dataclasses import replace
+
 import pytest
 
 from companion import costs, db
@@ -170,3 +172,10 @@ def test_level_is_sent_and_validated(conn, settings):
     with pytest.raises(ValueError):
         db.set_level(conn, "Z9")
     assert db.get_level(conn) == "B2"
+
+
+def test_cards_remember_the_language_of_their_story(conn, settings):
+    db.set_words_per_day(conn, 1)
+    client = FakeClient([response([tool_use("t1", card("kot"))])])
+    pipeline.run_daily(conn, client, replace(settings, translation_language="Italian"), TODAY)
+    assert db.get_word(conn, "kot")["story_language"] == "Italian"

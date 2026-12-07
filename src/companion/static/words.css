@@ -62,7 +62,14 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .speak svg { width: 22px; height: 22px; }
 .meaning { margin: 0; font-size: 18px; }
 .pos { color: var(--muted); font-size: 13px; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; vertical-align: 2px; }
-.sounds { margin: 4px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--red-soft); }
+.sounds { margin: 4px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--red-soft); display: flex; align-items: center; gap: 8px; }
+.sounds p { margin: 0; flex: 1; }
+.story-toggle { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--red); display: grid; place-items: center; padding: 0; cursor: pointer; }
+.story-toggle svg { width: 22px; height: 22px; transition: transform 0.2s; }
+.story-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.story { display: flex; flex-direction: column; gap: 10px; }
+.story[hidden] { display: none; }
+.story.reading .scene { border-left: 3px solid var(--red); padding-left: 8px; }
 .sounds .label { color: var(--muted); font-size: 13px; }
 .sounds .lang { color: var(--muted); font-size: 13px; }
 .sounds .alike { font-weight: 400; }

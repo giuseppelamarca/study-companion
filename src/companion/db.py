@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS words (
     sound_alike         TEXT,              -- keyword that sounds like the Polish word
     sound_alike_language TEXT,
     sound_parts         TEXT,              -- the keyword chain (JSON): [{part, keyword}, ...]
+    story_language      TEXT,              -- language of scene and translations (e.g. Italian)
     scene               TEXT,
     image_prompt        TEXT,
     image_path          TEXT,              -- picture file, relative to data_dir/images
@@ -108,7 +109,10 @@ def connect(db_path: Path | str) -> sqlite3.Connection:
 def _migrate(conn: sqlite3.Connection) -> None:
     """Add columns introduced after a database was first created."""
     have = {row["name"] for row in conn.execute("PRAGMA table_info(words)")}
-    for column in ("sound_alike", "sound_alike_language", "image_alt", "image_sound", "sound_parts"):
+    for column in (
+        "sound_alike", "sound_alike_language", "image_alt", "image_sound", "sound_parts",
+        "story_language",
+    ):
         if column not in have:
             conn.execute(f"ALTER TABLE words ADD COLUMN {column} TEXT")
     have = {row["name"] for row in conn.execute("PRAGMA table_info(study_messages)")}
@@ -223,8 +227,8 @@ def add_card(conn: sqlite3.Connection, card: dict[str, str], today: date) -> boo
     cur = conn.execute(
         "INSERT OR IGNORE INTO words (polish, translation, part_of_speech, example_pl, "
         "example_translation, sound_alike, sound_parts, sound_alike_language, scene, "
-        "image_prompt, source, added_on, box, due_on) "
-        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'daily', ?, 0, date(?, '+1 day'))",
+        "image_prompt, story_language, source, added_on, box, due_on) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'daily', ?, 0, date(?, '+1 day'))",
         (
             normalize_word(card["polish"]),
             card["translation"],
@@ -236,6 +240,7 @@ def add_card(conn: sqlite3.Connection, card: dict[str, str], today: date) -> boo
             card["sound_alike_language"],
             card["scene"],
             card["image_prompt"],
+            card.get("story_language"),
             today.isoformat(),
             today.isoformat(),
         ),

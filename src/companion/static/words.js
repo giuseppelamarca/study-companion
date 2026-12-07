@@ -175,8 +175,37 @@
     node.querySelector(".scene").textContent = card.scene || "";
     node.querySelector(".example .pl").textContent = card.example_pl || "";
     node.querySelector(".example .en").textContent = card.example_translation || "";
+    storyToggle(node, card);
     markButtons(node.querySelector(".marks"), card);
     return node;
+  }
+
+  // The story and the example start hidden, so you can first try to remember them. The
+  // button in the "Sounds like" box shows them and reads them aloud (sound on), or hides
+  // them and stops the voice.
+  function storyToggle(node, card) {
+    const story = node.querySelector(".story");
+    const button = node.querySelector(".story-toggle");
+    if (!button) {
+      story.hidden = false; // no "Sounds like" box to hold the button
+      return;
+    }
+    button.addEventListener("click", () => {
+      const open = story.hidden;
+      story.hidden = !open;
+      button.setAttribute("aria-expanded", String(open));
+      const label = open ? "Hide the story" : "Show the story";
+      button.setAttribute("aria-label", label);
+      button.title = label;
+      story.classList.remove("reading");
+      if (!sound) return;
+      if (open && sound.unlock()) {
+        story.classList.add("reading");
+        sound.readStory(card, () => story.classList.remove("reading"));
+      } else {
+        sound.stop();
+      }
+    });
   }
 
   async function showDay(iso) {

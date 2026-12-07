@@ -181,9 +181,18 @@ def call_claude(client: Any, settings: Settings, messages: list[dict[str, Any]])
 
 
 def handle_save_word_card(
-    conn: sqlite3.Connection, tool_input: Any, today: date, saved: list[str], count: int
+    conn: sqlite3.Connection,
+    tool_input: Any,
+    today: date,
+    saved: list[str],
+    count: int,
+    story_language: str | None = None,
 ) -> tuple[str, bool]:
-    """Run one save_word_card call. Returns (result text for Claude, is_error)."""
+    """Run one save_word_card call. Returns (result text for Claude, is_error).
+
+    story_language is the language the story and translations were asked for in; the page
+    uses it to pick the voice that reads the story aloud.
+    """
     if len(saved) >= count:
         return f"All {count} cards for today are already saved. Do not save more.", True
     try:
@@ -191,7 +200,7 @@ def handle_save_word_card(
     except ValidationError as exc:
         problems = "; ".join(f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in exc.errors())
         return f"Invalid card ({problems}). Fix it and call the tool again.", True
-    if not db.add_card(conn, card.model_dump(), today):
+    if not db.add_card(conn, card.model_dump() | {"story_language": story_language}, today):
         return (
             f"'{card.polish}' is already in the learner's word list. Choose a different word.",
             True,
@@ -255,7 +264,7 @@ def generate_cards(
         for block in tool_uses:
             if block.name == SAVE_WORD_CARD_TOOL["name"]:
                 text, is_error = handle_save_word_card(
-                    conn, block.input, today, result.saved, count
+                    conn, block.input, today, result.saved, count, settings.translation_language
                 )
             else:
                 text, is_error = f"Unknown tool: {block.name}", True
@@ -327,7 +336,9 @@ def generate_cards_on_plan(
         for item in cards:
             if len(result.saved) >= count:
                 break
-            text, is_error = handle_save_word_card(conn, item, today, result.saved, count)
+            text, is_error = handle_save_word_card(
+                conn, item, today, result.saved, count, settings.translation_language
+            )
             log.info("card -> %s", text)
             if is_error:
                 rejected.append(text)

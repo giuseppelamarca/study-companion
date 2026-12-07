@@ -236,3 +236,18 @@ def test_cards_carry_their_soundtrack_and_the_page_loads_the_synthesiser(seeded)
         assert "SlowkaSound" in script.text
         page = client.get("/").text
         assert page.index("/static/sound.js") < page.index("/static/words.js")
+
+
+def test_the_story_starts_hidden_behind_its_button(seeded):
+    client, _ = make_client(seeded)
+    with client:
+        sign_in(client)
+        page = client.get("/").text
+        assert 'class="story-toggle"' in page and 'aria-expanded="false"' in page
+        assert '<div class="story" hidden>' in page
+        story = page.index('<div class="story" hidden>')
+        assert story < page.index('class="scene"') and story < page.index('class="example"')
+        cards = client.get(f"/api/polish/day/{TODAY.isoformat()}").json()["cards"]
+        assert "story_language" in cards[0]
+        script = client.get("/static/sound.js").text
+        assert "readStory" in script

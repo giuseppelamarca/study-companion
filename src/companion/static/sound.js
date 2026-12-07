@@ -281,22 +281,84 @@ window.SlowkaSound = (() => {
   // ---------- spoken words ----------
   const LANGS = { italian: "it-IT", english: "en-GB", polish: "pl-PL", spanish: "es-ES", french: "fr-FR", german: "de-DE", portuguese: "pt-PT" };
 
+  function utterance(text, language, rate, pitch = 1) {
+    const lang = LANGS[String(language || "").toLowerCase()];
+    if (!lang || !text) return null;
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang;
+    const code = lang.slice(0, 2);
+    const voice = speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith(code));
+    if (voice) u.voice = voice;
+    u.rate = rate;
+    u.pitch = pitch;
+    return u;
+  }
+
+  // "POLLO" -> "Pollo": some voices spell out words written in capitals letter by letter.
+  function speakable(text) {
+    const t = String(text).trim();
+    return /\p{Ll}/u.test(t) ? t : t.charAt(0) + t.slice(1).toLowerCase();
+  }
+
   function say(text, language, at, rate) {
     if (at == null || !text || !("speechSynthesis" in window)) return;
-    const lang = LANGS[String(language || "").toLowerCase()];
-    if (!lang) return;
-    const words = String(text).replace(/\s*\(.*?\)\s*/g, " ").trim(); // "bava (drool)" -> "bava"
+    const words = speakable(String(text).replace(/\s*\(.*?\)\s*/g, " ")); // "bava (drool)" -> "bava"
     timers.push(
       setTimeout(() => {
-        const u = new SpeechSynthesisUtterance(words);
-        u.lang = lang;
-        const code = lang.slice(0, 2);
-        const voice = speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith(code));
-        if (voice) u.voice = voice;
-        u.rate = rate;
-        speechSynthesis.speak(u);
+        const u = utterance(words, language, rate);
+        if (u) speechSynthesis.speak(u);
       }, at * 1000 + 50),
     );
+  }
+
+  // ---------- reading the story aloud, with expression ----------
+  // Device voices only let us change speed and pitch, so the expression comes from the
+  // text: sentence by sentence, the keywords (written in CAPITALS) slower and higher,
+  // exclamations and quoted lines livelier. Then the example in Polish and its translation.
+  const KEYWORD = /(\p{Lu}{2,}(?:['’]\p{Lu}+)*)/u;
+
+  function guessLanguage(text) {
+    // Only for older cards that did not record their language.
+    const t = ` ${String(text).toLowerCase()} `;
+    const count = (re) => (t.match(re) || []).length;
+    const italian = count(/\s(il|lo|la|gli|le|un|una|che|di|del|della|con|per|sono|è)\s/g);
+    const english = count(/\s(the|an|and|of|with|his|her|is|are|to)\s/g);
+    return italian >= english ? "Italian" : "English";
+  }
+
+  function storyLines(text, language) {
+    const lines = [];
+    const sentences = String(text).match(/[^.!?…]+(?:[.!?…]+[»"”)]*|$)/g) || [String(text)];
+    for (const sentence of sentences.map((s) => s.trim()).filter(Boolean)) {
+      const lively = /[!«“"]/.test(sentence);
+      sentence.split(KEYWORD).forEach((piece, i) => {
+        if (!piece.trim()) return;
+        const keyword = i % 2 === 1; // split() puts the captured keywords at odd places
+        lines.push({
+          text: keyword ? speakable(piece) : piece,
+          language,
+          rate: keyword ? 0.8 : lively ? 1.05 : 0.95,
+          pitch: keyword ? 1.35 : lively ? 1.2 : 1.0,
+        });
+      });
+    }
+    return lines;
+  }
+
+  function readStory(card, onDone = () => {}) {
+    stop();
+    if (!("speechSynthesis" in window) || !enabled() || !card.scene) return onDone();
+    const language = card.story_language || guessLanguage(card.scene);
+    const lines = storyLines(card.scene, language);
+    if (card.example_pl) lines.push({ text: card.example_pl, language: "Polish", rate: 0.85, pitch: 1 });
+    if (card.example_translation) lines.push({ text: card.example_translation, language, rate: 1, pitch: 1 });
+    const utterances = lines.map((l) => utterance(l.text, l.language, l.rate, l.pitch)).filter(Boolean);
+    if (!utterances.length) return onDone();
+    const last = utterances[utterances.length - 1];
+    last.onend = onDone;
+    last.onerror = onDone;
+    // A short pause first: some browsers drop an utterance spoken right after cancel().
+    timers.push(setTimeout(() => utterances.forEach((u) => speechSynthesis.speak(u)), 80));
   }
 
   // ---------- playing ----------
@@ -334,5 +396,5 @@ window.SlowkaSound = (() => {
     if (!on) stop();
   }
 
-  return { enabled, setEnabled, unlock, play, stop };
+  return { enabled, setEnabled, unlock, play, stop, readStory };
 })();
