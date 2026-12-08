@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saved copy</title>
+  <link rel="icon" href="/study/icons/icon16.png">
+  <link rel="apple-touch-icon" href="/study/icons/icon128.png">
+  <link rel="stylesheet" href="/study/copy.css">
+  <link rel="stylesheet" href="/study/marks.css">
+  <link rel="stylesheet" href="/study/study-copy.css">
+</head>
+<body>
+  <!-- data-study-skip: marks.js leaves these out of the page text it searches -->
+  <div class="head" data-study-skip>
+    <header class="top" data-study-skip>
+      <a id="back" class="back" href="/study">‹ Session</a>
+      <div class="what">
+        <strong id="title">Saved copy</strong>
+        <span id="meta" class="meta"></span>
+      </div>
+      <nav class="tools">
+        <a id="live" class="live" href="#" target="_blank" rel="noopener noreferrer" hidden>Open the live page</a>
+        <button id="ask-open" type="button" aria-expanded="false">Ask</button>
+        <button id="zoom-out" type="button" title="Smaller" aria-label="Smaller">&minus;</button>
+        <span id="zoom" class="zoom">100%</span>
+        <button id="zoom-in" type="button" title="Larger" aria-label="Larger">+</button>
+      </nav>
+    </header>
+    <form id="ask-box" class="ask-box" hidden data-study-skip>
+      <p id="ask-quote" class="quote"></p>
+      <textarea id="ask-text" rows="2" placeholder="Ask a question" aria-label="Your question"></textarea>
+      <div class="row">
+        <button id="ask-send" class="primary" type="submit">Ask</button>
+        <button id="ask-cancel" type="button">Cancel</button>
+      </div>
+      <p id="ask-error" class="error" hidden></p>
+    </form>
+    <p id="study-note" class="study-note" hidden></p>
+  </div>
+  <!-- after a passage is marked here: a note for it -->
+  <div id="marked" class="marked" role="status" hidden data-study-skip>
+    <div class="row">
+      <span id="marked-text">Marked.</span>
+      <button id="marked-note" type="button">Add a note</button>
+      <button id="marked-close" type="button" aria-label="Close">✕</button>
+    </div>
+    <form id="marked-form" hidden>
+      <textarea id="marked-input" rows="3" maxlength="4000" placeholder="Your note" aria-label="Note for this mark"></textarea>
+      <div class="row">
+        <button id="marked-save" class="primary" type="submit">Save note</button>
+      </div>
+    </form>
+  </div>
+  <p id="status" class="status" role="status" data-study-skip>Loading the saved copy…</p>
+  <main id="pages" class="pages"></main>
+  <script src="/study/study-shim.js"></script>
+  <script src="/study/background.js"></script>
+  <script type="module" src="/study/study-copy.js"></script>
+  <script type="module" src="/study/copy.js"></script>
+</body>
+</html>

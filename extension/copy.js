@@ -103,8 +103,7 @@ async function layOut() {
     box.append(div);
     sheets.push({ n, div, canvas, text, page, base: page.getViewport({ scale: 1 }), layer: null, shown: false, drawn: 0, task: null });
   }
-  const widest = Math.max(...sheets.map((sheet) => sheet.base.width));
-  fit = Math.max(0.3, Math.min(MAX_WIDTH, document.documentElement.clientWidth - 32) / widest);
+  fitWidth();
   sheets.forEach(size);
   // The text of every page now: marks are searched for in all of it.
   for (const sheet of sheets) {
@@ -138,6 +137,24 @@ function setZoom(next) {
   }
   scrollTo(scrollX, at * root.scrollHeight - innerHeight / 2);
 }
+
+// The scale at which the widest page fills the window.
+function fitWidth() {
+  const widest = Math.max(...sheets.map((sheet) => sheet.base.width));
+  fit = Math.max(0.3, Math.min(MAX_WIDTH, document.documentElement.clientWidth - 32) / widest);
+}
+
+// A tablet turned from landscape to portrait would otherwise scroll sideways. The window
+// may only take its new width a moment later, so fit again when it does.
+function refit() {
+  if (!sheets.length) return;
+  fitWidth();
+  setZoom(zoom);
+}
+screen.orientation?.addEventListener("change", () => {
+  refit();
+  addEventListener("resize", refit, { once: true });
+});
 
 function step(direction) {
   const i = ZOOMS.findIndex((value) => value >= zoom - 1e-6);

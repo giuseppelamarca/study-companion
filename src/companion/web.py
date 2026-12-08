@@ -3,6 +3,7 @@
 - /            the Polish words page, for any browser on the home network or Tailscale
 - /api/polish  what that page uses
 - /api/study   what the study companion extension uses
+- /study       the study sessions page, for a browser such as Safari on the iPad
 
 Two ways to sign in, both with COMPANION_ACCESS_TOKEN: the extension sends it as a Bearer
 header; a browser signs in once at /login and then carries it in a cookie.
@@ -20,6 +21,7 @@ import shutil
 from contextlib import asynccontextmanager
 from datetime import date
 from importlib import resources
+from pathlib import Path
 from typing import Annotated, Any, Literal, Union
 
 from fastapi import Depends, FastAPI, HTTPException, Request
@@ -367,12 +369,80 @@ STATIC_FILES = {
     "login.js": "text/javascript; charset=utf-8",
     "icon.svg": "image/svg+xml",
 }
+# The study page for the iPad: its own files in static/, served at /study/<name>, the .html
+# ones only through the /study and /study/copy.html routes. Add new page files here.
+STUDY_CSP = (
+    "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; "
+    "style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; "
+    "base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+)
+# PDF.js's worker: Chrome takes a dedicated worker's policy from its own response.
+WORKER_CSP = "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'"
+STUDY_FILES = {
+    "study.html": "text/html; charset=utf-8",
+    "study-copy.html": "text/html; charset=utf-8",
+    "study.js": "text/javascript; charset=utf-8",
+    "study.css": "text/css; charset=utf-8",
+    "study-copy.js": "text/javascript; charset=utf-8",
+    "study-copy.css": "text/css; charset=utf-8",
+    "study-shim.js": "text/javascript; charset=utf-8",
+}
+# What the study page takes from the extension folder, served at /study/<same path> and
+# never copied: the saved-copy viewer, the marks and the pen, and PDF.js. Nothing else in
+# that folder is served.
+JS = "text/javascript; charset=utf-8"
+EXTENSION_FILES = {
+    "copy.js": JS,
+    "ink.js": JS,
+    "marks.js": JS,
+    "background.js": JS,
+    "markdown.js": JS,
+    "mindmap.js": JS,
+    "copy.css": "text/css; charset=utf-8",
+    "marks.css": "text/css; charset=utf-8",
+    "icons/icon16.png": "image/png",
+    "icons/icon128.png": "image/png",
+    "vendor/pdfjs/pdf.min.mjs": JS,
+    "vendor/pdfjs/pdf.worker.min.mjs": JS,
+}
+PDF_WORKER = "vendor/pdfjs/pdf.worker.min.mjs"
+# Whole folders PDF.js fetches from by name: the folder, the names allowed, their types.
+EXTENSION_DIRS = {
+    "vendor/pdfjs/cmaps": (
+        re.compile(r"[A-Za-z0-9][A-Za-z0-9_.+-]{0,80}\.bcmap"),
+        {".bcmap": "application/octet-stream"},
+    ),
+    "vendor/pdfjs/standard_fonts": (
+        re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,80}\.(?:pfb|ttf)"),
+        {".pfb": "application/octet-stream", ".ttf": "font/ttf"},
+    ),
+}
 PICTURE_NAME = re.compile(r"^[0-9]{1,10}\.svg$")
 LESSON_PICTURE_NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*\.svg$")
 
 
 def static_file(name: str) -> bytes:
     return resources.files("companion").joinpath("static", name).read_bytes()
+
+
+def extension_root(settings: Settings) -> Path | None:
+    """The extension's folder: COMPANION_EXTENSION_DIR, or extension/ in this checkout.
+    It counts only if it holds the extension's manifest."""
+    folder = settings.extension_dir or Path(__file__).resolve().parents[2] / "extension"
+    return folder if (folder / "manifest.json").is_file() else None
+
+
+def extension_file(path: str) -> str | None:
+    """For a path under /study/: the content type of the extension file there, or None
+    when it is not one the study page may have. Only exact names, and names in the listed
+    folders that fit their pattern, so "..", slashes and the like never get through."""
+    if path in EXTENSION_FILES:
+        return EXTENSION_FILES[path]
+    folder, _, name = path.rpartition("/")
+    listed = EXTENSION_DIRS.get(folder)
+    if listed is None or not listed[0].fullmatch(name):
+        return None
+    return listed[1][name[name.rindex(".") :]]
 
 
 def card_json(row: Any) -> dict[str, Any]:
@@ -502,6 +572,9 @@ def create_app(
     grammar_jobs: GrammarArtJobs | None = None,
 ) -> FastAPI:
     check_exposure(settings)
+    extension = extension_root(settings)
+    if extension is None:
+        log.warning("The study page needs the extension folder (COMPANION_EXTENSION_DIR).")
     jobs = polish_jobs or PolishJobs(settings)
     lesson_art = grammar_jobs or GrammarArtJobs(settings)
 
@@ -580,17 +653,17 @@ def create_app(
 
     # ---------- pages ----------
 
-    def page(name: str) -> Response:
-        return Response(
-            static_file(name),
-            media_type=STATIC_FILES[name],
-            headers={
-                "Content-Security-Policy": PAGE_CSP,
-                "X-Content-Type-Options": "nosniff",
-                "Referrer-Policy": "no-referrer",
-                "Cache-Control": "no-cache",
-            },
-        )
+    def page_headers(csp: str) -> dict[str, str]:
+        return {
+            "Content-Security-Policy": csp,
+            "X-Content-Type-Options": "nosniff",
+            "Referrer-Policy": "no-referrer",
+            "Cache-Control": "no-cache",
+        }
+
+    def page(name: str, csp: str = PAGE_CSP) -> Response:
+        media_type = STATIC_FILES.get(name) or STUDY_FILES[name]
+        return Response(static_file(name), media_type=media_type, headers=page_headers(csp))
 
     @app.get("/", include_in_schema=False)
     async def words_page(request: Request) -> Response:
@@ -609,6 +682,43 @@ def create_app(
         if name not in STATIC_FILES or name.endswith(".html"):
             raise HTTPException(404)
         return page(name)
+
+    # ---------- the study page, for a browser without the extension (the iPad) ----------
+
+    @app.get("/study", include_in_schema=False)
+    async def study_page(request: Request) -> Response:
+        if not signed_in(request):
+            return RedirectResponse("/login", status_code=303)
+        return page("study.html", STUDY_CSP)
+
+    @app.get("/study/copy.html", include_in_schema=False)
+    async def study_copy_page(request: Request) -> Response:
+        # This exact address: copy.js loads marks.js and ink.js from next to itself, and
+        # background.js knows the viewer by it.
+        if not signed_in(request):
+            return RedirectResponse("/login", status_code=303)
+        return page("study-copy.html", STUDY_CSP)
+
+    @app.get("/study/{path:path}", include_in_schema=False)
+    async def study_file(path: str, request: Request) -> Response:
+        # No sign-in, as for /static: the code is not secret and holds no data.
+        if path in STUDY_FILES and not path.endswith(".html"):
+            return page(path, STUDY_CSP)
+        media_type = extension_file(path)
+        if media_type is None or extension is None:
+            raise HTTPException(404)
+        root = extension.resolve()
+        file = (root / path).resolve()  # a symlink that leads out ends up outside root
+        if not file.is_relative_to(root) or not file.is_file():
+            raise HTTPException(404)
+        headers = page_headers(WORKER_CSP if path == PDF_WORKER else STUDY_CSP)
+        response = FileResponse(file, media_type=media_type, headers=headers, stat_result=file.stat())
+        # Checked again on every use (no-cache): unchanged, it costs a 304; updated, the
+        # new file comes through.
+        etag = response.headers.get("etag")
+        if etag and request.headers.get("if-none-match") == etag:
+            return Response(status_code=304, headers=headers | {"ETag": etag})
+        return response
 
     @app.post("/api/login", include_in_schema=False)
     async def login(body: Login, request: Request) -> Response:

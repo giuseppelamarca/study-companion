@@ -383,6 +383,36 @@ one request at a time. Marks and ink work on web pages and on saved copies and P
 viewer (marks not inside text fields or editors), and marks need Chrome 105 or later to be
 painted.
 
+### On the iPad (no extension)
+
+Safari on the iPad cannot run the extension, so the mini PC serves a page for it:
+`http://<mini PC address>:8765/study` (on the home network, for example
+`http://192.168.68.134:8765/study`), also reached from the "Study" tab of the words page.
+Add it to the Home Screen from the Share menu if you like.
+
+- The list of your study sessions. Open one to read its conversation (the mind map as an
+  outline), ask a question, or press "More detail" or "Mind map", as in the side panel.
+- "Open the PDF" or "Open saved copy" shows the session's saved copy in the same viewer as
+  on the PC. Select text to mark it (the Mark button comes up under the selection), add a
+  note to it, and draw with ✎: with the Apple Pencil (with pressure) or a finger. Once the
+  Pencil has been used, a finger scrolls instead of drawing, and a hand resting on the
+  screen while the Pencil is down does nothing. Use − and + to zoom while drawing.
+- The session page lists your marks and drawings: notes, colours, "Ask" about a passage,
+  delete; "Show" goes to a drawing on the copy.
+- "Study a PDF" reads a PDF from the iPad (Files), starts a session with its text and keeps
+  the PDF as the session's copy.
+- Everything is the same data as on the PC: marks, notes and strokes made on the iPad show
+  in the extension, and the other way round. Ink drawn on a saved copy shows only on that
+  copy, on either device.
+
+Limits: a session made on the PC without a saved copy only shows its conversation (save a
+copy from the side panel on the PC); a live web page cannot be studied from the iPad; it
+needs iPadOS 17.4 or later (highlights are painted from 17.2); Safari does not warn when
+you close the tab with a stroke not saved, so watch for the red "not saved" bar (Back and
+Ask on the page do ask first). The page uses the extension's own files from `extension/`,
+which the image copies in (`COMPANION_EXTENSION_DIR`), so rebuild the image after
+updating the extension.
+
 ## Daily use
 
 With Docker, put `docker compose run --rm companion` in front of the arguments. With
@@ -459,3 +489,10 @@ saving a copy (printing the tab to PDF), the copy viewer with marks and ink on i
 zoom, and studying a PDF. It runs entirely in Docker against a throwaway server with seeded
 sessions, never the real one, and needs the image (`docker compose build web`) and
 `ghcr.io/puppeteer/puppeteer`.
+
+`tests/web/run.sh` checks the iPad page the same way, in headless Chrome made to look like
+an iPad (touch, a pen with pressure, both orientations) and reached by a host name so it is
+not a secure context, like plain http on the home network: the list, a session, notes and
+colours, the copy viewer with marks, notes, the pen, finger and palm, a refused save,
+"Ask", uploading a PDF, 44-pixel controls, and no errors, blocked content or outside
+requests. Run one of the two at a time.

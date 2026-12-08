@@ -421,6 +421,12 @@
     .swatch { width: 20px; height: 20px; border: 2px solid transparent; }
     .swatch:hover, .swatch.current { border-color: #fff; }
     .message { padding: 5px 10px; font-weight: 500; max-width: 280px; }
+    /* A finger or a stylus (the iPad page): buttons big enough to tap. */
+    @media (pointer: coarse) {
+      .mark { min-height: 44px; padding: 5px 14px 5px 10px; }
+      .swatch { width: 44px; height: 44px; border-width: 10px; background-clip: content-box !important; }
+      .swatch:hover, .swatch.current { border-color: transparent; box-shadow: inset 0 0 0 3px #fff; }
+    }
   `;
 
   function buildToolbar() {
@@ -487,8 +493,10 @@
     if (!toolbar || !toolbar.pending || toolbar.host.style.display === "none") return;
     const rect = lastRect(toolbar.pending);
     const box = toolbar.bar.getBoundingClientRect();
-    let top = rect.bottom + 8;
-    if (top + box.height > innerHeight - 4) top = Math.max(4, rect.top - box.height - 8);
+    // Below the selection; on a touch screen far enough to leave its lower handle free.
+    const gap = matchMedia("(pointer: coarse)").matches ? 28 : 8;
+    let top = rect.bottom + gap;
+    if (top + box.height > innerHeight - 4) top = Math.max(4, rect.top - box.height - gap);
     const left = Math.min(Math.max(4, rect.right - box.width / 2), Math.max(4, innerWidth - box.width - 4));
     toolbar.host.style.setProperty("transform", `translate(${Math.round(left)}px, ${Math.round(top)}px)`, "important");
   }

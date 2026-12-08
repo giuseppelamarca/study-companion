@@ -1009,6 +1009,16 @@
       color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.3); pointer-events: auto; font: 600 12px/1.2 system-ui, sans-serif; }
     .unsaved button { padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,.22); }
     .unsaved button:hover { background: rgba(255,255,255,.35); }
+    /* A finger or a stylus (the iPad page): buttons big enough to tap. */
+    @media (pointer: coarse) {
+      .bar button, .toggle { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+      .bar .dot { width: 44px; height: 44px; border: 11px solid transparent; background-clip: content-box !important;
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,.45); }
+      .bar .dot[aria-pressed="true"] { border-color: transparent; box-shadow: inset 0 0 0 3px #fff; }
+      .unsaved button { min-height: 44px; }
+      .note-tag::after { content: ""; position: absolute; inset: -14px -10px; }
+      .layer { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    }
   `;
 
   function el(tag, props = {}, ...children) {

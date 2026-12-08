@@ -1,0 +1,46 @@
+/* The saved copy on the iPad: copy.css and marks.css from the extension, plus the parts
+   this page adds (Back, Ask, the note for a passage just marked) and touch-sized controls. */
+:root { --danger-bg: #fbe9e7; --danger-text: #8a2c1d; --soft: #e3efea; --accent-text: #ffffff; }
+@media (prefers-color-scheme: dark) {
+  :root { --danger-bg: #3b211d; --danger-text: #f3b4a8; --soft: #24352f; --accent-text: #10201b; }
+}
+html { -webkit-text-size-adjust: 100%; touch-action: manipulation; } /* no double-tap zoom: + and − are tapped quickly */
+body { overflow-x: clip; }
+textarea { font: inherit; font-size: 16px; color: inherit; } /* smaller would make Safari zoom in on focus */
+
+/* the header and the question box stay at the top together */
+.head { position: sticky; top: 0; z-index: 10; }
+.head .top { position: static; flex-wrap: wrap; gap: 6px 10px; padding: 6px 12px; }
+.back { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px 0 2px; color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.what { flex: 1 1 200px; }
+.tools { flex-wrap: wrap; }
+.tools button, .ask-box button, .marked button {
+  min-width: 44px; min-height: 44px; padding: 0 14px; border-radius: 10px; font: inherit; font-weight: 600;
+  color: inherit; background: var(--bar); border: 1px solid var(--line); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.tools #zoom-out, .tools #zoom-in { font-size: 20px; padding: 0; }
+.ask-box button.primary, .marked button.primary, #ask-open[aria-expanded="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+button:disabled { opacity: .45; cursor: default; }
+.live { display: inline-flex; align-items: center; min-height: 44px; }
+
+.ask-box { display: grid; gap: 8px; padding: 10px 12px; background: var(--bar); border-bottom: 1px solid var(--line); box-shadow: 0 4px 12px rgba(0, 0, 0, .08); }
+.ask-box .quote { margin: 0; padding: 6px 10px; border-left: 3px solid var(--accent); color: var(--muted); max-height: 7.5em; overflow: auto; overflow-wrap: anywhere; white-space: pre-wrap; }
+.ask-box .quote.hint { border-left: 0; padding-left: 0; }
+.ask-box textarea, .marked textarea { width: 100%; min-height: 48px; max-height: 30vh; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); resize: vertical; }
+.ask-box .row, .marked .row { display: flex; align-items: center; gap: 8px; }
+.error { margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--danger-bg); color: var(--danger-text); }
+.study-note { margin: 0; padding: 8px 14px; background: var(--soft); border-bottom: 1px solid var(--line); font-size: 14px; }
+
+/* a passage was just marked: a note for it */
+.marked {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 20;
+  width: min(520px, calc(100vw - 24px)); display: grid; gap: 8px; padding: 8px 8px 8px 16px;
+  border-radius: 14px; background: var(--bar); border: 1px solid var(--line); box-shadow: 0 6px 24px rgba(0, 0, 0, .2);
+}
+/* writing the note: at the top, where the on-screen keyboard does not reach */
+.marked.typing { top: 8px; bottom: auto; }
+.marked #marked-text { flex: 1; font-weight: 600; }
+.marked #marked-close { border: 0; background: none; }
+.marked form { display: grid; gap: 8px; padding-right: 8px; padding-bottom: 8px; }
+
+.pages { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }

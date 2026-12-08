@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study</title>
+  <link rel="icon" href="/study/icons/icon16.png">
+  <link rel="apple-touch-icon" href="/study/icons/icon128.png">
+  <link rel="stylesheet" href="/study/study.css">
+</head>
+<body>
+  <header class="top">
+    <a id="back-list" class="back" href="/study" hidden>All sessions</a>
+    <h1 id="heading">Study sessions</h1>
+    <a class="words" href="/">Words</a>
+    <label id="pdf-pick" class="button">Study a PDF
+      <input id="pdf-file" class="hidden-input" type="file" accept="application/pdf,.pdf">
+    </label>
+  </header>
+
+  <p id="notice" class="notice" role="status" hidden></p>
+
+  <section id="upload" class="upload" hidden>
+    <p id="upload-text"></p>
+    <progress id="upload-progress"></progress>
+  </section>
+
+  <section id="view-list" hidden>
+    <ul id="sessions" class="sessions"></ul>
+    <p id="no-sessions" class="empty" hidden>No study sessions yet.</p>
+  </section>
+
+  <section id="view-session" hidden>
+    <p id="session-url" class="url"></p>
+    <div id="copy-row" class="copy-row">
+      <p id="copy-info"></p>
+      <a id="open-copy" class="button" href="#" hidden>Open saved copy</a>
+      <label id="add-pdf" class="button" hidden>Add the PDF
+        <input id="add-pdf-file" class="hidden-input" type="file" accept="application/pdf,.pdf">
+      </label>
+    </div>
+    <div class="columns">
+      <div class="conversation">
+        <div id="messages" class="messages"></div>
+        <p id="working" class="working" hidden><span id="working-text">Writing…</span></p>
+        <p id="session-error" class="error" hidden></p>
+        <div class="composer">
+          <div id="ask-about" class="ask-about" hidden>
+            <span id="ask-about-text"></span>
+            <button id="ask-about-clear" type="button" aria-label="Do not ask about this passage">✕</button>
+          </div>
+          <form id="ask-form" class="ask">
+            <textarea id="question" rows="2" placeholder="Ask a question" aria-label="Your question"></textarea>
+            <button id="ask" class="primary" type="submit">Ask</button>
+          </form>
+          <div class="actions">
+            <button id="deeper" type="button">More detail</button>
+            <button id="make-map" type="button">Mind map</button>
+          </div>
+        </div>
+      </div>
+      <details id="marks" class="marks" open>
+        <summary>Marks and drawings <span id="marks-count" class="count"></span></summary>
+        <p id="marks-help" class="help" hidden></p>
+        <p id="no-highlights" class="help" hidden></p>
+        <ul id="marks-list" class="marks-list"></ul>
+        <h3 id="ink-label" hidden>Drawings</h3>
+        <ul id="ink-list" class="ink-list"></ul>
+      </details>
+    </div>
+  </section>
+
+  <script src="/study/markdown.js"></script>
+  <script src="/study/mindmap.js"></script>
+  <script type="module" src="/study/study.js"></script>
+</body>
+</html>

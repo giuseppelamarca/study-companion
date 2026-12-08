@@ -59,6 +59,9 @@ class Settings:
     bind: str = ""
     # Allow running without a token when only the home network / Tailscale can reach it.
     open_on_home_network: bool = False
+    # The extension's folder: the study page for the iPad serves its viewer, pen and PDF.js
+    # from there. None: the checkout's own extension/ next to src/, if there is one.
+    extension_dir: Path | None = None
 
     @property
     def db_path(self) -> Path:
@@ -118,6 +121,7 @@ class Settings:
             .strip()
             .lower()
             in ("yes", "on", "true", "1"),
+            extension_dir=Path(v) if (v := os.environ.get("COMPANION_EXTENSION_DIR", "").strip()) else None,
         )
 
 
