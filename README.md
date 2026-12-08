@@ -226,6 +226,10 @@ one you run (0.4.0 brought marks, 0.5.0 the pen, 0.6.0 saved copies and PDFs). 0
 the `debugger` permission, which printing a tab to PDF needs; Chrome may list it as "Access
 the page debugger backend".
 
+If you pull and forget the reload, the panel is new but the rest of the extension is still
+the old one: no pen tab on the page, and "No copy saved". From 0.6.1 the panel says so at
+the top ("… is in its folder, but Chrome is still running …") until you reload it.
+
 ### Marks
 
 Once a page has a study session, select text on the page and a small bar appears next to

@@ -401,6 +401,21 @@ async function study(selectionOnly) {
 
 // ---------- saved copies ----------
 
+const RELOAD_HINT = "Open chrome://extensions, press the reload arrow on the Study Companion card, then reload the pages you have open.";
+
+// An unpacked extension's pages are read from disk every time, but its manifest (version,
+// permissions, the scripts that run on pages) only when it is reloaded. After a `git pull`
+// without that reload the panel is new and the rest is old: no pen on the page, no copies.
+async function warnIfNotReloaded() {
+  try {
+    const onDisk = await (await fetch(chrome.runtime.getURL("manifest.json"), { cache: "no-store" })).json();
+    const running = chrome.runtime.getManifest().version;
+    if (onDisk.version === running) return;
+    $("stale").textContent = `Study Companion ${onDisk.version} is in its folder, but Chrome is still running ${running}. ${RELOAD_HINT}`;
+    $("stale").hidden = false;
+  } catch {} // nothing to compare with: say nothing
+}
+
 const MAX_COPY_BYTES = 60_000_000;
 let copySaving = new Set(); // session ids
 const autoCopy = async () => (await chrome.storage.local.get("autoCopy")).autoCopy !== false;
@@ -409,6 +424,9 @@ const autoCopy = async () => (await chrome.storage.local.get("autoCopy")).autoCo
 // Chrome shows "Study Companion started debugging this browser" until it is done.
 async function printTab(tabId) {
   const target = { tabId };
+  // No debugger API: Chrome still runs the extension as it was before this version was
+  // pulled (the files are new, the permissions are the old ones) until it is reloaded.
+  if (!chrome.debugger) throw new Error(`the extension has to be reloaded first. ${RELOAD_HINT}`);
   try {
     await chrome.debugger.attach(target, "1.3");
   } catch (error) {
@@ -1225,6 +1243,7 @@ document.addEventListener("visibilitychange", () => {
 });
 
 (async function start() {
+  warnIfNotReloaded();
   const stored = await chrome.storage.local.get("config");
   if (stored.config?.server) {
     config = stored.config;
