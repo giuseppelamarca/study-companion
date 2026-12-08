@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>Lazy pictures</title>
+<style>
+html, body { height: 100%; overflow: hidden; margin: 0; font: 16px/1.5 sans-serif; }
+#main { height: 100%; overflow-y: auto; padding: 0 24px; box-sizing: border-box; }
+</style></head>
+<body>
+<main id="main"><h1>Pictures that load late</h1>
+<div id="fill1"></div><p><img id="pic1" src="dot1.png" loading="lazy" width="120" height="80" alt="Picture 1"></p>
+<div id="fill2"></div><p><img id="pic2" src="dot2.png" loading="lazy" width="120" height="80" alt="Picture 2"></p>
+<div id="fill3"></div><p><img id="pic3" src="dot3.png" loading="lazy" width="120" height="80" alt="Picture 3"></p>
+<div id="fill4"></div><p><img id="pic4" src="dot4.png" loading="lazy" width="120" height="80" alt="Picture 4"></p>
+<p>The lazy page ends with this marker sentence.</p></main>
+<script>
+  // 80 paragraphs of filler, so the box scrolls through many screens.
+  for (let i = 1; i <= 80; i += 1) {
+    const p = document.createElement("p");
+    p.textContent = `Picture 1 paragraph ${i}: the lesson goes on about leaves, light, water and the sugar the plant makes.`;
+    document.getElementById("fill1").append(p);
+  }
+</script>
+<script>
+  // 80 paragraphs of filler, so the box scrolls through many screens.
+  for (let i = 1; i <= 80; i += 1) {
+    const p = document.createElement("p");
+    p.textContent = `Picture 2 paragraph ${i}: the lesson goes on about leaves, light, water and the sugar the plant makes.`;
+    document.getElementById("fill2").append(p);
+  }
+</script>
+<script>
+  // 80 paragraphs of filler, so the box scrolls through many screens.
+  for (let i = 1; i <= 80; i += 1) {
+    const p = document.createElement("p");
+    p.textContent = `Picture 3 paragraph ${i}: the lesson goes on about leaves, light, water and the sugar the plant makes.`;
+    document.getElementById("fill3").append(p);
+  }
+</script>
+<script>
+  // 80 paragraphs of filler, so the box scrolls through many screens.
+  for (let i = 1; i <= 80; i += 1) {
+    const p = document.createElement("p");
+    p.textContent = `Picture 4 paragraph ${i}: the lesson goes on about leaves, light, water and the sugar the plant makes.`;
+    document.getElementById("fill4").append(p);
+  }
+</script>
+</body></html>

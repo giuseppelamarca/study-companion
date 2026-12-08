@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>Decorated page</title>
+<style>
+body { margin: 0 auto; max-width: 900px; font: 16px/1.5 sans-serif; }
+.hero { height: 60vh; overflow: hidden; }
+.hero div { height: 2400px; background: linear-gradient(#36c, #c63); color: #fff; }
+.clamp { max-height: 50vh; overflow: hidden; border: 1px solid #c90; }
+.ticker { height: 45vh; overflow: hidden; }
+.ticker div { height: 45vh; }
+</style></head>
+<body>
+<div class="hero"><div>Hero picture cropped on purpose</div></div>
+<h1>A page that scrolls the usual way, with boxes that hide on purpose</h1>
+<div class="clamp" id="clamp"></div>
+<div class="ticker"><div>Ticker slide one</div><div>Ticker slide two</div><div>Ticker slide three</div></div>
+<div id="filler"></div>
+<p>The decorated page ends with this marker sentence.</p>
+<script>
+  // 30 paragraphs in the clamped teaser, and 40 below it.
+  for (const [id, n, label] of [["clamp", 30, "Clamped"], ["filler", 40, "Decorated"]]) {
+    for (let i = 1; i <= n; i += 1) {
+      const p = document.createElement("p");
+      p.textContent = `${label} paragraph ${i}: the lesson goes on about leaves, light, water and the sugar the plant makes.`;
+      document.getElementById(id).append(p);
+    }
+  }
+</script>
+</body></html>

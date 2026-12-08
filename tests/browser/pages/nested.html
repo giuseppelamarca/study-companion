@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>Nested boxes</title>
+<style>
+body { margin: 0; font: 16px/1.5 sans-serif; }
+#outer { position: absolute; top: 0; right: 0; bottom: 0; left: 0; overflow: auto; padding: 0 24px; }
+#inner { height: 300px; overflow: auto; border: 1px solid #999; padding: 0 12px; }
+</style></head>
+<body>
+<div id="outer"><h1>Nested boxes</h1><div id="before"></div>
+<div id="inner"><div id="inner-fill"></div><p>The inner box ends with this marker sentence.</p></div>
+<div id="host"></div><div id="after"></div>
+<p>The outer box ends with this marker sentence.</p></div>
+<script>
+  // A box that scrolls inside an open shadow root.
+  const root = document.getElementById("host").attachShadow({ mode: "open" });
+  root.innerHTML = '<style>.box { height: 200px; overflow-y: scroll; border: 1px solid #c60; }</style><div class="box" id="shadow-box"></div>';
+  for (let i = 1; i <= 60; i += 1) root.getElementById("shadow-box").append(Object.assign(document.createElement("p"), { textContent: `Shadow paragraph ${i}.` }));
+  root.getElementById("shadow-box").append(Object.assign(document.createElement("p"), { textContent: "The shadow box ends with this marker sentence." }));
+</script>
+<script>
+  // 40 paragraphs of filler, so the box scrolls through many screens.
+  for (let i = 1; i <= 40; i += 1) {
+    const p = document.createElement("p");
+    p.textContent = `Outer paragraph ${i}: the lesson goes on about leaves, light, water and the sugar the plant makes.`;
+    document.getElementById("before").append(p);
+  }
+</script>
+<script>
+  // 80 paragraphs of filler, so the box scrolls through many screens.
+  for (let i = 1; i <= 80; i += 1) {
+    const p = document.createElement("p");
+    p.textContent = `Inner paragraph ${i}: the lesson goes on about leaves, light, water and the sugar the plant makes.`;
+    document.getElementById("inner-fill").append(p);
+  }
+</script>
+<script>
+  // 40 paragraphs of filler, so the box scrolls through many screens.
+  for (let i = 1; i <= 40; i += 1) {
+    const p = document.createElement("p");
+    p.textContent = `Closing paragraph ${i}: the lesson goes on about leaves, light, water and the sugar the plant makes.`;
+    document.getElementById("after").append(p);
+  }
+</script>
+</body></html>

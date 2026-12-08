@@ -111,6 +111,33 @@ async function noCopy() {
 {
   const state = await noCopy();
   check("the no-copy text and no Open button", state.info.startsWith("No saved copy yet. Save one on the PC") && !state.open && !state.add, JSON.stringify(state));
+  // The web page the session was made from opens in a new tab, from a 44 px button.
+  const link = await page.$eval("#open-page", (a) => {
+    const r = a.getBoundingClientRect();
+    return { hidden: a.hidden, href: a.getAttribute("href"), target: a.target, rel: a.rel, text: a.textContent, w: r.width, h: r.height };
+  });
+  check("a web session links to its page in a new tab", !link.hidden && link.href === plainSession.url && link.target === "_blank" &&
+    link.rel === "noopener noreferrer" && link.text === "Open the web page" && link.w >= 44 && link.h >= 44, JSON.stringify(link));
+  await page.screenshot({ path: `${OUT}/session-web-page.png` });
+  // Only an http(s) address becomes a link: the server keeps any address it is given.
+  const real = await api(`/api/study/sessions/${plainSession.id}`);
+  const links = {};
+  for (const url of ["javascript:alert(1)", " javascript:alert(1)", "JaVaScRiPt:alert(1)", "data:text/html,<b>x</b>", "vbscript:x", "//evil.example/", "HTTPS://Example.org/Page"]) {
+    const answer = (request) => {
+      if (request.url().endsWith(`/api/study/sessions/${plainSession.id}`)) request.respond({ status: 200, contentType: "application/json", body: JSON.stringify({ ...real, url }) });
+      else request.continue();
+    };
+    await page.setRequestInterception(true);
+    page.on("request", answer);
+    await page.reload({ waitUntil: "load" });
+    await page.waitForFunction(() => document.querySelector("#copy-info").textContent.length > 0);
+    links[url] = await page.$eval("#open-page", (a) => (a.hidden ? null : a.href));
+    page.off("request", answer);
+    await page.setRequestInterception(false);
+  }
+  check("only an http(s) address becomes the page's link", Object.entries(links).every(([url, href]) => (url.startsWith("HTTPS") ? href === "https://example.org/Page" : href === null)), JSON.stringify(links));
+  await page.reload({ waitUntil: "load" });
+  await page.waitForFunction(() => document.querySelector("#copy-info").textContent.length > 0);
 }
 
 // ---------- the session with a PDF ----------
@@ -129,6 +156,7 @@ const view = await page.evaluate(() => ({
 check("the answer is rendered from Markdown", view.strong === "mitochondria", JSON.stringify(view));
 check("the mind map shows as an outline", view.outline.includes("Energy") && view.outline.includes("Mitochondria"), JSON.stringify(view.outline));
 check("the copy row offers the PDF", view.open === "Open the PDF" && !view.openHidden);
+check("an uploaded PDF has no web page to open", await page.$eval("#open-page", (a) => a.hidden && !a.hasAttribute("href")));
 check("the marks list has the seeded mark and drawing", view.marks === 1 && view.drawings === 1, JSON.stringify(view));
 check("a drawing on the copy has Show", view.show.includes("Show"));
 await page.screenshot({ path: `${OUT}/session-portrait.png`, fullPage: true });

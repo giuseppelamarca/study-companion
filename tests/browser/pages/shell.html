@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>App shell</title>
+<style>
+html, body { height: 100vh; overflow: hidden; margin: 0; font: 16px/1.5 sans-serif; }
+#bar { position: fixed; top: 0; left: 0; right: 0; height: 56px; padding: 0 16px; line-height: 56px; background: #234; color: #fff; z-index: 2; }
+#side { position: fixed; top: 56px; bottom: 0; left: 0; width: 180px; overflow-y: auto; background: #eee; }
+#main { margin: 56px 0 0 180px; height: calc(100vh - 56px); overflow-y: auto; padding: 0 24px; box-sizing: border-box; }
+</style></head>
+<body>
+<header id="bar">Course header bar</header>
+<nav id="side"><p>Lesson list</p><p>Lesson one</p><p>Lesson two</p></nav>
+<main id="main"><h1>Lesson one</h1><div id="filler"></div>
+<p id="shell-end">The shell lesson ends with this marker sentence.</p></main>
+<script>
+  // 400 paragraphs of filler, so the box scrolls through many screens.
+  for (let i = 1; i <= 400; i += 1) {
+    const p = document.createElement("p");
+    p.textContent = `Shell paragraph ${i}: the lesson goes on about leaves, light, water and the sugar the plant makes.`;
+    document.getElementById("filler").append(p);
+  }
+</script>
+</body></html>

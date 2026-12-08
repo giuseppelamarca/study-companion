@@ -14,6 +14,14 @@ older = store.create_session(conn, "Older visit", base + "twice.html", 100)
 newer = store.create_session(conn, "Newer visit", base + "twice.html", 100)
 for sid in (art, late, pen, tall, older, newer):
     store.update_session(conn, sid, status="ready")
+# Pages whose text scrolls inside boxes and frames: their copies must hold all of it.
+whole = {}
+for title, name in [("App shell", "shell.html"), ("Nested boxes", "nested.html"), ("Same-site frame", "frame-same.html"),
+                    ("Other-site frame", "frame-cross.html"), ("Lazy pictures", "lazy.html"), ("Sticky header", "sticky.html"),
+                    ("Responsive shell", "responsive.html"), ("Decorated page", "decor.html")]:
+    whole[name] = store.create_session(conn, title, base + name, 100)
+    store.update_session(conn, whole[name], status="ready")
+store.add_mark(conn, whole["shell.html"], "text", "The shell lesson ends with this marker sentence.", {"prefix": "", "suffix": ""}, "yellow", "")
 # "the leaf" appears three times; the anchor points at the second one (in #p2).
 store.add_mark(conn, art, "text", "the leaf", {"prefix": "Water enters through the roots and climbs to ", "suffix": ", where it is split."}, "green", "Second occurrence")
 store.add_mark(conn, art, "text", "This sentence was removed from the page.", {"prefix": "", "suffix": ""}, "blue", "")

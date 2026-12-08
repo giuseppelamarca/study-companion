@@ -20,7 +20,8 @@ docker run -d --name scm-server --network "$NET" \
   -e COMPANION_ACCESS_TOKEN=e2e-token -e STUDY_BACKEND=api -e PYTHONPATH=/newsrc \
   -v "$PWD/src":/newsrc:ro -v "$PWD/tests/browser":/check:ro --tmpfs /data:mode=1777 \
   study-companion:latest serve >/dev/null
-docker run -d --name scm-pages --network "$NET" -v "$PWD/tests/browser/pages":/pages:ro \
+# Two names for the page server: scm-other is another site, for a frame of another origin.
+docker run -d --name scm-pages --network "$NET" --network-alias scm-other -v "$PWD/tests/browser/pages":/pages:ro \
   --entrypoint python study-companion:latest -m http.server 8000 --directory /pages >/dev/null
 for _ in $(seq 30); do
   docker exec scm-server python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/login')" \

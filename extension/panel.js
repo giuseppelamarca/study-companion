@@ -479,7 +479,9 @@ let copySaving = new Set(); // session ids
 const autoCopy = async () => (await chrome.storage.local.get("autoCopy")).autoCopy !== false;
 
 // Print the tab to PDF, the way Chrome's "Save as PDF" does, through the debugger API.
-// Chrome shows "Study Companion started debugging this browser" until it is done.
+// Chrome shows "Study Companion started debugging this browser" until it is done. The whole
+// page is printed: boxes that scroll by themselves and frames are opened out for the moment
+// of printing (see unfold). { pdf, note }: `note` says when the copy holds less than that.
 async function printTab(tabId) {
   const target = { tabId };
   // No debugger API: Chrome still runs the extension as it was before this version was
@@ -490,16 +492,408 @@ async function printTab(tabId) {
   } catch (error) {
     throw new Error(`Chrome does not let the extension print this page (${error.message}).`);
   }
+  // The address without its #part (a page may change that as it is scrolled through).
+  const address = async () => ((await chrome.tabs.get(tabId).catch(() => null))?.url || "").split("#")[0];
+  const started = await address();
   try {
-    const { data } = await chrome.debugger.sendCommand(target, "Page.printToPDF", {
-      printBackground: true,
-      preferCSSPageSize: true,
-      transferMode: "ReturnAsBase64",
-    });
-    return await (await fetch(`data:application/pdf;base64,${data}`)).blob();
+    const run = { tabId, token: crypto.randomUUID() };
+    let pdf = null;
+    let note = "";
+    try {
+      if (await unfold(run)) pdf = await printPdf(target);
+    } catch (error) {
+      if (!(await chrome.tabs.get(tabId).catch(() => null))) throw new Error("the tab was closed.");
+      note = "Parts of the page that scroll by themselves could not be opened out, so the copy holds what they showed on screen.";
+    } finally {
+      await fold(run);
+    }
+    if (pdf && pdf.size > MAX_COPY_BYTES) {
+      pdf = null;
+      note = "The whole page printed to more than 60 MB, so the copy holds only what its scrolling parts and frames showed on screen.";
+    }
+    if (!pdf) pdf = await printPdf(target);
+    // Opening the page out takes a moment: a tab that went to another page meanwhile is not
+    // copied for this one.
+    const now = await address();
+    if (!now) throw new Error("the tab was closed.");
+    if (now !== started) throw new Error("the tab went to another page while the copy was made.");
+    return { pdf, note };
   } finally {
     await chrome.debugger.detach(target).catch(() => {});
   }
+}
+
+async function printPdf(target) {
+  const { data } = await chrome.debugger.sendCommand(target, "Page.printToPDF", {
+    printBackground: true,
+    preferCSSPageSize: true,
+    transferMode: "ReturnAsBase64",
+  });
+  return (await fetch(`data:application/pdf;base64,${data}`)).blob();
+}
+
+// ---------- the whole page in the copy ----------
+
+// Chrome prints only what shows inside a box that scrolls by itself (a course site whose
+// lesson scrolls inside the window, under a fixed header) or inside a frame, so the copy
+// held the outer frame and the first screenful. For the moment of printing, in your tab:
+// every such box, in every frame, grows to its content; each frame is made as tall as its
+// page, the innermost first; bars fixed to the window are printed once. Then all of it is
+// put back. The changes are one style sheet per document (and shadow root) and one
+// attribute on the elements they touch, so putting back is removing them, and the scroll
+// positions as they were. The window keeps its size and its screen styles: a page that
+// redraws itself for a narrow window or for print (a side bar it folds away and remembers)
+// is not shown either. Frames get a fixed width that fits a printed sheet, and are measured
+// at it.
+
+// A promise, or `fallback` after `ms`: a frame that does not answer does not stop the copy.
+const within = (promise, ms, fallback = []) => Promise.race([promise.catch(() => fallback), sleep(ms).then(() => fallback)]);
+
+async function inFrameIds(tabId, frameIds, func, args) {
+  if (!frameIds.length) return [];
+  return chrome.scripting.executeScript({ target: { tabId, frameIds }, func, args }).catch(() => []);
+}
+
+// Opens the page out; false when nothing needed it (the page prints as it always did).
+async function unfold(run) {
+  const { tabId, token } = run;
+  const looked = (await within(inFrames(tabId, unfoldFrame, ["look", token]), 5000)).filter((frame) => frame && frame.result);
+  run.looked = looked;
+  if (!looked.some((frame) => frame.result.need)) return false;
+  await within(inFrames(tabId, unfoldFrame, ["load", token]), 12000);
+  // The outer frames first: a frame's width is set by the one round it.
+  const deepest = Math.max(0, ...looked.map((frame) => frame.result.depth));
+  for (let depth = 0; depth <= deepest; depth += 1) {
+    const ids = looked.filter((frame) => frame.result.depth === depth).map((frame) => frame.frameId);
+    await within(inFrameIds(tabId, ids, unfoldFrame, ["open", token]), 5000);
+  }
+  // Each frame tells its parent how tall it is, the innermost first.
+  for (let depth = deepest; depth >= 1; depth -= 1) {
+    const ids = looked.filter((frame) => frame.result.depth === depth).map((frame) => frame.frameId);
+    await within(inFrameIds(tabId, ids, unfoldFrame, ["report", token]), 5000);
+  }
+  await within(inFrameIds(tabId, [0], unfoldFrame, ["settle", token]), 5000);
+  await within(inFrames(tabId, unfoldFrame, ["pin", token]), 5000);
+  return true;
+}
+
+// Puts the page back, whatever happened before. Safe to call more than once. The outer
+// frames first: a frame scrolls back to where it was once it has its own size again.
+async function fold(run) {
+  if (!run.looked) return;
+  const deepest = Math.max(0, ...run.looked.map((frame) => frame.result.depth));
+  for (let depth = 0; depth <= deepest; depth += 1) {
+    const ids = run.looked.filter((frame) => frame.result.depth === depth).map((frame) => frame.frameId);
+    await within(inFrameIds(run.tabId, ids, unfoldFrame, ["restore", run.token]), 5000);
+  }
+  await within(inFrames(run.tabId, unfoldFrame, ["restore", run.token]), 5000); // any other frame
+}
+
+// Runs in every frame of the tab, one step at a time; what it changed is kept on the frame's
+// extension side (globalThis here is the extension's, not the page's) until "restore".
+async function unfoldFrame(step, token) {
+  const ATTR = "data-study-companion-unfold";
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const instant = (el, top, left) => el.scrollTo({ top, left, behavior: "instant" });
+
+  // Every element of the document, inside shadow roots too, but not the extension's own.
+  const shadowOf = (el) => {
+    try {
+      return (globalThis.chrome && chrome.dom && chrome.dom.openOrClosedShadowRoot(el)) || el.shadowRoot;
+    } catch {
+      return el.shadowRoot;
+    }
+  };
+  function elements() {
+    const out = [];
+    const roots = [document];
+    const skip = { acceptNode: (n) => (n.localName.startsWith("study-companion-") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) };
+    while (roots.length) {
+      const walker = document.createTreeWalker(roots.pop(), NodeFilter.SHOW_ELEMENT, skip);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        out.push(n);
+        const shadow = shadowOf(n);
+        if (shadow) roots.push(shadow);
+      }
+    }
+    return out;
+  }
+  // The box an element is laid out in: its slot, its parent, or its shadow root's host.
+  const up = (el) => el.assignedSlot || el.parentElement || (el.parentNode && el.parentNode.host) || null;
+  const docHeight = () => Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
+  const tall = () => window !== window.parent && innerHeight >= 100 && innerWidth >= 100 && docHeight() > innerHeight + 4;
+
+  function restore() {
+    const S = globalThis.__studyCompanionUnfold;
+    if (!S) return false;
+    delete globalThis.__studyCompanionUnfold;
+    removeEventListener("message", S.onMessage, true);
+    for (const style of S.styles.values()) style.remove();
+    for (const el of S.marks.keys()) el.removeAttribute(ATTR);
+    for (const spacer of S.spacers) spacer.remove();
+    // Copies the page made meanwhile of what we marked (a framework that re-renders).
+    for (const el of elements()) {
+      if (!el.hasAttribute(ATTR)) continue;
+      if (el.localName === "style" || /\bspacer\b/.test(el.getAttribute(ATTR))) el.remove();
+      else el.removeAttribute(ATTR);
+    }
+    for (const [img, value] of S.lazy) img.setAttribute("loading", value);
+    for (const [el, top, left] of S.scrolled) if (el.isConnected) instant(el, top, left);
+    window.scrollTo({ left: S.win[0], top: S.win[1], behavior: "instant" });
+    // The page's own scripts saw the window change size and its boxes grow while it was
+    // opened out (a list that draws only the rows in view, a box sized by script): they
+    // look again now that it is back.
+    if (S.changed || S.boxes.length) {
+      for (const [el] of S.scrolled) if (el.isConnected) el.dispatchEvent(new Event("scroll"));
+      dispatchEvent(new Event("resize"));
+    }
+    return true;
+  }
+  if (step === "restore") return restore();
+
+  let S = globalThis.__studyCompanionUnfold;
+
+  // Does it scroll its content (or cut it, being big), up and down?
+  function scrolls(el) {
+    if (S.marks.get(el)?.has("box")) return false;
+    const excess = el.scrollHeight - el.clientHeight;
+    if (excess <= 4 || el.clientHeight < 24) return false;
+    if (/^(textarea|select|input|iframe|frame|object|embed|video|audio|canvas|img|svg)$/.test(el.localName)) return false;
+    const style = getComputedStyle(el);
+    const y = style.overflowY;
+    const cut = y === "hidden" || y === "clip";
+    const root = document.documentElement;
+    if (el === root) return cut; // the window's own scrolling prints anyway
+    if (el === document.body && getComputedStyle(root).overflowY === "visible") return cut;
+    if (!cut && !/^(auto|scroll|overlay)$/.test(y)) return false;
+    // A hidden overflow is mostly a design detail (a cropped picture, a clamped teaser, a
+    // carousel): on a page whose window scrolls, it stays. Where the window does not scroll
+    // (an app shell), a big box, or one scrolled by script, is opened out.
+    if (cut && el !== document.body && (S.windowScrolls || !(el.scrollTop > 0 || (el.clientHeight >= innerHeight * 0.4 && el.clientWidth >= innerWidth * 0.3)))) return false;
+    // A slider or carousel scrolls sideways: it stays as it is.
+    if (el.scrollWidth > el.clientWidth + 4 && style.overflowX !== "visible" && excess < el.clientHeight * 0.5) return false;
+    return true;
+  }
+
+  const CSS_TEXT = () => {
+    const a = `[${ATTR}~=`;
+    const rules = [
+      `${a}box], ${a}up] { overflow: visible !important; height: auto !important; max-height: none !important; contain: none !important; }`,
+      `${a}col] { flex-basis: auto !important; flex-shrink: 0 !important; }`,
+      `${a}fixed], ${a}pin] { position: absolute !important; }`,
+      `${a}nobottom] { bottom: auto !important; }`,
+      `${a}hide] { display: none !important; }`,
+      `${a}frame] { position: absolute !important; top: auto !important; right: auto !important; bottom: auto !important; left: auto !important;
+        box-sizing: border-box !important; max-height: none !important; min-height: 0 !important; max-width: none !important; }`,
+      `${a}spacer] { display: block !important; flex: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }`,
+    ];
+    for (const { id, outer, width, margins } of S.frames.values()) {
+      rules.push(`${a}${id}] { width: ${width}px !important; box-sizing: border-box !important; }`);
+      if (outer == null) continue;
+      rules.push(`${a}${id}] { height: ${outer}px !important; }`);
+      rules.push(`${a}${id}s] { height: ${outer + margins}px !important; }`);
+    }
+    return rules.join("\n");
+  };
+  function restyle() {
+    for (const style of S.styles.values()) style.textContent = CSS_TEXT();
+  }
+  function mark(el, tokens) {
+    const root = el.getRootNode();
+    if (!S.styles.has(root)) {
+      const style = document.createElement("style");
+      style.setAttribute(ATTR, "");
+      style.textContent = CSS_TEXT();
+      (root === document ? document.head || document.documentElement : root).append(style);
+      S.styles.set(root, style);
+    }
+    let set = S.marks.get(el);
+    if (!set) S.marks.set(el, (set = new Set()));
+    for (const t of tokens) set.add(t);
+    el.setAttribute(ATTR, [...set].join(" "));
+  }
+  // What else must change for an element to grow: out of the window's fixed layer, no
+  // bottom edge pinned, not shrunk by a column of a flexbox.
+  function layoutTokens(el, style) {
+    const tokens = [];
+    if (style.position === "fixed") tokens.push("fixed");
+    if ((style.position === "fixed" || style.position === "absolute") && style.top !== "auto") tokens.push("nobottom");
+    const parent = up(el);
+    if (parent) {
+      const outer = getComputedStyle(parent);
+      if (/flex/.test(outer.display) && outer.flexDirection.startsWith("column")) tokens.push("col");
+    }
+    return tokens;
+  }
+  // The element and everything round it grow.
+  function growFrom(el) {
+    for (let a = up(el); a; a = up(a)) {
+      if (S.marks.get(a)?.has("up") || S.marks.get(a)?.has("box")) continue;
+      mark(a, ["up", ...layoutTokens(a, getComputedStyle(a))]);
+    }
+    S.changed = true;
+  }
+  // A frame grows to the height of its page. Chrome prints a frame taller than a sheet over
+  // the next sheets, but goes on with what follows it after the first one, over it: so the
+  // frame is lifted out of the flow, where it stands, and an empty block as tall as the frame
+  // takes its place.
+  function growFrame(frame, height) {
+    if (!(height > 0)) return;
+    const known = S.frames.get(frame);
+    const id = known ? known.id : `f${S.frames.size + 1}`;
+    const style = getComputedStyle(frame);
+    const px = (value) => parseFloat(value) || 0;
+    const inner = Math.min(Math.ceil(height), 200000);
+    const outer = inner + px(style.borderTopWidth) + px(style.borderBottomWidth) + px(style.paddingTop) + px(style.paddingBottom);
+    S.frames.set(frame, {
+      id, inner, outer,
+      width: known ? known.width : frame.getBoundingClientRect().width, // as it is in the flow
+      margins: px(style.marginTop) + px(style.marginBottom),
+    });
+    if (!known || known.outer == null) {
+      const spacer = document.createElement("div");
+      frame.after(spacer);
+      mark(spacer, ["spacer", `${id}s`]);
+      S.spacers.push(spacer);
+    }
+    mark(frame, ["frame", id]);
+    growFrom(frame);
+    restyle();
+  }
+  // Frames of this site whose page is taller than they are, measured from here: this also
+  // reaches the ones the extension cannot run in (about:blank, srcdoc).
+  function sameOriginFrames() {
+    const out = [];
+    for (const frame of elements()) {
+      if (frame.localName !== "iframe" || frame.clientHeight < 100 || frame.clientWidth < 100) continue;
+      let doc = null;
+      try {
+        doc = frame.contentDocument;
+      } catch {}
+      if (!doc || !doc.documentElement) continue;
+      const height = Math.max(doc.documentElement.scrollHeight, doc.body ? doc.body.scrollHeight : 0);
+      if (height > (S.frames.get(frame)?.inner || frame.clientHeight) + 4) out.push([frame, height]);
+    }
+    return out;
+  }
+  // Every frame gets a fixed width before the page inside is measured, so it is as tall at
+  // print as it was measured. In the window, one that is wider than a printed sheet allows
+  // (Letter at Chrome's margins, 739 px) is narrowed in proportion, but not below 480 px.
+  function fixWidths() {
+    const sheet = 739;
+    for (const frame of elements()) {
+      if (frame.localName !== "iframe" || S.frames.has(frame)) continue;
+      const width = frame.getBoundingClientRect().width;
+      if (width < 100 || frame.getBoundingClientRect().height < 100) continue;
+      const fits = S.depth > 0 || innerWidth <= sheet ? width : Math.min(width, Math.max(480, Math.round((width * sheet) / innerWidth)));
+      const id = `f${S.frames.size + 1}`;
+      S.frames.set(frame, { id, width: fits, inner: null, outer: null, margins: 0 });
+      mark(frame, [id]);
+    }
+    restyle();
+  }
+  function open() {
+    for (let pass = 0; pass < 4; pass += 1) {
+      const found = elements().filter(scrolls);
+      if (!found.length) return;
+      for (const box of found) {
+        mark(box, ["box", ...layoutTokens(box, getComputedStyle(box))]);
+        growFrom(box);
+      }
+    }
+  }
+
+  if (step === "look") {
+    restore(); // a run that was cut short
+    S = globalThis.__studyCompanionUnfold = {
+      token, marks: new Map(), styles: new Map(), frames: new Map(), spacers: [], lazy: [], scrolled: [], win: [scrollX, scrollY], changed: false,
+    };
+    // Whether the window itself scrolls: its overflow is the root's, or the body's when the
+    // root leaves it visible.
+    const root = getComputedStyle(document.documentElement).overflowY;
+    const viewport = root === "visible" && document.body ? getComputedStyle(document.body).overflowY : root;
+    S.windowScrolls = !/^(hidden|clip)$/.test(viewport) && (document.scrollingElement || document.documentElement).scrollHeight > innerHeight + 4;
+    const all = elements();
+    for (const el of all) if (el.scrollTop || el.scrollLeft) S.scrolled.push([el, el.scrollTop, el.scrollLeft]);
+    S.boxes = all.filter(scrolls);
+    for (const box of S.boxes) if (!S.scrolled.some(([el]) => el === box)) S.scrolled.push([box, box.scrollTop, box.scrollLeft]);
+    S.tall = tall();
+    S.need = S.boxes.length > 0 || S.tall;
+    // A frame inside says how tall it is; the parent finds which of its frames it is by
+    // the window the message came from (a frame of another site cannot be reached otherwise).
+    S.onMessage = (event) => {
+      const data = event.data;
+      if (!data || typeof data !== "object" || data.studyCompanionUnfold !== token || !event.source) return;
+      const frame = elements().find((el) => el.localName === "iframe" && el.contentWindow === event.source);
+      if (frame) growFrame(frame, Number(data.height));
+    };
+    addEventListener("message", S.onMessage, true);
+    S.need = S.need || sameOriginFrames().length > 0;
+    let depth = 0;
+    for (let w = window; w !== w.parent; w = w.parent) depth += 1;
+    S.depth = depth;
+    return { depth, need: S.need, boxes: S.boxes.length };
+  }
+  if (!S || S.token !== token) return null;
+
+  if (step === "load") {
+    if (!S.need) return null;
+    // Lazy pictures load now; content that loads as you scroll is scrolled through once.
+    for (const img of elements()) {
+      if (img.localName !== "img" || (img.getAttribute("loading") || "").toLowerCase() !== "lazy") continue;
+      S.lazy.push([img, img.getAttribute("loading")]);
+      img.setAttribute("loading", "eager");
+    }
+    const deadline = Date.now() + 6000;
+    const scrollers = [...S.boxes];
+    if (S.tall) scrollers.push(document.scrollingElement || document.documentElement);
+    for (const box of scrollers) {
+      const stride = Math.max(200, box.clientHeight * 0.9);
+      for (let y = 0, n = 0; y < box.scrollHeight && n < 60 && Date.now() < deadline; y += stride, n += 1) {
+        instant(box, y, box.scrollLeft);
+        await sleep(60);
+      }
+    }
+    for (const [el, top, left] of S.scrolled) instant(el, top, left);
+    window.scrollTo({ left: S.win[0], top: S.win[1], behavior: "instant" });
+    const pictures = elements().filter((el) => el.localName === "img");
+    for (const until = Date.now() + 4000; Date.now() < until && pictures.some((img) => !img.complete);) await sleep(100);
+    return null;
+  }
+
+  if (step === "open") {
+    fixWidths();
+    open();
+    return S.marks.size;
+  }
+
+  // Wait for the frames inside to say how tall they are, then grow what holds them.
+  await sleep(150);
+  for (const [frame, height] of sameOriginFrames()) growFrame(frame, height);
+  open();
+
+  if (step === "report") {
+    const height = docHeight();
+    if (innerHeight >= 100 && innerWidth >= 100 && height > innerHeight + 4) {
+      window.parent.postMessage({ studyCompanionUnfold: token, height }, "*");
+      S.changed = true;
+    }
+    return height;
+  }
+
+  if (step === "pin") {
+    if (!S.changed) return null;
+    // Bars fixed to the window would print on every page, over the text: printed once at
+    // the top instead, and those at the bottom (cookie notices, players' controls) not.
+    for (const el of elements()) {
+      if (S.marks.has(el) || getComputedStyle(el).position !== "fixed") continue;
+      const box = el.getBoundingClientRect();
+      if (!box.width || !box.height) continue;
+      mark(el, [box.top < innerHeight / 2 ? "pin" : "hide"]);
+    }
+    return null;
+  }
+  return null; // "settle"
 }
 
 async function waitLoaded(tabId, wait = 30000) {
@@ -527,10 +921,11 @@ async function saveCopy(session, tab = null) {
       if (!(await waitLoaded(tab.id))) throw new Error("The page did not finish loading.");
       await sleep(800); // late content
     }
-    const pdf = await printTab(tab.id);
+    const { pdf, note } = await printTab(tab.id);
     if (pdf.size > MAX_COPY_BYTES) throw new Error("The page printed to more than 60 MB.");
     const saved = await api(`/api/study/sessions/${session.id}/copy?kind=print`, { method: "PUT", pdf });
     if (current?.id === session.id) current.copy = saved.copy;
+    if (note) notify(`Copy saved. ${note}`);
   } catch (error) {
     notify(`No copy saved: ${error.message}`);
   } finally {

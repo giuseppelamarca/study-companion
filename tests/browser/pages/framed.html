@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>Framed lesson</title>
+<style>
+body { font: 16px/1.5 sans-serif; }
+</style></head>
+<body>
+<div id="fill"></div>
+<p>The framed page of this site ends with this marker sentence.</p>
+<script>
+  // 150 paragraphs of filler, so the box scrolls through many screens.
+  for (let i = 1; i <= 150; i += 1) {
+    const p = document.createElement("p");
+    p.textContent = `Framed paragraph ${i}: the lesson goes on about leaves, light, water and the sugar the plant makes.`;
+    document.getElementById("fill").append(p);
+  }
+</script>
+</body></html>

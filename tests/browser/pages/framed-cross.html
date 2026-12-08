@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>Other site</title>
+<style>
+body { font: 16px/1.5 sans-serif; }
+#box { height: 250px; overflow: auto; border: 1px solid #999; }
+</style></head>
+<body>
+<div id="box"><div id="box-fill"></div><p>The box in the other site's frame ends with this marker sentence.</p></div>
+<div id="fill"></div>
+<p>The other site's frame ends with this marker sentence.</p>
+<script>
+  // 60 paragraphs of filler, so the box scrolls through many screens.
+  for (let i = 1; i <= 60; i += 1) {
+    const p = document.createElement("p");
+    p.textContent = `Boxed paragraph ${i}: the lesson goes on about leaves, light, water and the sugar the plant makes.`;
+    document.getElementById("box-fill").append(p);
+  }
+</script>
+<script>
+  // 150 paragraphs of filler, so the box scrolls through many screens.
+  for (let i = 1; i <= 150; i += 1) {
+    const p = document.createElement("p");
+    p.textContent = `Other-site paragraph ${i}: the lesson goes on about leaves, light, water and the sugar the plant makes.`;
+    document.getElementById("fill").append(p);
+  }
+</script>
+</body></html>

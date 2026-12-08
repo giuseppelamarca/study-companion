@@ -186,7 +186,7 @@ const HANDLED = new Set(["marks:load", "marks:add", "marks:delete"]);
 // strokes as text marks, and the mini PC refused every one. The version here must be the
 // manifest's (a test checks it); the panel and the page scripts ask for it, and the panel
 // repairs a worker that answers with another version, or not at all.
-const WORKER_VERSION = "0.6.4";
+const WORKER_VERSION = "0.6.5";
 self.addEventListener("install", () => self.skipWaiting()); // a new worker takes over at once
 self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
 

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>Sticky header</title>
+<style>
+body { margin: 0; font: 16px/1.5 sans-serif; }
+#bar { position: sticky; top: 0; height: 50px; line-height: 50px; padding: 0 16px; background: #345; color: #fff; }
+main { padding: 0 24px; }
+</style></head>
+<body>
+<header id="bar">Sticky header bar</header>
+<main><h1>A page with a sticky header</h1><div id="fill"></div>
+<p>The sticky page ends with this marker sentence.</p></main>
+<script>
+  // 200 paragraphs of filler, so the box scrolls through many screens.
+  for (let i = 1; i <= 200; i += 1) {
+    const p = document.createElement("p");
+    p.textContent = `Sticky paragraph ${i}: the lesson goes on about leaves, light, water and the sugar the plant makes.`;
+    document.getElementById("fill").append(p);
+  }
+</script>
+</body></html>

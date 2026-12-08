@@ -1194,6 +1194,225 @@ await sleep(3500);
 penInk = await inkOf(penSession.id);
 check("a stroke still being saved when its page closes is saved", saving === 1 && penInk.length === 18, JSON.stringify({ saving, saved: penInk.length }));
 await stub(null);
+
+// 17. The whole page in the copy: text that scrolls inside boxes (an app shell, nested
+// boxes, a shadow root), inside frames of this site and of another, lazy pictures, and
+// bars fixed or sticky at the top. After the copy the page is exactly as it was.
+const wholeSessions = Object.fromEntries((await api("/api/study/sessions")).filter((x) => x.url.startsWith(BASE)).map((x) => [x.url.slice(BASE.length), x]));
+// Every element of every frame (open shadow roots too): attributes, the computed styles
+// the unfolding touches, scroll positions; and the window's scroll and style sheets.
+const snapshot = (p) => Promise.all(p.frames().map((f) => f.evaluate(() => {
+  const out = [];
+  const roots = [document];
+  while (roots.length) {
+    const walker = document.createTreeWalker(roots.pop(), NodeFilter.SHOW_ELEMENT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      if (n.localName.startsWith("study-companion-")) continue; // the extension's own
+      if (n.shadowRoot) roots.push(n.shadowRoot);
+      const cs = getComputedStyle(n);
+      out.push([n.localName, [...n.attributes].map((a) => `${a.name}=${a.value}`).join(" "), cs.position, cs.display, cs.overflowY, cs.height, cs.maxHeight,
+        cs.top, cs.bottom, n.scrollTop, n.scrollLeft, n.shadowRoot ? n.shadowRoot.querySelectorAll("style").length : ""].join("|"));
+    }
+  }
+  return JSON.stringify({ url: location.href, x: scrollX, y: scrollY, sheets: document.styleSheets.length, out });
+}).catch((e) => `frame error: ${e.message}`)));
+// The stored copy, read back with PDF.js in the panel: the text of each page, and how many
+// pictures it holds.
+const copyOf = (id) => panel.evaluate(async (id) => {
+  const res = await fetch(`${config.server}/api/study/sessions/${id}/copy`, { headers: { Authorization: `Bearer ${config.token}` } });
+  if (!res.ok) return { pages: [], text: "", images: 0, bytes: 0 };
+  const bytes = new Uint8Array(await res.arrayBuffer());
+  const raw = new TextDecoder("latin1").decode(bytes);
+  const pdfjs = await import(chrome.runtime.getURL("vendor/pdfjs/pdf.min.mjs"));
+  pdfjs.GlobalWorkerOptions.workerSrc = chrome.runtime.getURL("vendor/pdfjs/pdf.worker.min.mjs");
+  const doc = await pdfjs.getDocument({ data: bytes, isEvalSupported: false, standardFontDataUrl: chrome.runtime.getURL("vendor/pdfjs/standard_fonts/") }).promise;
+  const pages = [];
+  for (let n = 1; n <= doc.numPages; n += 1) pages.push((await (await doc.getPage(n)).getTextContent()).items.map((i) => i.str).join(" ").replace(/\s+/g, " "));
+  doc.destroy();
+  return { pages, text: pages.join(" "), images: (raw.match(/\/Subtype\s*\/Image/g) || []).length, bytes: raw.length };
+}, id);
+async function saveWhole(file, prepare = null) {
+  const session = wholeSessions[file];
+  const p = await browser.newPage();
+  p.on("console", (m) => { if (m.type() === "error") errors.push(`${file} console: ${m.text()}`); });
+  // As a tab of your own: no viewport set by Puppeteer (the copy sets the printed page's
+  // width while it measures the frames, and clears it afterwards).
+  await p.setViewport(null);
+  await p.goto(BASE + file, { waitUntil: "load" });
+  await sleep(600);
+  const extra = prepare ? await prepare(p) : null;
+  await sleep(300);
+  const before = await snapshot(p);
+  const height = await p.evaluate(() => innerHeight);
+  await p.bringToFront();
+  const started = Date.now();
+  const notice = await panel.evaluate(async (id, url) => {
+    const session = await api(`/api/study/sessions/${id}`);
+    const tab = (await chrome.tabs.query({})).find((t) => t.url === url);
+    document.getElementById("notice").hidden = true;
+    await saveCopy(session, tab);
+    return document.getElementById("notice").hidden ? "" : document.getElementById("notice").textContent;
+  }, session.id, BASE + file);
+  const took = Date.now() - started;
+  const heightAfter = await p.evaluate(() => innerHeight);
+  await sleep(300);
+  const after = await snapshot(p);
+  const copy = await copyOf(session.id);
+  const same = before.length === after.length && before.every((frame, i) => frame === after[i]);
+  const firstDiff = same ? "" : (() => {
+    for (let i = 0; i < Math.max(before.length, after.length); i += 1) {
+      if (before[i] === after[i]) continue;
+      const [a, b] = [before[i] || "", after[i] || ""];
+      let k = 0;
+      while (k < a.length && a[k] === b[k]) k += 1;
+      return `frame ${i}: …${a.slice(Math.max(0, k - 80), k + 120)} ≠ …${b.slice(Math.max(0, k - 80), k + 120)}`;
+    }
+    return "";
+  })();
+  return { p, session, notice, copy, same, firstDiff: `${firstDiff} (window ${height}, after ${heightAfter})`, took, extra };
+}
+const times = (text, phrase) => text.split(phrase).length - 1;
+const has = (copy, ...phrases) => phrases.every((phrase) => copy.text.includes(phrase));
+const sheetOf = (copy, phrase) => copy.pages.findIndex((text) => text.includes(phrase));
+
+// (f) A sticky header on a page that scrolls the usual way: nothing to open out, and the
+// header is printed once. (First: Chrome's "started debugging" bar is up from here on.)
+let whole = await saveWhole("sticky.html", (p) => p.evaluate(() => scrollTo(0, 1500)));
+check("sticky header: the copy holds the page, with the header once", has(whole.copy, "The sticky page ends with this marker sentence.") && times(whole.copy.text, "Sticky header bar") === 1,
+  JSON.stringify({ header: times(whole.copy.text, "Sticky header bar"), pages: whole.copy.pages.length }));
+check("sticky header: afterwards the page is as it was, scrolled where it was", whole.same && (await whole.p.evaluate(() => scrollY)) === 1500, whole.firstDiff);
+await whole.p.close();
+
+// (a) An app shell: html and body as tall as the window, overflow hidden, a fixed header
+// and side bar, and the lesson scrolling in a box, scrolled half way.
+whole = await saveWhole("shell.html", (p) => p.evaluate(() => { document.getElementById("main").scrollTop = 5000; }));
+check("app shell: the copy holds the lesson to its last sentence", has(whole.copy, "The shell lesson ends with this marker sentence.", "Shell paragraph 1:", "Shell paragraph 400:") && whole.copy.pages.length > 10,
+  JSON.stringify({ pages: whole.copy.pages.length, notice: whole.notice, last: whole.copy.pages.at(-1)?.slice(-200) }));
+check("app shell: the fixed header is printed once, not on every page", times(whole.copy.text, "Course header bar") === 1 && times(whole.copy.text, "Lesson list") === 1,
+  JSON.stringify({ header: times(whole.copy.text, "Course header bar"), side: times(whole.copy.text, "Lesson list") }));
+check("app shell: afterwards the page is as it was (styles, attributes, scroll positions)", whole.same && (await whole.p.evaluate(() => document.getElementById("main").scrollTop)) === 5000, whole.firstDiff);
+check("app shell: no notice, and it took a reasonable time", whole.notice === "" && whole.took < 20000, JSON.stringify({ notice: whole.notice, took: whole.took }));
+// The seeded mark on the lesson's last sentence is painted on the copy.
+const shellViewer = await browser.newPage();
+shellViewer.on("console", (m) => { if (m.type() === "error") errors.push(`shell viewer console: ${m.text()}`); });
+await shellViewer.setViewport({ width: 1000, height: 900 });
+await shellViewer.goto(`chrome-extension://${extId}/copy.html?session=${whole.session.id}`, { waitUntil: "load" });
+await ready(shellViewer).catch(() => {});
+await shellViewer.waitForFunction(() => [...CSS.highlights.values()].some((h) => [...h].some((r) => r.toString().includes("marker sentence"))), { timeout: 15000, polling: 300 }).catch(() => {});
+hl = await painted(shellViewer);
+check("app shell: a mark on the last sentence of the inner box is painted on the copy", Object.values(hl).flat().some((r) => r.text === "The shell lesson ends with this marker sentence."), JSON.stringify(hl));
+await shellViewer.evaluate(() => [...document.querySelectorAll(".page")].at(-1)?.scrollIntoView({ block: "end" }));
+await sleep(1500);
+await shellViewer.screenshot({ path: `${OUT}/whole-shell-last.png` });
+await shellViewer.evaluate(() => document.getElementById("page-1")?.scrollIntoView({ block: "start" }));
+await sleep(1500);
+await shellViewer.screenshot({ path: `${OUT}/whole-shell-first.png` });
+await shellViewer.close();
+await whole.p.close();
+
+// (b) Nested boxes: an outer box held at the window's edges, a box inside it, and a box in
+// an open shadow root; each scrolled somewhere.
+whole = await saveWhole("nested.html", (p) => p.evaluate(() => {
+  document.getElementById("outer").scrollTop = 900;
+  document.getElementById("inner").scrollTop = 200;
+  document.getElementById("host").shadowRoot.getElementById("shadow-box").scrollTop = 150;
+}));
+check("nested boxes: the copy holds the inner box, the shadow root's box and the outer box to their ends",
+  has(whole.copy, "The inner box ends with this marker sentence.", "Inner paragraph 1:", "The shadow box ends with this marker sentence.", "Shadow paragraph 1.", "The outer box ends with this marker sentence.", "Closing paragraph 40:"),
+  JSON.stringify({ pages: whole.copy.pages.length, notice: whole.notice, text: whole.copy.text.slice(-300) }));
+check("nested boxes: afterwards the page is as it was", whole.same, whole.firstDiff);
+await whole.p.close();
+
+// (c) A frame of this site with a long page in it.
+whole = await saveWhole("frame-same.html", (p) => p.frames().find((f) => f.url().endsWith("framed.html")).evaluate(() => scrollTo(0, 700)));
+check("same-site frame: the copy holds the framed page to its end, and the text after the frame",
+  has(whole.copy, "Framed paragraph 1:", "The framed page of this site ends with this marker sentence.", "Text after the frame of this site."),
+  JSON.stringify({ pages: whole.copy.pages.length, notice: whole.notice, text: whole.copy.text.slice(0, 300) }));
+check("same-site frame: what follows the frame is printed after it, not over it", sheetOf(whole.copy, "Text after the frame of this site.") >= sheetOf(whole.copy, "The framed page of this site ends with this marker sentence."),
+  JSON.stringify([sheetOf(whole.copy, "Text after the frame of this site."), sheetOf(whole.copy, "The framed page of this site ends with this marker sentence.")]));
+check("same-site frame: afterwards the page and the frame are as they were", whole.same, whole.firstDiff);
+await whole.p.close();
+
+// (d) A frame of another site, inside a box that scrolls under a fixed header, with a box
+// of its own that scrolls.
+whole = await saveWhole("frame-cross.html", async (p) => {
+  await p.evaluate(() => { document.getElementById("main").scrollTop = 300; });
+  const inner = p.frames().find((f) => f.url().includes("scm-other"));
+  await inner.evaluate(() => { scrollTo(0, 500); document.getElementById("box").scrollTop = 120; });
+  return { origins: p.frames().map((f) => new URL(f.url()).origin) };
+});
+check("other-site frame: it is another origin", new Set(whole.extra.origins).size === 2, JSON.stringify(whole.extra));
+check("other-site frame: the copy holds its page, the box in it, and the text after it",
+  has(whole.copy, "Other-site paragraph 1:", "The other site's frame ends with this marker sentence.", "The box in the other site's frame ends with this marker sentence.", "Text after the frame of the other site.", "Intro paragraph 1:"),
+  JSON.stringify({ pages: whole.copy.pages.length, notice: whole.notice, text: whole.copy.text.slice(-400) }));
+check("other-site frame: what follows the frame is printed after it, not over it", sheetOf(whole.copy, "Text after the frame of the other site.") >= sheetOf(whole.copy, "The other site's frame ends with this marker sentence."),
+  JSON.stringify([sheetOf(whole.copy, "Text after the frame of the other site."), sheetOf(whole.copy, "The other site's frame ends with this marker sentence.")]));
+check("other-site frame: the fixed header is printed once", times(whole.copy.text, "Player header bar") === 1, String(times(whole.copy.text, "Player header bar")));
+check("other-site frame: afterwards the page and the frame are as they were", whole.same, whole.firstDiff);
+await whole.p.close();
+{
+  // How the frame runs on from one sheet to the next, in the viewer.
+  const v = await browser.newPage();
+  await v.setViewport({ width: 1000, height: 900 });
+  await v.goto(`chrome-extension://${extId}/copy.html?session=${whole.session.id}`, { waitUntil: "load" });
+  await ready(v).catch(() => {});
+  await v.evaluate(() => { const sheet = document.getElementById("page-3"); if (sheet) scrollTo(0, sheet.getBoundingClientRect().top + scrollY - 450); });
+  await sleep(1500);
+  await v.screenshot({ path: `${OUT}/whole-frame-cross.png` });
+  await v.close();
+}
+
+// (e) Pictures that load late, far down a box that scrolls.
+whole = await saveWhole("lazy.html", (p) => p.evaluate(() => [...document.images].filter((i) => i.complete && i.naturalWidth > 0).length));
+check("lazy pictures: not loaded before the copy", whole.extra === 0, String(whole.extra));
+check("lazy pictures: the copy holds them all, and the text to its end", whole.copy.images >= 4 && has(whole.copy, "The lazy page ends with this marker sentence."),
+  JSON.stringify({ images: whole.copy.images, pages: whole.copy.pages.length, notice: whole.notice }));
+check("lazy pictures: afterwards the page is as it was (still loading=lazy)", whole.same && (await whole.p.evaluate(() => [...document.images].every((i) => i.getAttribute("loading") === "lazy"))), whole.firstDiff);
+await whole.p.close();
+
+// (g) A page whose scripts redraw it when the window changes: a box sized on resize, a side
+// bar that folds away for good in a narrow window (or when print styles hide it), a list
+// that draws only the rows in view. The copy neither narrows the window nor shows it print
+// styles, and the page looks again once it is put back.
+whole = await saveWhole("responsive.html", (p) => p.evaluate(() => { document.getElementById("main").scrollTop = 1500; document.getElementById("list").scrollTop = 4000; }));
+check("responsive page: the copy holds the lesson to its end", has(whole.copy, "Responsive paragraph 1:", "The responsive lesson ends with this marker sentence."), JSON.stringify({ pages: whole.copy.pages.length, notice: whole.notice }));
+check("responsive page: afterwards the side bar is not folded, the list draws its rows in view, all as it was",
+  whole.same && (await whole.p.evaluate(() => !document.getElementById("side").classList.contains("folded") && document.querySelector(".row").textContent === "Virtual row 201")), whole.firstDiff);
+await whole.p.close();
+
+// (h) A page that scrolls the usual way, with boxes that hide on purpose (a cropped picture,
+// a clamped teaser, a ticker): it is printed as it always was.
+whole = await saveWhole("decor.html");
+check("decorated page: the copy holds the page, and the boxes that hide on purpose still hide",
+  has(whole.copy, "Decorated paragraph 40:", "The decorated page ends with this marker sentence.") && !has(whole.copy, "Clamped paragraph 30:") && !has(whole.copy, "Ticker slide three"),
+  JSON.stringify({ pages: whole.copy.pages.length, clamped: has(whole.copy, "Clamped paragraph 30:"), ticker: has(whole.copy, "Ticker slide three") }));
+check("decorated page: afterwards the page is as it was", whole.same, whole.firstDiff);
+await whole.p.close();
+
+// (i) The tab goes to another page while the copy is being made: no copy of that page is
+// kept for the session, and the panel says why.
+{
+  const p = await browser.newPage();
+  await p.setViewport(null);
+  await p.goto(BASE + "shell.html", { waitUntil: "load" });
+  await sleep(600);
+  await p.bringToFront();
+  const saving = panel.evaluate(async (id, url) => {
+    const session = await api(`/api/study/sessions/${id}`);
+    const tab = (await chrome.tabs.query({})).find((t) => t.url === url);
+    document.getElementById("notice").hidden = true;
+    await saveCopy(session, tab);
+    return document.getElementById("notice").hidden ? "" : document.getElementById("notice").textContent;
+  }, wholeSessions["shell.html"].id, BASE + "shell.html");
+  await sleep(300);
+  await p.goto(BASE + "other.html", { waitUntil: "load" }).catch(() => {});
+  const notice = await saving;
+  const copy = await copyOf(wholeSessions["shell.html"].id);
+  check("a tab that goes to another page during the copy: no copy of that page, and the panel says so",
+    /^No copy saved: the tab went to another page/.test(notice) && has(copy, "The shell lesson ends with this marker sentence.") && !has(copy, "Nobody studies this page"), JSON.stringify({ notice, pages: copy.pages.length }));
+  await p.close();
+}
+
 await browser.close();
 
 // 16. What the user does: two sessions for one page; open the older one from the panel,

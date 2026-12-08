@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>Responsive shell</title>
+<style>
+html, body { height: 100%; overflow: hidden; margin: 0; font: 16px/1.5 sans-serif; }
+#bar { height: 56px; line-height: 56px; padding: 0 16px; background: #234; color: #fff; }
+#wrap { display: flex; }
+#side { width: 200px; flex: none; background: #eee; }
+#side.folded { width: 8px; }
+#main { flex: 1; overflow-y: auto; padding: 0 24px; }
+#list { height: 300px; overflow-y: auto; border: 1px solid #999; position: relative; }
+.row { position: absolute; left: 0; height: 20px; }
+@media print { #side { display: none; } }
+</style></head>
+<body>
+<header id="bar">Responsive header bar</header>
+<div id="wrap"><nav id="side">Responsive side list</nav>
+<main id="main"><h1>A page that redraws itself</h1><div id="filler"></div>
+<div id="list"><div id="spacer"></div></div>
+<p>The responsive lesson ends with this marker sentence.</p></main></div>
+<script>
+  // 150 paragraphs of filler, so the box scrolls through many screens.
+  for (let i = 1; i <= 150; i += 1) {
+    const p = document.createElement("p");
+    p.textContent = `Responsive paragraph ${i}: the lesson goes on about leaves, light, water and the sugar the plant makes.`;
+    document.getElementById("filler").append(p);
+  }
+  // Like many course players: the box is sized by script on every resize, and the side bar
+  // folds away (for good) when the window is narrow or its width cannot be measured.
+  const main = document.getElementById("main");
+  const side = document.getElementById("side");
+  const size = () => {
+    main.style.height = `${innerHeight - 56}px`;
+    if (innerWidth < 760 || side.getBoundingClientRect().width === 0) side.classList.add("folded");
+  };
+  addEventListener("resize", size);
+  size();
+  // A list that draws only the rows in view.
+  const list = document.getElementById("list");
+  document.getElementById("spacer").style.height = `${1000 * 20}px`;
+  const draw = () => {
+    for (const row of [...list.querySelectorAll(".row")]) row.remove();
+    const first = Math.floor(list.scrollTop / 20);
+    for (let i = first; i < Math.min(1000, first + Math.ceil(list.clientHeight / 20) + 1); i += 1) {
+      const row = Object.assign(document.createElement("div"), { className: "row", textContent: `Virtual row ${i + 1}` });
+      row.style.top = `${i * 20}px`;
+      list.append(row);
+    }
+  };
+  list.addEventListener("scroll", draw);
+  addEventListener("resize", draw);
+  draw();
+</script>
+</body></html>

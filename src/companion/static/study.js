@@ -147,6 +147,11 @@ function renderSession(session) {
   document.title = `${session.title} · Study`;
   $("heading").textContent = session.title || "Untitled";
   $("session-url").textContent = uploaded(session) ? `PDF from this device: ${session.url.slice(7)}` : session.url;
+  // The page the session was made from, in a new tab (an uploaded PDF has none).
+  const web = /^https?:\/\//i.test(session.url || "");
+  $("open-page").hidden = !web;
+  if (web) $("open-page").href = session.url;
+  else $("open-page").removeAttribute("href");
   renderCopyRow();
 
   const box = $("messages");

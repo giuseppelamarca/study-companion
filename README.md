@@ -340,6 +340,36 @@ session that has none, going to the page first. While it prints, Chrome shows "S
 Companion started debugging this browser" for a moment: printing a tab to PDF goes through
 Chrome's debugger API, the same as "Save as PDF".
 
+The copy holds the whole page, also when its text scrolls inside a box instead of the
+window (course sites and web apps, where the lesson scrolls under a fixed header and beside
+a side bar) or sits in a frame, from the same site or another (0.6.5; before, Chrome
+printed only what such a box or frame showed on screen, so the copy had the outer frame and
+the first screenful). For the moment of printing, in your tab: every box that scrolls up
+and down, in every frame and inside open shadow roots, grows to its content, with what
+holds it; each frame gets a width that fits a printed sheet and is made as tall as its
+page, the innermost first; bars fixed to the window are printed once
+at the top (those at the bottom, like cookie notices, are left out) instead of on every
+page; pictures that load late are loaded, and boxes are scrolled through once for content
+that loads as you scroll. The window keeps its size and the page its screen style
+meanwhile, so a page that redraws itself for a narrow window or for print is not set off.
+Then the page is put back as it was, scroll positions included, and its own scripts are
+told to look again (a resize); you see it change for a second or two. A page that scrolls
+the usual way prints as it always did, and there a box that hides its overflow (a cropped
+picture, a clamped teaser, a carousel) stays as it is. If the tab goes to another page
+meanwhile, no copy is kept and the panel says so.
+
+What still cannot be captured: lists that keep only the rows on screen in the page
+(long feeds, some tables and readers) print only those rows; sliders and carousels that
+scroll sideways keep showing their current slide; in an app shell (a window that does not
+scroll) a small box that hides its overflow stays cut; a frame is measured with the screen
+style of the page inside, so one whose print style shows more than the screen is cut at
+the bottom, and one wider than a sheet makes Chrome shrink the page; a frame is cut where the sheets end, so
+a line of a framed page can be split between two sheets; a frameset page and closed frames
+(ones the browser does not let extensions into) print as before. If the whole page would
+come to more than 60 MB, the copy is printed the old way, and the panel says so. Copies
+saved before 0.6.5 may hold only the first screen of such a page: open the page and press
+"Save again" in the session to capture it anew.
+
 The copy opens in a page of the extension (`copy.html`), drawn with PDF.js (version 4.10.38,
 copied into `extension/vendor/pdfjs`, nothing loaded from the internet). Its text lies over
 the pages, so it can be selected, marked and asked about, and you can draw on it as on the
@@ -377,8 +407,8 @@ scripts.
 
 What a copy does not have: it is the page as Chrome prints it, so the site's print style
 applies (menus and ads are often left out, and now and then something else), pictures that
-load only when you scroll to them may be missing, and videos and interactive parts are
-still pictures. Words broken across two lines in the print are not found by marks made on
+load only when you scroll to them may still be missing on a page that scrolls the usual
+way, and videos and interactive parts are still pictures. Words broken across two lines in the print are not found by marks made on
 the live page. In the viewer, draw mode covers the zoom buttons: press Done to zoom, or use
 Ctrl and + or −. A PDF that is only scanned pictures has no text and is refused; a PDF
 opened from the disk needs "Allow access to file URLs" for Study Companion in
@@ -408,6 +438,8 @@ Add it to the Home Screen from the Share menu if you like.
 
 - The list of your study sessions. Open one to read its conversation (the mind map as an
   outline), ask a question, or press "More detail" or "Mind map", as in the side panel.
+- "Open the web page" opens the page the session was made from in a new tab (a session of
+  a PDF from the iPad has none).
 - "Open the PDF" or "Open saved copy" shows the session's saved copy in the same viewer as
   on the PC. Select text to mark it (the Mark button comes up under the selection), add a
   note to it, and draw with ✎: with the Apple Pencil (with pressure) or a finger. Once the
@@ -504,8 +536,10 @@ unpacked extension: painting, finding marks again after a reload or a page chang
 bar, drawing with the mouse and a pen with pressure, strokes tied to text and pictures,
 undo, the eraser, clicks going through the ink with draw mode off, ink after a reload and
 in a narrower window, the panel's list, Draw button and sessions that open their page,
-saving a copy (printing the tab to PDF), the copy viewer with marks and ink on it and its
-zoom, and studying a PDF. It runs entirely in Docker against a throwaway server with seeded
+saving a copy (printing the tab to PDF), the whole page in the copy (an app shell, nested
+boxes, frames of the same site and of another, lazy pictures, fixed and sticky headers, and
+the page as it was afterwards), the copy viewer with marks and ink on it and its zoom, and
+studying a PDF. It runs entirely in Docker against a throwaway server with seeded
 sessions, never the real one, and needs the image (`docker compose build web`) and
 `ghcr.io/puppeteer/puppeteer`.
 
