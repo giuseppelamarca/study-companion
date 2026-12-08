@@ -131,7 +131,7 @@ const env = await page.evaluate(() => ({
 }));
 check("WebKit: not a secure context", env.secure === false, JSON.stringify(env));
 check("WebKit has the CSS Custom Highlight API", env.highlights);
-check("the list shows the seeded sessions", (await page.$$("#sessions a.session")).length === 2);
+check("the list shows the seeded sessions", (await page.$$("#sessions a.session")).length === 3);
 await shot(`${OUT}/wk-list.png`);
 await page.goto(`${SERVER}/study?session=${pdfSession.id}`);
 await page.waitForSelector("#messages .message");
@@ -354,6 +354,56 @@ await Promise.all([page.waitForURL(`${SERVER}/study?session=${pdfSession.id}`, {
 const sent = [...requests].reverse().find((r) => r.method === "POST" && r.url.includes("/turns"));
 const body = sent ? JSON.parse(sent.body) : {};
 check("the question goes with its passage", body.quote === "Ribosomes read messenger RNA", sent?.body);
+
+// ---------- the mind map made from the marks ----------
+// The seeded mark (heading "Cell energy") and the one made on the copy above, which the
+// copy found under the PDF's larger "Cell energy" line. A tap opens a passage in full.
+{
+  await page.goto(`${SERVER}/study?session=${pdfSession.id}`);
+  await page.waitForSelector("#marks-list li");
+  await page.tap("#make-map");
+  await waitFor(() => Boolean(document.querySelector("#map-outline .mm-mark")) && document.querySelector("#map-status").hidden, null, { timeout: 15000 }).catch(() => {});
+  const map = await page.evaluate(() => [...document.querySelectorAll("#map-outline details.mm-branch")].map((d) => ({
+    label: d.querySelector("summary strong").textContent, open: d.open, children: [...d.querySelectorAll(".mm-mark")].map((b) => b.querySelector(".mm-label").textContent),
+  })));
+  check("map: one heading, open, with both marks under it", map.length === 1 && map[0].label === "cell energy" && map[0].open && map[0].children.length === 2, JSON.stringify(map));
+  const target = "#map-outline .mm-mark:last-of-type";
+  await page.locator("#map-outline .mm-mark").last().scrollIntoViewIfNeeded();
+  await page.locator("#map-outline .mm-mark").last().tap();
+  await sleep(300);
+  const opened = await page.evaluate(() => {
+    const buttons = document.querySelectorAll("#map-outline .mm-mark");
+    const b = buttons[buttons.length - 1];
+    const more = b.nextElementSibling;
+    return { shown: !more.hidden, quote: more.querySelector("blockquote").textContent, link: more.querySelector("a.button")?.getAttribute("href") || "" };
+  });
+  check("map: a tap shows the passage in full, with a link to it in the PDF", opened.shown && opened.quote === "glucose into ATP" && opened.link.includes("#mark="), JSON.stringify({ target, opened }));
+  await shot(`${OUT}/wk-map.png`, { fullPage: true });
+  await page.locator("#map-outline .mm-mark").last().tap();
+  await sleep(200);
+  check("map: a second tap hides it", await page.evaluate(() => { const b = [...document.querySelectorAll("#map-outline .mm-mark")].pop(); return b.nextElementSibling.hidden && b.getAttribute("aria-expanded") === "false"; }));
+  await page.tap("#map-outline details.mm-branch > summary");
+  await sleep(200);
+  check("map: tapping a heading closes it", await page.evaluate(() => !document.querySelector("#map-outline details.mm-branch").open));
+  // A big map (12 headings of 15 passages, one of 5000 characters, markup in the text).
+  const big = sessions.find((s) => s.url === "upload:big-course.pdf");
+  await page.goto(`${SERVER}/study?session=${big.id}`);
+  await page.waitForSelector("#marks-list li");
+  await page.tap("#make-map");
+  await waitFor(() => Boolean(document.querySelector("#map-outline .mm-mark")) && document.querySelector("#map-status").hidden, null, { timeout: 30000 }).catch(() => {});
+  const longId = (await textMarks(big.id)).find((m) => m.quote.startsWith("Unbroken")).id;
+  await page.locator(`#map-outline .mm-mark[data-mark-id="${longId}"]`).scrollIntoViewIfNeeded();
+  await page.locator(`#map-outline .mm-mark[data-mark-id="${longId}"]`).tap();
+  await sleep(300);
+  const info = await page.evaluate(() => {
+    const branches = [...document.querySelectorAll("#map-outline details.mm-branch")];
+    const long = [...document.querySelectorAll("#map-outline .mm-mark")].find((b) => b.title.startsWith("Unbroken"));
+    return { branches: branches.length, open: branches.filter((d) => d.open).length, long: long && !long.nextElementSibling.hidden,
+      foreign: document.querySelectorAll("#map-box img, #map-box script, #map-box b").length, wide: document.documentElement.scrollWidth - innerWidth };
+  });
+  check("big map: folded but the first three, the long passage open within the screen, markup as text", info.branches === 13 && info.open === 3 && info.long && info.foreign === 0 && info.wide <= 0, JSON.stringify(info));
+  await shot(`${OUT}/wk-map-big.png`);
+}
 
 // ---------- a PDF from the iPad ----------
 await page.goto(`${SERVER}/study`);

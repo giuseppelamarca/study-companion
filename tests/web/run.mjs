@@ -97,7 +97,7 @@ check("a coarse pointer, as on the iPad", env.coarse === true, JSON.stringify(en
 // ---------- the list ----------
 await page.waitForSelector("#sessions a.session");
 const list = await page.$$eval("#sessions a.session", (links) => links.map((a) => ({ text: a.textContent, href: a.getAttribute("href") })));
-check("the list shows the seeded sessions", list.length === 2 && list.some((l) => l.text.includes("Cell biology notes")), JSON.stringify(list));
+check("the list shows the seeded sessions", list.length === 3 && list.some((l) => l.text.includes("Cell biology notes")), JSON.stringify(list));
 check("a session without a copy says so", list.find((l) => l.text.includes("A web page"))?.text.includes("no saved copy"));
 check("the PDF session says PDF", / · PDF$/.test(list.find((l) => l.text.includes("Cell biology"))?.text || ""));
 await page.screenshot({ path: `${OUT}/list-portrait.png` });
@@ -402,6 +402,134 @@ check("and you are back on the session", page.url() === `${SERVER}/study?session
 await page.waitForSelector("#ink-list li");
 const drawings = await page.$$eval("#ink-list li", (items) => items.map((li) => li.textContent));
 check("the pen strokes appear in the marks list", drawings.some((t) => /Drawing · \d+ strokes/.test(t)), JSON.stringify(drawings));
+
+// ---------- the mind map made from the marks ----------
+// The seeded mark and the one made on the copy above are under "Cell energy" (the copy
+// found it: the PDF's larger line); one more is added under "Page two". The keywords come
+// from a fake model (tests/browser/fake_model.py).
+{
+  const glucose = (await textMarks(pdfSession.id)).find((m) => m.quote === "glucose into ATP");
+  check("map: a mark made on the copy takes the PDF's larger line above it as its heading", glucose?.anchor?.heading?.text === "Cell energy" && glucose.anchor.heading.level === 0, JSON.stringify(glucose?.anchor));
+  const ribosomes = await api(`/api/study/sessions/${pdfSession.id}/marks`, { method: "POST", body: JSON.stringify({
+    kind: "text", quote: "Ribosomes read messenger RNA", color: "blue", note: "They build the proteins",
+    anchor: { prefix: "", suffix: " and build proteins.", heading: { text: "Page two", level: 0 } },
+  }) });
+  const seededMark = (await textMarks(pdfSession.id)).find((m) => m.quote === "powerhouse of the cell");
+  await page.goto(`${SERVER}/study?session=${pdfSession.id}`, { waitUntil: "load" });
+  await page.waitForSelector("#marks-list li");
+  await sleep(400);
+  check("map: the button says Mind map", (await page.$eval("#make-map", (b) => b.textContent)) === "Mind map" && !(await page.$eval("#make-map", (b) => b.disabled)));
+  await page.tap("#make-map");
+  await page.waitForFunction(() => document.querySelector("#map-outline .mm-mark"), { timeout: 8000 }).catch(() => {});
+  const posted = lastRequest("POST", "/map");
+  check("map: tapping Mind map asks the mini PC for it", Boolean(posted) && posted.url.endsWith(`/api/study/sessions/${pdfSession.id}/map`), posted?.url);
+  await page.waitForFunction(() => document.querySelector("#map-status").hidden, { timeout: 15000, polling: 200 }).catch(() => {});
+  const mapOf = () => page.evaluate(() => [...document.querySelectorAll("#map-outline details.mm-branch")].map((d) => ({
+    label: d.querySelector("summary strong").textContent, heading: d.querySelector(".mm-heading").textContent, open: d.open,
+    children: [...d.querySelectorAll(".mm-mark")].map((b) => ({ id: Number(b.dataset.markId), label: b.querySelector(".mm-label").textContent, title: b.title })),
+  })));
+  let map = await mapOf();
+  check("map: two headings in order, their marks under them", JSON.stringify(map.map((b) => [b.label, b.children.map((c) => c.id)])) ===
+    JSON.stringify([["cell energy", [seededMark.id, glucose.id]], ["page two", [ribosomes.id]]]), JSON.stringify(map));
+  check("map: keywords from the model, and the full text and note as the tooltip", map[0]?.children[1]?.label === "glucose into" && map[1]?.children[0]?.title === "Ribosomes read messenger RNA\n\nNote: They build the proteins",
+    JSON.stringify(map.map((b) => b.children)));
+  check("map: the button now says Update map", (await page.$eval("#make-map", (b) => b.textContent)) === "Update map");
+  await page.screenshot({ path: `${OUT}/map-portrait.png`, fullPage: true });
+  // A tap shows the passage in full, with its note and a link to it in the PDF.
+  await page.$eval(`#map-outline .mm-mark[data-mark-id="${glucose.id}"]`, (b) => b.scrollIntoView({ block: "center" }));
+  await page.tap(`#map-outline .mm-mark[data-mark-id="${glucose.id}"]`);
+  await sleep(300);
+  const opened = await page.$eval(`#map-outline .mm-mark[data-mark-id="${glucose.id}"]`, (b) => {
+    const more = b.nextElementSibling;
+    const link = more.querySelector("a.button");
+    const r = b.getBoundingClientRect();
+    return { shown: !more.hidden, quote: more.querySelector("blockquote").textContent, note: more.querySelector(".mm-note")?.textContent, link: link?.getAttribute("href"), text: link?.textContent, h: r.height };
+  });
+  check("map: tapping a passage shows its full text and note", opened.shown && opened.quote === "glucose into ATP" && opened.note === "Energy currency" && opened.h >= 44, JSON.stringify(opened));
+  check("map: …with a link to it in the PDF", opened.link === `/study/copy.html?session=${pdfSession.id}#mark=${glucose.id}` && opened.text === "Open in the PDF", JSON.stringify(opened));
+  await page.screenshot({ path: `${OUT}/map-open.png` });
+  await Promise.all([page.waitForNavigation({ waitUntil: "load" }), page.tap(`#map-outline .mm-mark[data-mark-id="${glucose.id}"] + .mm-more a.button`)]);
+  await page.waitForFunction(() => CSS.highlights.has("study-companion-focus"), { timeout: 12000 }).catch(() => {});
+  check("map: Open goes to the mark in the PDF", page.url().endsWith(`#mark=${glucose.id}`) &&
+    await page.evaluate(() => CSS.highlights.has("study-companion-focus") && [...CSS.highlights.get("study-companion-focus")][0]?.toString() === "glucose into ATP"), page.url());
+  // A mark made since (here sent as from the PC, with no heading found): counted, then added.
+  const nucleus = await api(`/api/study/sessions/${pdfSession.id}/marks`, { method: "POST", body: JSON.stringify({ kind: "text", quote: "The nucleus keeps the DNA", color: "yellow", anchor: { prefix: "", suffix: "." } }) });
+  await page.goto(`${SERVER}/study?session=${pdfSession.id}`, { waitUntil: "load" });
+  await page.waitForFunction(() => document.querySelector("#make-map").textContent === "Update map (1 new)", { timeout: 8000 }).catch(() => {});
+  check("map: a new mark is counted on the button", (await page.$eval("#make-map", (b) => b.textContent)) === "Update map (1 new)", await page.$eval("#make-map", (b) => b.textContent));
+  await page.tap("#make-map");
+  await page.waitForFunction(() => document.querySelector("#make-map").textContent === "Update map" && document.querySelector("#map-status").hidden, { timeout: 15000, polling: 200 }).catch(() => {});
+  const updated = await mapOf();
+  check("map: after Update the earlier keywords are unchanged, the new mark under Other marks",
+    JSON.stringify(updated.slice(0, 2).map((b) => [b.label, b.children.map((c) => c.label)])) === JSON.stringify(map.map((b) => [b.label, b.children.map((c) => c.label)])) &&
+    updated[2]?.label === "Other marks" && updated[2].children[0]?.id === nucleus.id, JSON.stringify(updated));
+  // Deleting a mark in the list takes it off the map.
+  page.once("dialog", (d) => d.accept());
+  await page.evaluate((quote) => [...document.querySelectorAll("#marks-list li")].find((li) => li.querySelector(".quote").textContent === quote).querySelector("button.delete").click(), "Ribosomes read messenger RNA");
+  await page.waitForFunction((id) => !document.querySelector(`#map-outline .mm-mark[data-mark-id="${id}"]`), { timeout: 8000 }, ribosomes.id).catch(() => {});
+  map = await mapOf();
+  check("map: a mark deleted in the list leaves the map", !map.some((b) => b.children.some((c) => c.id === ribosomes.id)) && !map.some((b) => b.label === "page two"), JSON.stringify(map.map((b) => b.label)));
+  // A session with no marks: the hint, and the map from the conversation offered.
+  await page.goto(`${SERVER}/study?session=${plainSession.id}`, { waitUntil: "load" });
+  await page.waitForFunction(() => document.querySelector("#copy-info").textContent.length > 0);
+  await sleep(300);
+  const before = requests.length;
+  await page.tap("#make-map");
+  await sleep(400);
+  const hint = await page.evaluate(() => ({ hint: document.querySelector("#map-hint").hidden ? "" : document.querySelector("#map-hint p").textContent, draft: document.querySelector("#map-draft").getBoundingClientRect().height }));
+  check("map: with no marks, a hint and the map from the conversation offered", hint.hint.startsWith("Mark passages first: open the saved copy") && hint.draft >= 44, JSON.stringify(hint));
+  check("map: …and nothing sent", !requests.slice(before).some((r) => r.url.includes("/map")));
+  await page.screenshot({ path: `${OUT}/map-hint.png` });
+
+  // A big map: 12 headings of 15 passages, a passage of 5000 characters, markup in the
+  // text. Readable in both orientations: a list that folds, nothing wider than the screen.
+  const bigSession = (await api("/api/study/sessions")).find((s) => s.url === "upload:big-course.pdf");
+  const longMark = (await textMarks(bigSession.id)).find((m) => m.quote.startsWith("Unbroken"));
+  await page.goto(`${SERVER}/study?session=${bigSession.id}`, { waitUntil: "load" });
+  await page.waitForSelector("#marks-list li");
+  await page.evaluate(() => { globalThis.__alerts = 0; globalThis.alert = () => { globalThis.__alerts += 1; }; });
+  await page.tap("#make-map");
+  await page.waitForFunction(() => document.querySelector("#map-outline .mm-mark") && document.querySelector("#map-status").hidden, { timeout: 30000, polling: 300 }).catch(() => {});
+  const bigInfo = () => page.evaluate(() => {
+    const branches = [...document.querySelectorAll("#map-outline details.mm-branch")];
+    const shown = [...document.querySelectorAll("#map-outline summary, #map-outline .mm-mark")].filter((e) => e.getClientRects().length);
+    return {
+      branches: branches.length, open: branches.filter((d) => d.open).length,
+      children: document.querySelectorAll("#map-outline .mm-mark").length,
+      last: branches.at(-1)?.querySelector("summary strong").textContent,
+      markup: branches[11]?.querySelector(".mm-heading").textContent,
+      foreign: document.querySelectorAll("#map-box img, #map-box script, #map-box b, #map-box i").length,
+      alerts: globalThis.__alerts,
+      smallest: Math.min(...shown.map((e) => e.getBoundingClientRect().height)),
+      wide: document.documentElement.scrollWidth - innerWidth,
+    };
+  });
+  for (const [name, device] of [["portrait", PORTRAIT], ["landscape", LANDSCAPE]]) {
+    await page.emulate(device);
+    await sleep(400);
+    const info = await bigInfo();
+    check(`big map (${name}): 12 headings and Other marks, folded but the first three, 44 px to tap, nothing wider than the screen`,
+      info.branches === 13 && info.open === 3 && info.children === 182 && info.last === "Other marks" && info.smallest >= 44 && info.wide <= 0, JSON.stringify(info));
+    check(`big map (${name}): markup is shown as text, never run`, info.markup === "<b>Bold</b> & <script>alert(2)</script>: markup in a heading" && info.foreign === 0 && info.alerts === 0, JSON.stringify(info));
+    await page.screenshot({ path: `${OUT}/map-big-${name}.png` });
+  }
+  await page.emulate(PORTRAIT);
+  await sleep(300);
+  await page.tap("#map-outline > ol > li:nth-child(5) summary");
+  await sleep(200);
+  check("big map: tapping a folded heading opens it", await page.$eval("#map-outline > ol > li:nth-child(5) details", (d) => d.open));
+  await page.tap(`#map-outline .mm-mark[data-mark-id="${longMark.id}"]`);
+  await sleep(300);
+  const longOpen = await page.$eval(`#map-outline .mm-mark[data-mark-id="${longMark.id}"]`, (b) => {
+    const more = b.nextElementSibling;
+    const quote = more.querySelector("blockquote").getBoundingClientRect();
+    return { shown: !more.hidden, length: more.querySelector("blockquote").textContent.length, right: Math.round(quote.right), width: innerWidth,
+      wide: document.documentElement.scrollWidth - innerWidth, label: b.textContent.length, nocopy: more.querySelector(".mm-nocopy")?.textContent };
+  });
+  check("big map: a 5000-character passage opens in full, wrapped to the screen", longOpen.shown && longOpen.length === 4998 && longOpen.right <= longOpen.width && longOpen.wide <= 0 && longOpen.label <= 41, JSON.stringify(longOpen));
+  check("big map: with no copy to go to, the passage says so", longOpen.nocopy === "No saved copy to show it in.", JSON.stringify(longOpen));
+  await page.screenshot({ path: `${OUT}/map-big-open.png` });
+}
 
 // ---------- a stroke drawn on the live page, on the PC ----------
 // The session made on the PC gets a saved copy (printed there: here the notes PDF), a

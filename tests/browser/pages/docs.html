@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>Vision docs</title>
+<style>
+body { margin: 0; font: 16px/1.6 sans-serif; display: flex; gap: 24px; }
+nav.side { width: 180px; flex: none; padding: 16px; }
+nav.side .group { font-weight: 700; }
+main { max-width: 720px; padding: 0 16px; }
+.cookie { padding: 8px; background: #eee; }
+h2 a.anchor { opacity: 0; text-decoration: none; }
+.tabs { display: flex; gap: 12px; border-bottom: 1px solid #ccc; }
+.tabs .tab { padding: 4px 8px; }
+.tabs .tab.active { font-weight: 700; border-bottom: 2px solid #c60; }
+[role=tablist] { display: flex; gap: 8px; }
+[role=tab] { border: 0; background: none; font: inherit; font-weight: 600; }
+.vtabs { display: flex; gap: 16px; }
+.vtabs .list div { font-weight: 700; cursor: pointer; }
+.cards { display: flex; gap: 16px; } .cards > div { flex: 1; }
+.title { font-size: 26px; font-weight: 700; text-transform: uppercase; }
+</style></head>
+<body>
+<!-- Like the documentation page of his screenshot, with what sits around such text: a
+     sidebar, a cookie notice, headings with anchor links, rows of tabs between a heading and
+     its text, a list, cards side by side, a screen of an app hidden, and two frames. -->
+<div class="cookie" role="dialog" aria-label="Cookies"><p><strong>We use cookies</strong></p></div>
+<nav class="side"><div class="group">Build with Claude</div><div class="group">Vision guide</div></nav>
+<main>
+<p id="top">This sentence comes before any heading of the page.</p>
+<h2 id="cost"><a class="anchor" href="#cost" aria-hidden="true">#</a>&#8203;Image token cost: Calculate before you commit<a class="headerlink" href="#cost">¶</a></h2>
+<p id="cost1">Images are split into tiles before the model reads them.</p>
+<h2 id="ways">Different ways to send an image: When each is right</h2>
+<div class="tabs"><div class="tab active">Inline base64</div><div class="tab">URL reference</div><div class="tab">Files API</div></div>
+<div class="panel"><p id="t1">Base64 suits small pictures made on the fly.</p></div>
+<div role="tablist"><button role="tab" aria-selected="true"><strong>Inline base64</strong></button><button role="tab">URL reference</button></div>
+<div role="tabpanel"><p id="t2">A link keeps the request small when the file is online.</p></div>
+<div class="vtabs"><div class="list"><div>Inline base64</div><div>Files API</div></div><div class="panel"><p id="t3">The Files API uploads a picture once.</p></div></div>
+<h3 id="tips">Tips for pictures</h3>
+<ul><li><strong>Size:</strong> keep it small</li><li id="li2">Crop away what does not matter</li></ul>
+<div class="cards"><div><h3>Base64 card</h3><p id="k1">Good for one-off pictures.</p></div><div><h3>Files card</h3><p id="k2">Good for pictures sent many times.</p></div></div>
+<p class="title">Batch requests</p>
+<p id="up1">Send many pictures in one batch to save money.</p>
+<h2 style="visibility: hidden">Ghost heading</h2>
+<section hidden><h2>Quiz screen</h2><p>A question of another screen.</p></section>
+<p id="after">Text of the screen shown now, under no heading of its own.</p>
+<h2>Framed parts</h2>
+<iframe id="same" src="headings-bare.html" title="Same site" style="width: 100%; height: 90px"></iframe>
+<iframe id="cross" src="http://scm-other:8000/headings-bare.html" title="Other site" style="width: 100%; height: 90px"></iframe>
+</main>
+</body></html>

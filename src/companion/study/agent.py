@@ -20,7 +20,7 @@ from typing import Any, Protocol
 
 from ..config import Settings
 from ..polish.subscription import TOKEN_ENV
-from .prompts import SYSTEM_PROMPT
+from .prompts import MAP_LABEL_SYSTEM, SYSTEM_PROMPT
 
 log = logging.getLogger(__name__)
 
@@ -42,11 +42,23 @@ class TurnResult:
     plan: bool = False
 
 
+@dataclass
+class LabelResult:
+    """The answer to a short request outside the conversation (the mind map's keywords)."""
+
+    data: Any  # the structured answer, as the schema asked for it
+    cost_usd: float  # this request alone (on the plan: what it would cost on the API)
+    model: str
+    usage: dict[str, Any] = field(default_factory=dict)
+    plan: bool = False
+
+
 class StudyAgent(Protocol):
     async def run_turn(
         self, prompt: str, *, workdir: Path, resume: str | None, model: str, effort: str
     ) -> TurnResult: ...
 
+    async def label(self, prompt: str, *, schema: dict, model: str, effort: str) -> LabelResult: ...
 
 ERROR_HINTS = {
     "authentication_failed": "The API key was rejected. Check ANTHROPIC_API_KEY on the mini PC.",
@@ -114,9 +126,82 @@ class SdkStudyAgent:
             env["ANTHROPIC_API_KEY"] = ""
         return env
 
+    def label_options(self, schema: dict, model: str, effort: str) -> Any:
+        from claude_agent_sdk import ClaudeAgentOptions
+
+        return ClaudeAgentOptions(
+            system_prompt=MAP_LABEL_SYSTEM,
+            model=model,
+            effort=effort,
+            tools=[],
+            permission_mode="dontAsk",
+            setting_sources=[],
+            cwd=str(self.label_dir()),
+            # A request of its own: it does not continue the session's conversation, and no
+            # transcript is kept of it.
+            resume=None,
+            max_turns=3,
+            output_format={"type": "json_schema", "schema": schema},
+            extra_args={"no-session-persistence": None},
+            env=self.env(),
+        )
+
+    def label_dir(self) -> Path:
+        return self.settings.study_dir / "_labels"
+
+    def _check_token(self) -> None:
+        if self.plan and not os.environ.get(TOKEN_ENV):
+            raise AgentError(
+                f"The study companion is set to the Claude plan, but {TOKEN_ENV} is not set "
+                "on the mini PC. Add it to .env (make it with `claude setup-token`), or set "
+                "STUDY_BACKEND=api."
+            )
+
     async def run_turn(
         self, prompt: str, *, workdir: Path, resume: str | None, model: str, effort: str
     ) -> TurnResult:
+        self._check_token()
+        workdir.mkdir(parents=True, exist_ok=True)
+        self.settings.claude_config_dir.mkdir(parents=True, exist_ok=True)
+        result, texts = await self._ask(prompt, self.options(workdir, resume, model, effort))
+
+        text = (result.result or "\n\n".join(texts)).strip()
+        if not text:
+            raise AgentError("The study agent returned an empty answer.")
+        return TurnResult(
+            text=text,
+            sdk_session_id=result.session_id,
+            session_cost_usd=result.total_cost_usd,
+            model=self._model_used(result, model),
+            usage=result.usage or {},
+            plan=self.plan,
+        )
+
+    async def label(self, prompt: str, *, schema: dict, model: str, effort: str) -> LabelResult:
+        """One request with a structured answer, outside every conversation."""
+        self._check_token()
+        self.label_dir().mkdir(parents=True, exist_ok=True)
+        self.settings.claude_config_dir.mkdir(parents=True, exist_ok=True)
+        result, _ = await self._ask(prompt, self.label_options(schema, model, effort))
+        if result.structured_output is None:
+            raise AgentError("No usable keywords this time.")
+        return LabelResult(
+            data=result.structured_output,
+            cost_usd=float(result.total_cost_usd or 0.0),
+            model=self._model_used(result, model),
+            usage=result.usage or {},
+            plan=self.plan,
+        )
+
+    @staticmethod
+    def _model_used(result: Any, model: str) -> str:
+        # Claude Code may use a small model on the side; report the one we asked for.
+        models = list((result.model_usage or {}).keys())
+        return model if model in models or not models else models[0]
+
+    async def _ask(self, prompt: str, options: Any) -> tuple[Any, list[str]]:
+        """Run one request and return its successful ResultMessage and the texts on the way.
+        Every failure becomes an AgentError written for the reader."""
         from claude_agent_sdk import (
             AssistantMessage,
             ClaudeSDKError,
@@ -127,15 +212,6 @@ class SdkStudyAgent:
             query,
         )
 
-        if self.plan and not os.environ.get(TOKEN_ENV):
-            raise AgentError(
-                f"The study companion is set to the Claude plan, but {TOKEN_ENV} is not set "
-                "on the mini PC. Add it to .env (make it with `claude setup-token`), or set "
-                "STUDY_BACKEND=api."
-            )
-        workdir.mkdir(parents=True, exist_ok=True)
-        self.settings.claude_config_dir.mkdir(parents=True, exist_ok=True)
-
         texts: list[str] = []
         api_error: str | None = None
         result: Any = None
@@ -143,7 +219,7 @@ class SdkStudyAgent:
         wrong_credential: str | None = None
         # query() yields messages as the agent works: a system "init" message, the
         # assistant's messages, and last a ResultMessage with the outcome and the cost.
-        stream = query(prompt=prompt, options=self.options(workdir, resume, model, effort))
+        stream = query(prompt=prompt, options=options)
         try:
             async for message in stream:
                 if self.plan and isinstance(message, SystemMessage) and message.subtype == "init":
@@ -199,17 +275,4 @@ class SdkStudyAgent:
                 self.hints.get(api_error or "")
                 or f"The study agent could not finish ({result.terminal_reason or result.subtype})."
             )
-
-        text = (result.result or "\n\n".join(texts)).strip()
-        if not text:
-            raise AgentError("The study agent returned an empty answer.")
-        models = list((result.model_usage or {}).keys())
-        return TurnResult(
-            text=text,
-            sdk_session_id=result.session_id,
-            session_cost_usd=result.total_cost_usd,
-            # Claude Code may use a small model on the side; report the one we asked for.
-            model=model if model in models or not models else models[0],
-            usage=result.usage or {},
-            plan=self.plan,
-        )
+        return result, texts

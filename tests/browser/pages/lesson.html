@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>Vision lesson</title>
+<style>
+body { margin: 0 auto; max-width: 720px; padding: 0 16px; font: 16px/1.6 sans-serif; }
+</style></head>
+<body>
+<!-- Like the lesson in his screenshot: two headings, marks under each, one before both. -->
+<p id="intro">Read this lesson once before the quiz on Friday.</p>
+<h1>Working with pictures</h1>
+<section id="screen1">
+  <h2 id="h-cost">Image token cost: Calculate before you commit</h2>
+  <p id="c1">Every picture is split into tiles of 512 pixels before the model reads it.</p>
+  <p id="c1b">Each tile costs about the same number of tokens, whatever it shows.</p>
+  <p id="c2">A large screenshot can cost more than a whole page of text.</p>
+  <p id="c3">Shrink the picture first when its fine detail does not matter.</p>
+</section>
+<p><strong>Ways to send an image: When each is right</strong></p>
+<section hidden><h2>Old screen</h2><p>Hidden text of a screen already read.</p></section>
+<p id="w1">Base64 inside the request suits small pictures made on the fly.</p>
+<p id="w2">A link to the picture keeps the request small when the file is online.</p>
+<p id="w3">The Files API uploads a picture once and reuses it across requests.</p>
+</body></html>

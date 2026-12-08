@@ -46,7 +46,14 @@ from .polish import art, content, grammar, review
 from .polish.jobs import GrammarArtJobs, PolishJobs
 from .study import store
 from .study.agent import SdkStudyAgent, StudyAgent
-from .study.service import SessionBusy, SessionNotFound, SourceTooLong, StudyService
+from .study.service import (
+    MapBusy,
+    NoMarks,
+    SessionBusy,
+    SessionNotFound,
+    SourceTooLong,
+    StudyService,
+)
 
 log = logging.getLogger(__name__)
 
@@ -118,11 +125,51 @@ class MarkInput(BaseModel):
         return data
 
 
+MAX_HEADING_CHARS = 200
+
+
+class MarkHeading(BaseModel):
+    """The heading above a marked passage on the page, for the mind map. Level 1-6 is an
+    h1-h6 (or aria-level); 0 is a line that only looks like a heading (bold, larger)."""
+
+    text: str = Field(min_length=1, max_length=MAX_HEADING_CHARS)
+    level: int = Field(default=0, ge=0, le=6)
+
+
 class TextAnchor(BaseModel):
     """Where a text mark sits: the page text just before and just after the quote."""
 
     prefix: str = Field(default="", max_length=200)
     suffix: str = Field(default="", max_length=200)
+    heading: MarkHeading | None = None
+
+
+def _repair_heading(heading: Any, fixes: list[str], label: str) -> dict[str, Any] | None:
+    """A heading hint made usable, or None (with the reason in fixes) when it is not."""
+    if isinstance(heading, dict):
+        heading = dict(heading)
+        text = heading.get("text")
+        if isinstance(text, str):
+            text = " ".join(text.split())
+            if len(text) > MAX_HEADING_CHARS:
+                text = text[:MAX_HEADING_CHARS].rstrip()
+                fixes.append(f"{label}.text cut")
+            heading["text"] = text
+        level = heading.get("level")
+        if _number(level) and not (isinstance(level, int) and 0 <= level <= 6):
+            heading["level"] = min(max(round(level), 0), 6)
+            fixes.append(f"{label}.level clamped")
+        elif level is None:  # JavaScript sends NaN as null
+            heading["level"] = 0
+        elif not _number(level):
+            heading["level"] = 0
+            fixes.append(f"{label}.level set")
+    try:
+        return MarkHeading.model_validate(heading).model_dump()
+    except ValidationError as exc:
+        wrong = ", ".join(".".join(map(str, e["loc"])) or e["type"] for e in exc.errors())
+        fixes.append(f"{label} dropped ({wrong})")
+        return None
 
 
 class NewPageMark(MarkInput):
@@ -131,6 +178,20 @@ class NewPageMark(MarkInput):
     anchor: TextAnchor = Field(default_factory=TextAnchor)
     color: MarkColor = "yellow"
     note: str = Field(default="", max_length=4000)
+
+    @classmethod
+    def repair(cls, data: dict[str, Any], fixes: list[str]) -> dict[str, Any]:
+        # The heading above the passage only helps the mind map: a bad one is cut or
+        # dropped, never a reason to refuse the mark.
+        anchor = data.get("anchor")
+        if isinstance(anchor, dict) and anchor.get("heading") is not None:
+            anchor = data["anchor"] = dict(anchor)
+            heading = _repair_heading(anchor["heading"], fixes, "anchor.heading")
+            if heading is None:
+                anchor.pop("heading")
+            else:
+                anchor["heading"] = heading
+        return data
 
 
 # Ink: one pen stroke per mark. Its points are relative to an origin, and the anchors say
@@ -293,6 +354,51 @@ NewMark = Annotated[
     Union[Annotated[NewPageMark, Tag("text")], Annotated[NewInkMark, Tag("ink")]],
     Discriminator(_mark_kind),
 ]
+
+
+MAX_MAP_IDS = 3000  # store.MAX_MARKS
+
+
+class MapBuild(MarkInput):
+    """A press of "Mind map": what the open page knows that the server does not."""
+
+    # The marks the page shows now, in page order.
+    page_order: list[int] = Field(default_factory=list, max_length=MAX_MAP_IDS)
+    # The headings above older marks, found on the open page: {"<mark id>": heading}.
+    headings: dict[str, MarkHeading] = Field(default_factory=dict, max_length=MAX_MAP_IDS)
+
+    @classmethod
+    def repair(cls, data: dict[str, Any], fixes: list[str]) -> dict[str, Any]:
+        order = data.get("page_order")
+        if order is not None:
+            if not isinstance(order, list):
+                order = []
+                fixes.append("page_order dropped")
+            good = [i for i in order if isinstance(i, int) and not isinstance(i, bool) and 0 < i < 2**63]
+            if len(good) < len(order):
+                fixes.append(f"{len(order) - len(good)} page_order entries dropped")
+            if len(good) > MAX_MAP_IDS:
+                good = good[:MAX_MAP_IDS]
+                fixes.append("page_order cut")
+            data["page_order"] = good
+        headings = data.get("headings")
+        if headings is not None:
+            if not isinstance(headings, dict):
+                headings = {}
+                fixes.append("headings dropped")
+            good_headings: dict[str, Any] = {}
+            for key, value in headings.items():
+                if len(good_headings) >= MAX_MAP_IDS:
+                    fixes.append("headings cut")
+                    break
+                if not (isinstance(key, str) and key.isdecimal() and len(key) <= 18):
+                    fixes.append("headings entry dropped (id)")
+                    continue
+                heading = _repair_heading(value, fixes, "headings entry")
+                if heading is not None:
+                    good_headings[key] = heading
+            data["headings"] = good_headings
+        return data
 
 
 class PageMarkChange(MarkInput):
@@ -521,7 +627,12 @@ def check_exposure(settings: Settings) -> None:
     )
 
 
-def _session_json(row: Any, messages: list[Any] | None = None) -> dict[str, Any]:
+NO_MAP = object()
+
+
+def _session_json(
+    row: Any, messages: list[Any] | None = None, map_summary: Any = NO_MAP
+) -> dict[str, Any]:
     data = {
         "id": row["id"],
         "title": row["title"],
@@ -537,6 +648,9 @@ def _session_json(row: Any, messages: list[Any] | None = None) -> dict[str, Any]
             else None
         ),
     }
+    if map_summary is not NO_MAP:
+        # The mind map made from the marks, if any: its status and how many marks are new.
+        data["map"] = map_summary
     if messages is not None:
         data["messages"] = [
             {
@@ -921,12 +1035,14 @@ def create_app(
             raise HTTPException(429, str(exc)) from exc
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
-        return _session_json(session_or_404(service, session_id), [])
+        return _session_json(session_or_404(service, session_id), [], service.map_summary(session_id))
 
     @app.get("/api/study/sessions/{session_id}", dependencies=[Depends(authorize)])
     async def get_session(session_id: str, service: StudyService = Depends(study)) -> dict[str, Any]:
         row = session_or_404(service, session_id)
-        return _session_json(row, store.messages(service.conn, session_id))
+        return _session_json(
+            row, store.messages(service.conn, session_id), service.map_summary(session_id)
+        )
 
     @app.post(
         "/api/study/sessions/{session_id}/turns", status_code=202, dependencies=[Depends(authorize)]
@@ -945,7 +1061,9 @@ def create_app(
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
         row = session_or_404(service, session_id)
-        return _session_json(row, store.messages(service.conn, session_id))
+        return _session_json(
+            row, store.messages(service.conn, session_id), service.map_summary(session_id)
+        )
 
     @app.delete(
         "/api/study/sessions/{session_id}", status_code=204, dependencies=[Depends(authorize)]
@@ -985,7 +1103,7 @@ def create_app(
         partial.write_bytes(data)
         partial.replace(path)
         store.set_copy(service.conn, session_id, kind, len(data))
-        return _session_json(session_or_404(service, session_id))
+        return _session_json(session_or_404(service, session_id), None, service.map_summary(session_id))
 
     @app.get("/api/study/sessions/{session_id}/copy", dependencies=[Depends(authorize)])
     async def get_copy(session_id: str, service: StudyService = Depends(study)) -> FileResponse:
@@ -1053,6 +1171,43 @@ def create_app(
         if not changed:
             raise HTTPException(404, "No such mark.")
         return _mark_json(mark_or_404(service, session_id, mark_id))
+
+    # ---------- the mind map made from the marks ----------
+    # He marks passages; the map is the headings above them and the passages, each named
+    # by a keyword the model writes. Old maps drawn by the model from the conversation stay
+    # messages of kind "mindmap" (the "mindmap" turn).
+
+    @app.post(
+        "/api/study/sessions/{session_id}/map", status_code=202, dependencies=[Depends(authorize)]
+    )
+    async def build_map(
+        session_id: str, body: MapBuild | None = None, service: StudyService = Depends(study)
+    ) -> dict[str, Any]:
+        body = body or MapBuild()
+        if body.fixes:
+            log.warning("Map request repaired, session ...%s: %s", session_id[-6:], "; ".join(body.fixes))
+        try:
+            return service.build_map(
+                session_id,
+                body.page_order,
+                {int(k): v.model_dump() for k, v in body.headings.items()},
+            )
+        except SessionNotFound as exc:
+            raise HTTPException(404, "No such study session.") from exc
+        except MapBusy as exc:
+            raise HTTPException(409, str(exc)) from exc
+        except NoMarks as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    @app.get("/api/study/sessions/{session_id}/map", dependencies=[Depends(authorize)])
+    async def get_map(session_id: str, service: StudyService = Depends(study)) -> dict[str, Any]:
+        try:
+            found = service.get_map(session_id)
+        except SessionNotFound as exc:
+            raise HTTPException(404, "No such study session.") from exc
+        if found is None:
+            raise HTTPException(404, "No mind map yet.")
+        return found
 
     @app.delete(
         "/api/study/sessions/{session_id}/marks/{mark_id}",

@@ -108,6 +108,11 @@ function text(value, max) {
   if (end > 0 && end < whole.length && /[\udc00-\udfff]/.test(whole[end]) && /[\ud800-\udbff]/.test(whole[end - 1])) end -= 1;
   return wellFormed(whole.slice(0, end));
 }
+// The heading above a marked passage, as marks.js found it: { text, level } or undefined.
+function headingOf(value) {
+  if (!value || typeof value.text !== "string" || !value.text.trim()) return undefined;
+  return { text: text(value.text, 200), level: Number.isFinite(value.level) ? value.level : 0 };
+}
 const cleanStrings = (value) => JSON.parse(JSON.stringify(value || {}, (_key, item) => (typeof item === "string" ? wellFormed(item) : item)));
 
 // The saved-copy viewer, one of this extension's own pages: copy.html?session=<id>.
@@ -141,7 +146,11 @@ async function handle(message, sender) {
       : {
         kind: "text",
         quote: text(mark.quote, 5000),
-        anchor: { prefix: text(mark.anchor && mark.anchor.prefix, 200), suffix: text(mark.anchor && mark.anchor.suffix, 200) },
+        anchor: {
+          prefix: text(mark.anchor && mark.anchor.prefix, 200),
+          suffix: text(mark.anchor && mark.anchor.suffix, 200),
+          heading: headingOf(mark.anchor && mark.anchor.heading), // for the mind map; left out when none
+        },
         color: mark.color,
       };
     const path = `/api/study/sessions/${encodeURIComponent(session.id)}/marks`;
@@ -186,7 +195,7 @@ const HANDLED = new Set(["marks:load", "marks:add", "marks:delete"]);
 // strokes as text marks, and the mini PC refused every one. The version here must be the
 // manifest's (a test checks it); the panel and the page scripts ask for it, and the panel
 // repairs a worker that answers with another version, or not at all.
-const WORKER_VERSION = "0.6.5";
+const WORKER_VERSION = "0.6.6";
 self.addEventListener("install", () => self.skipWaiting()); // a new worker takes over at once
 self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
 

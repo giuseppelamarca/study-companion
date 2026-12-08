@@ -17,7 +17,14 @@
     </div>
   </header>
   <main id="stage" class="stage" tabindex="0" aria-label="Mind map. Drag to move, scroll or use + and - to zoom."></main>
-  <aside id="note" class="note" hidden><strong id="note-label"></strong><span id="note-text"></span></aside>
+  <p id="status" class="status" role="status" hidden></p>
+  <aside id="note" class="note" hidden>
+    <strong id="note-label"></strong><span id="note-text"></span>
+    <blockquote id="note-quote" hidden></blockquote>
+    <p id="note-more" class="note-more" hidden></p>
+    <button id="note-show" type="button" hidden>Show the passage</button>
+    <p id="note-hint" class="note-hint" hidden></p>
+  </aside>
   <p id="error" class="error" role="alert" hidden></p>
   <script src="mindmap.js"></script>
   <script src="mindmap-page.js"></script>

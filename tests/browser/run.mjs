@@ -1,5 +1,6 @@
 // Headless Chrome check of marks (extension/marks.js, background.js, the panel's list)
 // against a throwaway server with seeded sessions. Started by run.sh, inside Docker.
+import { readFileSync } from "node:fs";
 import puppeteer from "puppeteer";
 
 const EXT = "/ext";
@@ -1411,6 +1412,565 @@ await whole.p.close();
   check("a tab that goes to another page during the copy: no copy of that page, and the panel says so",
     /^No copy saved: the tab went to another page/.test(notice) && has(copy, "The shell lesson ends with this marker sentence.") && !has(copy, "Nobody studies this page"), JSON.stringify({ notice, pages: copy.pages.length }));
   await p.close();
+}
+
+// 17. The mind map made from the marks. A lesson like the one in his screenshot: passages
+// marked through the Mark bar under two headings (an h2 and a bold line), one before any
+// heading, and one mark saved before marks kept their heading. The keywords come from a
+// fake model (fake_model.py), which writes down what it was asked.
+{
+  const LESSON = BASE + "lesson.html";
+  const lessonSession = (await api("/api/study/sessions")).find((x) => x.url === LESSON);
+  const asked = () => {
+    try {
+      return readFileSync(`${OUT}/fake-model.jsonl`, "utf8").trim().split("\n").filter(Boolean).map((line) => JSON.parse(line));
+    } catch {
+      return [];
+    }
+  };
+  // The fake model's keywords (see fake_model.py).
+  const headingKey = (text) => text.split(/: | – | — | - /)[0].trim().toLowerCase();
+  const quoteKey = (text) => (text.match(/[\p{L}\p{N}]+/gu) || []).filter((w) => w.length > 3).slice(0, 3).join(" ").toLowerCase();
+  const H1 = "Image token cost: Calculate before you commit";
+  const H2 = "Ways to send an image: When each is right";
+  const lesson = await browser.newPage();
+  await lesson.setViewport({ width: 1000, height: 800 });
+  lesson.on("console", (m) => { if (m.type() === "error") errors.push(`lesson console: ${m.text()}`); });
+  await lesson.goto(LESSON, { waitUntil: "load" });
+  await lesson.waitForFunction(() => CSS.highlights.has("study-companion-blue"), { timeout: 10000 }).catch(() => {});
+  const markOn = async (p, sel, start, end = start) => {
+    const at = await selectAndMark(p, sel, start, sel, end);
+    if (at) await p.mouse.click(at.x + 30, at.y + at.h / 2);
+    await sleep(1000);
+    return (await marksOf(lessonSession.id)).find((m) => m.quote === (start === end ? start : null) || (m.quote.startsWith(start) && m.quote.endsWith(end)));
+  };
+  const stray = await markOn(lesson, "#intro", "Read this lesson once", "Friday");
+  const m1 = await markOn(lesson, "#c1", "split into tiles", "512 pixels");
+  const m2 = await markOn(lesson, "#c2", "A large screenshot", "page of text");
+  const m3 = await markOn(lesson, "#c3", "Shrink the picture first");
+  const w1 = await markOn(lesson, "#w1", "Base64 inside the request");
+  const w2 = await markOn(lesson, "#w2", "A link to the picture", "small");
+  const legacy = (await marksOf(lessonSession.id)).find((m) => m.quote === "The Files API uploads a picture once");
+  check("map: six passages marked through the Mark bar", [stray, m1, m2, m3, w1, w2].every(Boolean), JSON.stringify([stray, m1, m2, m3, w1, w2].map((m) => m?.quote)));
+  check("map: a mark under an h2 keeps that heading, level 2", m1?.anchor?.heading?.text === H1 && m1.anchor.heading.level === 2, JSON.stringify(m1?.anchor));
+  check("map: a mark under a bold line keeps it as its heading, level 0, past a hidden h2", w1?.anchor?.heading?.text === H2 && w1.anchor.heading.level === 0, JSON.stringify(w1?.anchor?.heading));
+  check("map: a mark before any heading keeps none", stray && !("heading" in stray.anchor), JSON.stringify(stray?.anchor));
+  // One in green, from the list's swatches (the panel calls the same).
+  await api(`/api/study/sessions/${lessonSession.id}/marks/${m2.id}`, { method: "PATCH", body: JSON.stringify({ color: "green" }) });
+
+  // The panel on this session, the page last in front (the panel is a tab here).
+  const mpanel = await browser.newPage();
+  await mpanel.setViewport({ width: 380, height: 900 });
+  mpanel.on("console", (m) => { if (m.type() === "error") errors.push(`map panel console: ${m.text()}`); });
+  await mpanel.goto(`chrome-extension://${extId}/panel.html`, { waitUntil: "load" });
+  await mpanel.waitForSelector("#sessions li", { timeout: 8000 });
+  await lesson.bringToFront();
+  await mpanel.bringToFront();
+  await mpanel.evaluate(() => [...document.querySelectorAll("#sessions li")].find((li) => li.querySelector("strong").textContent === "Vision lesson").querySelector(".notes-only").click());
+  await mpanel.waitForFunction(() => document.querySelectorAll("#marks-list .mark").length === 7, { timeout: 8000 }).catch(() => {});
+  await sleep(800);
+  check("map: the button says Mind map before there is one", (await mpanel.$eval("#make-map", (b) => b.textContent)) === "Mind map" && !(await mpanel.$eval("#make-map", (b) => b.disabled)));
+  check("map: no map box before there is a map", await mpanel.$eval("#map-box", (e) => e.hidden));
+  const mapOf = () => mpanel.evaluate(() => [...document.querySelectorAll("#map-outline details.mm-branch")].map((d) => ({
+    label: d.querySelector("summary strong").textContent,
+    hover: d.querySelector("summary").title,
+    heading: d.querySelector(".mm-heading").textContent,
+    children: [...d.querySelectorAll(".mm-mark")].map((b) => ({ id: Number(b.dataset.markId), label: b.querySelector(".mm-label").textContent, title: b.title, dot: b.querySelector(".mm-dot").style.getPropertyValue("--dot") })),
+  })));
+  const pressed = asked().length;
+  await mpanel.evaluate(() => document.getElementById("make-map").click());
+  await mpanel.waitForFunction(() => !document.getElementById("map-box").hidden && document.querySelector("#map-outline .mm-mark"), { timeout: 8000 }).catch(() => {});
+  const early = { status: await mpanel.$eval("#map-status", (e) => (e.hidden ? "" : e.textContent)), map: await mapOf() };
+  check("map: at once, the map with first words while the keywords are written", early.status.startsWith("Writing keywords") && early.map.length === 3 && early.map[0].label === "Image token cost",
+    JSON.stringify(early));
+  check("map: the button waits while the keywords are written", await mpanel.$eval("#make-map", (b) => b.disabled));
+  await mpanel.waitForFunction(() => document.getElementById("map-status").hidden, { timeout: 15000, polling: 200 }).catch(() => {});
+  let map = await mapOf();
+  const quoteOf = Object.fromEntries((await marksOf(lessonSession.id)).map((m) => [m.id, m.quote]));
+  check("map: two headings in page order, then Other marks", JSON.stringify(map.map((b) => b.label)) === JSON.stringify([headingKey(H1), headingKey(H2), "Other marks"]), JSON.stringify(map.map((b) => b.label)));
+  check("map: each heading's marks in page order (the old mark found its heading on the page)",
+    JSON.stringify(map[0]?.children.map((c) => c.id)) === JSON.stringify([m1.id, m2.id, m3.id]) &&
+    JSON.stringify(map[1]?.children.map((c) => c.id)) === JSON.stringify([w1.id, w2.id, legacy.id]) &&
+    JSON.stringify(map[2]?.children.map((c) => c.id)) === JSON.stringify([stray.id]), JSON.stringify(map.map((b) => b.children.map((c) => c.id))));
+  check("map: the keywords are the model's", map.flatMap((b) => b.children).every((c) => c.label === quoteKey(quoteOf[c.id])), JSON.stringify(map.flatMap((b) => b.children.map((c) => c.label))));
+  check("map: a heading's full text on hover", map[0]?.hover === H1 && map[0]?.heading === H1 && map[2]?.hover === "Marks with no heading found above them", JSON.stringify(map.map((b) => b.hover)));
+  check("map: each passage in the colour it was marked in", map[0]?.children[1]?.dot === "#3cc86e" && map[1]?.children[2]?.dot === "#4696ff", JSON.stringify(map.map((b) => b.children.map((c) => c.dot))));
+  check("map: the old mark got its heading on the mini PC", (await marksOf(lessonSession.id)).find((m) => m.id === legacy.id)?.anchor?.heading?.text === H2);
+  const firstAsk = asked().slice(pressed);
+  check("map: one request for the keywords, of the two headings and seven passages", firstAsk.length === 1 && firstAsk[0].headings.length === 2 && firstAsk[0].marks.length === 7, JSON.stringify(firstAsk));
+  check("map: no message added to the conversation", (await api(`/api/study/sessions/${lessonSession.id}`)).messages.length === 1);
+  check("map: the button now says Update map", (await mpanel.$eval("#make-map", (b) => b.textContent)) === "Update map");
+  await mpanel.screenshot({ path: `${OUT}/map-panel.png` });
+  await mpanel.screenshot({ path: `${OUT}/map-panel-full.png`, fullPage: true });
+
+  // A note: the passage's tooltip is its full text and the note; a click shows them and
+  // goes to the passage on the page.
+  await mpanel.evaluate((id) => changeMark(marks.find((m) => m.id === id), { note: "Bigger costs more" }), m2.id);
+  await mpanel.waitForFunction((id) => document.querySelector(`#map-outline .mm-mark[data-mark-id="${id}"]`)?.title.includes("Note:"), { timeout: 8000 }, m2.id).catch(() => {});
+  const child = await mpanel.evaluate((id) => {
+    const b = document.querySelector(`#map-outline .mm-mark[data-mark-id="${id}"]`);
+    b.focus();
+    return { title: b.title, focused: document.activeElement === b };
+  }, m2.id);
+  check("map: hovering or focusing a passage gives its full text and note", child.focused && child.title === `${m2.quote}\n\nNote: Bigger costs more`, JSON.stringify(child));
+  await lesson.evaluate(() => scrollTo(0, 0));
+  await mpanel.evaluate((id) => document.querySelector(`#map-outline .mm-mark[data-mark-id="${id}"]`).click(), m3.id);
+  const focused = await waitFor(() => lesson.evaluate(() => CSS.highlights.has("study-companion-focus") && [...CSS.highlights.get("study-companion-focus")][0].toString()), 6000);
+  check("map: clicking a passage shows it on the page", focused === m3.quote, String(focused));
+  const opened = await mpanel.evaluate((id) => {
+    const b = document.querySelector(`#map-outline .mm-mark[data-mark-id="${id}"]`);
+    const more = b.nextElementSibling;
+    return { expanded: b.getAttribute("aria-expanded"), shown: !more.hidden, quote: more.querySelector("blockquote").textContent };
+  }, m3.id);
+  check("map: …and opens its full text under it", opened.expanded === "true" && opened.shown && opened.quote === m3.quote, JSON.stringify(opened));
+  await mpanel.evaluate((id) => document.querySelector(`#map-outline .mm-mark[data-mark-id="${id}"]`).click(), m2.id);
+  const withNote = await mpanel.evaluate((id) => document.querySelector(`#map-outline .mm-mark[data-mark-id="${id}"]`).nextElementSibling.querySelector(".mm-note")?.textContent, m2.id);
+  check("map: …with the note", withNote === "Bigger costs more", String(withNote));
+  await mpanel.screenshot({ path: `${OUT}/map-panel-open.png` });
+
+  // A new mark between the first two, and one deleted: the map follows.
+  const labelsBefore = Object.fromEntries((await mapOf()).flatMap((b) => [[b.label, b.label], ...b.children.map((c) => [c.id, c.label])]));
+  await lesson.bringToFront();
+  const m1b = await markOn(lesson, "#c1b", "Each tile costs about the same");
+  check("map: a new mark keeps its heading", m1b?.anchor?.heading?.text === H1, JSON.stringify(m1b?.anchor?.heading));
+  await mpanel.bringToFront();
+  await mpanel.waitForFunction(() => document.getElementById("make-map").textContent === "Update map (1 new)", { timeout: 8000 }).catch(() => {});
+  check("map: the button counts the new mark", (await mpanel.$eval("#make-map", (b) => b.textContent)) === "Update map (1 new)", await mpanel.$eval("#make-map", (b) => b.textContent));
+  await mpanel.evaluate((id) => deleteMark(marks.find((m) => m.id === id)), w2.id);
+  await mpanel.waitForFunction((id) => !document.querySelector(`#map-outline .mm-mark[data-mark-id="${id}"]`), { timeout: 8000 }, w2.id).catch(() => {});
+  check("map: a deleted mark leaves the map without Update", !(await mapOf()).some((b) => b.children.some((c) => c.id === w2.id)));
+  const beforeUpdate = asked().length;
+  await lesson.bringToFront();
+  await mpanel.bringToFront();
+  await mpanel.evaluate(() => document.getElementById("make-map").click());
+  await mpanel.waitForFunction(() => document.getElementById("map-status").hidden && document.getElementById("make-map").textContent === "Update map", { timeout: 15000, polling: 200 }).catch(() => {});
+  map = await mapOf();
+  const secondAsk = asked().slice(beforeUpdate);
+  check("map: Update asks the model only about the new mark", secondAsk.length === 1 && secondAsk[0].headings.length === 0 && JSON.stringify(secondAsk[0].marks) === JSON.stringify([m1b.id]), JSON.stringify(secondAsk));
+  check("map: the new mark is second under its heading", JSON.stringify(map[0]?.children.map((c) => c.id)) === JSON.stringify([m1.id, m1b.id, m2.id, m3.id]), JSON.stringify(map[0]?.children.map((c) => c.id)));
+  const labelsAfter = Object.fromEntries(map.flatMap((b) => [[b.label, b.label], ...b.children.map((c) => [c.id, c.label])]));
+  check("map: every other keyword is unchanged", Object.entries(labelsBefore).every(([key, label]) => Number(key) === w2.id || labelsAfter[key] === label) && labelsAfter[m1b.id] === quoteKey(m1b.quote),
+    JSON.stringify({ labelsBefore, labelsAfter }));
+
+  // Full size: the map in its own tab; a click shows the passage, and goes to it.
+  await mpanel.evaluate(() => document.getElementById("map-open").click());
+  const full = await waitFor(async () => (await browser.pages()).find((p) => p.url().endsWith(`mindmap.html#${lessonSession.id}/marks`)) || null);
+  check("map: Open full size opens its tab", Boolean(full));
+  if (full) {
+    full.on("console", (m) => { if (m.type() === "error") errors.push(`full map console: ${m.text()}`); });
+    await full.setViewport({ width: 1200, height: 800 });
+    await full.waitForSelector("svg .mm-node", { timeout: 8000 }).catch(() => {});
+    await sleep(300);
+    const svgInfo = await full.evaluate((id) => ({
+      central: document.querySelectorAll("svg .mm-central").length,
+      parents: document.querySelectorAll("svg .mm-d1").length,
+      children: document.querySelectorAll("svg .mm-d2").length,
+      childTitle: document.querySelector(`svg .mm-d2[data-mark-id="${id}"] title`)?.textContent,
+      title: document.title,
+    }), m2.id);
+    check("map: the full map has the title, three branches and seven passages", svgInfo.central === 1 && svgInfo.parents === 3 && svgInfo.children === 7 && svgInfo.title === "Mind map: Vision lesson", JSON.stringify(svgInfo));
+    check("map: a passage's tooltip there is its full text and note", svgInfo.childTitle === `${m2.quote}\n\nNote: Bigger costs more`, svgInfo.childTitle);
+    await full.screenshot({ path: `${OUT}/map-full.png` });
+    await full.evaluate((id) => document.querySelector(`svg .mm-d2[data-mark-id="${id}"]`).dispatchEvent(new MouseEvent("click", { bubbles: true })), m1.id);
+    const note = await full.evaluate(() => ({ hidden: document.getElementById("note").hidden, label: document.getElementById("note-label").textContent, quote: document.getElementById("note-quote").textContent, show: !document.getElementById("note-show").hidden }));
+    check("map: clicking a passage there shows its full text", !note.hidden && note.quote === m1.quote && note.label === quoteKey(m1.quote) && note.show, JSON.stringify(note));
+    await full.screenshot({ path: `${OUT}/map-full-note.png` });
+    await lesson.evaluate(() => scrollTo(0, document.body.scrollHeight));
+    await full.evaluate(() => document.getElementById("note-show").click());
+    const shownThere = await waitFor(() => lesson.evaluate(() => CSS.highlights.has("study-companion-focus") && [...CSS.highlights.get("study-companion-focus")][0].toString()), 8000);
+    check("map: Show on the page goes to the passage, with the panel open", shownThere === m1.quote && (await full.$eval("#note-hint", (e) => e.hidden)), String(shownThere));
+    await full.close();
+  }
+
+  // The kinds of heading: role=heading, a bold or larger line, and in frames.
+  const KINDS = BASE + "headings.html";
+  const kindsSession = (await api("/api/study/sessions")).find((x) => x.url === KINDS);
+  const kinds = await browser.newPage();
+  await kinds.setViewport({ width: 1000, height: 900 });
+  await kinds.goto(KINDS, { waitUntil: "load" });
+  await sleep(1200);
+  const kindMark = async (sel, text) => {
+    const at = await selectAndMark(kinds, sel, text, sel, text);
+    if (at) await kinds.mouse.click(at.x + 30, at.y + at.h / 2);
+    await sleep(1000);
+    return (await marksOf(kindsSession.id)).find((m) => m.quote === text)?.anchor?.heading || null;
+  };
+  // In a frame: select there; the Mark bar is placed in the frame, so add where it sits.
+  const frameMark = async (frameSel, sel, text) => {
+    const frame = await (await kinds.$(frameSel)).contentFrame();
+    const box = await kinds.$eval(frameSel, (f) => { const r = f.getBoundingClientRect(); return { x: r.left + f.clientLeft, y: r.top + f.clientTop }; });
+    await sleep(500);
+    const at = await selectAndMark(frame, sel, text, sel, text);
+    if (at) await kinds.mouse.click(box.x + at.x + 30, box.y + at.y + at.h / 2);
+    await sleep(1000);
+    return (await marksOf(kindsSession.id)).find((m) => m.quote === text)?.anchor?.heading || null;
+  };
+  const role = await kindMark("#q1", "Which way of sending");
+  check("map: a heading by role=heading, with its aria-level", role?.text === "Practice questions" && role.level === 3, JSON.stringify(role));
+  const bold = await kindMark("#s1", "under a line styled bold");
+  check("map: a line in bold type (font-weight) is a heading", bold?.text === "A line in bold type" && bold.level === 0, JSON.stringify(bold));
+  const big = await kindMark("#b1", "under a line in larger type");
+  check("map: a line in larger type is a heading", big?.text === "A larger line" && big.level === 0, JSON.stringify(big));
+  const framed = await frameMark("#own", "#f1", "Text inside the frame");
+  check("map: in a frame, the heading in the frame", framed?.text === "Framed heading" && framed.level === 3, JSON.stringify(framed));
+  const bare = await frameMark("#bare", "#f2", "a frame that has no heading");
+  check("map: in a frame with none, the heading above the frame (same site)", bare?.text === "Framed part" && bare.level === 2, JSON.stringify(bare));
+  await kinds.close();
+
+  // The saved copy (a PDF printed from the tab): a passage marked there takes the larger
+  // printed line above it as its heading.
+  await lesson.bringToFront();
+  await mpanel.evaluate(async (id, url) => {
+    const session = await api(`/api/study/sessions/${id}`);
+    const tab = (await chrome.tabs.query({})).find((t) => t.url === url);
+    await saveCopy(session, tab);
+  }, lessonSession.id, LESSON);
+  const lessonCopy = await browser.newPage();
+  await lessonCopy.setViewport({ width: 1000, height: 900 });
+  lessonCopy.on("console", (m) => { if (m.type() === "error") errors.push(`lesson copy console: ${m.text()}`); });
+  await lessonCopy.goto(`chrome-extension://${extId}/copy.html?session=${lessonSession.id}`, { waitUntil: "load" });
+  await ready(lessonCopy).catch(() => {});
+  await sleep(800);
+  const tagged = await lessonCopy.evaluate(() => [...document.querySelectorAll("[data-study-heading]")].map((s) => s.textContent).join("|"));
+  check("map: the copy tags its larger lines as headings", tagged.includes("Image token cost") && !tagged.includes("Every picture"), tagged);
+  const atCopy = await selectAndMark(lessonCopy, "#pages", "Shrink the picture", "#pages", "Shrink the picture");
+  if (atCopy) await lessonCopy.mouse.click(atCopy.x + 30, atCopy.y + atCopy.h / 2);
+  await sleep(1200);
+  const onCopy = (await marksOf(lessonSession.id)).find((m) => m.quote === "Shrink the picture");
+  check("map: a mark made on the copy takes the printed heading above it", onCopy?.anchor?.heading?.text === H1 && onCopy.anchor.heading.level === 0, JSON.stringify(onCopy?.anchor?.heading));
+  await lessonCopy.close();
+
+  // Going to a passage from the map: on the page when it is there, else on the saved copy;
+  // a passage on neither says so.
+  await lesson.bringToFront();
+  await lesson.evaluate(() => document.getElementById("c3").remove()); // the passage leaves the page
+  await sleep(2500);
+  await mpanel.bringToFront();
+  await mpanel.evaluate((id) => document.querySelector(`#map-outline .mm-mark[data-mark-id="${id}"]`).click(), m3.id);
+  const copyTab = await waitFor(async () => (await browser.pages()).find((p) => p.url().includes(`copy.html?session=${lessonSession.id}`)) || null, 10000);
+  const onCopyShown = copyTab && await waitFor(() => copyTab.evaluate(() => CSS.highlights.has("study-companion-focus") && [...CSS.highlights.get("study-companion-focus")][0].toString().replace(/\s+/g, " ")), 45000);
+  check("map: a passage gone from the page is shown on the saved copy", onCopyShown === m3.quote, String(onCopyShown));
+  const nowhere = await api(`/api/study/sessions/${lessonSession.id}/marks`, { method: "POST", body: JSON.stringify({
+    kind: "text", quote: "A passage printed on no page at all", color: "pink", anchor: { prefix: "", suffix: "", heading: { text: H1, level: 2 } },
+  }) });
+  await mpanel.bringToFront();
+  await mpanel.evaluate(() => loadMap());
+  await mpanel.waitForFunction(() => document.getElementById("make-map").textContent === "Update map (1 new)", { timeout: 8000 }).catch(() => {});
+  await mpanel.evaluate(() => document.getElementById("make-map").click());
+  await mpanel.waitForFunction((id) => document.querySelector(`#map-outline .mm-mark[data-mark-id="${id}"]`) && document.getElementById("map-status").hidden, { timeout: 15000, polling: 200 }, nowhere.id).catch(() => {});
+  await mpanel.evaluate((id) => document.querySelector(`#map-outline .mm-mark[data-mark-id="${id}"]`).click(), nowhere.id);
+  const said = await waitFor(() => mpanel.evaluate(() => (document.getElementById("notice").hidden ? "" : document.getElementById("notice").textContent)), 20000);
+  check("map: a passage on neither the page nor the copy says so", said.startsWith("This passage is on neither the page nor the saved copy"), said);
+  if (copyTab) await copyTab.close();
+  await mpanel.evaluate(() => { document.getElementById("notice").hidden = true; });
+
+  // A session with no marks: a hint, the older map from the conversation offered, no map.
+  const plain = (await api("/api/study/sessions")).find((x) => x.title === "Sticky header");
+  await mpanel.bringToFront();
+  await mpanel.evaluate(() => document.getElementById("back").click());
+  await mpanel.waitForSelector("#sessions li .notes-only", { timeout: 8000 });
+  await mpanel.evaluate(() => [...document.querySelectorAll("#sessions li")].find((li) => li.querySelector("strong").textContent === "Sticky header").querySelector(".notes-only").click());
+  await sleep(1200);
+  await mpanel.evaluate(() => {
+    globalThis.__mapPosts = 0;
+    const real = globalThis.fetch;
+    globalThis.fetch = (url, init = {}) => {
+      if (init.method === "POST" && /\/map$/.test(String(url))) globalThis.__mapPosts += 1;
+      return real(url, init);
+    };
+  });
+  await mpanel.evaluate(() => document.getElementById("make-map").click());
+  await sleep(500);
+  const hint = await mpanel.evaluate(() => ({
+    box: !document.getElementById("map-box").hidden,
+    hint: document.getElementById("map-hint").hidden ? "" : document.querySelector("#map-hint p").textContent,
+    draft: !document.getElementById("map-draft").hidden,
+    posts: globalThis.__mapPosts,
+    stale: ["map-status", "map-thumb", "map-buttons"].filter((id) => !document.getElementById(id).hidden).concat(document.querySelector("#map-outline > *") ? ["outline"] : []),
+  }));
+  check("map: with no marks, a hint and the map from the conversation offered, nothing sent", hint.box && hint.hint.startsWith("Mark passages first") && hint.draft && hint.posts === 0, JSON.stringify(hint));
+  check("map: nothing left of the other session's map", hint.stale.length === 0, JSON.stringify(hint.stale));
+  const noMap = await fetch(`${SERVER}/api/study/sessions/${plain.id}/map`, { headers: { Authorization: `Bearer ${TOKEN}` } });
+  check("map: …and no map made", noMap.status === 404, String(noMap.status));
+  await mpanel.screenshot({ path: `${OUT}/map-hint.png` });
+  await mpanel.close();
+  await lesson.close();
+}
+
+// 18. Headings on pages like the real ones (his documentation page has tabs between a
+// heading and the passage), and the map under stress: 12 headings of 15 passages, a
+// passage of 5000 characters, markup in the text, errors, and an older map.
+{
+  const all = await api("/api/study/sessions");
+  const DOCS = BASE + "docs.html";
+  const docsSession = all.find((x) => x.url === DOCS);
+  const bareSession = all.find((x) => x.url === BASE + "noheadings.html");
+  const bigSession = all.find((x) => x.url === BASE + "bigmap.html");
+  const kindsSession = all.find((x) => x.url === BASE + "headings.html");
+  const dialogs = [];
+  // Marks `text` (inside `sel`, in the frame `frameSel` if given) through the Mark bar and
+  // gives back the saved mark.
+  const markThere = async (p, sid, sel, text, frameSel = null) => {
+    let target = p;
+    let dx = 0;
+    let dy = 0;
+    if (frameSel) {
+      await p.$eval(frameSel, (f) => f.scrollIntoView({ block: "center" }));
+      target = await (await p.$(frameSel)).contentFrame();
+      ({ x: dx, y: dy } = await p.$eval(frameSel, (f) => { const r = f.getBoundingClientRect(); return { x: r.left + f.clientLeft, y: r.top + f.clientTop }; }));
+    } else {
+      await p.$eval(sel, (e) => e.scrollIntoView({ block: "center" }));
+    }
+    await sleep(300);
+    const at = await selectAndMark(target, sel, text, sel, text);
+    if (at) await p.mouse.click(dx + at.x + 30, dy + at.y + at.h / 2);
+    await sleep(1000);
+    return (await marksOf(sid)).find((m) => m.quote === text) || null;
+  };
+  const headingOf = (mark) => (mark ? (mark.anchor.heading ? `${mark.anchor.heading.text} @${mark.anchor.heading.level}` : "none") : "not saved");
+  const WAYS = "Different ways to send an image: When each is right @2";
+  const COST = "Image token cost: Calculate before you commit @2";
+
+  const docs = await browser.newPage();
+  await docs.setViewport({ width: 1100, height: 800 });
+  docs.on("console", (m) => { if (m.type() === "error") errors.push(`docs console: ${m.text()}`); });
+  docs.on("dialog", (d) => { dialogs.push(d.message()); d.dismiss(); });
+  await docs.goto(DOCS, { waitUntil: "load" });
+  await sleep(1200);
+  const got = {};
+  got.top = headingOf(await markThere(docs, docsSession.id, "#top", "comes before any heading"));
+  got.cost = headingOf(await markThere(docs, docsSession.id, "#cost1", "split into tiles before"));
+  got.tabs = headingOf(await markThere(docs, docsSession.id, "#t1", "Base64 suits small pictures"));
+  got.roleTabs = headingOf(await markThere(docs, docsSession.id, "#t2", "keeps the request small"));
+  got.sideTabs = headingOf(await markThere(docs, docsSession.id, "#t3", "uploads a picture once"));
+  got.list = headingOf(await markThere(docs, docsSession.id, "#li2", "Crop away what does not matter"));
+  got.inHeading = headingOf(await markThere(docs, docsSession.id, "#tips", "Tips for pictures"));
+  got.card = headingOf(await markThere(docs, docsSession.id, "#k2", "pictures sent many times"));
+  got.bigLine = headingOf(await markThere(docs, docsSession.id, "#up1", "Send many pictures in one batch"));
+  got.afterHidden = headingOf(await markThere(docs, docsSession.id, "#after", "Text of the screen shown now"));
+  got.sameFrame = headingOf(await markThere(docs, docsSession.id, "#f2", "Text inside a frame", "#same"));
+  got.crossFrame = headingOf(await markThere(docs, docsSession.id, "#f2", "has no heading of its own", "#cross"));
+  check("headings: a passage before any heading has none (a sidebar and a cookie notice are not headings)", got.top === "none", got.top);
+  check("headings: an h2 with an anchor link, a zero-width space and a pilcrow gives its plain text", got.cost === COST, got.cost);
+  check("headings: a row of tabs between the heading and the passage is not the heading", got.tabs === WAYS, got.tabs);
+  check("headings: …nor are ARIA tabs", got.roleTabs === WAYS, got.roleTabs);
+  check("headings: …nor tabs stacked beside the passage", got.sideTabs === WAYS, got.sideTabs);
+  check("headings: a passage in a list takes the heading above the list", got.list === "Tips for pictures @3", got.list);
+  check("headings: a passage inside a heading takes that heading", got.inHeading === "Tips for pictures @3", got.inHeading);
+  check("headings: a passage in the second of two cards side by side takes its card's heading", got.card === "Files card @3", got.card);
+  check("headings: a short line in large bold type is a heading (as shown, in capitals)", got.bigLine === "BATCH REQUESTS @0", got.bigLine);
+  check("headings: hidden screens and an invisible heading are passed over", got.afterHidden === "BATCH REQUESTS @0", got.afterHidden);
+  check("headings: a same-site frame with none takes the heading above it", got.sameFrame === "Framed parts @2", got.sameFrame);
+  check("headings: a frame of another site gets none", got.crossFrame === "none", got.crossFrame);
+  await docs.screenshot({ path: `${OUT}/headings-docs.png` });
+
+  const bare = await browser.newPage();
+  await bare.setViewport({ width: 1000, height: 700 });
+  await bare.goto(BASE + "noheadings.html", { waitUntil: "load" });
+  await sleep(1200);
+  const bare1 = headingOf(await markThere(bare, bareSession.id, "#n1", "Leaves are green because of"));
+  const bare2 = headingOf(await markThere(bare, bareSession.id, "#n2", "Water climbs from the roots"));
+  check("headings: a page with no headings gives none (a bold word in a sentence is not one)", bare1 === "none" && bare2 === "none", `${bare1} / ${bare2}`);
+  await bare.close();
+
+  // The same passages marked on the saved copy (printed from the tab) get the same headings.
+  const dpanel = await browser.newPage();
+  await dpanel.setViewport({ width: 380, height: 900 });
+  dpanel.on("console", (m) => { if (m.type() === "error") errors.push(`docs panel console: ${m.text()}`); });
+  dpanel.on("dialog", (d) => { dialogs.push(d.message()); d.dismiss(); });
+  await dpanel.goto(`chrome-extension://${extId}/panel.html`, { waitUntil: "load" });
+  await docs.bringToFront();
+  await dpanel.evaluate(async (id, url) => {
+    const session = await api(`/api/study/sessions/${id}`);
+    const tab = (await chrome.tabs.query({})).find((t) => t.url === url);
+    await saveCopy(session, tab);
+  }, docsSession.id, DOCS);
+  const docsCopy = await browser.newPage();
+  await docsCopy.setViewport({ width: 1000, height: 900 });
+  docsCopy.on("console", (m) => { if (m.type() === "error") errors.push(`docs copy console: ${m.text()}`); });
+  await docsCopy.goto(`chrome-extension://${extId}/copy.html?session=${docsSession.id}`, { waitUntil: "load" });
+  await ready(docsCopy).catch(() => {});
+  await sleep(800);
+  // The copy's text layer holds a span per run of text: select the phrase across them.
+  const onCopy = async (phrase) => {
+    const found = await docsCopy.evaluate((phrase) => {
+      // Spaces are left out of the search: the layer may break or join words its own way.
+      const where = [];
+      let text = "";
+      const walker = document.createTreeWalker(document.getElementById("pages"), NodeFilter.SHOW_TEXT);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        for (let i = 0; i < n.data.length; i += 1) if (n.data[i].trim()) { where.push([n, i]); text += n.data[i]; }
+      }
+      const flat = phrase.replace(/\s+/g, "");
+      const at = text.indexOf(flat);
+      if (at < 0) return text.slice(0, 600);
+      const range = document.createRange();
+      range.setStart(...where[at]);
+      const [endNode, endAt] = where[at + flat.length - 1];
+      range.setEnd(endNode, endAt + 1);
+      range.startContainer.parentElement.scrollIntoView({ block: "center" });
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+      document.dispatchEvent(new MouseEvent("mouseup", { bubbles: true }));
+      return true;
+    }, phrase);
+    if (found !== true) return `not on the copy: ${found}`;
+    await sleep(400);
+    const at = await docsCopy.evaluate(() => {
+      const host = document.querySelector("study-companion-marker");
+      if (!host || getComputedStyle(host).display === "none") return null;
+      const r = host.getBoundingClientRect();
+      return { x: r.left, y: r.top, h: r.height };
+    });
+    if (at) await docsCopy.mouse.click(at.x + 30, at.y + at.h / 2);
+    await sleep(1200);
+    const words = phrase.split(" ");
+    return headingOf((await marksOf(docsSession.id)).find((m) => m.quote.startsWith(words[0]) && m.quote.endsWith(words.at(-1)) && !m.anchor.heading?.level));
+  };
+  const copyCost = await onCopy("are split into");
+  const copyTabs = await onCopy("made on the fly");
+  check("headings: on the copy, the same heading for a passage under an h2 with an anchor link", copyCost.replace(/ @\d$/, "") === COST.replace(/ @\d$/, ""), copyCost);
+  check("headings: on the copy, the tabs are not the heading either", copyTabs.replace(/ @\d$/, "") === WAYS.replace(/ @\d$/, ""), copyTabs);
+  await docsCopy.close();
+  await docs.close();
+
+  // The big map, made with its page closed: marks with no heading go under "Other marks".
+  const openIn = async (p, title) => {
+    const home = await p.$eval("#view-home", (e) => !e.hidden).catch(() => false);
+    if (!home) await p.evaluate(() => document.getElementById("back").click());
+    await p.waitForSelector("#sessions li .notes-only", { timeout: 8000 });
+    await p.evaluate((title) => [...document.querySelectorAll("#sessions li")].find((li) => li.querySelector("strong").textContent === title).querySelector(".notes-only").click(), title);
+    await sleep(1200);
+  };
+  await dpanel.bringToFront();
+  await openIn(dpanel, bigSession.title);
+  await dpanel.evaluate(() => document.getElementById("make-map").click());
+  await dpanel.waitForFunction(() => document.querySelector("#map-outline .mm-mark") && document.getElementById("map-status").hidden, { timeout: 30000, polling: 300 }).catch(() => {});
+  const big = await dpanel.evaluate(() => {
+    const scroller = document.querySelector(".scroller");
+    const branches = [...document.querySelectorAll("#map-outline details.mm-branch")];
+    return {
+      branches: branches.length,
+      open: branches.filter((d) => d.open).length,
+      children: document.querySelectorAll("#map-outline .mm-mark").length,
+      last: branches.at(-1)?.querySelector("summary strong").textContent,
+      lastChild: branches.at(-1)?.querySelector(".mm-mark")?.title,
+      markupHeading: branches[11]?.querySelector(".mm-heading").textContent,
+      foreign: document.querySelectorAll("#map-box img, #map-box script, #map-box b, #map-box i").length,
+      thumb: !document.getElementById("map-thumb").hidden,
+      wide: scroller.scrollWidth - scroller.clientWidth,
+      pageWide: document.documentElement.scrollWidth - innerWidth,
+      status: document.getElementById("map-status").hidden ? "" : document.getElementById("map-status").textContent,
+    };
+  });
+  check("big map: 12 headings and Other marks, the long list folded but the first three", big.branches === 13 && big.open === 3 && big.children === 182 && !big.thumb, JSON.stringify(big));
+  check("big map: a passage with no heading, its page closed, goes under Other marks", big.last === "Other marks" && big.lastChild === "<img src=x onerror=alert(1)>\n\nNote: <i>note</i>", JSON.stringify(big));
+  check("big map: markup in a heading and a passage is shown as text, never run", big.markupHeading === "<b>Bold</b> & <script>alert(2)</script>: markup in a heading" && big.foreign === 0, JSON.stringify(big));
+  check("big map: nothing wider than the panel", big.wide <= 0 && big.pageWide <= 0, JSON.stringify(big));
+  // The 5000-character passage, opened: wrapped inside the panel.
+  const longOpen = await dpanel.evaluate(() => {
+    const branch = document.querySelector("#map-outline details.mm-branch");
+    const button = [...branch.querySelectorAll(".mm-mark")].find((b) => b.title.startsWith("Unbroken"));
+    button.click();
+    const quote = button.nextElementSibling.querySelector("blockquote");
+    const scroller = document.querySelector(".scroller");
+    return { length: quote.textContent.length, label: button.textContent.length, width: Math.round(quote.getBoundingClientRect().right), panel: innerWidth, wide: scroller.scrollWidth - scroller.clientWidth };
+  });
+  check("big map: a 5000-character passage opens in full, wrapped inside the panel", longOpen.length === 4998 && longOpen.label <= 41 && longOpen.width <= longOpen.panel && longOpen.wide <= 0, JSON.stringify(longOpen));
+  // Its page is not open and the session has no copy: going there says so.
+  const notThere = await waitFor(() => dpanel.evaluate(() => (document.getElementById("notice").hidden ? "" : document.getElementById("notice").textContent)), 30000);
+  check("big map: a passage on no page says so", /^This passage is not on the page/.test(notThere), notThere);
+  for (const p of await browser.pages()) if (p.url().includes("bigmap.html")) await p.close();
+  await dpanel.bringToFront();
+  await dpanel.screenshot({ path: `${OUT}/map-big-panel.png` });
+
+  // The full-size tab: every passage, the long title cut, reached with the keyboard too.
+  const fullBig = await browser.newPage();
+  await fullBig.setViewport({ width: 1200, height: 800 });
+  fullBig.on("console", (m) => { if (m.type() === "error") errors.push(`big full map console: ${m.text()}`); });
+  fullBig.on("dialog", (d) => { dialogs.push(d.message()); d.dismiss(); });
+  await fullBig.goto(`chrome-extension://${extId}/mindmap.html#${bigSession.id}/marks`, { waitUntil: "load" });
+  await fullBig.waitForSelector("svg .mm-d2", { timeout: 8000 }).catch(() => {});
+  const svgBig = await fullBig.evaluate(() => ({
+    parents: document.querySelectorAll("svg .mm-d1").length,
+    children: document.querySelectorAll("svg .mm-d2").length,
+    central: document.querySelector("svg .mm-central text").textContent,
+    centralTitle: document.querySelector("svg .mm-central title")?.textContent,
+    foreign: document.querySelectorAll("svg image, svg script, svg foreignObject, svg b").length,
+    wide: document.documentElement.scrollWidth - innerWidth,
+  }));
+  check("big map, full size: every heading and passage, nothing run", svgBig.parents === 13 && svgBig.children === 182 && svgBig.foreign === 0 && svgBig.wide <= 0, JSON.stringify(svgBig));
+  check("big map, full size: a long title cut in the picture, whole on hover", svgBig.central.length <= 60 && svgBig.central.endsWith("…") && svgBig.centralTitle === bigSession.title, JSON.stringify(svgBig));
+  await fullBig.screenshot({ path: `${OUT}/map-big-full.png` });
+  // Zoomed in, a passage's keyword is at least as large as its type.
+  await fullBig.focus("#stage");
+  for (let i = 0; i < 16; i += 1) await fullBig.keyboard.press("+");
+  const scale = await fullBig.evaluate(() => document.getElementById("stage").getBoundingClientRect().width / Number(document.querySelector("#stage svg").getAttribute("viewBox").split(" ")[2]));
+  check("big map, full size: zooms in until the keywords are full size", scale >= 1, String(scale));
+  await fullBig.keyboard.press("0");
+  // With the keyboard: Tab to a passage shows it, and brings it into view.
+  let focusedNode = null;
+  for (let i = 0; i < 20 && !focusedNode; i += 1) {
+    await fullBig.keyboard.press("Tab");
+    focusedNode = await fullBig.evaluate(() => document.activeElement?.classList?.contains("mm-d2") ? document.activeElement.dataset.markId : null);
+  }
+  const byKey = await fullBig.evaluate(() => ({ hidden: document.getElementById("note").hidden, quote: document.getElementById("note-quote").textContent, more: document.getElementById("note-more").textContent }));
+  check("big map, full size: a passage reached with Tab shows its full text and note", Boolean(focusedNode) && !byKey.hidden && byKey.quote.startsWith("Passage 1.1 ") && byKey.more === "Note: A note of mine", JSON.stringify({ focusedNode, byKey }));
+  const longId = (await marksOf(bigSession.id)).find((m) => m.quote.startsWith("Unbroken")).id;
+  await fullBig.evaluate((id) => {
+    for (let i = 0; i < 6; i += 1) document.getElementById("zoom-in").click();
+    document.querySelector(`svg .mm-d2[data-mark-id="${id}"]`).focus();
+  }, longId);
+  await sleep(200);
+  const longNote = await fullBig.evaluate((id) => {
+    const note = document.getElementById("note").getBoundingClientRect();
+    const node = document.querySelector(`svg .mm-d2[data-mark-id="${id}"]`).getBoundingClientRect();
+    const stage = document.getElementById("stage").getBoundingClientRect();
+    return {
+      quote: document.getElementById("note-quote").textContent.length, noteH: Math.round(note.height), max: Math.round(innerHeight * 0.45) + 1,
+      noteW: Math.round(note.width), inView: node.left >= stage.left && node.right <= stage.right && node.top >= stage.top && node.bottom <= stage.bottom,
+      wide: document.documentElement.scrollWidth - innerWidth,
+    };
+  }, longId);
+  check("big map, full size: the 5000-character passage fits its note box (it scrolls) and is brought into view", longNote.quote === 4998 && longNote.noteH <= longNote.max && longNote.noteW <= 1200 && longNote.inView && longNote.wide <= 0, JSON.stringify(longNote));
+  await fullBig.screenshot({ path: `${OUT}/map-big-note.png` });
+  await fullBig.close();
+
+  // Errors in words: the keywords could not be written; the mini PC refused the press.
+  await api(`/api/study/sessions/${bigSession.id}/marks`, { method: "POST", body: JSON.stringify({ kind: "text", quote: "FAIL-KEYWORDS in this passage", color: "green", anchor: { prefix: "", suffix: "" } }) });
+  await dpanel.bringToFront();
+  await dpanel.evaluate(() => loadMap());
+  await dpanel.waitForFunction(() => document.getElementById("make-map").textContent === "Update map (1 new)", { timeout: 8000 }).catch(() => {});
+  await dpanel.evaluate(() => document.getElementById("make-map").click());
+  await dpanel.waitForFunction(() => /could not be reached/.test(document.getElementById("map-status").textContent) && !document.getElementById("make-map").disabled, { timeout: 15000, polling: 300 }).catch(() => {});
+  const failed = await dpanel.evaluate(() => ({ status: document.getElementById("map-status").textContent, error: document.getElementById("map-status").classList.contains("error"), button: document.getElementById("make-map").textContent, disabled: document.getElementById("make-map").disabled }));
+  check("map: keywords that could not be written are said in words, and Update map is ready again",
+    failed.status.includes("The model could not be reached.") && failed.status.includes("press Update map to try again") && failed.error && !failed.disabled, JSON.stringify(failed));
+  await dpanel.evaluate(() => {
+    const real = globalThis.fetch;
+    globalThis.fetch = (url, init = {}) => (init.method === "POST" && /\/map$/.test(String(url))
+      ? Promise.resolve(new Response(JSON.stringify({ detail: "The mini PC could not save the map." }), { status: 500, headers: { "Content-Type": "application/json" } }))
+      : real(url, init));
+    globalThis.__realFetch = real;
+  });
+  await dpanel.evaluate(() => document.getElementById("make-map").click());
+  await sleep(800);
+  const refused = await dpanel.evaluate(() => ({ notice: document.getElementById("notice").hidden ? "" : document.getElementById("notice").textContent, disabled: document.getElementById("make-map").disabled }));
+  check("map: an error from the mini PC on the press is said in words", refused.notice === "The mini PC could not save the map." && !refused.disabled, JSON.stringify(refused));
+  await dpanel.evaluate(() => { globalThis.fetch = globalThis.__realFetch; document.getElementById("notice").hidden = true; });
+
+  // An older map, drawn by the model from the conversation, still shows and opens.
+  await openIn(dpanel, "Heading kinds");
+  const old = await dpanel.evaluate(() => ({ thumbs: document.querySelectorAll("#messages .mm-thumb svg").length, mapBox: !document.getElementById("map-box").hidden }));
+  check("an older map from the conversation still shows in the panel", old.thumbs === 1 && !old.mapBox, JSON.stringify(old));
+  await dpanel.evaluate(() => document.querySelector("#messages .mm-thumb").click());
+  const oldFull = await waitFor(async () => (await browser.pages()).find((p) => /mindmap\.html#[0-9a-f]+\/\d+$/.test(p.url())) || null);
+  if (oldFull) await oldFull.waitForSelector("svg .mm-central", { timeout: 8000 }).catch(() => {});
+  const oldInfo = oldFull ? await oldFull.evaluate(() => ({ central: document.querySelector("svg .mm-central text")?.textContent, title: document.getElementById("title").textContent })) : null;
+  check("…and opens full size", oldInfo?.central === "Older map" && oldInfo.title === "Older map · Heading kinds", JSON.stringify(oldInfo));
+  if (oldFull) await oldFull.close();
+  check("map: no alert ran anywhere", dialogs.length === 0, JSON.stringify(dialogs));
+  await dpanel.close();
 }
 
 await browser.close();

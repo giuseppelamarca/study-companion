@@ -238,7 +238,10 @@ function renderSession(session) {
   const firstRender = !current || current.id !== session.id;
   const hadMessages = current && current.id === session.id ? current.messages.length : 0;
   current = session;
-  if (firstRender) openMarks(session);
+  if (firstRender) {
+    openMarks(session);
+    openMap();
+  }
   renderCopyRow();
   $("heading").textContent = session.title;
   $("session-link").textContent = session.url;
@@ -288,9 +291,8 @@ function renderSession(session) {
   $("session-error").textContent = session.error || "";
   $("deeper").disabled = working || !session.messages.some((m) => m.role === "assistant");
   $("add-screen").disabled = working;
-  const hasMap = session.messages.some((m) => m.role === "assistant" && m.kind === "mindmap");
-  $("make-map").textContent = hasMap ? "Update map" : "Mind map";
-  $("make-map").disabled = working || !session.messages.some((m) => m.role === "assistant");
+  setMapButton();
+  if (!firstRender && session.map && !mapState) loadMap(); // made meanwhile, perhaps on another computer
   $("ask").disabled = working;
 
   stopPolling();
@@ -1236,6 +1238,10 @@ function renderMarks() {
   const place = new Map(markStatus.found.map((id, index) => [id, index]));
   const rank = (mark) => (place.has(mark.id) ? place.get(mark.id) : Infinity);
   const sorted = [...textMarks].sort((a, b) => rank(a) - rank(b) || a.id - b.id);
+  if (textMarks.length && !$("map-hint").hidden) {
+    $("map-hint").hidden = true; // marked at last: the button makes the map now
+    $("map-box").hidden = !mapState;
+  }
   $("marks-list").replaceChildren(...sorted.map(markItem));
   if (caret) {
     const input = $("marks-list").querySelector(".mark-note-input");
@@ -1520,20 +1526,42 @@ async function toggleDraw() {
   }
 }
 
-async function revealMark(mark) {
+// True if the passage was shown. `focus`: also bring its tab to the front (asked from the
+// full-size map, a tab of its own). `elsewhere` (from the map): a passage that is not on
+// the page or copy in front is looked for on the other one too.
+async function revealMark(mark, { focus = false, elsewhere = false } = {}) {
   const session = current;
-  if (!session) return;
+  if (!session) return false;
   const front = await targetTab().catch(() => null);
   const found = await sessionTab(session); // the page or copy in front, else go to the page
-  if (!found || current?.id !== session.id) return;
+  if (!found || current?.id !== session.id) return false;
   if (surfaceOf(front, session) !== found.surface) await refreshMarkStatus();
+  if (focus) {
+    await chrome.tabs.update(found.tab.id, { active: true }).catch(() => {});
+    await chrome.windows.update(found.tab.windowId, { focused: true }).catch(() => {});
+  }
   if (await showThere(found, session, { markId: mark.id })) {
     $("notice").hidden = true;
-  } else if (found.surface === "copy") {
+    return true;
+  }
+  const other = found.surface === "copy" ? "page" : "copy";
+  if (elsewhere && (other === "copy" ? session.copy : homeSurface(session) === "page" && canOpen(session.url))) {
+    const there = await sessionTab(session, other);
+    if (!there || current?.id !== session.id) return false;
+    await refreshMarkStatus();
+    if (await showThere(there, session, { markId: mark.id })) {
+      $("notice").hidden = true;
+      return true;
+    }
+    notify("This passage is on neither the page nor the saved copy. The mark stays here with its note.");
+    return false;
+  }
+  if (found.surface === "copy") {
     notify("This passage is not on the saved copy. The mark stays here with its note.");
   } else {
     notify("This passage is not on the page any more. The mark stays here with its note.");
   }
+  return false;
 }
 
 async function changeMark(mark, change) {
@@ -1549,6 +1577,7 @@ async function changeMark(mark, change) {
   marks = marks.map((item) => (item.id === saved.id ? saved : item));
   if ("note" in change) editing = null;
   renderMarks();
+  scheduleMap(); // the map shows notes and colours as they are now
   if ("color" in change) refreshPage(current);
 }
 
@@ -1565,6 +1594,7 @@ async function deleteMark(mark) {
   marks = marks.filter((item) => item.id !== mark.id);
   if (editing?.id === mark.id) editing = null;
   renderMarks();
+  scheduleMap();
   refreshPage(current);
 }
 
@@ -1600,6 +1630,7 @@ chrome.storage.local.get("marksOpen").then((stored) => { $("marks").open = Boole
 chrome.runtime.onMessage.addListener((message) => {
   if (!message || !current || views.session.hidden) return;
   if (message.type === "marks:changed" && message.sessionId === current.id) {
+    scheduleMap(); // deleted marks leave the map, new ones are counted
     if (message.added) {
       if (!marks.some((mark) => mark.id === message.added.id)) marks.push(message.added);
       scheduleRender();
@@ -1613,6 +1644,178 @@ chrome.runtime.onMessage.addListener((message) => {
   } else if (message.type === "marks:painted" || message.type === "ink:state") {
     scheduleMarkStatus();
   }
+});
+
+// ---------- the mind map made from the marks ----------
+// "Mind map" sends what the page or the copy knows (the order of the marks on it, and the
+// headings above marks saved without one) and the mini PC makes the map, or brings it up
+// to date: the headings the marks are under, and the marked passages, in reading order.
+// The keywords are written in the background; the map is read again until they are in.
+// It is not a message of the conversation. Older maps drawn by the model from the
+// conversation stay messages, and "Draft a map from the conversation instead" asks for one.
+
+let mapState = null; // the open session's map, as GET /map gives it; null when it has none
+let mapTimer = null;
+let mapShown = ""; // what the outline shows, to redraw only when it changed
+let mapPressed = false; // a press on its way
+
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+function setMapButton() {
+  // The map read last, else the summary in the session (before the map is read).
+  const map = mapState || current?.map || null;
+  $("make-map").textContent = !map ? "Mind map" : map.new_marks > 0 ? `Update map (${map.new_marks} new)` : "Update map";
+  $("make-map").disabled = !current || mapPressed || map?.status === "building";
+  $("map-draft").disabled = !current || current.status === "working" || !current.messages.some((m) => m.role === "assistant");
+}
+
+function openMap() {
+  clearTimeout(mapTimer);
+  mapState = null;
+  mapShown = "";
+  for (const id of ["map-hint", "map-box", "map-status", "map-thumb", "map-buttons"]) $(id).hidden = true;
+  $("map-count").textContent = "";
+  $("map-outline").replaceChildren();
+  $("map-thumb").replaceChildren();
+  if (current?.map) loadMap(); // the session says whether it has one
+}
+
+async function loadMap() {
+  const id = current?.id;
+  if (!id) return;
+  clearTimeout(mapTimer);
+  let map = null;
+  try {
+    map = await api(`/api/study/sessions/${id}/map`);
+  } catch (error) {
+    if (error.status !== 404) {
+      if (current?.id === id) mapTimer = setTimeout(loadMap, POLL_MS * 2); // the mini PC may be restarting
+      return;
+    }
+  }
+  if (current?.id === id) renderMap(map);
+}
+
+function scheduleMap() {
+  if (!mapState) return;
+  clearTimeout(mapTimer);
+  mapTimer = setTimeout(loadMap, 300);
+}
+
+function renderMap(map) {
+  mapState = map;
+  clearTimeout(mapTimer);
+  if (map?.status === "building") mapTimer = setTimeout(loadMap, POLL_MS);
+  setMapButton();
+  $("map-box").hidden = !map && $("map-hint").hidden;
+  if (!map) return;
+  $("map-hint").hidden = true;
+  const tree = MindMap.fromMarks(map);
+  const count = tree.branches.reduce((sum, branch) => sum + branch.children.length, 0);
+  const lines = [];
+  if (map.status === "building") lines.push("Writing keywords…");
+  if (map.error) lines.push(map.error);
+  if (!count) lines.push("None of its marks are left.");
+  if (map.new_marks > 0) lines.push(`${plural(map.new_marks, "new mark")}: press Update map.`);
+  $("map-status").textContent = lines.join(" ");
+  $("map-status").hidden = !lines.length;
+  $("map-status").classList.toggle("error", Boolean(map.error));
+  const json = JSON.stringify([map.central, map.branches]);
+  if (json === mapShown) return;
+  mapShown = json;
+  $("map-count").textContent = count ? `(${plural(count, "mark")})` : "";
+  // A small picture, unless the map is too big to read in one.
+  const small = count > 0 && count <= 40;
+  $("map-thumb").replaceChildren(...(small ? [MindMap.render(tree)] : []));
+  $("map-thumb").hidden = !small;
+  $("map-buttons").hidden = !count;
+  const outline = MindMap.outline(tree, {
+    keep: $("map-outline").firstElementChild,
+    onMark: (child) => revealMark(marks.find((mark) => mark.id === child.markId) || { id: child.markId }, { elsewhere: true }),
+  });
+  $("map-outline").replaceChildren(outline);
+}
+
+function showMapHint() {
+  $("map-hint").hidden = false;
+  $("map-box").hidden = false;
+  $("map-box").open = true;
+  setMapButton();
+  $("map-box").scrollIntoView({ block: "nearest" });
+}
+
+// What the page or the copy in front knows of this session's marks: their order there,
+// and the headings above the marks saved without one. Nothing when neither is in front.
+async function pageFacts(session) {
+  const tab = await targetTab().catch(() => null);
+  const surface = surfaceOf(tab, session);
+  if (!surface) return {};
+  let states;
+  const headings = {};
+  if (surface === "copy") {
+    states = await pageState(tab, session);
+    const found = await chrome.runtime.sendMessage({ type: "viewer:headings", sessionId: session.id }).catch(() => null);
+    Object.assign(headings, found || {});
+  } else {
+    const frames = await inFrames(tab.id, () => {
+      const marks = globalThis.__studyCompanionMarks;
+      if (!marks || !marks.alive()) return null;
+      return { ...marks.state(), headings: marks.headings ? marks.headings() : {} };
+    });
+    states = frames.map((frame) => frame.result).filter((state) => state && state.sessionId === session.id);
+    for (const state of states) for (const [id, heading] of Object.entries(state.headings || {})) headings[id] ??= heading;
+  }
+  const order = [...new Set(states.filter((state) => state.sessionId === session.id).flatMap((state) => state.found))];
+  return { order, headings };
+}
+
+async function buildMap() {
+  const session = current;
+  if (!session || mapPressed) return;
+  if (!marks.some((mark) => mark.kind === "text" && mark.quote.trim())) return showMapHint();
+  mapPressed = true;
+  setMapButton();
+  try {
+    const facts = (await within(pageFacts(session), 6000, {})) || {};
+    const headings = Object.fromEntries(Object.entries(facts.headings || {}).slice(0, 3000));
+    const body = { page_order: (facts.order || []).slice(0, 3000), headings };
+    const map = await api(`/api/study/sessions/${session.id}/map`, { method: "POST", body });
+    if (current?.id !== session.id) return;
+    $("notice").hidden = true;
+    $("map-box").open = true;
+    renderMap(map);
+    $("map-box").scrollIntoView({ block: "nearest" });
+  } catch (error) {
+    if (current?.id !== session.id) return;
+    if (error.status === 422) {
+      showMapHint();
+    } else {
+      notify(error.message);
+      if (error.status === 409) loadMap(); // keywords still being written, perhaps from another computer
+    }
+  } finally {
+    mapPressed = false;
+    if (current?.id === session.id) setMapButton();
+  }
+}
+
+async function openFullMap() {
+  if (!current) return;
+  const url = chrome.runtime.getURL(`mindmap.html#${current.id}/marks`);
+  const open = (await chrome.tabs.query({ currentWindow: true })).find((tab) => tab.url === url);
+  if (open) await chrome.tabs.update(open.id, { active: true });
+  else await chrome.tabs.create({ url });
+}
+
+// "Show the passage" in the full-size map: go to it, if this session is open here.
+chrome.runtime.onMessage.addListener((message, _sender, reply) => {
+  if (!message || message.type !== "mindmap:reveal" || !current || message.sessionId !== current.id) return false;
+  const id = Number(message.markId);
+  revealMark(marks.find((mark) => mark.id === id) || { id }, { focus: true, elsewhere: true }).then(
+    (ok) => reply({ ok }),
+    () => reply({ ok: false }),
+  );
+  return true; // answering later
 });
 
 // ---------- settings ----------
@@ -1689,7 +1892,10 @@ $("study-page").addEventListener("click", () => study(false));
 $("study-selection").addEventListener("click", () => study(true));
 $("deeper").addEventListener("click", () => sendTurn("deeper"));
 $("add-screen").addEventListener("click", addScreen);
-$("make-map").addEventListener("click", () => sendTurn("mindmap"));
+$("make-map").addEventListener("click", buildMap);
+$("map-draft").addEventListener("click", () => sendTurn("mindmap"));
+$("map-thumb").addEventListener("click", openFullMap);
+$("map-open").addEventListener("click", openFullMap);
 
 // Courses often show one screen at a time at the same address: add the screen in front
 // of you to this session, so summaries and questions cover everything read so far.

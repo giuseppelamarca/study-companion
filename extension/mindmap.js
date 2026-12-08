@@ -1,10 +1,18 @@
-// Draws a mind map (the JSON the server stores) as an SVG element: the central topic in
-// the middle, main branches split between the right and the left, each branch in its own
-// colour. Built with DOM calls only: every label goes in with textContent, and the branch
-// icons (already cleaned on the server) are shown as images, where nothing can run.
+// Draws a mind map as an SVG element: the central topic in the middle, main branches split
+// between the right and the left, each branch in its own colour. Built with DOM calls only:
+// every label goes in with textContent, and the branch icons (already cleaned on the
+// server) are shown as images, where nothing can run.
+//
+// Two kinds of map. The one made from the marks (GET /map, turned into a tree by fromMarks):
+// the session's title, the headings above the marked passages, and the passages, each
+// named by a keyword, in the colour it was marked in; hovering shows the full text. And
+// the older one the model drew from the conversation (a message of kind "mindmap").
 (function () {
   const NS = "http://www.w3.org/2000/svg";
   const COLORS = ["#e4572e", "#2a9d8f", "#3a86ff", "#e83f6f", "#9b5de5", "#f2a541", "#43aa8b", "#6c757d"];
+  const SWATCH = { yellow: "#ffd400", green: "#3cc86e", blue: "#4696ff", pink: "#ff5aaa" }; // as marks.js paints them
+  const NO_HEADING = "Marks with no heading found above them";
+  const CENTRAL_CHARS = 60; // a longer title is cut in the picture (whole in its tooltip)
   const FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
   const STYLE = {
     1: { size: 15, weight: 700, padX: 14, height: 34 },
@@ -92,7 +100,8 @@
     const { right, left } = split(data.branches || []);
     const R = layoutSide(right, 0);
     const L = layoutSide(left, right.length);
-    const centralW = Math.max(120, textWidth(data.central, 1) * 1.25 + 40);
+    const centralText = data.central.length > CENTRAL_CHARS ? `${data.central.slice(0, CENTRAL_CHARS - 1).trimEnd()}…` : data.central;
+    const centralW = Math.max(120, textWidth(centralText, 1) * 1.25 + 40);
     const centralH = 54;
     const gap = 60;
     const half = centralW / 2 + gap;
@@ -112,6 +121,7 @@
       .mm-d1 text { fill: #ffffff; font-weight: 700; }
       .mm-d2 text { fill: #1f2328; font-weight: 600; }
       .mm-d3 text { fill: #3b4148; }
+      .mm-d2.mm-sw text { fill: #1f2328; }
       .mm-node { cursor: pointer; }
       .mm-node:hover rect, .mm-node.selected rect { filter: brightness(1.08); }
       .mm-node.selected text { text-decoration: underline; }
@@ -121,6 +131,8 @@
         .mm-central text { fill: #16181b; }
         .mm-d2 text { fill: #eceae6; }
         .mm-d3 text { fill: #c9ccd1; }
+        .mm-d2.mm-sw text { fill: #1f2328; }
+        .mm-d2.mm-sw rect { fill-opacity: 0.85; }
       }`;
     el("rect", { class: "mm-bg", x: 0, y: 0, width: Math.ceil(width), height: Math.ceil(height) }, svg);
     const links = el("g", { fill: "none", "stroke-linecap": "round" }, svg);
@@ -145,9 +157,14 @@
           opacity: item.depth === 3 ? 0.7 : 1,
         }, links);
 
-        const g = el("g", { class: `mm-node mm-d${item.depth}`, tabindex: 0 }, nodes);
+        const swatch = item.depth === 2 && item.node.swatch;
+        const g = el("g", { class: `mm-node mm-d${item.depth}${swatch ? " mm-sw" : ""}`, tabindex: 0 }, nodes);
+        if (item.node.markId != null) g.dataset.markId = String(item.node.markId);
         if (item.depth === 1) {
           el("rect", { x: left, y: y - s.height / 2, width: item.w, height: s.height, rx: s.height / 2, fill: item.color }, g);
+        } else if (swatch) {
+          // A marked passage, in the colour it was marked in.
+          el("rect", { x: left, y: y - s.height / 2, width: item.w, height: s.height, rx: 9, fill: swatch, "fill-opacity": 0.45, stroke: swatch, "stroke-width": 1.5 }, g);
         } else if (item.depth === 2) {
           el("rect", { x: left, y: y - s.height / 2, width: item.w, height: s.height, rx: 9, fill: item.color, "fill-opacity": 0.16, stroke: item.color, "stroke-width": 1.5 }, g);
         } else {
@@ -163,13 +180,15 @@
         }
         const text = el("text", { x: textX, y, "dominant-baseline": "central", "font-size": s.size }, g);
         text.textContent = item.node.label;
-        if (item.node.note) el("title", {}, g).textContent = item.node.note;
+        const hover = item.node.hover || item.node.note;
+        if (hover) el("title", {}, g).textContent = hover;
         const select = () => {
           svg.querySelectorAll(".mm-node.selected").forEach((n) => n.classList.remove("selected"));
           g.classList.add("selected");
           if (onSelect) onSelect(item.node, item.color);
         };
         g.addEventListener("click", select);
+        g.addEventListener("focus", select); // reached with Tab: shown as if clicked
         g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(); } });
       }
     };
@@ -179,12 +198,123 @@
     const central = el("g", { class: "mm-central mm-node", tabindex: 0 }, nodes);
     el("rect", { x: cx - centralW / 2, y: cy - centralH / 2, width: centralW, height: centralH, rx: 16 }, central);
     const ct = el("text", { x: cx, y: cy, "text-anchor": "middle", "dominant-baseline": "central", "font-size": 18 }, central);
-    ct.textContent = data.central;
+    ct.textContent = centralText;
+    if (centralText !== data.central) el("title", {}, central).textContent = data.central;
     return svg;
   }
 
+  // The map made from the marks (the API's JSON) as a tree render() and outline() draw.
+  function fromMarks(map) {
+    return {
+      central: map.central || "Mind map",
+      marks: true,
+      branches: (map.branches || []).map((branch) => ({
+        key: branch.key,
+        label: branch.label,
+        heading: branch.heading || "",
+        hover: branch.heading || NO_HEADING,
+        children: (branch.children || []).map((child) => ({
+          label: child.label,
+          hover: child.quote + (child.note ? `\n\nNote: ${child.note}` : ""),
+          swatch: SWATCH[child.color] || SWATCH.yellow,
+          markId: child.mark_id,
+          quote: child.quote,
+          note: child.note || "",
+          color: SWATCH[child.color] ? child.color : "yellow",
+        })),
+      })),
+    };
+  }
+
+  // The map made from the marks as a list that works by touch as well as by mouse: each
+  // heading opens and closes; each passage is a button with its keyword that shows the
+  // full marked text and the note under it (a second press hides them). `onMark(child)`
+  // is called on each press (the side panel goes to the passage on the page); `action
+  // (child)` may give an element to put under the text (the iPad's link to the copy).
+  // `keep`: the list this one replaces, whose open and closed parts stay as they were.
+  function marksOutline(data, { onMark, action, keep } = {}) {
+    const wasOpen = new Set();
+    const wasClosed = new Set();
+    if (keep) {
+      keep.querySelectorAll(".mm-mark[aria-expanded=true]").forEach((b) => wasOpen.add(b.dataset.markId));
+      keep.querySelectorAll("details.mm-branch").forEach((d) => { if (!d.open) wasClosed.add(d.dataset.key); });
+    }
+    const branches = data.branches || [];
+    const list = document.createElement("ol");
+    list.className = "mm-outline mm-marks";
+    branches.forEach((branch, i) => {
+      const item = document.createElement("li");
+      item.style.setProperty("--mm-color", COLORS[i % COLORS.length]);
+      const details = document.createElement("details");
+      details.className = "mm-branch";
+      details.dataset.key = branch.key;
+      // All open, unless the map is long: then the first three.
+      details.open = keep ? !wasClosed.has(branch.key) : branches.length <= 12 || i < 3;
+      const summary = document.createElement("summary");
+      summary.title = branch.hover;
+      const label = document.createElement("strong");
+      label.textContent = branch.label;
+      const count = document.createElement("span");
+      count.className = "mm-count";
+      count.textContent = ` ${branch.children.length}`;
+      summary.append(label, count);
+      details.append(summary);
+      const heading = document.createElement("p");
+      heading.className = "mm-heading";
+      heading.textContent = branch.hover;
+      details.append(heading);
+      const sub = document.createElement("ul");
+      for (const child of branch.children) {
+        const li = document.createElement("li");
+        li.className = "mm-child";
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "mm-mark";
+        button.title = child.hover;
+        button.dataset.markId = String(child.markId);
+        const dot = document.createElement("span");
+        dot.className = "mm-dot";
+        dot.style.setProperty("--dot", child.swatch);
+        const text = document.createElement("span");
+        text.className = "mm-label";
+        text.textContent = child.label;
+        button.append(dot, text);
+        const more = document.createElement("div");
+        more.className = "mm-more";
+        const quote = document.createElement("blockquote");
+        quote.textContent = child.quote;
+        quote.style.setProperty("--dot", child.swatch);
+        more.append(quote);
+        if (child.note) {
+          const note = document.createElement("p");
+          note.className = "mm-note";
+          note.textContent = child.note;
+          more.append(note);
+        }
+        const extra = action ? action(child) : null;
+        if (extra) more.append(extra);
+        const open = wasOpen.has(String(child.markId));
+        button.setAttribute("aria-expanded", String(open));
+        more.hidden = !open;
+        button.addEventListener("click", () => {
+          const show = more.hidden;
+          more.hidden = !show;
+          button.setAttribute("aria-expanded", String(show));
+          if (onMark) onMark(child);
+        });
+        li.append(button, more);
+        sub.append(li);
+      }
+      details.append(sub);
+      item.append(details);
+      list.append(item);
+    });
+    return list;
+  }
+
   // An outline of the same tree, for the narrow side panel.
-  function outline(data) {
+  function outline(data, options) {
+    if (data.marks) return marksOutline(data, options);
     const list = document.createElement("ol");
     list.className = "mm-outline";
     (data.branches || []).forEach((branch, i) => {
@@ -213,5 +343,5 @@
     return list;
   }
 
-  globalThis.MindMap = { render, outline, COLORS };
+  globalThis.MindMap = { render, outline, fromMarks, COLORS, SWATCH };
 })();

@@ -254,6 +254,188 @@
     return best;
   }
 
+  // ---------- the heading above a passage (for the mind map) ----------
+  // Walk back through the page from the start of the passage to the nearest visible
+  // heading: h1-h6 or role=heading, else a short stand-alone line that looks like one
+  // (all bold, or bold, or larger than the passage's text), else, on the saved copy, a run
+  // of the PDF's large text (copy.js tags those spans data-study-heading). Hidden headings
+  // belong to other screens of an app page and are passed over, and so is what sits in a
+  // menu, a sidebar, a button or a row of tabs ("Inline base64 | URL reference | Files
+  // API" between a heading and the passage is not a heading). In a frame with none, the
+  // page around the frame is searched too when it is of the same site.
+
+  const MAX_HEADING = 200;
+  const HEADING_LOOK = 2000; // elements looked at, at most, per document
+  const LINE_TAGS = new Set(["p", "div", "dt", "summary"]); // where a heading-like line can be
+  // Parts of a page that are not the text being read: their headings and lines do not count
+  // (unless the passage is inside one).
+  const ASIDE = "nav, aside, button, [role=navigation], [role=complementary], [role=tablist], [role=tab], [role=menu], " +
+    "[role=menubar], [role=menuitem], [role=toolbar], [role=button], [role=listbox], dialog, [role=dialog], [role=alertdialog], [aria-hidden=true], [inert]";
+  // Lines that are never a heading-like line: links, page banners and footers, controls.
+  const NOT_A_LINE = "a, header, footer, label, [role=banner], [role=contentinfo], [aria-selected], [aria-controls], [tabindex]:not([tabindex='-1']), [onclick]";
+  const INVISIBLE = /[\u00ad\u200b-\u200d\u2060\ufeff]/g; // zero-width characters some sites put in headings
+
+  function shown(element) {
+    if (typeof element.checkVisibility === "function") return element.checkVisibility({ visibilityProperty: true, checkVisibilityCSS: true });
+    return element.getClientRects().length > 0;
+  }
+
+  // The text a heading shows, without its hidden parts.
+  function shownText(element) {
+    return typeof element.innerText === "string" && shown(element) ? element.innerText : element.textContent;
+  }
+
+  // A heading's text: no zero-width characters, no "#" or pilcrow of an anchor link left at
+  // either end, at most 200 characters, cut between words.
+  function headingCut(value) {
+    const whole = normalize(String(value || "").replace(INVISIBLE, "")).trim().replace(/^[#¶§]\s*|\s*[#¶§]$/g, "").trim();
+    if (whole.length <= MAX_HEADING) return wellFormed(whole);
+    let part = cut(whole, 0, MAX_HEADING);
+    const space = part.lastIndexOf(" ");
+    if (space > MAX_HEADING / 2) part = part.slice(0, space);
+    return part.trim();
+  }
+
+  // The text of a PDF heading: the run of tagged spans of the same size around this one
+  // (copy.js gives each its text height), joined as lines.
+  function headingRun(span) {
+    const size = span.getAttribute("data-study-heading");
+    const tagged = (node) => node && node.nodeType === Node.ELEMENT_NODE && node.getAttribute("data-study-heading") === size;
+    const between = (node) => node && (node.localName === "br" || (node.nodeType === Node.TEXT_NODE && !node.data.trim()));
+    let first = span;
+    for (let node = span.previousSibling; node && (tagged(node) || between(node)); node = node.previousSibling) if (tagged(node)) first = node;
+    let text = "";
+    let lineBreak = false;
+    for (let node = first; node; node = node.nextSibling) {
+      if (between(node)) {
+        if (node.localName === "br") lineBreak = true;
+        continue;
+      }
+      if (!tagged(node)) break;
+      const part = node.textContent || "";
+      if (text && lineBreak && !/\s$/.test(text) && !/^\s/.test(part)) text += " ";
+      text += part;
+      lineBreak = false;
+      if (text.length > MAX_HEADING * 2) break;
+    }
+    return text;
+  }
+
+  // One of a row of short labels side by side (tabs, a menu bar): the element, or a wrapper
+  // holding only it, has a neighbour of the same kind on the same line.
+  function inRow(element, text) {
+    for (let node = element, up = 0; node && up < 3; node = node.parentElement, up += 1) {
+      if (up && normalize(node.textContent).trim() !== text) break;
+      const box = node.getBoundingClientRect();
+      for (const other of [node.previousElementSibling, node.nextElementSibling]) {
+        if (!other || other.localName !== node.localName || !normalize(other.textContent).trim()) continue;
+        const near = other.getBoundingClientRect();
+        if (near.width && near.height && near.top < box.bottom && box.top < near.bottom) return true;
+      }
+    }
+    return false;
+  }
+
+  // A heading-like line: short, alone in its block, and bold or larger than the passage.
+  function looksLikeHeading(element, view, passageSize) {
+    const text = normalize(element.textContent).trim();
+    if (text.length < 2 || text.length > 120 || text.split(" ").length > 15 || /[.;,]$/.test(text)) return false;
+    for (const child of element.querySelectorAll("*")) {
+      if (BLOCKS.has(child.localName) && normalize(child.textContent).trim()) return false;
+    }
+    let allBold = true;
+    let any = false;
+    const walker = element.ownerDocument.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (!node.data.trim()) continue;
+      any = true;
+      if (!(node.parentElement && node.parentElement.closest("b, strong"))) {
+        allBold = false;
+        break;
+      }
+    }
+    const style = view.getComputedStyle(element);
+    if (style.cursor === "pointer") return false; // something to click: a tab, a toggle
+    const size = parseFloat(style.fontSize) || 0;
+    const heading = (any && allBold) || (parseInt(style.fontWeight, 10) || 400) >= 600 || (passageSize > 0 && size >= passageSize * 1.2);
+    return heading && !inRow(element, text);
+  }
+
+  // The closest ancestor-or-self matching `selector` that does not hold the passage.
+  function outside(node, selector, start) {
+    const holder = node.closest(selector);
+    return Boolean(holder && !holder.contains(start));
+  }
+
+  // The heading of a node's own document, at or before it; null if none.
+  function headingIn(doc, start) {
+    const root = doc.body || doc.documentElement;
+    if (!root || !start || !root.contains(start)) return null;
+    const view = doc.defaultView || window;
+    let passageSize = 0;
+    let block = start.nodeType === Node.ELEMENT_NODE ? start : start.parentElement;
+    while (block && block !== root && !BLOCKS.has(block.localName)) block = block.parentElement;
+    if (block) passageSize = parseFloat(view.getComputedStyle(block).fontSize) || 0;
+    const walker = doc.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, {
+      acceptNode(node) {
+        if (SKIP.has(node.localName) || node.hasAttribute("data-study-skip") || node.localName === "study-companion-marker") return NodeFilter.FILTER_REJECT;
+        if (node.matches(ASIDE) && !node.contains(start)) return NodeFilter.FILTER_REJECT; // a menu, a sidebar, tabs
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    let node = start.nodeType === Node.ELEMENT_NODE ? start : start.parentElement;
+    if (!node) return null;
+    walker.currentNode = node;
+    for (let looked = 0; node && looked < HEADING_LOOK; looked += 1, node = walker.previousNode()) {
+      if (node === root) break;
+      const tag = /^h([1-6])$/.exec(node.localName);
+      const role = node.getAttribute("role") === "heading";
+      if (tag || role) {
+        if (!shown(node)) continue;
+        const text = headingCut(shownText(node));
+        if (!text) continue;
+        const level = tag ? Number(tag[1]) : Math.min(6, Math.max(1, parseInt(node.getAttribute("aria-level"), 10) || 2));
+        return { text, level };
+      }
+      if (node.hasAttribute("data-study-heading")) {
+        const text = headingCut(headingRun(node));
+        if (text) return { text, level: 0 };
+        continue;
+      }
+      if (LINE_TAGS.has(node.localName) && node.textContent.length <= 400 && !outside(node, NOT_A_LINE, start) &&
+        looksLikeHeading(node, view, passageSize) && shown(node)) {
+        const text = headingCut(shownText(node));
+        if (text) return { text, level: 0 };
+      }
+    }
+    return null;
+  }
+
+  // The heading above the start of a range: in its own document, else around the frame.
+  function headingFor(range) {
+    if (!range) return null;
+    try {
+      let start = range.startContainer;
+      if (start.nodeType === Node.ELEMENT_NODE && start.childNodes[range.startOffset]) start = start.childNodes[range.startOffset];
+      let found = headingIn(start.ownerDocument || document, start);
+      let frame = null;
+      try {
+        frame = window.frameElement; // null in the top frame and in a frame of another site
+      } catch {}
+      for (let depth = 0; !found && frame && depth < 4; depth += 1) {
+        found = headingIn(frame.ownerDocument, frame);
+        try {
+          frame = frame.ownerDocument.defaultView.frameElement;
+        } catch {
+          frame = null;
+        }
+      }
+      return found;
+    } catch {
+      return null; // a page that does something unusual: no heading, the mark is still made
+    }
+  }
+
   // The selection as a mark: the quote and the text around it.
   function describe(range) {
     const index = buildIndex();
@@ -273,6 +455,7 @@
         prefix: cut(index.text, start - CONTEXT, start),
         suffix: cut(index.text, end, end + CONTEXT),
       },
+      heading: headingFor(range),
     };
   }
 
@@ -543,9 +726,10 @@
     toolbar.busy = true;
     showMessage("Saving…");
     try {
+      const anchor = described.heading ? { ...described.anchor, heading: described.heading } : described.anchor;
       const { mark } = await send({
         type: "marks:add",
-        mark: { kind: "text", quote: described.quote, anchor: described.anchor, color },
+        mark: { kind: "text", quote: described.quote, anchor, color },
       });
       marks.push(mark);
       const range = rangeFor(described.index, described.start, described.end);
@@ -644,9 +828,21 @@
     marks = marks.filter((item) => item.id !== id);
   };
 
+  // For the mind map: the heading above each mark found here that was saved without one
+  // (made before headings were kept). { "<mark id>": { text, level } }.
+  function headings() {
+    const out = {};
+    for (const mark of marks) {
+      if (mark.kind !== "text" || (mark.anchor && mark.anchor.heading)) continue;
+      const heading = ranges.has(mark.id) ? headingFor(ranges.get(mark.id)) : null;
+      if (heading) out[mark.id] = heading;
+    }
+    return out;
+  }
+
   // What the side panel calls through chrome.scripting.executeScript, and ink.js directly.
   const api = {
-    alive, state, reveal, teardown, snapshot, adopt, forget,
+    alive, state, reveal, teardown, snapshot, adopt, forget, headings,
     text: { buildIndex, locate, rangeFor, offsetOf, normalize, isSpace },
   };
   globalThis[KEY] = api;

@@ -110,13 +110,25 @@ CREATE TABLE IF NOT EXISTS study_marks (
     session_id TEXT NOT NULL REFERENCES study_sessions (id) ON DELETE CASCADE,
     kind       TEXT NOT NULL,                -- 'text' (later: pen strokes, PDF marks)
     quote      TEXT NOT NULL DEFAULT '',     -- the marked text exactly; empty for a drawing
-    anchor     TEXT NOT NULL DEFAULT '{}',   -- JSON: how to find the place again
+    anchor     TEXT NOT NULL DEFAULT '{}',   -- JSON: how to find the place again (and,
+                                             -- for text, the heading above it if known)
     color      TEXT NOT NULL,                -- 'yellow' | 'green' | 'blue' | 'pink'
     note       TEXT NOT NULL DEFAULT '',
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS study_marks_session ON study_marks (session_id, id);
+
+-- The mind map made from a session's marks: its structure, keywords and order (JSON). The
+-- marks' text, notes and colours are read from study_marks whenever the map is shown.
+CREATE TABLE IF NOT EXISTS study_maps (
+    session_id TEXT PRIMARY KEY REFERENCES study_sessions (id) ON DELETE CASCADE,
+    data       TEXT NOT NULL,
+    status     TEXT NOT NULL,                -- 'building' (keywords being written) | 'ready'
+    error      TEXT,                         -- shown under the map; the map is still usable
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
 """
 
 DEFAULT_WORDS_PER_DAY = 5

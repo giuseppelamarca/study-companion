@@ -3,6 +3,7 @@
 # study-companion image running this checkout's src/, empty data, no .env), test pages
 # served over HTTP, and Puppeteer driving Chrome with the unpacked extension. It never
 # touches the real service or its data. Build the image first: docker compose build web
+# The mind map's keywords come from a fake model (tests/browser/fake_model.py), never a real one.
 set -eu
 cd "$(dirname "$0")/../.."
 NET=scm-browser-check
@@ -18,8 +19,9 @@ docker network create "$NET" >/dev/null
 docker run -d --name scm-server --network "$NET" \
   -e COMPANION_ENV_FILE=/nonexistent -e COMPANION_DATA_DIR=/data -e COMPANION_HOST=0.0.0.0 \
   -e COMPANION_ACCESS_TOKEN=e2e-token -e STUDY_BACKEND=api -e PYTHONPATH=/newsrc \
+  -e FAKE_MODEL_LOG=/out/fake-model.jsonl -v "$OUT":/out \
   -v "$PWD/src":/newsrc:ro -v "$PWD/tests/browser":/check:ro --tmpfs /data:mode=1777 \
-  study-companion:latest serve >/dev/null
+  --entrypoint python study-companion:latest /check/fake_model.py serve >/dev/null
 # Two names for the page server: scm-other is another site, for a frame of another origin.
 docker run -d --name scm-pages --network "$NET" --network-alias scm-other -v "$PWD/tests/browser/pages":/pages:ro \
   --entrypoint python study-companion:latest -m http.server 8000 --directory /pages >/dev/null

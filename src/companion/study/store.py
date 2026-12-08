@@ -197,13 +197,83 @@ def delete_mark(conn: sqlite3.Connection, session_id: str, mark_id: int) -> bool
     return cur.rowcount == 1
 
 
+def set_mark_heading(
+    conn: sqlite3.Connection,
+    session_id: str,
+    mark_id: int,
+    heading: dict[str, Any],
+    commit: bool = True,
+) -> bool:
+    """Fill in the heading above an older text mark, found later on the open page. A heading
+    the mark already has is never replaced. Not an edit by the reader, so no time changes."""
+    row = get_mark(conn, session_id, mark_id)
+    if row is None or row["kind"] != "text":
+        return False
+    try:
+        anchor = json.loads(row["anchor"] or "{}")
+    except ValueError:
+        anchor = {}
+    if not isinstance(anchor, dict):
+        anchor = {}
+    if isinstance(anchor.get("heading"), dict):
+        return False
+    anchor["heading"] = heading
+    conn.execute(
+        "UPDATE study_marks SET anchor = ? WHERE session_id = ? AND id = ?",
+        (json.dumps(anchor, ensure_ascii=False), session_id, mark_id),
+    )
+    if commit:
+        conn.commit()
+    return True
+
+
+# --- the mind map made from the marks ----------------------------------------
+
+MAP_STATUSES = ("building", "ready")
+
+
+def get_map(conn: sqlite3.Connection, session_id: str) -> sqlite3.Row | None:
+    return conn.execute("SELECT * FROM study_maps WHERE session_id = ?", (session_id,)).fetchone()
+
+
+def save_map(
+    conn: sqlite3.Connection,
+    session_id: str,
+    data: dict[str, Any],
+    status: str,
+    error: str | None = None,
+) -> None:
+    if status not in MAP_STATUSES:
+        raise ValueError(f"status must be one of {MAP_STATUSES}")
+    now = _now()
+    conn.execute(
+        "INSERT INTO study_maps (session_id, data, status, error, created_at, updated_at) "
+        "VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (session_id) DO UPDATE SET "
+        "data = excluded.data, status = excluded.status, error = excluded.error, "
+        "updated_at = excluded.updated_at",
+        (session_id, json.dumps(data, ensure_ascii=False), status, error, now, now),
+    )
+    conn.commit()
+
+
+MAP_RESTARTED = "The service restarted while keywords were being written. Press Update map."
+
+
 def fail_interrupted(conn: sqlite3.Connection) -> int:
-    """At startup: turns that were running when the service stopped can never finish."""
+    """At startup: turns that were running when the service stopped can never finish. A map
+    whose keywords were being written is usable as it is, with first words where they are
+    missing."""
+    now = _now()
     cur = conn.execute(
         "UPDATE study_sessions SET status = 'error', "
         "error = 'The service restarted while this was being written. Ask again.', "
         "updated_at = ? WHERE status = 'working'",
-        (_now(),),
+        (now,),
+    )
+    conn.execute(
+        "UPDATE study_maps SET status = 'ready', error = ?, updated_at = ? "
+        "WHERE status = 'building'",
+        (MAP_RESTARTED, now),
     )
     conn.commit()
     return cur.rowcount

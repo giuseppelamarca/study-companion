@@ -107,13 +107,17 @@ async function layOut() {
   fitWidth();
   sheets.forEach(size);
   // The text of every page now: marks are searched for in all of it.
-  for (const sheet of sheets) {
+  const contents = [];
+  for (const sheet of sheets) contents.push(await sheet.page.getTextContent());
+  const body = bodyHeight(contents);
+  for (const [i, sheet] of sheets.entries()) {
     sheet.layer = new pdfjs.TextLayer({
-      textContentSource: await sheet.page.getTextContent(),
+      textContentSource: contents[i],
       container: sheet.text,
       viewport: sheet.page.getViewport({ scale: scale() }),
     });
     await sheet.layer.render();
+    tagHeadings(contents[i].items, sheet.layer.textDivs, body);
   }
   const watcher = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -124,6 +128,56 @@ async function layOut() {
     }
   }, { rootMargin: "1200px 0px" });
   for (const sheet of sheets) watcher.observe(sheet.div);
+}
+
+// Headings for the mind map. A PDF has no h1-h6, only text of some size: the size of most
+// of the text is the body's, and a short line at least 1.2 times taller is a heading.
+// marks.js reads the spans tagged here as the heading above a passage marked on the copy.
+const itemHeight = (item) => Math.hypot(item.transform[2], item.transform[3]);
+
+// The text height most characters have (the median, counted per character).
+function bodyHeight(contents) {
+  const sizes = [];
+  let total = 0;
+  for (const content of contents) {
+    for (const item of content.items) {
+      const count = (item.str || "").replace(/\s/g, "").length;
+      if (!count) continue;
+      sizes.push([itemHeight(item), count]);
+      total += count;
+    }
+  }
+  sizes.sort((a, b) => a[0] - b[0]);
+  let seen = 0;
+  for (const [height, count] of sizes) {
+    seen += count;
+    if (seen >= total / 2) return height;
+  }
+  return 0;
+}
+
+// The text layer has one span per text item, in the same order as the items with text.
+function tagHeadings(items, spans, body) {
+  if (!body || !spans) return;
+  const texts = items.filter((item) => item.str !== undefined);
+  let line = [];
+  const close = () => {
+    const length = line.reduce((sum, i) => sum + texts[i].str.length, 0);
+    if (length <= 120) {
+      for (const i of line) {
+        // Its text height: marks.js joins only lines of one size (a title and the heading
+        // under it are two headings).
+        const height = itemHeight(texts[i]);
+        if (texts[i].str.trim() && height >= body * 1.2 && spans[i]) spans[i].dataset.studyHeading = String(Math.round(height * 10) / 10);
+      }
+    }
+    line = [];
+  };
+  texts.forEach((item, i) => {
+    line.push(i);
+    if (item.hasEOL) close();
+  });
+  close();
 }
 
 function setZoom(next) {
@@ -200,6 +254,10 @@ chrome.runtime.onMessage.addListener((message, _sender, reply) => {
     if (message.markId != null && marks) ok = marks.reveal(message.markId);
     if (Array.isArray(message.inkIds) && ink) ok = ink.reveal(message.inkIds);
     reply({ ok: Boolean(ok) });
+  } else if (message.type === "viewer:headings") {
+    // The mind map: headings above the marks that were saved without one.
+    const marks = globalThis.__studyCompanionMarks;
+    reply(marks && marks.alive() && marks.headings ? marks.headings() : {});
   } else if (message.type === "viewer:retry") {
     const ink = globalThis.__studyCompanionInk;
     reply({ ok: true, count: ink && ink.alive() ? ink.retry() : 0 });

@@ -44,21 +44,39 @@
     </div>
     <details id="marks" class="marks">
       <summary>Marks <span id="marks-count"></span></summary>
-      <p id="marks-help" class="marks-help">Select text on the page and press Mark, or press Draw to write on the page. Your marks, notes and the text by your drawings go with "More detail", your questions and the mind map.</p>
+      <p id="marks-help" class="marks-help">Select text on the page and press Mark, or press Draw to write on the page. Your marks, notes and the text by your drawings go with "More detail" and your questions; the mind map is made from your marks.</p>
       <p id="marks-elsewhere" class="marks-help" hidden>Click a mark to go to the page and see it there.</p>
       <div id="ink-unsaved" class="ink-unsaved" role="alert" hidden><span id="ink-unsaved-text"></span> <button id="ink-retry" type="button">Try again</button></div>
       <ul id="marks-list" class="marks-list"></ul>
       <p id="ink-label" class="marks-sub" hidden>Drawings</p>
       <ul id="ink-list" class="marks-list"></ul>
     </details>
+    <div class="scroller">
+    <!-- The mind map made from the marks: headings above the marked passages, and the passages -->
+    <details id="map-box" class="map-box" open hidden>
+      <summary>Mind map <span id="map-count"></span></summary>
+      <div class="map-body">
+        <p id="map-status" class="map-status" role="status" hidden></p>
+        <div id="map-hint" class="map-hint" hidden>
+          <p>Mark passages first: select text on the page or the copy and press Mark. The map is made from your marks, grouped under the headings above them.</p>
+          <button id="map-draft" type="button">Draft a map from the conversation instead</button>
+        </div>
+        <button id="map-thumb" type="button" class="mm-thumb" title="Open full size" hidden></button>
+        <div id="map-buttons" class="mm-buttons" hidden>
+          <button id="map-open" type="button">Open full size</button>
+        </div>
+        <div id="map-outline"></div>
+      </div>
+    </details>
     <div id="messages" class="messages"></div>
+    </div>
     <div id="working" class="working" hidden><span class="spinner"></span><span id="working-text">Reading the page…</span></div>
     <div id="session-error" class="notice" role="alert" hidden></div>
     <form id="composer" class="composer">
       <div class="actions">
         <button id="deeper" type="button" class="primary">More detail</button>
         <button id="add-screen" type="button" title="For courses shown one screen at a time: add the screen in front of you to this session">Add this screen</button>
-        <button id="make-map" type="button" title="Turn everything in this session into a mind map">Mind map</button>
+        <button id="make-map" type="button" title="Make a mind map of your marks: the headings above them, and a keyword for each">Mind map</button>
       </div>
       <div id="ask-about" class="ask-about" hidden>
         <span id="ask-about-text"></span>

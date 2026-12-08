@@ -1,5 +1,7 @@
 // Full-size mind map in its own tab: drag to move, scroll or +/- to zoom, click a node to
-// read its note. The address is mindmap.html#<session id>/<message id>.
+// read it in full. The address is mindmap.html#<session id>/marks for the map made from
+// the marks, or mindmap.html#<session id>/<message id> for an older one from the
+// conversation.
 {
   const $ = (id) => document.getElementById(id);
   let svg = null;
@@ -77,36 +79,132 @@
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
 
-  (async function start() {
-    const [sessionId, messageId] = location.hash.slice(1).split("/");
-    try {
-      const { config } = await chrome.storage.local.get("config");
-      if (!config || !config.server) throw new Error("Set the mini PC's address in the side panel first.");
-      const response = await fetch(`${config.server.replace(/\/+$/, "")}/api/study/sessions/${encodeURIComponent(sessionId)}`, {
-        headers: config.token ? { Authorization: `Bearer ${config.token}` } : {},
-      });
-      if (!response.ok) throw new Error(`The mini PC answered ${response.status}.`);
-      const session = await response.json();
-      const maps = session.messages.filter((m) => m.role === "assistant" && m.kind === "mindmap");
-      const message = maps.find((m) => String(m.id) === messageId) || maps[maps.length - 1];
-      if (!message) throw new Error("This session has no mind map yet.");
-      const data = JSON.parse(message.content);
-      document.title = `Mind map: ${data.central}`;
-      $("title").textContent = `${data.central} · ${session.title}`;
-      svg = MindMap.render(data, {
-        onSelect(node, color) {
-          $("note-label").textContent = node.label;
-          $("note-text").textContent = node.note || "";
-          $("note").style.setProperty("--note-color", color);
-          $("note").hidden = false;
-        },
-      });
-      $("stage").append(svg);
-      const [x, y, w, h] = svg.getAttribute("viewBox").split(" ").map(Number);
-      full = { x, y, w, h };
-      fit();
+  // ---------- the map made from the marks: mindmap.html#<session id>/marks ----------
+  // Read again while its keywords are being written, and when this tab comes back to the
+  // front (marks may have been made or deleted meanwhile).
+
+  const POLL_MS = 2000;
+  let config = null;
+  let sessionId = "";
+  let shownJson = "";
+  let pollTimer = null;
+  let panZoom = false;
+
+  async function get(path) {
+    const response = await fetch(`${config.server.replace(/\/+$/, "")}${path}`, {
+      headers: { "X-Companion": "1", ...(config.token ? { Authorization: `Bearer ${config.token}` } : {}) },
+      cache: "no-store",
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : `The mini PC answered ${response.status}.`);
+    return data;
+  }
+
+  function show(data, title) {
+    const fresh = !svg;
+    const old = svg;
+    svg = MindMap.render(data, { onSelect: select });
+    if (old) old.replaceWith(svg);
+    else $("stage").append(svg);
+    const [x, y, w, h] = svg.getAttribute("viewBox").split(" ").map(Number);
+    full = { x, y, w, h };
+    if (fresh || !view) fit();
+    else setView(view); // keep where you were
+    if (!panZoom) {
+      panZoom = true;
       enablePanZoom();
-      $("download").addEventListener("click", () => download(data.central));
+      $("download").addEventListener("click", () => download(title()));
+    }
+  }
+
+  function hideNote() {
+    $("note").hidden = true;
+  }
+
+  // A node reached with Tab off the part shown: bring it into view.
+  function keepInView() {
+    const g = document.activeElement;
+    if (!svg || !g || !svg.contains(g) || !view) return;
+    const box = g.getBBox();
+    if (box.x >= view.x && box.y >= view.y && box.x + box.width <= view.x + view.w && box.y + box.height <= view.y + view.h) return;
+    setView({ ...view, x: box.x + box.width / 2 - view.w / 2, y: box.y + box.height / 2 - view.h / 2 });
+  }
+
+  // A node clicked, reached with Tab, or Enter: what it stands for, in full.
+  function select(node, color) {
+    keepInView();
+    const fromMarks = node.hover !== undefined; // else a node of an older map, with its note
+    $("note").style.setProperty("--note-color", node.swatch || color);
+    $("note-label").textContent = node.label;
+    $("note-text").textContent = fromMarks ? "" : node.note || "";
+    $("note-quote").textContent = !fromMarks ? "" : node.markId != null ? node.quote : node.heading || node.hover;
+    $("note-quote").hidden = !$("note-quote").textContent;
+    $("note-more").textContent = node.note ? `Note: ${node.note}` : "";
+    $("note-more").hidden = !node.note;
+    $("note-hint").hidden = true;
+    $("note-show").hidden = node.markId == null;
+    $("note-show").onclick = () => reveal(node.markId);
+    $("note").hidden = false;
+  }
+
+  // The side panel, open on this session, goes to the passage on the page or the copy.
+  async function reveal(markId) {
+    const reply = await chrome.runtime.sendMessage({ type: "mindmap:reveal", sessionId, markId }).catch(() => null);
+    $("note-hint").textContent = reply && reply.ok ? "" : "Open the Study Companion panel on this session to go to the passage.";
+    $("note-hint").hidden = Boolean(reply && reply.ok);
+  }
+
+  async function loadMarksMap() {
+    clearTimeout(pollTimer);
+    let map;
+    try {
+      map = await get(`/api/study/sessions/${encodeURIComponent(sessionId)}/map`);
+    } catch (error) {
+      $("error").textContent = error.message;
+      $("error").hidden = false;
+      return;
+    }
+    $("error").hidden = true;
+    const status = map.status === "building" ? "Writing keywords…" : map.error || "";
+    $("status").textContent = status;
+    $("status").hidden = !status;
+    if (map.status === "building") pollTimer = setTimeout(loadMarksMap, POLL_MS);
+    const json = JSON.stringify(map.branches) + map.central;
+    if (json === shownJson) return;
+    shownJson = json;
+    document.title = `Mind map: ${map.central}`;
+    $("title").textContent = map.central;
+    if (!map.branches.length) hideNote();
+    show(MindMap.fromMarks(map), () => map.central);
+  }
+
+  // ---------- an older map, drawn by the model from the conversation ----------
+
+  async function loadMessageMap(messageId) {
+    const session = await get(`/api/study/sessions/${encodeURIComponent(sessionId)}`);
+    const maps = session.messages.filter((m) => m.role === "assistant" && m.kind === "mindmap");
+    const message = maps.find((m) => String(m.id) === messageId) || maps[maps.length - 1];
+    if (!message) throw new Error("This session has no mind map yet.");
+    const data = JSON.parse(message.content);
+    document.title = `Mind map: ${data.central}`;
+    $("title").textContent = `${data.central} · ${session.title}`;
+    show(data, () => data.central);
+  }
+
+  (async function start() {
+    const [id, messageId] = location.hash.slice(1).split("/");
+    sessionId = id || "";
+    try {
+      ({ config } = await chrome.storage.local.get("config"));
+      if (!config || !config.server) throw new Error("Set the mini PC's address in the side panel first.");
+      if (messageId === "marks") {
+        await loadMarksMap();
+        const again = () => { if (!document.hidden) loadMarksMap(); };
+        document.addEventListener("visibilitychange", again);
+        addEventListener("focus", again);
+      } else {
+        await loadMessageMap(messageId);
+      }
       $("stage").focus();
     } catch (error) {
       $("error").textContent = error.message;

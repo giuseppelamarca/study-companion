@@ -1,6 +1,6 @@
 // The study sessions, for a browser without the extension (Safari on the iPad): the list,
-// one session's conversation with "More detail", the mind map and questions, its marks and
-// drawings, and studying a PDF from this device. The saved copy opens in /study/copy.html,
+// one session's conversation with "More detail" and questions, the mind map of its marks,
+// its marks and drawings, and studying a PDF from this device. The saved copy opens in /study/copy.html,
 // the extension's own viewer. Everything comes from the mini PC this page is served by.
 //
 // /study                 the list
@@ -110,6 +110,7 @@ async function showList() {
     notify(error.message);
     return;
   }
+  if (!Array.isArray(sessions)) return; // the answer was cut off: the page is going elsewhere
   $("sessions").replaceChildren(...sessions.map((session) => {
     const state = session.status === "working" ? "writing… · " : session.status === "error" ? "stopped · " : "";
     const copy = isPdf(session) ? "PDF" : session.copy ? "saved copy" : "no saved copy";
@@ -190,9 +191,8 @@ function renderSession(session) {
   $("session-error").hidden = session.status !== "error";
   $("session-error").textContent = session.error || "";
   $("deeper").disabled = working || !answered;
-  const hasMap = session.messages.some((m) => m.role === "assistant" && m.kind === "mindmap");
-  $("make-map").textContent = hasMap ? "Update map" : "Mind map";
-  $("make-map").disabled = working || !answered;
+  setMapButton();
+  if (!firstRender && session.map && !mapState) loadMap(); // made meanwhile, perhaps on the PC
   $("ask").disabled = working;
 
   clearTimeout(pollTimer);
@@ -255,6 +255,7 @@ async function openSession(id) {
   }
   renderSession(session);
   loadMarks();
+  if (session.map) loadMap(); // the session says whether it has one
 }
 
 // ---------- marks and drawings ----------
@@ -290,6 +291,10 @@ function renderMarks() {
   const typing = document.activeElement?.classList.contains("note-input") ? document.activeElement : null;
   const caret = typing ? [typing.selectionStart, typing.selectionEnd] : null;
   $("marks-list").replaceChildren(...textMarks.map(markItem));
+  if (textMarks.length && !$("map-hint").hidden) {
+    $("map-hint").hidden = true; // marked at last: the button makes the map now
+    $("map-box").hidden = !mapState;
+  }
   if (caret) {
     const input = $("marks-list").querySelector(".note-input");
     if (input) {
@@ -405,6 +410,7 @@ async function changeMark(mark, change) {
   marks = marks.map((item) => (item.id === saved.id ? saved : item));
   if ("note" in change) editing = null;
   renderMarks();
+  if (mapState) loadMap(); // the map shows notes and colours as they are now
 }
 
 async function deleteMark(mark) {
@@ -419,6 +425,7 @@ async function deleteMark(mark) {
   marks = marks.filter((item) => item.id !== mark.id);
   if (editing?.id === mark.id) editing = null;
   renderMarks();
+  if (mapState) loadMap(); // it leaves the map
 }
 
 async function deleteDrawing(group) {
@@ -449,6 +456,104 @@ function askAbout(mark) {
 function clearAsk() {
   askQuote = "";
   $("ask-about").hidden = true;
+}
+
+// ---------- the mind map made from the marks ----------
+// "Mind map" makes the map from the marks, or brings it up to date: the headings the marks
+// are under (found when each passage was marked), and the passages, each named by a
+// keyword written on the mini PC in the background. There is no page here, so marks keep
+// the order they were made in, or the one the PC's side panel last sent. A tap on a
+// passage shows it in full, with its note and a link to it in the copy.
+
+let mapState = null; // the session's map, as GET /map gives it; null when it has none
+let mapTimer = null;
+let mapPressed = false;
+
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+function setMapButton() {
+  const map = mapState || current?.map || null; // the map read last, else the session's summary
+  $("make-map").textContent = !map ? "Mind map" : map.new_marks > 0 ? `Update map (${map.new_marks} new)` : "Update map";
+  $("make-map").disabled = !current || mapPressed || map?.status === "building";
+  $("map-draft").disabled = !current || current.status === "working" || !current.messages.some((m) => m.role === "assistant");
+}
+
+async function loadMap() {
+  const id = current?.id;
+  if (!id) return;
+  clearTimeout(mapTimer);
+  let map = null;
+  try {
+    map = await api(`/api/study/sessions/${id}/map`);
+  } catch (error) {
+    if (error.status !== 404) {
+      if (current?.id === id) mapTimer = setTimeout(loadMap, POLL_MS * 2); // the mini PC may be restarting
+      return;
+    }
+  }
+  if (current?.id === id) renderMarkMap(map);
+}
+
+function renderMarkMap(map) {
+  mapState = map;
+  clearTimeout(mapTimer);
+  if (map?.status === "building") mapTimer = setTimeout(loadMap, POLL_MS);
+  setMapButton();
+  $("map-box").hidden = !map && $("map-hint").hidden;
+  if (!map) return;
+  $("map-hint").hidden = true;
+  const tree = MindMap.fromMarks(map);
+  const count = tree.branches.reduce((sum, branch) => sum + branch.children.length, 0);
+  const lines = [];
+  if (map.status === "building") lines.push("Writing keywords…");
+  if (map.error) lines.push(map.error);
+  if (!count) lines.push("None of its marks are left.");
+  if (map.new_marks > 0) lines.push(`${plural(map.new_marks, "new mark")}: tap Update map.`);
+  $("map-status").textContent = lines.join(" ");
+  $("map-status").hidden = !lines.length;
+  $("map-status").classList.toggle("error", Boolean(map.error));
+  $("map-count").textContent = count ? `(${plural(count, "mark")})` : "";
+  const where = isPdf(current) ? "Open in the PDF" : "Open in the copy";
+  const outline = MindMap.outline(tree, {
+    keep: $("map-outline").firstElementChild,
+    action: (child) => (current?.copy
+      ? el("a", { className: "button", href: copyLink(current.id, `#mark=${child.markId}`), textContent: where })
+      : el("p", { className: "mm-nocopy", textContent: "No saved copy to show it in." })),
+  });
+  $("map-outline").replaceChildren(outline);
+}
+
+function showMapHint() {
+  $("map-hint").hidden = false;
+  $("map-box").hidden = false;
+  setMapButton();
+  $("map-box").scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+async function buildMap() {
+  const session = current;
+  if (!session || mapPressed) return;
+  if (!marks.some((mark) => mark.kind === "text" && mark.quote.trim())) return showMapHint();
+  mapPressed = true;
+  setMapButton();
+  try {
+    const map = await api(`/api/study/sessions/${session.id}/map`, { method: "POST", body: {} });
+    if (current?.id !== session.id) return;
+    notify("");
+    renderMarkMap(map);
+    $("map-box").scrollIntoView({ block: "start", behavior: "smooth" });
+  } catch (error) {
+    if (current?.id !== session.id) return;
+    if (error.status === 422) {
+      showMapHint();
+    } else {
+      notify(error.message);
+      if (error.status === 409) loadMap(); // keywords still being written, perhaps from the PC
+    }
+  } finally {
+    mapPressed = false;
+    if (current?.id === session.id) setMapButton();
+  }
 }
 
 // ---------- studying a PDF from this device ----------
@@ -566,7 +671,8 @@ $("add-pdf-file").addEventListener("change", async () => {
   $("add-pdf-file").value = "";
 });
 $("deeper").addEventListener("click", () => sendTurn("deeper"));
-$("make-map").addEventListener("click", () => sendTurn("mindmap"));
+$("make-map").addEventListener("click", buildMap);
+$("map-draft").addEventListener("click", () => sendTurn("mindmap"));
 $("ask-about-clear").addEventListener("click", clearAsk);
 $("ask-form").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -586,12 +692,14 @@ addEventListener("pageshow", (event) => {
   if (event.persisted && current) {
     refreshSession();
     loadMarks();
+    if (mapState) loadMap();
   }
 });
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && current) {
     refreshSession();
     loadMarks();
+    if (mapState) loadMap();
   }
 });
 

@@ -14,6 +14,9 @@ EFFORT_LEVELS = ("low", "medium", "high", "xhigh", "max")
 # How the Polish job reaches Claude: "subscription" = Claude Code signed in to your Claude
 # plan (CLAUDE_CODE_OAUTH_TOKEN); "api" = the Messages API, billed to ANTHROPIC_API_KEY.
 POLISH_BACKENDS = ("subscription", "api")
+# Who writes the keywords of the mind map made from the marks: "ai" = the study model, in a
+# short request of its own; "off" = the first words of each heading and passage.
+MAP_LABELS = ("ai", "off")
 
 
 def load_env_file(path: str | os.PathLike[str] | None = None) -> None:
@@ -51,6 +54,11 @@ class Settings:
     study_model: str = "claude-opus-5-5"
     study_effort: str = "medium"
     study_language: str = ""
+    # The mind map made from the marks: who writes its keywords, and with which model (empty
+    # = the model chosen for the study sessions) and effort.
+    study_map_labels: str = "ai"
+    study_map_model: str = ""
+    study_map_effort: str = "low"
     host: str = "127.0.0.1"
     port: int = 8765
     access_token: str = ""
@@ -94,6 +102,9 @@ class Settings:
         study_backend = os.environ.get("STUDY_BACKEND", "subscription").strip().lower() or "subscription"
         if study_backend not in POLISH_BACKENDS:
             raise ValueError(f"STUDY_BACKEND must be one of {POLISH_BACKENDS}, got {study_backend!r}")
+        map_labels = os.environ.get("STUDY_MAP_LABELS", "ai").strip().lower() or "ai"
+        if map_labels not in MAP_LABELS:
+            raise ValueError(f"STUDY_MAP_LABELS must be one of {MAP_LABELS}, got {map_labels!r}")
         return cls(
             data_dir=Path(os.environ.get("COMPANION_DATA_DIR", "./data")),
             daily_budget_usd=budget,
@@ -113,6 +124,9 @@ class Settings:
             study_model=os.environ.get("STUDY_MODEL", "claude-fable-5-2").strip(),
             study_effort=_effort_from_env("STUDY_EFFORT", "xhigh"),
             study_language=os.environ.get("STUDY_LANGUAGE", "").strip(),
+            study_map_labels=map_labels,
+            study_map_model=os.environ.get("STUDY_MAP_MODEL", "").strip(),
+            study_map_effort=_effort_from_env("STUDY_MAP_EFFORT", "low"),
             host=os.environ.get("COMPANION_HOST", "127.0.0.1").strip() or "127.0.0.1",
             port=int(os.environ.get("COMPANION_PORT", "8765")),
             access_token=os.environ.get("COMPANION_ACCESS_TOKEN", "").strip(),

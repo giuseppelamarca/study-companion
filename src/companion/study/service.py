@@ -9,19 +9,21 @@ session later sees the result.
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import sqlite3
-from datetime import date
-from typing import Callable
+from datetime import date, datetime, timezone
+from typing import Any, Callable, Iterable, Mapping
 
 from .. import costs, db
 from ..config import Settings
-from . import mindmap, prompts, store
+from . import markmap, mindmap, prompts, store
 from .agent import AgentError, StudyAgent
 
 log = logging.getLogger(__name__)
 
 JOB_NAME = "study"
+MAP_JOB_NAME = "study-map"
 KINDS = ("deeper", "question", "add", "mindmap")
 # Requests that carry the reader's marks (an added screen is new material, not a question).
 WITH_MARKS = ("deeper", "question", "mindmap")
@@ -40,6 +42,23 @@ class SourceTooLong(ValueError):
     pass
 
 
+class MapBusy(RuntimeError):
+    """The map's keywords are still being written."""
+
+
+class NoMarks(ValueError):
+    """The session has no marked passages to make a map from."""
+
+
+MAP_BUDGET = "Daily budget reached: new keywords are first words for now."
+MAP_RETRY = " Keywords not written; press Update map to try again."
+MAP_PARTLY = "Some keywords are first words for now: press Update map to try again."
+MAP_SLOW = "The keywords took too long to write." + MAP_RETRY
+# Seconds one keyword request may take. A request that hangs would otherwise leave the map
+# "building", and every press refused, until the service restarts.
+MAP_LABEL_TIMEOUT = 300.0
+
+
 class StudyService:
     def __init__(
         self,
@@ -53,6 +72,7 @@ class StudyService:
         self.agent = agent
         self.today = today
         self._tasks: set[asyncio.Task[None]] = set()
+        self.map_label_timeout = MAP_LABEL_TIMEOUT
 
     # --- starting work -------------------------------------------------------
 
@@ -206,6 +226,159 @@ class StudyService:
             sdk_session_id=result.sdk_session_id,
             sdk_cost_usd=max(total, before),
         )
+
+    # --- the mind map made from the marks ------------------------------------
+    # He decides what goes on the map by marking passages; the model only writes the
+    # keywords, in a short request of its own that neither joins the conversation nor
+    # makes the session busy. Everything else is decided here, from the marks alone.
+
+    def _map_marks(self, session_id: str) -> list[sqlite3.Row]:
+        """The marks a map is made of: marked text, not pen strokes."""
+        return [
+            m for m in store.marks(self.conn, session_id)
+            if m["kind"] == "text" and m["quote"].strip()
+        ]
+
+    @staticmethod
+    def _map_data(row: sqlite3.Row | None) -> dict[str, Any] | None:
+        if row is None:
+            return None
+        try:
+            data = json.loads(row["data"])
+        except ValueError:
+            return None
+        return data if isinstance(data, dict) else None
+
+    def build_map(
+        self,
+        session_id: str,
+        page_order: Iterable[int] = (),
+        headings: Mapping[int, Mapping[str, Any]] | None = None,
+    ) -> dict[str, Any]:
+        """Make the session's map, or bring it up to date with the marks. What can be decided
+        at once is saved and returned at once; new keywords follow in the background.
+        Nothing here waits, so two presses in a row cannot both start one."""
+        session = store.get_session(self.conn, session_id)
+        if session is None:
+            raise SessionNotFound(session_id)
+        row = store.get_map(self.conn, session_id)
+        if row is not None and row["status"] == "building":
+            raise MapBusy("Still writing the keywords of the map.")
+        for mark_id, heading in (headings or {}).items():
+            store.set_mark_heading(self.conn, session_id, int(mark_id), dict(heading), commit=False)
+        self.conn.commit()  # once, not once per mark
+        marks = self._map_marks(session_id)
+        if not marks:
+            raise NoMarks("Mark some passages first: the map is made from your marks.")
+
+        built_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        data, pending = markmap.plan(self._map_data(row), marks, list(page_order), built_at)
+        status, error = "ready", None
+        if pending and self.settings.study_map_labels == "ai":
+            try:
+                self._check_budget()
+            except costs.BudgetExceeded:
+                error = MAP_BUDGET
+            else:
+                status = "building"
+        store.save_map(self.conn, session_id, data, status, error)
+        if status == "building":
+            task = asyncio.create_task(self._label_map(session_id, markmap.batches(pending)))
+            self._tasks.add(task)
+            task.add_done_callback(self._tasks.discard)
+        return markmap.assemble(data, marks, session["title"], status, error)
+
+    async def _label_map(self, session_id: str, batches: list[list[tuple[str, Any]]]) -> None:
+        error: str | None = None
+        try:
+            error = await self._write_labels(session_id, batches)
+        except AgentError as exc:
+            error = str(exc) + MAP_RETRY
+        except asyncio.TimeoutError:
+            log.warning("Mind map keywords: no answer after %.0f s", self.map_label_timeout)
+            error = MAP_SLOW
+        except Exception:  # noqa: BLE001 - a background task must always leave a final status
+            log.exception("Mind map keywords crashed")
+            error = "Something went wrong on the server." + MAP_RETRY
+        # Always ends ready: the map is usable with first words where keywords are missing.
+        if store.get_session(self.conn, session_id) is None:
+            return  # deleted meanwhile, with its map
+        data = self._map_data(store.get_map(self.conn, session_id))
+        if data is not None:
+            store.save_map(self.conn, session_id, data, "ready", error)
+
+    async def _write_labels(
+        self, session_id: str, batches: list[list[tuple[str, Any]]]
+    ) -> str | None:
+        """Ask for the keywords batch by batch, saving each batch's as soon as it comes.
+        Returns the error to show, if any."""
+        model = self.settings.study_map_model or self.choice()[0]
+        effort = self.settings.study_map_effort
+        missing = False
+        for batch in batches:
+            data = self._map_data(store.get_map(self.conn, session_id))
+            if data is None:
+                return None
+            # Marks may be added or deleted while the keywords are written.
+            prompt, id_map = markmap.label_prompt(batch, data, self._map_marks(session_id))
+            if not id_map:
+                continue
+            try:
+                self._check_budget()
+            except costs.BudgetExceeded:
+                return MAP_BUDGET
+            result = await asyncio.wait_for(
+                self.agent.label(prompt, schema=markmap.LABEL_SCHEMA, model=model, effort=effort),
+                self.map_label_timeout,
+            )
+            if store.get_session(self.conn, session_id) is None:
+                return None
+            usage = result.usage or {}
+            costs.record_amount(
+                self.conn,
+                day=self.today(),
+                job=MAP_JOB_NAME,
+                model=costs.plan_model(result.model) if result.plan else result.model,
+                cost_usd=result.cost_usd,
+                input_tokens=int(usage.get("input_tokens") or 0),
+                output_tokens=int(usage.get("output_tokens") or 0),
+                cache_read_tokens=int(usage.get("cache_read_input_tokens") or 0),
+                cache_write_tokens=int(usage.get("cache_creation_input_tokens") or 0),
+            )
+            current = self._map_data(store.get_map(self.conn, session_id))
+            if current is None:
+                return None
+            labelled, done = markmap.apply_labels(current, result.data, id_map)
+            if len(done) < len(id_map):
+                log.warning("Mind map keywords: %d of %d unusable", len(id_map) - len(done), len(id_map))
+                missing = True
+            store.save_map(self.conn, session_id, labelled, "building")
+        return MAP_PARTLY if missing else None
+
+    def get_map(self, session_id: str) -> dict[str, Any] | None:
+        """The session's map as it stands, with the marks' text, notes and colours of now."""
+        session = store.get_session(self.conn, session_id)
+        if session is None:
+            raise SessionNotFound(session_id)
+        row = store.get_map(self.conn, session_id)
+        data = self._map_data(row)
+        if row is None or data is None:
+            return None
+        return markmap.assemble(
+            data, self._map_marks(session_id), session["title"], row["status"], row["error"]
+        )
+
+    def map_summary(self, session_id: str) -> dict[str, Any] | None:
+        """For the session's JSON: enough to label the button without fetching the map."""
+        row = store.get_map(self.conn, session_id)
+        data = self._map_data(row)
+        if row is None or data is None:
+            return None
+        return {
+            "status": row["status"],
+            "built_at": data.get("built_at") or "",
+            "new_marks": markmap.new_marks(data, self._map_marks(session_id)),
+        }
 
     async def wait_idle(self) -> None:
         """Wait for all running turns (used at shutdown and in tests)."""

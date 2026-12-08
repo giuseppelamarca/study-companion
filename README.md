@@ -222,7 +222,8 @@ After pulling a new version (`git pull`), update the extension on each computer:
 `chrome://extensions` and press the reload arrow on the Study Companion card. Then reload
 the pages you have open, so they get the new page scripts (marks and ink); the panel also
 adds them to a page when you open that page's session. The version on the card shows which
-one you run (0.4.0 brought marks, 0.5.0 the pen, 0.6.0 saved copies and PDFs). 0.6.0 adds
+one you run (0.4.0 brought marks, 0.5.0 the pen, 0.6.0 saved copies and PDFs, 0.6.6 the
+mind map made from the marks). 0.6.0 adds
 the `debugger` permission, which printing a tab to PDF needs; Chrome may list it as "Access
 the page debugger backend".
 
@@ -250,9 +251,9 @@ browser's Custom Highlight API, so the page itself is never changed.
 The session view in the side panel lists the marks under "Marks", in page order. Click a
 mark to scroll the page to it; each one can get a note, a different colour, a question
 ("Ask" sends the passage like a selection) or be deleted. A mark whose text is no longer
-on the page stays in the list, shown as not found. Every "More detail", question and mind
-map sends the marked passages and their notes along, so the answers lean on what you
-found important.
+on the page stays in the list, shown as not found. Every "More detail" and question sends
+the marked passages and their notes along, so the answers lean on what you found
+important. The mind map is made from the marks themselves (see below).
 
 How a mark is found again: it is stored as the exact text plus about 60 characters before
 and after it. On each visit the page text is searched for the quote, and where it appears
@@ -265,6 +266,47 @@ To know whether a page has a session, the extension fetches the list of studied 
 not told every page you open. Marks of one page live in `study_marks` in the database,
 with a `kind` (`text` or `ink`) and a JSON `anchor`; deleting a session deletes its marks
 and ink.
+
+### The mind map
+
+The mind map is made from your marks: you choose what goes in it by marking, and the model
+only names things. Press "Mind map" in the session (side panel or iPad page):
+
+- In the middle: the session's title.
+- Around it: the headings your marked passages are under, in page order, each named by a
+  keyword ("Image token cost: Calculate before you commit" becomes "Image token cost").
+  Hover over one for the whole heading.
+- Under each heading: its marked passages, in page order, each named by a keyword taken
+  from the passage, in the colour you marked it in. Hover over one (or tap it, on the
+  iPad) for the whole marked text and your note. Click it to go to the passage on the page
+  or, when it is not there, on the copy (a passage on neither says so).
+- Passages with no heading found above them go under "Other marks", at the end.
+
+Press it again later in the session ("Update map", or "Update map (2 new)" when you have
+marked more since): new marks are added in their place, deleted marks are gone (at once,
+without pressing), and keywords already written stay as they are, so the map never
+reshuffles. Notes and colours always show as they are now. The map appears at once with the
+first words of each passage, and the keywords follow a few seconds later ("Writing
+keywords…"); you can keep asking questions meanwhile. In the side panel the map sits
+between the marks and the conversation, with a small picture ("Open full size" opens it in
+a tab: drag, zoom, click a passage to read it and "Show the passage"); on the iPad it is a
+list of headings to open, and a tap on a passage shows it in full with "Open in the PDF".
+
+The heading of a passage is found when you mark it: the nearest heading above it on the
+page (h1 to h6 or an ARIA heading), else a short line above it in bold or in larger type;
+headings that are hidden (another screen of a course) are passed over, and so is what sits
+in a menu, a sidebar, a button or a row of tabs, and a frame with no
+heading of its own takes the one above the frame when it is of the same site. On the saved
+copy, the PDF's larger lines count as headings. Marks made before 0.6.6 get their heading
+the first time you press "Mind map" with their page or copy open. Marks made on the iPad
+copy keep the PDF's headings; the order there is the order you marked in.
+
+The keywords are written by the model chosen in Settings, at low effort, in a short request
+of its own: it is not part of the conversation and costs little (a few marks per update;
+the first map of a long session is one or two requests). They are in the language of the
+passage. With no marks yet, the button explains how to mark, and offers "Draft a map from
+the conversation instead": the older map, drawn by the model from the whole conversation,
+which shows as a message. Maps drawn that way before still open in the conversation.
 
 ### The pen
 
@@ -436,8 +478,10 @@ Safari on the iPad cannot run the extension, so the mini PC serves a page for it
 `http://192.168.68.134:8765/study`), also reached from the "Study" tab of the words page.
 Add it to the Home Screen from the Share menu if you like.
 
-- The list of your study sessions. Open one to read its conversation (the mind map as an
-  outline), ask a question, or press "More detail" or "Mind map", as in the side panel.
+- The list of your study sessions. Open one to read its conversation, ask a question, or
+  press "More detail" or "Mind map", as in the side panel. The mind map of your marks is a
+  list of headings; tap a passage for its whole text, your note and "Open in the PDF" (or
+  "Open in the copy").
 - "Open the web page" opens the page the session was made from in a new tab (a session of
   a PDF from the iPad has none).
 - "Open the PDF" or "Open saved copy" shows the session's saved copy in the same viewer as
@@ -508,6 +552,11 @@ All in `.env`; see `.env.example` for the full list.
   plan are logged too, marked `(plan)`, at what they would cost on the API, but they are
   never capped and never count toward it: the plan bills nothing per request, and the
   worst case is reaching the plan's usage limit.
+- `STUDY_MAP_LABELS` (default `ai`): `off` names the mind map's headings and passages by
+  their first words and never asks the model.
+- `STUDY_MAP_MODEL` (default empty: the study model chosen in Settings) and
+  `STUDY_MAP_EFFORT` (default `low`): the model and effort that write the mind map's
+  keywords.
 - `CLAUDE_FALLBACKS` (default `on`). If the model declines a request for policy reasons,
   the API retries it on Anthropic's recommended fallback model. This is a beta feature;
   set it to `off` to use only the stable Messages endpoint.
@@ -538,8 +587,10 @@ undo, the eraser, clicks going through the ink with draw mode off, ink after a r
 in a narrower window, the panel's list, Draw button and sessions that open their page,
 saving a copy (printing the tab to PDF), the whole page in the copy (an app shell, nested
 boxes, frames of the same site and of another, lazy pictures, fixed and sticky headers, and
-the page as it was afterwards), the copy viewer with marks and ink on it and its zoom, and
-studying a PDF. It runs entirely in Docker against a throwaway server with seeded
+the page as it was afterwards), the copy viewer with marks and ink on it and its zoom,
+studying a PDF, and the mind map: headings kept with new marks (h2, role=heading, bold or
+larger lines, frames, the copy's PDF), the map of a lesson like the one in the screenshot,
+its tooltips, going to a passage, and an update that keeps the keywords. It runs entirely in Docker against a throwaway server with seeded
 sessions, never the real one, and needs the image (`docker compose build web`) and
 `ghcr.io/puppeteer/puppeteer`.
 
@@ -547,5 +598,8 @@ sessions, never the real one, and needs the image (`docker compose build web`) a
 an iPad (touch, a pen with pressure, both orientations) and reached by a host name so it is
 not a secure context, like plain http on the home network: the list, a session, notes and
 colours, the copy viewer with marks, notes, the pen, finger and palm, a refused save,
-"Ask", uploading a PDF, 44-pixel controls, and no errors, blocked content or outside
-requests. Run one of the two at a time.
+"Ask", the mind map (tap a passage, "Open in the PDF", an update, a deleted mark),
+uploading a PDF, 44-pixel controls, and no errors, blocked content or outside requests.
+`tests/web/webkit.sh` runs the main iPad checks in WebKit. In all three the throwaway
+server writes the mind map's keywords with a fake model (`tests/browser/fake_model.py`),
+which writes down what it was asked. Run one at a time.
