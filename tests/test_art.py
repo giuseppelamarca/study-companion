@@ -188,3 +188,10 @@ def test_every_allowed_sound_exists_in_the_page_synthesiser():
 
     assert keys("EFFECTS") == set(art.EFFECTS)
     assert keys("AMBIENCES") == set(art.AMBIENCES)
+
+
+def test_the_cartoon_builds_one_picture_instead_of_a_relay():
+    rules = " ".join(art.ART_SYSTEM_PROMPT.split())
+    assert "part of the main character" in rules
+    assert "not a relay" in rules
+    assert "sets off the next" not in rules

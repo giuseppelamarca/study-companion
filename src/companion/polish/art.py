@@ -44,12 +44,14 @@ its spoken chunks, and each chunk has a keyword they already know that sounds li
 The request lists the chain in order. The cartoon acts out the story in beats:
 1. Setup (about 1 s): the place and the main character pop in.
 2. One beat per keyword, in the order given (about 1.5 s each): the thing named by the
-   keyword arrives in the most exaggerated way you can think of (crashing through,
-   zooming in, falling from the sky, growing huge), with a big comic burst or speech
-   bubble showing the keyword in capitals and, small underneath, the Polish chunk it
-   stands for. Each keyword hits, carries or sets off the next, so the beats are one
-   chain of events. Give each keyword's bubble its own bright colour.
-3. Punchline (about 2 s): the twist that shows the meaning of the Polish word, with a
+   keyword joins that one scene as part of the main character (something it is,
+   wears, eats, rides, holds or does), popping on in the most exaggerated way you can
+   think of (zooming in, growing huge, landing with a bounce), with a big comic burst or
+   speech bubble showing the keyword in capitals and, small underneath, the Polish
+   chunk it stands for. The beats build up one picture; they are not a relay where each
+   keyword knocks into the next. Give each keyword's bubble its own bright colour.
+3. Punchline (about 2 s): the main character acts out the meaning of the Polish word,
+   pushed to a joke (an exaggeration, a reversal, a ridiculous consequence), with a
    strong reaction (jaw drop, tears flying, hearts, stars, shaking).
 4. Banner: the whole Polish word drops into a banner along the bottom with a bounce,
    each chunk coloured like its keyword's bubble, so the eye links every sound to its

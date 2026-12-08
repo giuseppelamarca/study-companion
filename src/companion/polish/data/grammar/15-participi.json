@@ -59,12 +59,12 @@
       "chain": [
         {
           "part": "-ący",
-          "keyword": "BONZI",
+          "keyword": "BRONCIO",
           "stands_for": "«che sta facendo», participio attivo"
         }
       ],
-      "story": "Su un tram che sfreccia, tre BONZI leggono ad alta voce un rotolo lunghissimo e non si fermano nemmeno alle curve. Il controllore, furioso, deve trovare chi ha disturbato: non quelli che dormono, non quelli che mangiano, ma quelli CHE leggono! E li indica col dito, uno per uno.",
-      "art_direction": "Inside a speeding tram, comic style. Setup: passengers sleeping, eating, chatting. Beat 1: three bald monks (BONZI) read aloud from an endless scroll that unrolls down the aisle, swaying in the curves without stopping. Punchline: an angry ticket inspector skips the sleepers and the eaters and points straight at the reading monks; a label over them: 'the ones WHO are reading'.",
+      "story": "Il capufficio ha un BRONCIO eterno e non ricorda il nome di nessuno: chiama la gente da quello che sta facendo. Prende la scritta «czytają», leggono, ci incolla un -cy e la appunta sulla giacca di chi legge: «Ty, czytający!». A quello che dorme sulla tastiera: «śpią» + -cy, «Ty, śpiący!». Ma appena il lettore chiude il libro, il cartellino gli cade da solo: non sta più leggendo. Alle cinque si addormenta il capo, e tutto l'ufficio, in fila, gli appunta sulla giacca un «śpiący» a testa.",
+      "art_direction": "Open-plan office, one central boss with an enormous sulky pout. On the wall, word signs 'czytają' and 'śpią'. He sticks a '-cy' sticker onto 'czytają' and pins the tag 'czytający' on a clerk reading a book, then 'śpiący' on a clerk asleep on his keyboard. The reader closes his book and his tag drops to the floor by itself. Punchline, 5 p.m.: the boss is asleep at his desk, still pouting, and the whole office queues to pin 'śpiący' tags all over his jacket.",
       "banner": "oni czytają → czytający",
       "examples": [
         {
@@ -210,8 +210,8 @@
           "stands_for": "dai verbi in -nąć, -ąć e dai monosillabi"
         }
       ],
-      "story": "Un'ANITRA scrive una lettera, la chiude con il becco e la lancia in groppa a un PONY. Il PONY parte al galoppo e la consegna dritta in bocca a una TIGRE, che sbatte la porta della tana. Lettera scritta, consegnata, porta chiusa: tutto già FATTO, e la lettera ha solo subito.",
-      "art_direction": "Farmyard to jungle, bright colours. Setup: a duck (ANITRA) at a tiny desk writes a letter and seals it with its beak. Beat 2: it tosses the letter onto a galloping pony (PONY). Beat 3: the pony delivers it into the mouth of a tiger (TIGRE), who slams the den door. Punchline: three stamps appear one after another on screen: 'napisany', 'doręczony', 'zamknięty': everything already DONE to the letter.",
+      "story": "Al circo si esibisce un mostro a tre teste che mangia verbi e li sputa già fatti. Ma ogni testa guarda solo la coda dell'infinito. La testa di ANITRA si prende quelli in -ać ed -eć: ingoia «napisać», starnazza, e sputa «napisany», scritto. La testa di PONY vuole quelli in -ić e -yć: mastica «zrobić» e nitrisce «zrobiony», fatto. La testa di TIGRE azzanna quelli in -nąć e -ąć: ingoia «zamknąć» e... clac, le si chiude la bocca: «zamknięty», chiuso. Le altre due teste si guardano e applaudono: finalmente un po' di silenzio.",
+      "art_direction": "Circus ring, one three-headed monster in a sequinned costume: a duck head, a pony head, a tiger head. Word cards fly in and each head grabs only the ones whose tail matches: the duck catches '-ać / -eć' ('napisać') and spits out 'napisany'; the pony catches '-ić / -yć' ('zrobić') and neighs 'zrobiony'; the tiger catches '-nąć / -ąć' ('zamknąć'). Punchline: the tiger head's jaws snap shut with a padlock, label 'zamknięty', while the duck and pony heads applaud in relief.",
       "banner": "-any · -ony · -ty",
       "examples": [
         {
@@ -535,17 +535,17 @@
       "chain": [
         {
           "part": "-wszy",
-          "keyword": "VASCELLO",
+          "keyword": "FASCIA",
           "stands_for": "dopo vocale: przeczytał → przeczytawszy"
         },
         {
           "part": "-łszy",
-          "keyword": "USCIO",
+          "keyword": "USCITA",
           "stands_for": "dopo consonante: wyszedł → wyszedłszy"
         }
       ],
-      "story": "Un VASCELLO pirata entra a vele spiegate in salotto e getta l'ancora sul tappeto. Il capitano finisce con calma di arrotolare ogni vela e solo DOPO, a lavoro concluso, sfonda a spallate un minuscolo USCIO ed esce. Prima una cosa finita, poi l'altra.",
-      "art_direction": "Cosy living room, slapstick. Setup: grandma knitting. Beat 1: a pirate galleon (VASCELLO) sails through the wall and drops anchor on the carpet. Beat 2: the captain slowly rolls up every sail; a big green tick appears: DONE. Beat 3: only then he bursts through a tiny wooden door (USCIO) and walks out. Punchline: two numbered arrows on screen, 1 = sails rolled up (finished), 2 = out the door: first one action completed, then the next.",
+      "story": "Al museo suona la chiusura, ma la mummia è pignolissima: mai due cose insieme. Prima si srotola tutta la FASCIA, la riavvolge stretta, ci fa pure il fiocco: zwinąwszy, finito. Solo DOPO, la stessa mummia si avvia verso l'USCITA: wyszedłszy, è fuori, sul marciapiede. Il guardiano la guarda passare e sbianca: dentro le bende non c'era nessuno, e verso la porta fluttua da solo un rotolo col fiocco. Prima un'azione finita, poi l'altra, e chi le fa è sempre lo stesso soggetto: anche quando non si vede.",
+      "art_direction": "Egyptian hall of a museum at closing time, one central fussy mummy. Step 1: she unwinds her whole bandage and rolls it up tight with a bow; a big green tick: DONE ('zwinąwszy'). Step 2: only then she heads for the green EXIT sign ('wyszedłszy'). Punchline: the guard with the keys goes pale: there is nobody inside the bandages, just the rolled bandage with a bow floating out of the door by itself.",
       "banner": "przeczytał → przeczytawszy",
       "examples": [
         {

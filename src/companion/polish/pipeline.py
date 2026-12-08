@@ -65,38 +65,53 @@ The keyword chain (sound_parts):
   and ą are nasal (em, en, om, on). A keyword may be longer than its chunk when it begins
   with the chunk's sound or carries it in its stressed syllable (ka -> CAne). Say chunk
   and keyword in your head: if a listener would not hear the likeness, choose another.
-- Each keyword is concrete and easy to picture (an object, an animal, a food, a person),
-  never abstract, and none is a translation or a near-synonym of the meaning, which
-  would only confuse.
+- Each keyword is an everyday word the learner knows instantly, the kind a child uses
+  (cane, letto, pizza, treno), and concrete enough to draw. Never a rare, literary,
+  technical, regional or foreign word (not CELLO, DARDO, GIUTA), and never a translation
+  or near-synonym of the meaning, which would only confuse.
 - Polish stresses the last-but-one syllable; give that chunk's keyword the biggest role.
 - Every keyword is heard in the cartoon: it is spoken aloud when it appears.
+- When the request lists keywords other cards already use, give the same chunk a
+  different keyword in a new word, or the cards blur together (u- as UVA in three unrelated
+  words). Keep a listed keyword only when the chunk is the same prefix or root with the
+  same meaning (prze- in two prze- verbs). Within one answer, too, no two words share a
+  keyword for the same chunk.
 
-The story must make the meaning unmistakable. These are the rules of the keyword method:
-- Order: the keywords appear in the story in the same order as their chunks, each one
-  causing, carrying or crashing into the next, so the story is one chain of events and
-  not a list.
-- Interaction: the keyword things cause, suffer or perform the meaning. Things that
-  merely stand side by side are forgotten.
-- The meaning is the outcome of the scene, its punchline, and it is exactly that
-  meaning, not a neighbour of it. Check every scene: if someone saw only the cartoon,
-  with no words, which one word would they say it shows? If the answer is not the
-  translation (for example "scared" instead of "hesitant", "poor" instead of "stingy",
-  "sad" instead of "relieved"), change the scene until it is.
-- For an abstract word, use the most recognisable everyday situation or body language
-  of that meaning and exaggerate it (hesitating: stepping forward and back at the
-  edge; relief: a huge sigh after the danger has passed; stingy: one crumb served to
-  hungry guests while the money stays locked away).
+The story is ONE absurd picture with a punchline, and the picture is the meaning:
+- One scene, one moment, one central figure or machine that is absurd in itself (a
+  grape the size of a car, a cow on the high diving board). Every keyword is part of
+  that figure: something it is, wears, eats, rides, holds or does. A keyword is never a
+  prop that walks on only to carry its sound.
+- No relay. Never "A bumps into B, which falls on C, and so...". Chains of cause and
+  effect are forgotten; one strong image is not.
+- What the figure does IS the meaning: describing the picture must be saying the
+  translation. If someone saw only the cartoon, with no words, which one word would they
+  say it shows? If it is not the translation (for example "scared" instead of
+  "hesitant", "poor" instead of "stingy", "sad" instead of "relieved"), change the scene.
+- For an abstract word, use the most recognisable body language or everyday situation
+  of that meaning and blow it up (hesitating: one hoof forward and back at the edge of
+  the diving board; stingy: one crumb served to hungry guests, the money padlocked).
+  Make it physical: impossible size or number, motion, a strong reaction.
 - If the word has several meanings, build the scene on the first and most common one,
   and list that one first in the translation.
-- Make it absurd, exaggerated and physical: impossible size or number, motion,
-  collisions, and a strong emotional reaction (panic, triumph, embarrassment, delight,
-  disgust). Humour and surprise are what make it stick.
-- One chain of events with one clear twist at the end, not a list of details. Two or
-  three short sentences.
-- Write every keyword in CAPITALS inside the story.
-An animator turns each story into a cartoon of six to ten seconds with sound: the setup,
-one beat per keyword in order, and a punchline that shows the meaning. So the story has
-to be something that can be seen and acted out without words.
+- End on a punchline: an exaggeration, a reversal, a bit of cheek or a ridiculous
+  consequence, the kind of joke an adult grins at. Never a polite ending ("and everyone
+  was happy", "so he went home"). No pun that needs explaining, nothing crude.
+- Two or three short sentences, the keywords in the same order as their chunks, every
+  keyword in CAPITALS inside the story.
+
+A miniature to show the shape (an illustration only, not a card to copy):
+- Good, leniwy (lazy), LE + NI + WY -> LEONE, NIDO, VINO: "Un LEONE enorme sta sdraiato
+  in un NIDO e apre la bocca perché un passerotto gli versi il VINO. Quando il nido
+  prende fuoco, non si alza: chiede al passerotto di soffiare più forte." One figure,
+  every keyword is his, and the ending is laziness pushed to the absurd.
+- Bad, same word: "Un LEONE inciampa in un NIDO, che cade in una botte di VINO, e tutti
+  diventano pigri." A relay, and the meaning is only said, never shown.
+
+The art direction (image_prompt) draws that same scene: the central figure appears, each
+keyword shows up on it in order, and the punchline acts out the meaning. An animator
+turns it into a cartoon of six to ten seconds with sound, so it has to be something that
+can be seen and acted out without words.
 
 Choosing words:
 - The request gives the learner's level (CEFR, A1 to C1). Choose words that belong to that
@@ -185,16 +200,58 @@ def note_pool_failures(conn: sqlite3.Connection, words: list[str]) -> None:
     db.set_setting(conn, POOL_FAILURES_KEY, json.dumps(failures, ensure_ascii=False))
 
 
+# At most this many keywords already in use are listed in a request (the newest cards'
+# first): enough to steer away from reuse, small enough to keep the request short.
+MAX_USED_KEYWORDS = 60
+
+
+def used_keywords(conn: sqlite3.Connection, exclude: set[str] | frozenset[str] = frozenset()) -> list[str]:
+    """The keywords the learner's cards already use, as "chunk = KEYWORD (word, word)".
+
+    `exclude` are words whose cards are being written again: their old keywords are about
+    to be replaced, so they are free for them. Newest cards first up to the cap, then
+    sorted by chunk so the same chunk's keywords sit together.
+    """
+    skip = {db.normalize_word(w) for w in exclude}
+    users: dict[tuple[str, str], list[str]] = {}
+    for word, chain in db.keyword_chains(conn):
+        if word in skip:
+            continue
+        for link in chain:
+            part = str(link.get("part", "")).strip().lower()
+            keyword = str(link.get("keyword", "")).strip().upper()
+            if not part or not keyword:
+                continue
+            key = (part, keyword)
+            if key not in users:
+                if len(users) >= MAX_USED_KEYWORDS:
+                    continue
+                users[key] = []
+            if word not in users[key]:
+                users[key].append(word)
+    return [f"{part} = {keyword} ({', '.join(words)})" for (part, keyword), words in sorted(users.items())]
+
+
+def used_keywords_note(used: list[str]) -> str:
+    return (
+        "Keywords other cards already use (chunk = KEYWORD, then the words that use it). "
+        "Give these chunks different keywords in these cards, unless the chunk is the same "
+        "prefix or root with the same meaning:\n" + "; ".join(used)
+    )
+
+
 def build_request(
     count: int,
     known: list[str],
     settings: Settings,
     level: str = db.DEFAULT_LEVEL,
     assigned: list[dict[str, str]] | None = None,
+    used: list[str] | None = None,
 ) -> str:
     """The user message: today's target, the learner's level and languages, known words.
 
     `assigned` are words taken from the pool: Claude writes their cards instead of choosing.
+    `used` are the keywords other cards already use (see used_keywords).
     """
     parts = [
         f"Save {count} new Polish word card{'s' if count != 1 else ''} for today.",
@@ -223,6 +280,8 @@ def build_request(
         )
         if count > len(assigned):
             parts.append(f"Choose the remaining {count - len(assigned)} yourself.")
+    if used:
+        parts.append(used_keywords_note(used))
     return "\n\n".join(parts)
 
 
@@ -294,7 +353,8 @@ def generate_cards(
         {
             "role": "user",
             "content": build_request(
-                count, db.known_words(conn), settings, db.get_level(conn), assigned
+                count, db.known_words(conn), settings, db.get_level(conn), assigned,
+                used_keywords(conn),
             ),
         }
     ]
@@ -402,7 +462,8 @@ def generate_cards_on_plan(
         assigned = pick_from_pool(conn, missing, skip=stuck)
         allowed = {w["polish"] for w in assigned} if len(assigned) >= missing else None
         prompt = build_request(
-            missing, db.known_words(conn), settings, db.get_level(conn), assigned
+            missing, db.known_words(conn), settings, db.get_level(conn), assigned,
+            used_keywords(conn),
         )
         if rejected:
             prompt += "\n\nThese earlier cards were rejected:\n- " + "\n- ".join(rejected)
@@ -543,6 +604,8 @@ def remake_cards(
         listed = "\n".join(
             f"- {r['polish']} ({r['part_of_speech']}): {r['translation']}" for r in todo.values()
         )
+        # The words being remade may keep their own old keywords; every other card's apply.
+        used = used_keywords(conn, exclude=set(todo))
         prompt = "\n\n".join(
             [
                 f"Write new cards for these {len(todo)} Polish words, which the learner is "
@@ -554,6 +617,7 @@ def remake_cards(
                 f"{settings.mnemonic_languages}.",
             ]
             + (["These earlier cards were rejected:\n- " + "\n- ".join(rejected)] if rejected else [])
+            + ([used_keywords_note(used)] if used else [])
         )
         if settings.polish_backend == "subscription":
             try:

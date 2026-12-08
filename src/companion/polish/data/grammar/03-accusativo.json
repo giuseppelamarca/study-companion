@@ -73,8 +73,8 @@
         { "part": "ten", "keyword": "TENDA", "stands_for": "maschile inanimato: resta ten (ten stół)" },
         { "part": "to", "keyword": "TOPO", "stands_for": "neutro: resta to (to okno)" }
       ],
-      "story": "Un vento furioso strappa una TENDA da campeggio e la fa rotolare giù per la collina, dritta addosso a un TOPO che sta facendo il bagno. Il topo esce dalla tenda arrotolata, si scrolla, si guarda allo specchio: stesso pelo, stessa coda, tutto IDENTICO a prima. Le cose ricevono il colpo ma non cambiano forma.",
-      "art_direction": "Green hill, windy day, comic mood. Setup: a camping tent pegged on a hilltop. Beat 1: a gust rips the tent (TENDA) loose and it rolls down the hill like a ball. Beat 2: it wraps up a mouse (TOPO) taking a bath in a tub. Punchline: the mouse crawls out, looks in a mirror and finds itself exactly the same; a sign shows dom = dom.",
+      "story": "Un gigante annoiato prende tutto a calci e lo annuncia ad alta voce. «Kopię ten namiot!»: la TENDA vola oltre il lago, atterra e si rimonta da sola, ten namiot identico, neanche un picchetto storto. «Kopię to okno!»: la finestrella della casetta di un TOPO schizza sopra i tetti e rientra nel suo telaio, intatta, mentre il topo continua a russare. Allora il gigante tira un calcione al gatto: «Kopię kot!». Il gatto torna indietro come un razzo, gli si pianta sul naso con tutte le unghie e lo corregge: «KOTA, ignorante! Le cose restano tali e quali. Io no».",
+      "art_direction": "One meadow, one bored giant kicking things, each kick with a bubble. 'Kopię ten namiot!': a camping tent (TENDA) flies over the lake and lands pitched and perfect, tag 'ten namiot = ten namiot'. 'Kopię to okno!': the little window of a mouse's house (TOPO) shoots over the roofs and slots back into its frame, the mouse still snoring, tag 'to okno = to okno'. Punchline: 'Kopię kot!': the cat shoots back, claws in the giant's nose, correcting him with a red-pen bubble 'KOTA, ignorante!'.",
       "banner": "co? dom = dom · okno = okno",
       "examples": [
         { "pl": "Mam nowy telefon.", "it": "Ho un telefono nuovo.", "highlight": "nowy telefon" },
@@ -272,8 +272,8 @@
         { "part": "na", "keyword": "NAVE", "stands_for": "verso luoghi aperti ed eventi (na pocztę)" },
         { "part": "w", "keyword": "VULCANO", "stands_for": "verso le montagne, giorni, giochi (w góry)" }
       ],
-      "story": "Una DOCCIA impazzita spara un getto così potente che riempie il porto d'acqua e solleva una NAVE da crociera. La nave, spinta dall'onda, parte a tutta velocità VERSO il largo e si schianta contro un VULCANO, che erutta passeggeri e valigie fino in cima. Nessuno sta fermo: tutti vanno da qualche parte.",
-      "art_direction": "Harbour and island, wild adventure mood. Setup: a shower head (DOCCIA) on a pier goes crazy. Beat 1: its jet floods the port. Beat 2: a cruise ship (NAVE) rises on the water and speeds off with a big arrow showing direction. Beat 3: it crashes into a volcano (VULCANO), which erupts passengers up to its top. Punchline: tourists land on the summit cheering; sign: dokąd? na pocztę · w góry.",
+      "story": "Nel bagno dei nonni c'è una DOCCIA che fa l'agente di viaggio: a chiunque entri urla «DOKĄD?», dove vai?, e lo spara via con un getto. Il nonno in accappatoio vola dalla finestra fino al porto e atterra a pancia in giù su una NAVE da crociera: na statek! La nonna, con la cuffia, vola ancora più su e plana tra le montagne, sulla cima di un VULCANO fumante: w góry! Il nonno si sdraia sul ponte e sospira: «Finalmente fermo: jestem na statku». La doccia lo sente da lontano: «Fermo? DOKĄD?», e lo rispara via.",
+      "art_direction": "One bathroom window and the view beyond. A talking shower head with a travel agent's cap and a megaphone bubble 'DOKĄD?' blasts people out: grandpa in a bathrobe flies along an arrow onto a cruise ship (NAVE), bubble 'na statek!'; grandma in a shower cap flies higher onto a smoking volcano among mountains (VULCANO), bubble 'w góry!'. Punchline: grandpa lounging on deck 'jestem na statku' as a new jet arrives with 'DOKĄD?', the arrow starting again: moving towards = accusative.",
       "banner": "dokąd? na pocztę · w góry",
       "examples": [
         { "pl": "Idę na pocztę.", "it": "Vado alla posta.", "highlight": "na pocztę" },
@@ -360,8 +360,8 @@
         { "part": "po", "keyword": "POMODORO", "stands_for": "andare a prendere (idę po…)" },
         { "part": "ponad", "keyword": "PONTE", "stands_for": "più di, oltre (ponad godzinę)" }
       ],
-      "story": "Un'OCA petulante starnazza davanti al banco del mercato e CHIEDE con insistenza un dolce. Il venditore la ignora, così lei va a PRENDERE da sola un POMODORO gigante, lo afferra col becco e scappa via. Inseguita da tutto il mercato, sbatte le ali e vola OLTRE il PONTE, sparendo sopra le nuvole con il bottino.",
-      "art_direction": "Village market by a river, chase comedy. Setup: a stall and a grumpy seller. Beat 1: a pushy goose (OCA) honks and begs at the counter. Beat 2: ignored, she grabs a giant tomato (POMODORO) in her beak. Beat 3: chased by the crowd she flies high over a stone bridge (PONTE). Punchline: she vanishes above the clouds with the tomato: proszę o, idę po, ponad.",
+      "story": "Un'OCA al ristorante batte il becco sul tavolo: «Proszę o chleb!», chiedo il pane. Il cameriere non la degna di uno sguardo. Lei allora si calca in testa un POMODORO come un elmetto e marcia in cucina: «Idę po chleb!», vado a prendermelo da sola. Torna con una pagnotta sotto l'ala, sbatte le ali e decolla oltre il PONTE, più su delle nuvole: ponad chmury! E da lassù, con il becco pieno, starnazza al cameriere: «Proszę o rachunek!».",
+      "art_direction": "One riverside restaurant. A pushy goose (OCA) bangs its beak on the table, bubble 'Proszę o chleb!'; a waiter ignores it. The goose, wearing a tomato (POMODORO) as a helmet, marches into the kitchen, bubble 'Idę po chleb!', and comes out with a loaf under its wing. It takes off over the stone bridge (PONTE) and above the clouds, bubble 'ponad chmury!'. Punchline: from above the clouds, mouth full, it honks down 'Proszę o rachunek!' at the gaping waiter.",
       "banner": "proszę o · idę po · ponad",
       "examples": [
         { "pl": "Proszę o rachunek.", "it": "Il conto, per favore.", "highlight": "o rachunek" },

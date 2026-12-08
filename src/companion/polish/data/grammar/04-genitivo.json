@@ -658,8 +658,8 @@
           "stands_for": "neutri in -nie: pytanie → pytań"
         }
       ],
-      "story": "Un SECCHIO pieno zeppo di libri rotola giù per le scale della biblioteca e si rovescia dentro un'URNA antica, che si spacca in mille pezzi. Dalla polvere spunta un GNOMO bibliotecario, sepolto fino al naso sotto TANTI libri che non riesce più a contarli.",
-      "art_direction": "Old library staircase, dusty light. Setup: a bucket (SECCHIO) overflowing with books teeters on the top step. Beat 1: it tumbles down the stairs spilling books. Beat 2: it crashes into an ancient urn (URNA), which shatters. Beat 3: a little gnome librarian (GNOMO) pops out of the dust. Punchline: the gnome is buried up to his nose in a mountain of books, trying to count them on his fingers: so MANY.",
+      "story": "In bottega, tra un SECCHIO pieno di e di ricambio e un'URNA piena di cappellini, uno GNOMO barbiere taglia la coda alle parole, ma solo se arrivano in tante. Entrano dieci kobieta: zac, dziesięć kobiet. Cinque książka restano «książk», impronunciabili, e lui ci ficca in mezzo una e del secchio: pięć książek. Alle tante szkoła calca sulla o un cappellino dell'urna: wiele szkół. Ai pytanie mozza la coda e la piega in un accento: dużo pytań. Poi entra una kobieta sola e gli porge la nuca. Lo gnomo posa le forbici: «Da sola? Torni con le amiche».",
+      "art_direction": "One barber shop. A gnome barber (GNOMO) with giant scissors; beside him a bucket (SECCHIO) of spare letter e's and an urn (URNA) of tiny hats. Crowds of word-customers: ten 'kobieta' lose their -a: dziesięć kobiet; five 'książka' become 'książk' and he jams in an e: pięć książek; 'szkoła' gets a hat from the urn on the o: wiele szkół; 'pytanie' loses -ie, bent into an accent: dużo pytań. Punchline: a single 'kobieta' sits in the chair; the gnome puts down his scissors and points at the door: 'Da sola? Torni con le amiche'.",
       "banner": "książek · szkół · pytań",
       "examples": [
         {
@@ -1350,8 +1350,8 @@
           "stands_for": "fuori da, provenienza"
         }
       ],
-      "story": "Dalla DOCCIA esce un getto così potente che spara un vecchio OTRE di vino fuori dalla finestra. L'otre atterra in groppa a una ZEBRA, che parte al galoppo: DA casa VERSO la città, e poi di nuovo DALLA città VERSO casa, avanti e indietro senza fermarsi.",
-      "art_direction": "Bathroom then street, energetic. Setup: someone turns on the shower. Beat 1: the shower (DOCCIA) blasts a jet like a fire hose. Beat 2: the jet shoots an old leather wine skin (OTRE) out of the window. Beat 3: it lands on a zebra (ZEBRA) that gallops off. Punchline: the zebra runs between a house and a city skyline with big arrows: FROM home TO town, FROM town TO home.",
+      "story": "Gigi corre in accappatoio VERSO la DOCCIA: do łazienki. Sul rubinetto trova un OTRE gonfio, con un fiocco rosso e un bigliettino: «Da parte della zia, con affetto». Od cioci. Lo stappa, e FUORI dall'otre salta una ZEBRA fradicia, che lo insegue a colpi di zoccolo e lo butta fuori dal bagno: z łazienki! Gigi resta in corridoio, gocciolante. Dentro, la zebra si fa la doccia col suo shampoo e canta. Verso, da qualcuno, fuori da: do, od, z, e dopo tutti e tre il genitivo.",
+      "art_direction": "One bathroom door and corridor. Gigi in a bathrobe runs towards the shower (DOCCIA), arrow 'do łazienki'. On the tap a swollen leather wineskin (OTRE) with a red bow and a tag 'od cioci'. He uncorks it: a soaking zebra (ZEBRA) bursts OUT of it, arrow 'z', and kicks him out of the bathroom, arrow 'z łazienki'. Punchline: Gigi dripping in the corridor, door shut, while behind it the zebra sings in his shower using his shampoo.",
       "banner": "do domu · z pracy · od mamy",
       "examples": [
         {
@@ -1921,7 +1921,7 @@
         },
         {
           "part": "słuchać",
-          "keyword": "SUCCO",
+          "keyword": "SUOCERA",
           "stands_for": "ascoltare"
         },
         {
@@ -1935,8 +1935,8 @@
           "stands_for": "augurare"
         }
       ],
-      "story": "Un gatto ha PAURA di una BACINELLA d'acqua e, saltando all'indietro, rovescia un bicchiere di SUCCO d'arancia su un UCCELLO, che resta in ascolto del gocciolio e ne impara la melodia. Poi vola in cima a un GIRASOLE e la canta al giardino intero: AUGURI a tutti!",
-      "art_direction": "Sunny kitchen garden, musical. Setup: a cat freezes in terror before a basin of water (BACINELLA): FEAR. Beat 1: it leaps back and knocks over a glass of orange juice (SUCCO). Beat 2: the juice soaks a little bird (UCCELLO) that LISTENS to the dripping as music notes form, and LEARNS the tune. Beat 3: it flies to the top of a sunflower (GIRASOLE). Punchline: it sings to the whole garden under a banner of good wishes: WISHING everyone well.",
+      "story": "Il gatto Mruczek ha il terrore dell'acqua, boi się wody, eppure attraversa il lago dentro una BACINELLA, perché a prua è seduta la SUOCERA, che dà ordini, e lui ubbidisce: słucha teściowej. Sulla sua testa un UCCELLO gli insegna a remare, e lui impara a denti stretti: uczy się wiosłowania. Arrivati a riva, la suocera scende, e Mruczek le porge un GIRASOLE col sorriso più largo del mondo: «Życzę mamie zdrowia... e buon ritorno, a nuoto!». Wody, teściowej, wiosłowania, zdrowia: dopo questi verbi, sempre il genitivo.",
+      "art_direction": "One lake, one tiny boat. A cat clinging to the rim of a wash basin (BACINELLA) used as a boat, fur on end, bubble 'boi się wody'. At the bow sits a bossy mother-in-law cat (SUOCERA) pointing the way, bubble 'słucha teściowej'. A little bird (UCCELLO) on his head teaches him to row, bubble 'uczy się wiosłowania'. Punchline: on the shore he hands her a sunflower (GIRASOLE) with a huge grin, bubble 'Życzę mamie zdrowia!', while pointing her firmly back at the water: she swims home. Every bubble ends in a highlighted genitive ending.",
       "banner": "boję się psów!",
       "examples": [
         {

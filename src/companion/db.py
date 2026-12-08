@@ -321,6 +321,25 @@ def cards_without_chain(conn: sqlite3.Connection) -> list[sqlite3.Row]:
     ).fetchall()
 
 
+def keyword_chains(conn: sqlite3.Connection) -> list[tuple[str, list[dict[str, str]]]]:
+    """(word, keyword chain) of every daily card that has a chain, the newest card first.
+
+    A chain that cannot be read is skipped: this only feeds a hint in the next request.
+    """
+    chains = []
+    for row in conn.execute(
+        "SELECT polish, sound_parts FROM words WHERE source = 'daily' AND sound_parts IS NOT NULL "
+        "ORDER BY added_on DESC, id DESC"
+    ):
+        try:
+            chain = json.loads(row["sound_parts"])
+        except ValueError:
+            continue
+        if isinstance(chain, list):
+            chains.append((row["polish"], [p for p in chain if isinstance(p, dict)]))
+    return chains
+
+
 def import_known_words(conn: sqlite3.Connection, words: list[str], today: date) -> int:
     """Add words the learner already knows (no card, no reviews). Returns how many were new."""
     added = 0

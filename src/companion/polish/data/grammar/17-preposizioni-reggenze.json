@@ -83,10 +83,10 @@
       ],
       "chain": [
         { "part": "dokąd?", "keyword": "DOCCIA", "stands_for": "moto, dove vai: accusativo (o do + genitivo)" },
-        { "part": "gdzie?", "keyword": "GELATO", "stands_for": "stato, dove sei: locativo" }
+        { "part": "gdzie?", "keyword": "SPIAGGE", "stands_for": "stato, dove sei: locativo" }
       ],
-      "story": "Una DOCCIA impazzita spara un getto che spinge un pinguino giù per uno scivolo, dritto VERSO il tavolo della cucina. Il pinguino atterra sopra un GELATO gigante e ci resta incollato, FERMO, senza potersi muovere di un millimetro.",
-      "art_direction": "Bathroom then kitchen, frantic then calm. Setup: a shower head (DOCCIA) goes wild. Beat 1: its jet shoots a penguin down a slide, a big arrow shows it moving towards the table. Beat 2: the penguin lands on a giant ice cream (GELATO) and gets stuck. Punchline: split screen, left the flying penguin with an arrow, right the penguin sitting still with a pin on the map: going there versus being there.",
+      "story": "La DOCCIA del lido spara un pinguino come un cannone. In volo il bagnino gli urla «Dokąd?!» e lui, a braccia aperte: «Na plażę!», con una sciarpa a forma di -ę che gli sventola dietro. Atterra sulla più bella delle SPIAGGE e, appena si ferma, la sciarpa si piega e diventa una sdraio a forma di Y. «Gdzie jesteś?» «Na plaży». In volo -ę, fermo -y. Da allora non si alza più, neanche quando lo chiama il Polo Nord: se si muove, la sdraio torna sciarpa.",
+      "art_direction": "Seaside resort, one central penguin. Left: a beach shower fires him through the air like a cannon; the lifeguard shouts 'Dokąd?!', the penguin yells 'Na plażę!' with a scarf shaped like the letter 'ę' flapping behind him. Right: he has landed and the scarf has folded into a deckchair shaped like a big 'Y'; he lies on it in sunglasses: 'Gdzie jesteś?' 'Na plaży'. Punchline: his phone rings with 'POLO NORD' on the screen and he does not move a feather.",
       "banner": "na pocztę → na poczcie",
       "examples": [
         { "pl": "Idę na pocztę.", "it": "Vado alla posta.", "highlight": "na pocztę" },
@@ -165,8 +165,8 @@
         { "part": "o", "keyword": "OCA", "stands_for": "+ loc. «di, su»; + acc. «per, contro»" },
         { "part": "po", "keyword": "POLLO", "stands_for": "+ loc. «dopo, per»; + acc. «a prendere»" }
       ],
-      "story": "Un'OCA chiacchiera senza sosta DI un film, finché le amiche, esauste, le chiedono di andare a prendere il pane. Lei si appoggia al muro, sbuffa e ci manda il POLLO, che torna dopo pranzo trascinando una pagnotta più grande di lui: è andato A PRENDERE il pane.",
-      "art_direction": "Farmyard, comic. Setup: a goose (OCA) talks nonstop to exhausted friends, a speech bubble with a film reel. Beat 1: the friends point at an empty bread basket; the goose leans on a wall and huffs. Beat 2: she sends a small chicken (POLLO) off. Punchline: after lunch the chicken drags back a giant loaf, proud and sweaty: he went TO FETCH the bread.",
+      "story": "Sul divano un'OCA racconta da tre ore il film, o filmie (l'argomento: locativo), e ogni tanto allunga il bicchiere: prosi o wodę (la cosa chiesta: accusativo). Il marito, un POLLO, sbadiglia po obiedzie, dopo pranzo (locativo). Finito il film, lei lo ricomincia dall'inizio. Il pollo si alza, prende il cappello e dice: «Idę po chleb», vado a prendere il pane (accusativo). Sono passati tre anni: lei è ancora al secondo tempo, e il pane non è ancora arrivato.",
+      "art_direction": "Living room, a couple on a sofa: a goose talking nonstop, a film reel in her bubble ('o filmie'), holding out an empty glass ('o wodę'); a chicken husband yawning beside her, a clock showing after lunch ('po obiedzie'). She rewinds the reel to the start. The chicken puts on his hat at the door: 'Idę po chleb'. Punchline: a calendar three years later, cobwebs everywhere, the goose still talking ('part 2'), the chicken's seat empty, no bread.",
       "banner": "po chleb · po obiedzie",
       "examples": [
         { "pl": "Idę po chleb.", "it": "Vado a prendere il pane.", "highlight": "po chleb" },
@@ -289,8 +289,8 @@
         { "part": "na", "keyword": "NAVE", "stands_for": "czekać na, liczyć na, patrzeć na + accusativo" },
         { "part": "o", "keyword": "ORSO", "stands_for": "pytać o, prosić o, dbać o + accusativo" }
       ],
-      "story": "Sul molo una folla aspetta la NAVE da ore, con gli occhi fissi all'orizzonte e le valigie in mano. Quando finalmente attracca, ne scende soltanto un ORSO, che va dritto al bar, fa un inchino e chiede il conto: tutti aspettavano QUALCOSA, e lui chiede QUALCOSA.",
-      "art_direction": "Harbour pier, comic suspense. Setup: a crowd waits impatiently, staring at the horizon, tapping watches. Beat 1: a big ship (NAVE) finally docks with a horn blast. Beat 2: only a bear (ORSO) walks down the gangway. Punchline: the bear bows at the café counter and holds out a paw for the bill; arrows from the crowd to the ship and from the bear to the bill: waiting FOR something, asking FOR something.",
+      "story": "Sul molo una folla aspetta la NAVE: czeka na statek. La nave attracca e cala una passerella a forma di NA: tutti passano di lì, dal verbo alla cosa. Solo un turista italiano va dritto, «czekam statek», e finisce in mare. Dal ponte della nave si affaccia un ORSO con un salvagente a forma di O. Il turista sguazza: «Proszę... pomoc!». L'orso non si muove. «Proszę o pomoc!». Solo allora il salvagente gli piove in testa. In polacco non si va mai dritti: in mezzo c'è na o o, e poi l'accusativo.",
+      "art_direction": "Harbour pier, a crowd waiting with suitcases. The ship lowers a gangway shaped like the letters 'NA', bubble 'czekam na statek'. One Italian tourist walks straight past it ('czekam statek') and falls into the sea. Punchline: a huge bear on deck holds a lifebuoy shaped like a big 'O' and ignores 'Proszę... pomoc!'; only at 'Proszę o pomoc!' does he drop the O onto the tourist's head.",
       "banner": "czekać na co? · prosić o co?",
       "examples": [
         { "pl": "Czekam na autobus.", "it": "Aspetto l'autobus.", "highlight": "na autobus" },
@@ -453,11 +453,11 @@
       ],
       "chain": [
         { "part": "za", "keyword": "ZATTERA", "stands_for": "tra (futuro): za + accusativo" },
-        { "part": "temu", "keyword": "TEMOLO", "stands_for": "fa (passato): dopo l'accusativo" },
+        { "part": "temu", "keyword": "TEMA", "stands_for": "fa (passato): dopo l'accusativo" },
         { "part": "po", "keyword": "POSTINO", "stands_for": "dopo: po + locativo (prima: przed + strum.)" }
       ],
-      "story": "Una ZATTERA sfreccia sul fiume verso il futuro, con un cartello che dice «tra una settimana». La sua onda scaraventa all'indietro un TEMOLO, che vola nel passato, «una settimana fa», e atterra tra le braccia del POSTINO. Il postino lo consegna dopo pranzo, puntualissimo: ogni cosa al suo posto, PRIMA o DOPO.",
-      "art_direction": "River drawn as a timeline with 'past' on the left and 'future' on the right. Setup: a giant arrow of time along the bank. Beat 1: a raft (ZATTERA) zooms right towards the future, sign 'za tydzień'. Beat 2: its wave flings a trout-like grayling (TEMOLO) left into the past, sign 'tydzień temu'. Beat 3: a postman (POSTINO) catches it. Punchline: the postman delivers the fish next to a clock showing just after lunch: BEFORE and AFTER.",
+      "story": "Uno studente fila sul fiume del tempo su una ZATTERA. Sulla prua, davanti a lui, un cartello: «za tydzień: esame», tra una settimana: za sta davanti, come la prua. A poppa, legato a una corda, si trascina nell'acqua il TEMA che doveva consegnare «tydzień temu», una settimana fa: temu sta sempre in coda, dopo la parola, come quel tema fradicio. E dietro a tutti rema un POSTINO, che arriva sempre dopo: po obiedzie, po egzaminie. Quando finalmente lo raggiunge, gli consegna un pacco: il manuale «Come superare l'esame», ordinato un mese prima.",
+      "art_direction": "A river drawn as a timeline, past on the left, future on the right. One central raft with a nervous student: on the bow a sign 'za tydzień: EGZAMIN' pointing right; tied to the stern by a rope, a soggy school essay trails behind, labelled 'tydzień temu'. Behind them a postman rows a tiny boat with an envelope, labels 'po obiedzie', 'po egzaminie'. Punchline: the postman finally hands over a parcel; the student, holding his failed exam paper, unwraps the book 'How to pass the exam'.",
       "banner": "za tydzień · tydzień temu",
       "examples": [
         { "pl": "Wracam za tydzień.", "it": "Torno tra una settimana.", "highlight": "za tydzień" },

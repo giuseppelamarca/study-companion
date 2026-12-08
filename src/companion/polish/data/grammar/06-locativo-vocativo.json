@@ -220,8 +220,8 @@
         { "part": "-ach", "keyword": "ACHILLE", "stands_for": "nome plurale, tutti i generi" },
         { "part": "-ych / -ich", "keyword": "ISCHIA", "stands_for": "aggettivo plurale (-ich dopo k, g)" }
       ],
-      "story": "ACHILLE corre sulla spiaggia, pesta un granchio con il tallone e salta così in alto che vola sopra il mare fino a ISCHIA. Atterra di testa in un albergo, rimbalza in un ristorante, poi in una piscina, poi in un altro albergo ancora. Alla fine c'è un Achille IN ogni posto dell'isola, e tutti salutano.",
-      "art_direction": "Mediterranean summer, slapstick. Setup: a muscular Greek hero (ACHILLE) jogs on a beach. Beat 1: a crab pinches his heel, he leaps high into the sky over the sea. Beat 2: he lands on the island of ISCHIA, bouncing from a hotel roof to a restaurant to a swimming pool to another hotel. Punchline: wide shot of the island with a little Achilles waving from every building at once: being IN many places.",
+      "story": "ACHILLE, zoppicando per il tallone, sbarca a ISCHIA deciso a guarire in un giorno. Così si stende a stella marina su tutte le terme insieme: un braccio in una piscina, una gamba in un'altra, il naso in una grotta, la pancia nei fanghi. La guida lo indica alla comitiva: «Eccolo: w ciepłych basenach, w grotach, w błotach!». Tanti posti, una desinenza sola: -ach per i nomi, come Achille, -ych per l'aggettivo, come Ischia. Dentro c'è tutto Achille. Tranne il tallone, che sporge all'asciutto.",
+      "art_direction": "One thermal spa on Ischia (ISCHIA), seen from above. A huge Greek hero (ACHILLE) sprawled like a starfish across many pools at once: an arm in one hot pool, a leg in another, his nose in a grotto, his belly in a mud bath. A tour guide with a flag points: bubble 'w ciepłych basenach, w grotach, w błotach!', the endings -ach and -ych glowing. Punchline: the only dry part of him is his bandaged heel, sticking out of the water.",
       "banner": "w/na + -ach · -ych / -ich",
       "examples": [
         { "pl": "Lubię chodzić po górach.", "it": "Mi piace camminare in montagna.", "highlight": "po górach" },
@@ -262,8 +262,8 @@
         { "part": "o", "keyword": "OCA", "stands_for": "di, a proposito di" },
         { "part": "po", "keyword": "POLPO", "stands_for": "dopo; in giro per" }
       ],
-      "story": "Un VASO di fiori cade dal balcone e si pianta in testa a un NANO, che barcolla accecato e rotola addosso a un'OCA. L'oca starnazza, spicca il volo e atterra tra i tentacoli di un POLPO, che la abbraccia stretta. Alla fine il polpo sta nel vaso, il nano sta sopra l'oca, e tutta la piazza parla di loro: ognuno è fermo IN un posto.",
-      "art_direction": "Village square, chain-reaction slapstick. Setup: a flowerpot (VASO) wobbles on a balcony. Beat 1: it falls and lands on the head of a dwarf (NANO). Beat 2: the blinded dwarf staggers and crashes into a goose (OCA). Beat 3: the goose flaps up and lands in the arms of an octopus (POLPO) in a fountain. Punchline: everyone frozen in place, octopus IN the pot, dwarf ON the goose, while villagers point and gossip ABOUT them.",
+      "story": "Il fotografo del paese ha otto braccia e prepara la foto di gruppo in piazza: i fiori dentro il VASO, w wazonie; un NANO in piedi sopra, na wazonie; e per far sorridere tutti, fa parlare il paese di un'OCA col cappellino: o gęsi. Poi il POLPO punta l'autoscatto e corre in giro per la piazza, po rynku, a cercarsi un posto. Non lo trova, torna accanto alla macchina, przy aparacie, e click: lui non c'è. Per la rabbia spruzza inchiostro sull'obiettivo. Po zdjęciu tutti corrono a vedere: foto tutta nera, tranne il sorriso del nano.",
+      "art_direction": "One village square, one group photo. An octopus photographer (POLPO) with eight arms arranges it: flowers IN a giant vase (VASO), tag 'w wazonie'; a dwarf (NANO) posing ON top of it, tag 'na wazonie'; villagers chatting ABOUT a goose (OCA) in a little hat, tag 'o gęsi'. The octopus sets the timer and runs AROUND the square, tag 'po rynku', then ends up NEXT TO the camera, tag 'przy aparacie': click, without him. Punchline: AFTER the shot, tag 'po zdjęciu', everyone stares at the print: all black from his ink, except the dwarf's grin.",
       "banner": "w, na, o, po, przy + loc.",
       "examples": [
         { "pl": "Myślę o tobie.", "it": "Penso a te.", "highlight": "o tobie" },

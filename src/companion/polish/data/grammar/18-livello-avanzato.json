@@ -219,8 +219,8 @@
           "stands_for": "inizio di uno stato"
         }
       ],
-      "story": "Una ROSA gigante esplode e i petali volano in tutte le direzioni. Uno atterra su un POMODORO, che si mette a leggere un po' il giornale e poi si stufa. Il pomodoro rotola su un grappolo d'UVA e ne stacca un solo acino, che rimbalza su una ZAPPA: la zappa sbadiglia e si addormenta di colpo. Quattro prefissi, quattro mosse diverse.",
-      "art_direction": "Garden, sunny, slapstick. Beat 1: a giant rose bursts, petals flying everywhere. Beat 2: a petal lands on a tomato wearing glasses, who reads a newspaper for a moment, then yawns and drops it. Beat 3: the tomato rolls into a bunch of grapes and knocks off exactly one grape. Beat 4: the grape bounces off a hoe, which yawns and falls asleep, snoring. Punchline: four arrows show the moves: apart, a little, one piece off, start sleeping.",
+      "story": "Un contadino corteggia la vicina a colpi di regali. Le lancia una ROSA gigante: esplode e i petali si sparpagliano su tutto il paese (roz-). Lei assaggia un po' il POMODORO e lo posa (po-). Dall'UVA stacca un acino solo e gli rende il grappolo (u-). Disperato, lui pianta la ZAPPA in terra e recita un giuramento d'amore di tre pagine: alla seconda riga lei si addormenta, zasnęła. Ma la scrofa dietro il recinto ascolta tutto e alla terza pagina si innamora di lui, zakochała się: za-, l'inizio di uno stato.",
+      "art_direction": "Village square, one central farmer courting his neighbour. He throws a giant rose that bursts, petals scattering over every roof (roz-); she nibbles a tomato a little and puts it down (po-); she plucks one single grape and hands the bunch back (u-). He plants his hoe in the ground and reads a long scroll of love vows. Punchline: the neighbour snores on her bench ('zasnęła') while the sow behind the fence gazes at him with heart-shaped eyes ('zakochała się').",
       "banner": "roz- · po- · u- · za-",
       "examples": [
         {
@@ -707,8 +707,8 @@
           "stands_for": "chi fa (kierowca), maschile in -a"
         }
       ],
-      "story": "Un PASCIÀ grasso e pigro ordina a tutti di mettersi al lavoro. Dal cestino di un PICNIC salta fuori un VIOLONCELLO che suona da solo, così forte da far volare via una PIZZA bollente, che atterra dritta sul turbante del pascià. Alla fine ognuno riceve un cartellino col suo mestiere: chi comanda, chi suona, chi cuoce. CHI FA, ha un nome.",
-      "art_direction": "Oriental palace garden, bright colours. Beat 1: a fat lazy pasha on cushions points and shouts orders. Beat 2: a picnic basket opens by itself. Beat 3: a cello jumps out and plays furiously. Beat 4: the music blasts a hot pizza into the air; it lands on the pasha's turban. Punchline: name tags pop onto each character: boss, musician, cook.",
+      "story": "Un PASCIÀ pigrissimo vuole un PICNIC senza muovere un dito. Schiocca le dita e ogni cosa diventa un lavoratore col cartellino del mestiere: il cestino si rimbocca le maniche, pracownik; il VIOLONCELLO si mette gli occhiali e insegna le tabelline alle formiche, nauczyciel; la PIZZA guida il tappeto volante, kierowca. Una formica gli chiede: «E tu che lavoro fai?». Il pascià si appunta il cartellino più bello, «lekarz», si misura la febbre e si prescrive un mese di riposo.",
+      "art_direction": "Garden picnic on a flying carpet, one central fat lazy pasha on cushions snapping his fingers. Each thing turns into a worker with a name tag: the picnic basket with rolled-up sleeves 'pracownik', a cello with glasses teaching ants times tables at a tiny blackboard 'nauczyciel', a pizza driving the flying carpet 'kierowca'. Punchline: asked by an ant what his job is, the pasha pins on the shiniest tag, 'lekarz', takes his own temperature and writes himself a prescription: one month of rest.",
       "banner": "-arz · -nik · -ciel · -ca",
       "examples": [
         {
@@ -819,7 +819,7 @@
         },
         {
           "part": "-stwo",
-          "keyword": "STIVALE",
+          "keyword": "STUFO",
           "stands_for": "stato, gruppo, neutro (bogactwo)"
         },
         {
@@ -828,8 +828,8 @@
           "stands_for": "nome d'azione (czytanie)"
         }
       ],
-      "story": "Una COSCIA di pollo ringiovanisce di colpo e, piena di giovinezza, salta dentro uno STIVALE d'oro da gran signore. Lo stivale corre in cucina e si tuffa nelle LASAGNE al forno, mentre i cuochi gridano che il cucinare è sacro. Alla fine sulla teglia restano tre cartellini: non più «giovane», «ricco», «cucinare», ma la giovinezza, la ricchezza, il cucinare: qualità e azioni diventate COSE.",
-      "art_direction": "Restaurant kitchen, warm light, absurd. Beat 1: a chicken leg turns young, glowing, doing cartwheels. Beat 2: it leaps into a golden rich man's boot. Beat 3: the boot runs and dives into a tray of lasagne, cooks shout. Punchline: three labels rise from the tray like flags: youth, wealth, cooking, held like objects.",
+      "story": "Al mercato un tizio vende idee in barattolo, ma solo nomi: aggettivi e verbi non si possono incartare. Una vecchia COSCIA di pollo, tutta rughe, compra «młodość», la giovinezza, e torna liscia come un bebè. Un signore STUFO di essere povero compra «bogactwo», la ricchezza, e gli escono monete dalle orecchie. Le LASAGNE comprano «pływanie», il nuotare, e si mettono a fare vasche nel sugo. Poi un bambino chiede un barattolo di «młody». Il venditore scuote la testa: «Quello è un aggettivo, giovane. Prima fallo diventare una cosa, młodość, e poi te lo incarto».",
+      "art_direction": "Market stall, one central merchant selling glass jars with labels that are only nouns. A wrinkled old chicken leg drinks from the jar 'młodość' and turns baby-smooth; a fed-up poor man opens 'bogactwo' and coins pour out of his ears; a tray of lasagne opens 'pływanie' and swims laps in the sauce. Punchline: a child asks for a jar of 'młody'; the merchant shakes his head and points at a sign: 'aggettivi: no'.",
       "banner": "-ość · -stwo · -anie",
       "examples": [
         {
@@ -969,8 +969,8 @@
           "stands_for": "che tende a…"
         }
       ],
-      "story": "Un UOVO di cioccolato rotola fuori da un NIDO e atterra sulla SCHIENA di un cameriere italiano. Il cameriere scivola su un'OLIVA, cade a gambe all'aria e, paziente, non si lamenta nemmeno. Alla fine ogni cosa ha la sua etichetta: di cioccolato, d'uccello, italiano, paziente. I nomi sono diventati qualità di altre cose.",
-      "art_direction": "Italian café terrace, sunny. Beat 1: a chocolate egg rolls out of a bird's nest on a tree. Beat 2: it lands on the back of an Italian waiter carrying a tray. Beat 3: he slips on an olive and falls flat, smiling patiently. Punchline: labels stick onto each thing like price tags: chocolate, bird's, Italian, patient.",
+      "story": "Un cameriere è allergico alla parola «di». Un cliente ordina un succo di frutta: eccì! Dal naso gli schizza un UOVO, che si spacca sul bicchiere e lo etichetta «owocowy». «Che giornata di sole!»: eccì, il NIDO che porta in testa vola via, «słoneczny». «Ma lei, di dov'è?»: eccì, la camicia gli si strappa sulla SCHIENA e sotto c'è scritto «polski». Il cliente, per non farlo più starnutire, mangia un'OLIVA in silenzio e aspetta il conto per un'ora: cierpliwy, paziente. In polacco il «di» non serve: il nome si fa aggettivo.",
+      "art_direction": "Café terrace, one central waiter with a bird's nest on his head, sneezing every time a customer says 'di'. Sneeze 1: an egg flies out and cracks on the juice glass, label 'owocowy'. Sneeze 2: the nest flies off, label 'słoneczny' with a sun. Sneeze 3: his shirt rips at the back, revealing 'polski' written there. Punchline: the customer silently nibbles an olive and waits for the bill for an hour, cobwebs growing, label 'cierpliwy'.",
       "banner": "-owy · -ny · -ski · -liwy",
       "examples": [
         {
@@ -1306,7 +1306,7 @@
       "chain": [
         {
           "part": "ludzie",
-          "keyword": "LUCERTOLA",
+          "keyword": "LUCE",
           "stands_for": "plurale di człowiek"
         },
         {
@@ -1315,8 +1315,8 @@
           "stands_for": "plurale di rok: gli anni"
         }
       ],
-      "story": "Una LUCERTOLA solitaria si guarda allo specchio e di colpo si moltiplica: non è più una, è una folla, e nessuna somiglia all'originale. Per festeggiare bevono LATTE, così tanto e così a lungo che passano gli anni: le barbe arrivano a terra, il calendario vola via. Una diventa tante, un anno diventa anni: e al plurale sono parole del tutto nuove.",
-      "art_direction": "Desert rock with a mirror, warm tones. Beat 1: one lizard looks in a mirror, then splits into a crowd of different-looking lizards. Beat 2: they drink milk from huge glasses; calendar pages fly, beards grow to the floor. Punchline: label morphs on screen: one becomes a crowd, one year becomes years.",
+      "story": "Un uomo, człowiek, uno solo, entra nella cabina delle fototessere. LUCE! Dalla tendina esce una folla, ludzie: cento persone, e nessuna ha la sua faccia. Non è cambiato un pezzetto, come uomo → uomini: è un'altra parola. Brindano col LATTE della macchinetta, scaduto da un rok: a ogni sorso il calendario vola, dwa lata, pięć lat, e a tutti cresce la barba. Poi uno di loro rientra da solo nella cabina: flash, ed esce lui, l'uomo di prima, con la barba fino ai piedi e quattro euro in meno: człowiek.",
+      "art_direction": "Photo booth in a station, one central small man in a hat walks in. A huge white flash: out of the curtain pours a crowd of a hundred different people, label 'ludzie'. They toast with milk cartons from the vending machine; at every sip the wall calendar flips 'rok', 'dwa lata', 'pięć lat', and beards grow. Punchline: one of them goes back into the booth alone, flash, and out steps the original small man, label 'człowiek', beard down to his feet, holding an empty wallet.",
       "banner": "człowiek → ludzie · lata",
       "examples": [
         {
@@ -1677,8 +1677,8 @@
           "stands_for": "na Węgrzech, na Ukrainie"
         }
       ],
-      "story": "Una forma di EMMENTAL rotola giù dai monti di Zakopane, attraversa mezza Europa e finisce in Italia, tra le braccia di uno SCEICCO in vacanza a Roma, che se ne innamora. Lo sceicco la carica su una NAVE diretta in Ungheria, dove il formaggio si stende finalmente su una sdraio. Ogni tappa ha il suo DOVE: a Zakopane, in Italia, in Ungheria.",
-      "art_direction": "Map-style travel cartoon, dotted route lines. Beat 1: a wheel of Emmental rolls down the Tatra mountains above Zakopane. Beat 2: it lands in the arms of a sheikh sightseeing in Rome, hearts around. Beat 3: he loads it onto a ship heading to Hungary. Punchline: the cheese relaxes on a deckchair; three location pins light up on the map.",
+      "story": "Una forma di EMMENTAL stagionata da trecento anni gira l'Europa e manda cartoline. Da Zakopane: «W Zakopanem pada śnieg», e ha i buchi pieni di neve. Dall'Italia, in gondola in braccio a uno SCEICCO che le canta «we Włoszech» come una serenata. Dall'Ungheria, in piedi in cima a una NAVE con l'ombrellone: «na Węgrzech», sopra e non dentro. La nipote, una mozzarella di giornata, sbuffa: «Nonna, sono desinenze da museo!». «Come me», risponde l'Emmental, «ma su queste cartoline sono ancora giuste».",
+      "art_direction": "A fridge door with three postcards from one central ancient wheel of Emmental with a walking stick. Postcard 1: Zakopane, its holes full of snow, 'w Zakopanem'. Postcard 2: in a gondola in the arms of a sheikh singing 'we Włoszech'. Postcard 3: standing on top of a ship's deck with a beach umbrella, 'na Węgrzech'. Punchline: a young fresh mozzarella rolls her eyes at the old spelling, and the old Emmental winks back from a museum display case labelled 'locativo antico'.",
       "banner": "w Zakopanem · we Włoszech",
       "examples": [
         {
@@ -2583,8 +2583,8 @@
           "stands_for": "ora… ora"
         }
       ],
-      "story": "Lo ZAR dà un ballo e invita sia i principi sia i pescatori. Arriva una BALENA che non solo divora il buffet, ma anche il tavolo; poi esce di corsa e si incastra contro un ALBERO: o va a destra o va a sinistra, tutte e due non può. L'albero crolla su una TORTA nuziale, che ora ride, ora piange. Parole che arrivano sempre IN COPPIA.",
-      "art_direction": "Russian palace ballroom, lavish and silly. Beat 1: the Tsar welcomes princes and fishermen side by side. Beat 2: a whale eats the buffet and then the table. Beat 3: it gets stuck against a tree outside, a left arrow and a right arrow flashing. Beat 4: the tree falls on a wedding cake with a face that alternates laughing and crying. Punchline: four pairs of linked rings appear.",
+      "story": "Lo ZAR parla solo a coppie, come un cuculo a due note. Al suo matrimonio invita zarówno cosacchi, jak i pinguini. La sposa arriva su una BALENA che si beve nie tylko la vodka, ale i la fontana del palazzo. Quando la balena punta anche il buffet, lo zar sale su un ALBERO e intima: «Albo ty, albo ja!». La balena sceglie tutti e due: si mangia il buffet e scrolla l'albero. Lo zar vola nella TORTA nuziale, dove to affonda, to riemerge, e a ogni riemersione alza due dita: parla a coppie anche annegando nella panna.",
+      "art_direction": "Lavish Russian palace ballroom, one central Tsar. He welcomes cossacks and penguins arm in arm ('zarówno… jak i'). The bride rides in on a whale that drinks the vodka and then the fountain ('nie tylko… ale i'). Up a tree, the Tsar points at the whale: 'Albo ty, albo ja!'; the whale munches the buffet while shaking the tree. Punchline: he lands in a giant wedding cake, drawn in two frames, sinking and resurfacing ('to… to'), holding up two fingers.",
       "banner": "zarówno… jak i · albo… albo",
       "examples": [
         {
@@ -2861,7 +2861,7 @@
         },
         {
           "part": "słychać",
-          "keyword": "SUINO",
+          "keyword": "SVEGLIA",
           "stands_for": "si sente (udito)"
         },
         {
@@ -2870,8 +2870,8 @@
           "stands_for": "si sente (odore)"
         }
       ],
-      "story": "Una VIDEOCAMERA abbandonata filma il bosco: si vede il lago, ma nessuno sta guardando. Da un cespuglio un SUINO grugnisce fortissimo: si sente, ma non si vede. Il maiale fa cadere un CIUCCIO in una pozza di fango e si alza una puzza tremenda: si sente l'odore, ma di chi è la colpa? Nessun soggetto: le cose SI VEDONO, SI SENTONO, e basta.",
-      "art_direction": "Forest clearing, documentary parody. Beat 1: a camcorder on a tripod films a lake, no person around, 'REC' blinking. Beat 2: a bush shakes, loud grunting, a pig is only heard, not seen. Beat 3: a pacifier drops into a mud puddle, green stink lines rise. Punchline: three icons with no person attached: eye, ear, nose.",
+      "story": "L'ispettore entra nella casa vuota per trovare il colpevole. La VIDEOCAMERA di sicurezza mostra il salotto: widać, si vede tutto, ma non si vede nessuno. Da sotto il divano trilla una SVEGLIA: słychać, si sente, ma chi l'ha puntata? Poi dalla cucina arriva una puzza di gomma bruciata: un CIUCCIO dimenticato sulla stufa. Czuć, si sente l'odore, e basta. L'ispettore rilegge il taccuino: in tutte e tre le frasi manca il soggetto, non c'è nessuno da arrestare. Allora ammanetta la videocamera, la sveglia e il ciuccio, e se ne va soddisfatto.",
+      "art_direction": "Empty house, noir parody, one central detective in a trench coat with a notebook. A security camcorder shows the living room with nobody in it ('widać'); an alarm clock rings under the sofa, nobody around ('słychać'); green smoke rises from a pacifier left on the stove ('czuć'). His notebook shows three sentences with an empty box where the subject should be. Punchline: he leaves proudly, handcuffing the camcorder, the alarm clock and the pacifier.",
       "banner": "widać · słychać · czuć",
       "examples": [
         {

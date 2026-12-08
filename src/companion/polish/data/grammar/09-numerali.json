@@ -68,12 +68,10 @@
         }
       ],
       "chain": [
-        {"part": "jeden", "keyword": "IENA", "stands_for": "uno, maschile"},
-        {"part": "jedna", "keyword": "NAVE", "stands_for": "una, femminile"},
-        {"part": "jedno", "keyword": "NONNO", "stands_for": "uno, neutro"}
+        {"part": "jeden", "keyword": "EDEN", "stands_for": "uno: jeden (m.), jedna (f.), jedno (n.)"}
       ],
-      "story": "Una IENA ghignante sale di nascosto su una NAVE da crociera e annusa ogni cabina finché trova un NONNO con una sola caramella in mano. La iena la vuole, il nonno la stringe al petto e strilla: «Ne ho UNA, una sola, e resta mia!».",
-      "art_direction": "Cruise ship deck, sunny, comic chase. Setup: a laughing hyena (IENA) climbs up a rope. Beat 1: it sneaks along the deck of a big ship (NAVE), sniffing every door. Beat 2: it finds a grandpa (NONNO) holding a single candy. Punchline: tug of war, the grandpa raises ONE finger and one candy high: just one, a single one.",
+      "story": "All'ingresso dell'EDEN un angelo fa l'inventario, e il numero uno si veste come quello che conta. Jeden Adam: maschile. Jedna Ewa: femminile, con la -a. Jedno jabłko, la mela: neutro, con la -o. Tutto rigorosamente uno solo, al singolare. Il serpente offre la mela, Adamo la addenta e, per darsi un tono, ne chiede un'altra: «Jeszcze jeden jabłko!». Un tuono. L'angelo corregge sul registro: «JEDNO! Jabłko è neutro!». E Adamo viene cacciato dal paradiso, non per la mela, ma per un errore di genere.",
+      "art_direction": "The gate of the Garden of Eden, sign 'EDEN'. Central figure: a fussy angel with a ledger, ticking items: 'jeden Adam' (blue tag), 'jedna Ewa' (pink tag), 'jedno jabłko' (green tag on the apple). Adam, munching, raises one finger: 'Jeszcze jeden jabłko!'. Punchline: thunder, the angel crosses out 'jeden' and writes 'JEDNO' in red, and kicks Adam out of the gate with the apple still in his mouth: expelled for the wrong gender.",
       "banner": "jeden · jedna · jedno",
       "examples": [
         {"pl": "Poproszę jedną kawę.", "it": "Un caffè, per favore.", "highlight": "jedną"},
@@ -202,8 +200,8 @@
         {"part": "-naście", "keyword": "NASCONDINO", "stands_for": "12, 13, 14: genitivo"},
         {"part": "jeden", "keyword": "IENA", "stands_for": "21, 31...: jeden invariabile, genitivo"}
       ],
-      "story": "Una DIVA festeggia ventidue anni e soffia sulle candeline, ma ventidue ospiti stanno giocando a NASCONDINO nel giardino e la torta resta sola. Dal cespuglio sbuca una IENA che divora la torta e tutte le candeline tranne l'ultima. Sul tabellone del 22 resta acceso solo il secondo 2: decide l'ULTIMA cifra.",
-      "art_direction": "Garden birthday party, pastel colours, slapstick. Setup: a cake with 22 candles. Beat 1: a diva (DIVA) in a sparkling gown blows the candles. Beat 2: the guests are all hiding behind trees and bushes playing hide-and-seek (NASCONDINO). Beat 3: a hyena (IENA) jumps out of a bush and gobbles the cake and all candles but the last one. Punchline: on a scoreboard '22' only the last 2 still glows, next to '22 lata': the last digit decides.",
+      "story": "Il buttafuori della discoteca «Nominativo» non guarda né la faccia né il documento: ascolta solo l'ultima parola dell'età. Arriva una DIVA: «Dwadzieścia dwa lata». Finisce in dwa: dentro! Arriva una banda di dodicenni appena usciti da una partita a NASCONDINO: «Dwanaście lat». -naście: fuori. Arriva una IENA che ride: «Dwadzieścia jeden lat». Jeden in coda: fuori anche lei, a ridere da sola sul marciapiede. Poi arriva una bisnonna col deambulatore: «Dziewięćdziesiąt cztery lata». Cztery: prego, signora! Dentro si balla con lata, fuori si aspetta con lat.",
+      "art_direction": "One nightclub door at night, neon sign 'NOMINATIVO'. Central figure: a huge bouncer with a magnifying glass held only over the LAST word of each age. Inside, dancing under 'lata': a diva (DIVA, '22 lata') and a great-grandmother with a walker ('94 lata'). Outside on the pavement under 'lat': sulky twelve-year-olds still in hide-and-seek mode (NASCONDINO, '12 lat') and a laughing hyena (IENA, '21 lat'). Punchline: granny 94 in, hyena 21 out: only the last digit decides.",
       "banner": "22 lata · 25 lat · 21 lat",
       "examples": [
         {"pl": "Mam dwadzieścia dwa lata.", "it": "Ho ventidue anni.", "highlight": "dwadzieścia dwa lata"},
@@ -329,8 +327,8 @@
         {"part": "-iu", "keyword": "CIUFFO", "stands_for": "da 5 in su: pięciu, dziesięciu"},
         {"part": "-ma", "keyword": "MAGO", "stands_for": "strumentale: dwoma, trzema, pięcioma"}
       ],
-      "story": "Una ragazza si taglia la lunga TRECCIA e la lancia dalla finestra; la treccia atterra sulla testa di un vecchio e diventa un CIUFFO ritto come un'antenna. Il ciuffo capta un incantesimo e dal nulla compare un MAGO che, CON tre bacchette e CON cinque cappelli, trasforma tutti in conigli.",
-      "art_direction": "Old town street, fairytale colours, wacky. Setup: a girl at a window cuts her long braid (TRECCIA) and throws it out. Beat 1: it lands on a bald old man and sticks up as a tuft (CIUFFO), sparking like an antenna. Beat 2: lightning, a wizard (MAGO) appears. Punchline: he juggles three wands and five hats and zaps everyone into rabbits: numbers change form with every case: z trzema, z pięcioma.",
+      "story": "Dal barbiere Zbyszek i numeri si fanno pettinare secondo il caso. Il tre arriva con una lunga TRECCIA e sbuffa: «Czekam od trzech godzin!», aspetto da tre ore. Zac: esce trzech, genitivo. Il cinque vuole un CIUFFO: «Mieszkałem w pięciu miastach!» e diventa pięciu, col ciuffo -iu ritto in testa. Poi Zbyszek si mette il cappello da MAGO e agita le forbici: z dwoma, z trzema, z pięcioma, tutti escono con la bacchetta -ma. Ultimo entra un pięć spettinato: «Il solito, al nominativo». Zbyszek lo caccia: «Al nominativo e all'accusativo non taglio niente. Torna con una preposizione!».",
+      "art_direction": "One barber shop, mirrors and striped pole. Central figure: Zbyszek the barber. In the chairs sit the numbers as customers: a 3 with a braid (TRECCIA) cut into the sign 'trzech'; a 5 with a tall tuft (CIUFFO) shaped like '-iu', sign 'pięciu'; then Zbyszek in a wizard's hat (MAGO) waving scissors, the numbers leaving as 'dwoma, trzema, pięcioma', each tail '-ma' like a wand. Punchline: a messy 'pięć' thrown out of the door, bubble: 'Al nominativo non taglio niente!'.",
       "banner": "dwóch · trzem · pięcioma",
       "examples": [
         {"pl": "Czekam od dwóch godzin.", "it": "Aspetto da due ore.", "highlight": "od dwóch godzin"},
@@ -434,8 +432,8 @@
         {"part": "maja", "keyword": "MAIALE", "stands_for": "il mese al genitivo"},
         {"part": "-ym roku", "keyword": "IMBUTO", "stands_for": "in che anno? locativo"}
       ],
-      "story": "Un gigantesco castello di LEGO crolla con un fracasso tremendo addosso a un MAIALE che dormiva lì accanto. Il maiale scappa terrorizzato e finisce con la testa infilata in un IMBUTO. Il contadino, ridendo, scrive sul calendario QUANDO è successo: giorno, mese e anno.",
-      "art_direction": "Farmyard, sunny, slapstick. Setup: a towering castle built of toy bricks (LEGO). Beat 1: it collapses with a crash onto a sleeping pig (MAIALE). Beat 2: the pig runs off and gets its head stuck in a funnel (IMBUTO). Punchline: the laughing farmer circles a date on a wall calendar, '1 maja 2026' big: the day it happened.",
+      "story": "Sul muro della porcilaia, in mattoncini LEGO: «Dzisiaj jest pierwszy maja», oggi è il primo maggio. Il festeggiato è un MAIALE pignolo, e il mese ha la sua coda a ricciolo: maj diventa maja, di maggio. Un'oca chiede: «Kiedy masz urodziny?». Lui attacca un mattoncino rosso al giorno: «PierwszEGO maja!», senza preposizione. «A w którym roku się urodziłeś?» Il maiale versa l'anno nell'IMBUTO che porta in testa: entra «dwa tysiące dwudziesty drugi rok», esce goccia a goccia «w dwa tysiące dwudziestym drugim roku». Le migliaia passano intatte, si strizza solo la coda. Quando cade «roku», è di nuovo il primo maggio. Tanti auguri, un'altra volta.",
+      "art_direction": "One pigsty birthday party. Central figure: a fussy pig (MAIALE) in a jacket. On the wall, toy bricks (LEGO) spell 'pierwszy maja', the pig's curly tail forming the final '-a' of 'maja'. A goose asks 'Kiedy?' and the pig snaps on a red brick: 'pierwszEGO maja'. He pours 'dwa tysiące dwudziesty drugi rok' into a funnel (IMBUTO) on his head; out drips, drop by drop, 'w dwa tysiące dwudziestym drugim roku', only the endings squeezed. Punchline: guests asleep, the calendar back on '1 maja', a second cake.",
       "banner": "1 maja · w ...ym roku",
       "examples": [
         {"pl": "Dzisiaj jest pierwszy maja.", "it": "Oggi è il primo maggio.", "highlight": "pierwszy maja"},
@@ -519,12 +517,12 @@
         }
       ],
       "chain": [
-        {"part": "wpół do", "keyword": "PULCE", "stands_for": "la mezza prima dell'ora: 2:30"},
+        {"part": "wpół do", "keyword": "BUDINO", "stands_for": "la mezza prima dell'ora: 2:30"},
         {"part": "za", "keyword": "ZAINO", "stands_for": "meno: mancano minuti"},
         {"part": "po", "keyword": "POMODORO", "stands_for": "e: minuti dopo l'ora"}
       ],
-      "story": "Una PULCE salta sul quadrante di un orologio da stazione e si ferma a metà strada verso le tre, a metà proprio come la lancetta. Da lì spicca un balzo dentro lo ZAINO di un viaggiatore in ritardo, che corre al treno. Lo zaino si apre e ne rotola fuori un POMODORO, che si spiaccica sul binario cinque minuti dopo: l'ORA esatta, minuto per minuto.",
-      "art_direction": "Railway station, big clock, frantic comedy. Setup: clock hands at 2:30. Beat 1: a flea (PULCE) hops onto the clock face and sits halfway towards the 3. Beat 2: it jumps into the backpack (ZAINO) of a man running late. Beat 3: the backpack bursts open, a tomato (POMODORO) rolls out and splats on the platform as the clock shows 3:05. Punchline: the clock face with 'za', 'po', 'wpół do' marking minutes before, after and half.",
+      "story": "Kowalski dà appuntamento a Gennaro: «Wpół do trzeciej!». Alle due e mezza è al bar, a metà di un BUDINO gigante: mezzo mangiato, a metà strada verso le tre, proprio come dice il polacco. Za pięć trzecia, alle tre meno cinque: mancano cinque minuti, e Gennaro non si vede. Kowalski posa il cucchiaio e apre lo ZAINO. Pięć po trzeciej, cinque minuti dopo le tre: ne tira fuori un POMODORO bello maturo, e aspetta. Alle tre e mezza arriva Gennaro, fiero e puntuale: «Wpół do trzeciej, no? Le tre e mezza!». SPLAT. In polacco la mezza guarda avanti, all'ora che deve ancora arrivare.",
+      "art_direction": "One café terrace under a big station clock. Central figure: Mr Kowalski. 2:30: a giant pudding (BUDINO) half eaten, the clock hand halfway to the 3, label 'wpół do trzeciej'. 2:55, label 'za pięć trzecia': he opens his backpack (ZAINO). 3:05, label 'pięć po trzeciej': he weighs a ripe tomato (POMODORO) in his hand. Punchline: 3:30, Gennaro strolls in proudly, bubble 'Wpół do trzeciej, no? Le tre e mezza!', and the tomato splats on his face.",
       "banner": "wpół do 3 · za 5 · 5 po",
       "examples": [
         {"pl": "Jest wpół do trzeciej.", "it": "Sono le due e mezza.", "highlight": "wpół do trzeciej"},

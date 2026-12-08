@@ -93,8 +93,8 @@
         { "part": "-i", "keyword": "ISOLA", "stands_for": "femminile molle, o -y dopo c, cz, sz, rz" },
         { "part": "-ej", "keyword": "GEISHA", "stands_for": "aggettivo femminile (dobrej, mojej)" }
       ],
-      "story": "Un ELMO da cavaliere cade da una nave, rimbalza sulle onde e si schianta su un'ISOLA deserta. Il botto sveglia una GEISHA che dormiva sulla spiaggia: lei raccoglie l'elmo, lo lucida e corre a regalarlo alla sorella, che salta di gioia. Un dono dato A qualcuno.",
-      "art_direction": "Tropical sea, comic adventure. Setup: a ship sails by. Beat 1: a knight's helmet (ELMO) falls overboard and skips across the waves. Beat 2: it crashes onto a tiny desert island (ISOLA) with a palm tree. Beat 3: the noise wakes a geisha (GEISHA) napping on the sand; she polishes the helmet. Punchline: she hands it to her little sister, who jumps for joy; an arrow from giver to receiver: giving TO someone.",
+      "story": "Un cavaliere naufrago, con l'ELMO in testa e un paio di mutande, vive su un'ISOLA grande come un tavolino e passa le giornate a lanciare regali oltre il mare, uno per ogni donna della sua vita. Una noce di cocco: «Mamie!». Una conchiglia: «Siostrze!». Un granchio vivo: «Ani!», e Ania strilla. Poi avvista sulla riva di fronte una GEISHA col ventaglio e non gli resta niente da regalare: si toglie l'elmo e lo lancia, «Tej pięknej gejszy!». Bonk: le atterra in testa, le sta a pennello, lei si inchina. Lui resta sotto il sole con la testa pelata che fuma. Mamie, siostrze, Ani, pięknej gejszy: dativo femminile.",
+      "art_direction": "One tiny island with one palm tree. A shipwrecked knight in a helmet (ELMO) and boxer shorts hurls gifts across the sea, each with an arrow to a woman: coconut 'Mamie!', shell 'Siostrze!', a live crab 'Ani!' (Ania shrieks). On the far shore a geisha (GEISHA) with a fan. Punchline: he throws his own helmet, bubble 'Tej pięknej gejszy!'; it lands on her head and fits perfectly, she bows, he stands bald and sunburnt. The endings -e, -i, -y, -ej glow on each name.",
       "banner": "komu? mamie · pani · -ej",
       "examples": [
         { "pl": "Daję mamie kwiaty.", "it": "Do dei fiori alla mamma.", "highlight": "mamie" },
@@ -235,8 +235,8 @@
         { "part": "mi", "keyword": "MIELE", "stands_for": "a me (pronome al dativo)" },
         { "part": "się", "keyword": "SCIENZIATO", "stands_for": "chce mi się, podoba mi się, wydaje mi się" }
       ],
-      "story": "Un vasetto di MIELE scivola da una mensola e si rovescia tutto addosso a uno SCIENZIATO che esplora il Polo Nord. Incollato al ghiaccio, lui non può fare niente: batte i denti e gli spuntano ghiaccioli sul naso. Non è lui che agisce: il freddo e la voglia di una coperta arrivano A lui.",
-      "art_direction": "Polar station, comic. Setup: a scientist in a lab coat studies ice at the North Pole. Beat 1: a honey jar (MIELE) slides off a shelf and pours all over him. Beat 2: the sticky scientist (SCIENZIATO) is glued to the ice, teeth chattering, icicles on his nose. Punchline: a thermometer points AT him with an arrow and a big shiver cloud: the cold happens TO me.",
+      "story": "Al Polo Nord un barattolo di MIELE si rovescia in testa a uno SCIENZIATO, e in un minuto lui diventa un ghiacciolo dorato, con le api surgelate nei baffi. Non può muovere un dito: le cose gli capitano addosso, e lui è solo quello a cui capitano. Dalla bocca incollata escono nuvolette: «Jest mi zimno!», a me è freddo. «Chce mi się spać...», a me si vuole dormire. Arriva un orso bianco, lo guarda da capo a piedi e si lecca i baffi: «Podoba mi się». E comincia a leccarlo come un gelato.",
+      "art_direction": "One polar landscape. A scientist (SCIENZIATO) frozen into a golden honey icicle, a honey jar (MIELE) upside down on his head like a hat, always above him as mi comes before się; frozen bees in his moustache. He cannot move: small frosty bubbles 'Jest mi zimno!', 'Chce mi się spać...'. Arrows point AT him, not from him: things happen to him. Punchline: a polar bear eyes him up, bubble 'Podoba mi się', and licks him like an ice cream.",
       "banner": "jest mi zimno · chce mi się",
       "examples": [
         { "pl": "Jest mi zimno.", "it": "Ho freddo.", "highlight": "mi zimno" },
@@ -280,11 +280,11 @@
       ],
       "chain": [
         { "part": "z", "keyword": "ZAINO", "stands_for": "la preposizione «con»" },
-        { "part": "-em", "keyword": "EMMA", "stands_for": "maschile e neutro" },
+        { "part": "-em", "keyword": "EMMENTAL", "stands_for": "maschile e neutro" },
         { "part": "-ą", "keyword": "ONDA", "stands_for": "femminile (ą si legge «on» nasale)" }
       ],
-      "story": "Un enorme ZAINO non parte mai da solo: si carica in spalla EMMA, che scalcia e protesta, e CON lei si tuffa dentro un'ONDA gigantesca. Con chi viaggia? Con che cosa? Lo zaino fa tutto in compagnia.",
-      "art_direction": "Beach, bright colours. Beat 1: a giant backpack with legs marches in. Beat 2: it scoops up a kicking girl (EMMA). Beat 3: both dive into a huge wave (ONDA). Punchline: backpack and girl surf together, arm in arm, thumbs up: always WITH someone.",
+      "story": "Uno ZAINO con le gambe non esce mai da solo. Stamattina scende in spiaggia con un EMMENTAL in spalla: z serem, ser è maschio e prende -em. Salta sulla tavola e cavalca un'ONDA alta come un palazzo: z falą, fala è femmina e prende -ą, che rimbomba «oon» come il mare. Il bagnino urla nel megafono: «Da soli non si va al largo!». Lo zaino, sulla cresta, alza il formaggio: «Solo? Io? Z serem i z falą!». Il bagnino si tuffa col cane per riportarlo a riva: z psem. Il cane si mangia l'emmental in un boccone. Lo zaino non fa una piega: «Z psem i z falą!».",
+      "art_direction": "One beach, one big wave. A backpack with legs (ZAINO) surfs with a wheel of Emmental (EMMENTAL) under its strap, tag 'z serem' with -em highlighted. The huge wave (ONDA) has a tag 'z falą' with -ą highlighted, curling like a nasal 'oon'. A lifeguard with a megaphone: 'Da soli non si va al largo!'. The backpack, on the crest, holds up the cheese: 'Z serem i z falą!'. Punchline: the lifeguard swims out with his dog, tag 'z psem'; the dog swallows the whole cheese and the backpack, unbothered, shouts 'Z psem i z falą!'.",
       "banner": "z kim? z czym? -em · -ą",
       "examples": [
         { "pl": "Idę z bratem.", "it": "Vado con mio fratello.", "highlight": "z bratem" },

@@ -179,3 +179,130 @@ def test_cards_remember_the_language_of_their_story(conn, settings):
     client = FakeClient([response([tool_use("t1", card("kot"))])])
     pipeline.run_daily(conn, client, replace(settings, translation_language="Italian"), TODAY)
     assert db.get_word(conn, "kot")["story_language"] == "Italian"
+
+
+# ---------- the story rules and the keywords already in use ----------
+
+def flat(prompt: str) -> str:
+    return " ".join(prompt.split())
+
+
+def test_the_prompt_asks_for_one_scene_with_a_punchline_and_keeps_the_hard_rules():
+    base = flat(pipeline.BASE_PROMPT)
+    # The new story rules: one figure, no relay, the picture is the meaning, a punchline.
+    for rule in (
+        "ONE absurd picture with a punchline",
+        "one central figure or machine",
+        "something it is, wears, eats, rides, holds or does",
+        "No relay",
+        "describing the picture must be saying the translation",
+        "Never a polite ending",
+        "No pun that needs explaining, nothing crude",
+        "everyday word the learner knows instantly",
+        "Never a rare, literary, technical, regional or foreign word",
+        "give the same chunk a different keyword",
+        "same prefix or root with the same meaning",
+    ):
+        assert rule in base, rule
+    # The relay wording of the old rules is gone.
+    assert "causing, carrying or crashing into the next" not in base
+    # The hard rules are all still there.
+    for rule in (
+        "the server checks that the parts spell the whole word",
+        "Use one to four chunks",
+        "the keywords in the same order as their chunks",
+        "every keyword in CAPITALS",
+        "Two or three short sentences",
+        "Give each word in its dictionary form",
+    ):
+        assert rule in base, rule
+    assert pipeline.SYSTEM_PROMPT.startswith(pipeline.BASE_PROMPT)
+    assert "save_word_card tool" in pipeline.SYSTEM_PROMPT
+    assert pipeline.PLAN_SYSTEM_PROMPT.startswith(pipeline.BASE_PROMPT)
+    assert "requested JSON format" in pipeline.PLAN_SYSTEM_PROMPT
+
+
+def test_the_good_example_follows_its_own_rules():
+    base = flat(pipeline.BASE_PROMPT)
+    good = base.split('Good, leniwy', 1)[1].split('"')[1]
+    keywords = ["LEONE", "NIDO", "VINO"]
+    assert [good.index(k) for k in keywords] == sorted(good.index(k) for k in keywords)
+    assert "pigr" not in good  # the meaning is shown, not said
+    bad = base.split("Bad, same word", 1)[1].split('"')[1]
+    assert all(k in bad for k in keywords)
+
+
+def chained(conn, word, *pairs, day=TODAY):
+    parts = [{"part": p, "keyword": k} for p, k in pairs]
+    db.add_card(conn, card(word, sound_parts=parts, sound_alike=""), day)
+
+
+def test_used_keywords_come_from_the_stored_chains(conn):
+    chained(conn, "uparty", ("u", "Uva"), ("par", "PARTITA"), ("ty", "TÈ"))
+    chained(conn, "upadek", ("u", "UVA"), ("pa", "PALLA"), ("dek", "DECK"))
+    chained(conn, "przekonać", ("prze", "PRESE"), ("ko", "COCCO"), ("nać", "NACHOS"))
+    db.import_known_words(conn, ["dom"], TODAY)  # an imported word has no chain
+    old = card("kot")
+    old.pop("sound_parts")
+    db.add_card(conn, old, TODAY)  # nor has a card from before the chain
+
+    used = pipeline.used_keywords(conn)
+
+    # One entry per chunk and keyword, naming every card that uses it (newest first),
+    # sorted by chunk; keywords are compared in capitals.
+    assert used == [
+        "dek = DECK (upadek)", "ko = COCCO (przekonać)", "nać = NACHOS (przekonać)",
+        "pa = PALLA (upadek)", "par = PARTITA (uparty)", "prze = PRESE (przekonać)",
+        "ty = TÈ (uparty)", "u = UVA (upadek, uparty)",
+    ]
+    assert not any("kot" in u or "dom" in u for u in used)
+
+
+def test_used_keywords_are_capped_keeping_the_newest_cards(conn, monkeypatch):
+    monkeypatch.setattr(pipeline, "MAX_USED_KEYWORDS", 2)
+    chained(conn, "stary", ("sta", "STALLA"), ("ry", "RISO"), day=TODAY.replace(day=1))
+    chained(conn, "nowy", ("no", "NONNA"), ("wy", "VINO"))
+    assert pipeline.used_keywords(conn) == ["no = NONNA (nowy)", "wy = VINO (nowy)"]
+
+
+def test_used_keywords_leave_out_the_cards_being_remade(conn):
+    chained(conn, "uparty", ("u", "UVA"), ("par", "PARTITA"), ("ty", "TÈ"))
+    chained(conn, "upadek", ("u", "UVA"), ("pa", "PALLA"), ("dek", "DECK"))
+    used = pipeline.used_keywords(conn, exclude={"Uparty"})
+    assert "u = UVA (upadek)" in used and not any("uparty" in u for u in used)
+
+
+def test_the_request_lists_used_keywords_and_nothing_else_changes(settings):
+    plain = pipeline.build_request(2, ["kot"], settings, "B2")
+    assert pipeline.build_request(2, ["kot"], settings, "B2", None, []) == plain
+    used = ["u = UVA (upadek)", "pa = PALLA (upadek)"]
+    with_used = pipeline.build_request(2, ["kot"], settings, "B2", None, used)
+    assert with_used == plain + "\n\n" + pipeline.used_keywords_note(used)
+    assert "u = UVA (upadek); pa = PALLA (upadek)" in with_used
+    assert "Keywords other cards already use" not in plain
+
+
+def test_the_daily_request_carries_the_keywords_in_use(conn, settings):
+    chained(conn, "upadek", ("u", "UVA"), ("pa", "PALLA"), ("dek", "DECK"))
+    db.set_words_per_day(conn, 1)
+    client = FakeClient([response([tool_use("t1", card("kot"))])])
+    pipeline.run_daily(conn, client, settings, TODAY.replace(day=8))
+    sent = client.requests[0]["messages"][0]["content"]
+    assert "Keywords other cards already use" in sent and "u = UVA (upadek)" in sent
+
+
+def test_a_remade_card_may_keep_its_own_keywords_but_not_the_others(conn, settings):
+    import json
+
+    chained(conn, "uparty", ("u", "UVA"), ("par", "PARTITA"), ("ty", "TÈ"))
+    chained(conn, "upadek", ("u", "UVA"), ("pa", "PALLA"), ("dek", "DECK"))
+    new = card("uparty", sound_alike="", sound_parts=[{"part": "u", "keyword": "UOVO"}, {"part": "party", "keyword": "PARTY"}])
+    client = FakeClient([response([text(json.dumps({"cards": [new]}))], stop_reason="end_turn")])
+
+    assert pipeline.remake_cards(conn, client, settings, ["uparty"], TODAY).remade == ["uparty"]
+
+    prompt = client.requests[0]["messages"][0]["content"]
+    note = prompt.split("Keywords other cards already use", 1)[1]
+    assert "u = UVA (upadek)" in note and "uparty" not in note and "PARTITA" not in note
+    # The new card's keywords now count for the next words.
+    assert "u = UOVO (uparty)" in pipeline.used_keywords(conn)

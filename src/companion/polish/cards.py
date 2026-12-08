@@ -166,20 +166,20 @@ SAVE_WORD_CARD_TOOL = {
             "scene": {
                 "type": "string",
                 "description": (
-                    "An absurd, exaggerated little story of two or three short sentences, "
-                    "in the learner's language, that meets every keyword of sound_parts in "
-                    "the same order (each in CAPITALS), each one leading to the next, and "
-                    "ends with the word's meaning as its unmistakable outcome: someone "
-                    "seeing only the story would name exactly this meaning, not a "
-                    "neighbouring one."
+                    "One absurd scene of two or three short sentences, in the learner's "
+                    "language, round one central figure: every keyword of sound_parts is "
+                    "part of that figure or of what it does (each in CAPITALS, in the same "
+                    "order), never a relay of things knocking into each other. It ends on "
+                    "a punchline that is the word's meaning: someone seeing only the story "
+                    "would name exactly this meaning, not a neighbouring one."
                 ),
             },
             "image_prompt": {
                 "type": "string",
                 "description": (
-                    "Art direction for the animator, in English: the beats (the setup, each "
-                    "keyword bursting in, in order, the punchline that shows the meaning), "
-                    "the characters, the setting, the colours and the mood."
+                    "Art direction for the animator, in English: the one scene and its main "
+                    "character, how each keyword joins it, in order, the punchline that "
+                    "shows the meaning, the setting, the colours and the mood."
                 ),
             },
         },
