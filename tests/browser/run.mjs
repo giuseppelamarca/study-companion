@@ -36,6 +36,11 @@ const extId = new URL(swTarget.url()).host;
 const sw = await swTarget.worker();
 await sw.evaluate((server, token) => chrome.storage.local.set({ config: { server, token } }), SERVER, TOKEN);
 check("extension loaded", Boolean(extId), extId);
+// The worker says which version it is: the panel and the page scripts refuse an older one.
+{
+  const hello = await sw.evaluate(() => ({ version: WORKER_VERSION, manifest: chrome.runtime.getManifest().version }));
+  check("the worker carries the manifest's version", hello.version === hello.manifest, JSON.stringify(hello));
+}
 
 const painted = (page) => page.evaluate(() => {
   const out = {};

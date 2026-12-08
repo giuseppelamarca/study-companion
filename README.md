@@ -230,6 +230,14 @@ If you pull and forget the reload, the panel is new but the rest of the extensio
 the old one: no pen tab on the page, and "No copy saved". From 0.6.1 the panel says so at
 the top ("… is in its folder, but Chrome is still running …") until you reload it.
 
+Restarting Chrome is not the same as that reload: Chrome then reads the new manifest but can
+keep running the old background worker. With a 0.4.0 worker under 0.6.2, text marks worked
+and every pen stroke was refused. From 0.6.3 the worker says which version it is; the page
+does not send a stroke to another version ("Study Companion is updated, but Chrome is not
+running all of it yet"), and the panel repairs it when it opens: it reloads the extension
+once by itself (the panel closes; open it again and reload your pages), and if the old
+worker is still there it says what to do by hand.
+
 ### Marks
 
 Once a page has a study session, select text on the page and a small bar appears next to

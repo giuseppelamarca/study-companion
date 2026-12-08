@@ -274,13 +274,35 @@
     if (stroke.outer) stroke.outer.remove();
   }
 
+  // The background worker has to be this version's. Chrome can keep an older one after an
+  // update: a 0.4.0 worker sent strokes as text marks, which were refused, or, in blue or
+  // green, kept as highlights. So ask before saving, and check what comes back.
+  const NOT_UPDATED = "Study Companion is updated, but Chrome is not running all of it yet. Open its side panel: it says what to do.";
+  let workerAsked = null;
+  function workerCurrent() {
+    if (!workerAsked) {
+      const asked = chrome.runtime.sendMessage({ type: "worker:hello" }).then(
+        (reply) => Boolean(reply && reply.version === chrome.runtime.getManifest().version),
+        () => false,
+      );
+      workerAsked = asked;
+      asked.then((ok) => {
+        if (!ok && workerAsked === asked) workerAsked = null; // ask again: the panel may repair it
+      });
+    }
+    return workerAsked;
+  }
+
   async function save(stroke) {
     stroke.state = "saving";
     stroke.error = "";
     render(stroke);
     report();
     try {
+      if (!alive()) await send({}); // throws: the extension was reloaded
+      if (!(await workerCurrent())) throw new Error(NOT_UPDATED);
       const { mark } = await send({ type: "marks:add", mark: toMark(stroke) });
+      if (!mark || mark.kind !== "ink") throw new Error(NOT_UPDATED);
       stroke.id = mark.id;
       stroke.state = "saved";
       stroke.savedAt = Date.now();

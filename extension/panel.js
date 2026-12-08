@@ -416,6 +416,64 @@ async function warnIfNotReloaded() {
   } catch {} // nothing to compare with: say nothing
 }
 
+// The background worker's own version ("" when it is too old to answer, or not there).
+async function workerVersion() {
+  try {
+    const reply = await chrome.runtime.sendMessage({ type: "worker:hello" });
+    return (reply && reply.version) || "";
+  } catch {
+    return "";
+  }
+}
+
+// Chrome can keep an old background worker after the extension was updated and reloaded
+// (seen with 0.4.0 under 0.6.2: text marks worked, every pen stroke was refused). Ask the
+// worker which version it is; if it is not this one, have Chrome fetch it again, then once
+// per version drop its registration and reload the extension, and if it is still old, say
+// what to do by hand.
+async function repairWorker() {
+  const running = chrome.runtime.getManifest().version;
+  const registrations = async () => {
+    try {
+      return await navigator.serviceWorker.getRegistrations();
+    } catch {
+      return [];
+    }
+  };
+  // Chrome does not always answer these calls for an extension's worker: never wait long.
+  const briefly = (promise) => Promise.race([promise.catch(() => {}), sleep(4000)]);
+  let worker = await workerVersion();
+  if (worker === running) {
+    const { workerRepaired } = await chrome.storage.local.get("workerRepaired");
+    if (workerRepaired) {
+      await chrome.storage.local.remove("workerRepaired");
+      $("stale").textContent = "Study Companion finished updating itself. Reload the pages you have open before you mark or draw on them.";
+      $("stale").hidden = false;
+    }
+    return;
+  }
+  await briefly(Promise.all((await registrations()).map((registration) => registration.update())));
+  for (let i = 0; i < 6 && worker !== running; i += 1) {
+    await sleep(500);
+    worker = await workerVersion();
+  }
+  if (worker === running) return;
+  const { workerRepair } = await chrome.storage.local.get("workerRepair");
+  if (workerRepair !== running) {
+    await chrome.storage.local.set({ workerRepair: running, workerRepaired: true });
+    await briefly(Promise.all((await registrations()).map((registration) => registration.unregister())));
+    chrome.runtime.reload(); // closes this panel; the next time it opens it checks again
+    return;
+  }
+  $("stale").textContent =
+    `Chrome is still running an old part of Study Companion (its background worker${worker ? `, ${worker}` : ""}) under version ${running}, ` +
+    "so pen strokes cannot be saved. At chrome://extensions, press the reload arrow on the Study Companion card. If this message " +
+    "is still here afterwards, remove Study Companion there and load its \"extension\" folder again with \"Load unpacked\", then " +
+    "enter the mini PC's address here once more. Your sessions, marks and drawings are on the mini PC and stay.";
+  await chrome.storage.local.remove("workerRepaired");
+  $("stale").hidden = false;
+}
+
 const MAX_COPY_BYTES = 60_000_000;
 let copySaving = new Set(); // session ids
 const autoCopy = async () => (await chrome.storage.local.get("autoCopy")).autoCopy !== false;
@@ -1281,7 +1339,7 @@ document.addEventListener("visibilitychange", () => {
 });
 
 (async function start() {
-  warnIfNotReloaded();
+  warnIfNotReloaded().then(repairWorker);
   const stored = await chrome.storage.local.get("config");
   if (stored.config?.server) {
     config = stored.config;

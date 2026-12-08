@@ -178,7 +178,20 @@ async function handle(message, sender) {
 
 const HANDLED = new Set(["marks:load", "marks:add", "marks:delete"]);
 
+// Chrome can keep running this worker from an older version after the extension's folder
+// was updated, while the panel and the page scripts are new: a 0.4.0 worker sent pen
+// strokes as text marks, and the mini PC refused every one. The version here must be the
+// manifest's (a test checks it); the panel and the page scripts ask for it, and the panel
+// repairs a worker that answers with another version, or not at all.
+const WORKER_VERSION = "0.6.3";
+self.addEventListener("install", () => self.skipWaiting()); // a new worker takes over at once
+self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
+
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message && message.type === "worker:hello") {
+    sendResponse({ ok: true, version: WORKER_VERSION });
+    return false;
+  }
   if (!message || !HANDLED.has(message.type)) return false;
   handle(message, sender).then(
     (reply) => sendResponse({ ok: true, ...reply }),
