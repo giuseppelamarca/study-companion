@@ -75,6 +75,20 @@
   }
   const normalize = (value) => String(value || "").replace(/\s+/g, " ");
 
+  // Strings go to the server as UTF-8, which has no room for half an emoji: a cut never
+  // falls between the two halves of a surrogate pair, and a lone half becomes U+FFFD.
+  const LONE = /[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/g;
+  const wellFormed = (value) => String(value).replace(LONE, "\ufffd");
+  const splits = (text, at) => at > 0 && at < text.length &&
+    /[\udc00-\udfff]/.test(text[at]) && /[\ud800-\udbff]/.test(text[at - 1]);
+  function cut(text, from, to = text.length) {
+    let a = Math.min(text.length, Math.max(0, from));
+    let b = Math.min(text.length, Math.max(0, to));
+    if (splits(text, a)) a += 1;
+    if (splits(text, b)) b -= 1;
+    return a < b ? wellFormed(text.slice(a, b)) : "";
+  }
+
   // The visible text of the page as one string with every run of whitespace turned into
   // one space, and a space between blocks (paragraphs, list items, cells, <br>). For each
   // text node, `starts[i]` is where its character i lands in that string.
@@ -248,14 +262,16 @@
     while (start < end && index.text[start] === " ") start += 1;
     while (end > start && index.text[end - 1] === " ") end -= 1;
     if (end <= start) return null;
+    if (splits(index.text, start)) start -= 1; // take the whole emoji
+    if (splits(index.text, end)) end += 1;
     return {
       index,
       start,
       end,
-      quote: index.text.slice(start, end),
+      quote: wellFormed(index.text.slice(start, end)),
       anchor: {
-        prefix: index.text.slice(Math.max(0, start - CONTEXT), start),
-        suffix: index.text.slice(end, end + CONTEXT),
+        prefix: cut(index.text, start - CONTEXT, start),
+        suffix: cut(index.text, end, end + CONTEXT),
       },
     };
   }
@@ -511,7 +527,8 @@
   async function markPending(color) {
     if (!toolbar || !toolbar.pending || toolbar.busy) return;
     const described = describe(toolbar.pending);
-    if (!described) return showMessage("Nothing to mark here.");
+    // The server trims a few control characters JavaScript does not count as space.
+    if (!described || !described.quote.replace(/[\s\x1c-\x1f\x85]/g, "")) return showMessage("Nothing to mark here.");
     if (described.quote.length > MAX_QUOTE) return showMessage("Too long to mark: select a shorter passage.");
     lastColor = color;
     chrome.storage.local.set({ markColor: color }).catch(() => {});

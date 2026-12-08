@@ -32,11 +32,22 @@ async function api(path, { method = "GET", body } = {}) {
   }
   if (response.status === 204) return null;
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    const detail = typeof data.detail === "string" ? data.detail : `The server answered ${response.status}.`;
-    throw Object.assign(new Error(detail), { status: response.status });
-  }
+  if (!response.ok) throw Object.assign(new Error(readable(data, response.status)), { status: response.status });
   return data;
+}
+
+// The server's reason, readable. A refused body comes as FastAPI's list of errors: name the
+// first one's field and say what was wrong ("anchor.text.h: Input should be greater than 0").
+function readable(data, status) {
+  const detail = data && data.detail;
+  if (typeof detail === "string") return detail;
+  const first = Array.isArray(detail) ? detail[0] : null;
+  if (!first || typeof first.msg !== "string") return `The server answered ${status}.`;
+  const loc = (Array.isArray(first.loc) ? first.loc : []).map(String);
+  if (loc[0] === "body") loc.shift();
+  if (loc.length > 1 && (loc[0] === "ink" || loc[0] === "text")) loc.shift(); // which kind of mark
+  const more = detail.length > 1 ? ` (and ${detail.length - 1} more)` : "";
+  return `${loc.length ? `${loc.join(".")}: ` : ""}${first.msg}${more}`;
 }
 
 const RETRY_MS = 15_000; // after a failure (mini PC off or out of reach)
@@ -87,7 +98,17 @@ function marksOf(sessionId, fresh) {
   return entry.promise;
 }
 
-const text = (value, max) => String(value || "").slice(0, max);
+// Strings go to the server as UTF-8: no cut between the halves of an emoji, and a lone
+// half (some pages hold them) becomes U+FFFD.
+const LONE = /[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/g;
+const wellFormed = (value) => String(value).replace(LONE, "\ufffd");
+function text(value, max) {
+  const whole = String(value || "");
+  let end = Math.min(max, whole.length);
+  if (end > 0 && end < whole.length && /[\udc00-\udfff]/.test(whole[end]) && /[\ud800-\udbff]/.test(whole[end - 1])) end -= 1;
+  return wellFormed(whole.slice(0, end));
+}
+const cleanStrings = (value) => JSON.parse(JSON.stringify(value || {}, (_key, item) => (typeof item === "string" ? wellFormed(item) : item)));
 
 // The saved-copy viewer, one of this extension's own pages: copy.html?session=<id>.
 const VIEWER = chrome.runtime.getURL("copy.html");
@@ -113,14 +134,25 @@ async function handle(message, sender) {
     if (!session) throw new Error("This page has no study session.");
     const mark = message.mark || {};
     const body = mark.kind === "ink"
-      ? { kind: "ink", quote: text(mark.quote, 1000), anchor: { ...mark.anchor, surface }, color: mark.color } // the server checks the stroke
+      ? { kind: "ink", quote: text(mark.quote, 1000), anchor: { ...cleanStrings(mark.anchor), surface }, color: mark.color } // the server checks the stroke
       : {
         kind: "text",
         quote: text(mark.quote, 5000),
         anchor: { prefix: text(mark.anchor && mark.anchor.prefix, 200), suffix: text(mark.anchor && mark.anchor.suffix, 200) },
         color: mark.color,
       };
-    const saved = await api(`/api/study/sessions/${encodeURIComponent(session.id)}/marks`, { method: "POST", body });
+    const path = `/api/study/sessions/${encodeURIComponent(session.id)}/marks`;
+    let saved;
+    try {
+      saved = await api(path, { method: "POST", body });
+    } catch (error) {
+      // A stroke refused for a part of its anchor: the text and element parts only help to
+      // find the place again, so send it once more with the document position and points.
+      const refused = error.status >= 400 && error.status < 500 && ![401, 403, 404].includes(error.status);
+      if (body.kind !== "ink" || !refused) throw error;
+      const { text: _text, element: _element, ...bare } = body.anchor;
+      saved = await api(path, { method: "POST", body: { ...body, anchor: bare } });
+    }
     marksRequests.delete(session.id);
     // For the side panel, if it is open.
     chrome.runtime.sendMessage({ type: "marks:changed", sessionId: session.id, added: saved }).catch(() => {});

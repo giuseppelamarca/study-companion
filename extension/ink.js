@@ -82,6 +82,35 @@
   const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
   const round1 = (value) => Math.round(value * 10) / 10;
 
+  // What the server takes (web.py InkTextRef, InkElementRef, InkDocRef). The text and
+  // element parts of an anchor only help to find the place again: one that would break a
+  // bound is left out, and the document position alone puts the stroke back.
+  const LIMIT = 1_000_000;
+  const coord = (value) => Number.isFinite(value) && Math.abs(value) <= LIMIT;
+  // The document position may go further: a stroke far down a very long page keeps its place.
+  const DOC_LIMIT = 1_000_000_000;
+  const docCoord = (value) => (Number.isFinite(value) ? clamp(value, -DOC_LIMIT, DOC_LIMIT) : 0);
+  const LONE = /[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/g;
+  const wellFormed = (value) => String(value).replace(LONE, "\ufffd");
+  // True when `at` falls between the two halves of a surrogate pair (an emoji, say): the
+  // server stores UTF-8, which has no room for half a character.
+  const splits = (text, at) => at > 0 && at < text.length &&
+    /[\udc00-\udfff]/.test(text[at]) && /[\ud800-\udbff]/.test(text[at - 1]);
+  // text.slice(from, to), shrunk so it never cuts a character in two.
+  function cut(text, from, to = text.length) {
+    let a = clamp(from, 0, text.length);
+    let b = clamp(to, 0, text.length);
+    if (splits(text, a)) a += 1;
+    if (splits(text, b)) b -= 1;
+    return a < b ? wellFormed(text.slice(a, b)) : "";
+  }
+  const validText = (ref) => ref.exact.length >= 1 && [...ref.exact].length <= 80 &&
+    ref.prefix.length <= 200 && ref.suffix.length <= 200 && Number.isInteger(ref.at) && ref.at >= 0 && ref.at <= 80 &&
+    coord(ref.dx) && coord(ref.dy) && Number.isFinite(ref.h) && ref.h > 0 && ref.h <= 2000;
+  const validElement = (ref) => ref.tag.length >= 1 && ref.tag.length <= 40 && ref.path.length <= 1000 &&
+    ref.src.length <= 2000 && Boolean(ref.path || ref.src) && Number.isInteger(ref.index) && ref.index >= 0 &&
+    ref.index <= 100_000 && coord(ref.dx) && coord(ref.dy) && Number.isFinite(ref.w) && ref.w > 0 && ref.w <= 100_000;
+
   // ---------- shapes ----------
 
   function bounds(points) {
@@ -225,7 +254,13 @@
       path.setAttribute("stroke", hex);
       path.setAttribute("stroke-width", String(stroke.width));
     }
-    stroke.outer.classList.toggle("failed", stroke.state === "failed");
+    // Not saved: faded and dashed, with an outline round a pressure stroke's fill.
+    const failed = stroke.state === "failed";
+    stroke.outer.classList.toggle("failed", failed);
+    if (failed && stroke.pressure) {
+      path.setAttribute("stroke", hex);
+      path.setAttribute("stroke-width", "1.5");
+    }
   }
 
   function addStroke(stroke) {
@@ -241,23 +276,44 @@
 
   async function save(stroke) {
     stroke.state = "saving";
+    stroke.error = "";
     render(stroke);
+    report();
     try {
       const { mark } = await send({ type: "marks:add", mark: toMark(stroke) });
       stroke.id = mark.id;
       stroke.state = "saved";
       stroke.savedAt = Date.now();
+      adoptAnchor(stroke, mark.anchor);
       const api = marksApi();
       if (api) api.adopt(mark);
       if (stroke.erased) await forget(stroke); // rubbed out while it was being saved
-      else if (![...strokes.values()].some((item) => item.state === "failed")) showMessage("");
+      else if (!unsavedCount()) showMessage("");
     } catch (error) {
       stroke.state = "failed";
+      stroke.error = error.message;
       showMessage(`Not saved: ${error.message}`, true);
     }
     if (stroke.outer && strokes.get(stroke.key) === stroke) render(stroke); // not if rubbed out meanwhile
     report();
   }
+
+  // The server keeps a stroke without a text or element part it could not take (or the
+  // worker sent it again without them): show the stroke as the next visit will.
+  function adoptAnchor(stroke, saved) {
+    if (!saved || !saved.doc) return;
+    const had = stroke.anchor;
+    if (Boolean(saved.text) === Boolean(had.text) && Boolean(saved.element) === Boolean(had.element)) return;
+    stroke.anchor = { doc: saved.doc };
+    if (saved.text) stroke.anchor.text = saved.text;
+    if (saved.element) stroke.anchor.element = saved.element;
+    stroke.range = null;
+    stroke.element = null;
+    queueLayout();
+  }
+
+  const unsavedCount = () => [...strokes.values()].filter((stroke) => stroke.state === "failed").length;
+  const savingCount = () => [...strokes.values()].filter((stroke) => stroke.state === "saving").length;
 
   async function forget(stroke) {
     stroke.erased = true;
@@ -273,7 +329,9 @@
   }
 
   function retry() {
-    for (const stroke of strokes.values()) if (stroke.state === "failed") save(stroke);
+    const failed = [...strokes.values()].filter((stroke) => stroke.state === "failed");
+    for (const stroke of failed) save(stroke);
+    return failed.length;
   }
 
   // ---------- where a stroke goes ----------
@@ -510,7 +568,8 @@
       }
       parts.unshift(`${CSS.escape(node.localName)}:nth-of-type(${k})`);
     }
-    return parts.join(" > ").slice(0, 1000);
+    const path = wellFormed(parts.join(" > "));
+    return path.length <= 1000 ? path : ""; // a cut path would find nothing
   }
 
   // The page text under a stroke, or near it: sent to the AI with the session's marks,
@@ -526,20 +585,27 @@
     let a = caretAt(box.left + 2, middle);
     let b = caretAt(box.right - 2, middle);
     if (a > b) [a, b] = [b, a];
-    let quote = a >= 0 && b - a <= 300 ? idx.text.slice(a, b) : "";
+    let quote = a >= 0 && b - a <= 300 ? cut(idx.text, a, b) : "";
     if (quote.trim().length < 3) {
       const from = Math.max(0, charAt - 40);
       const to = Math.min(idx.text.length, charAt + 40);
-      quote = idx.text.slice(from, to);
+      quote = cut(idx.text, from, to);
       if (from > 0) quote = quote.replace(/^\S*\s/, "");
       if (to < idx.text.length) quote = quote.replace(/\s\S*$/, "");
     }
-    return quote.trim().slice(0, 300);
+    quote = quote.trim();
+    return cut(quote, 0, 300);
   }
 
   // How to find a new stroke's origin again; `box` is its bounding box in the window.
   function anchorFor(box, origin) {
-    const anchor = { doc: { x: round1(box.left - origin.left), y: round1(box.top - origin.top), vw: document.documentElement.clientWidth } };
+    const anchor = {
+      doc: {
+        x: docCoord(round1(box.left - origin.left)),
+        y: docCoord(round1(box.top - origin.top)),
+        vw: clamp(document.documentElement.clientWidth || 0, 0, 100_000),
+      },
+    };
     let quote = "";
     const cx = clamp((box.left + box.right) / 2, 0, innerWidth - 1);
     const cy = clamp((box.top + box.bottom) / 2, 0, innerHeight - 1);
@@ -551,15 +617,16 @@
       const sheet = hit && hit.closest ? hit.closest("[data-ink-surface]") : null;
       if (sheet && sheet.id) {
         const rect = sheet.getBoundingClientRect();
-        anchor.element = {
+        const ref = {
           tag: sheet.localName,
-          path: `#${CSS.escape(sheet.id)}`,
+          path: wellFormed(`#${CSS.escape(sheet.id)}`),
           src: "",
           index: 0,
           dx: round1(box.left - rect.left),
           dy: round1(box.top - rect.top),
           w: round1(rect.width),
         };
+        if (validElement(ref)) anchor.element = ref;
         const api = marksApi();
         const idx = textIndex();
         const near = api && idx ? nearestChar(idx, cx, cy) : null;
@@ -569,19 +636,22 @@
       let media = hit && hit.closest ? hit.closest(MEDIA) : null;
       while (media && media.parentElement && media.parentElement.closest("svg")) media = media.parentElement.closest("svg");
       if (media && media.localName === "picture") media = media.querySelector("img") || media;
-      if (media && media.getBoundingClientRect().width > 0) {
-        const rect = media.getBoundingClientRect();
-        anchor.element = {
-          tag: media.localName,
-          path: cssPath(media),
-          src: srcOf(media).slice(0, 2000),
-          index: [...document.getElementsByTagName(media.localName)].indexOf(media),
-          dx: round1(box.left - rect.left),
-          dy: round1(box.top - rect.top),
-          w: round1(rect.width),
-        };
+      const rect = media ? media.getBoundingClientRect() : null;
+      const ref = rect && rect.width > 0 ? {
+        tag: wellFormed(media.localName),
+        path: cssPath(media),
+        src: cut(srcOf(media), 0, 2000),
+        index: [...document.getElementsByTagName(media.localName)].indexOf(media),
+        dx: round1(box.left - rect.left),
+        dy: round1(box.top - rect.top),
+        w: round1(rect.width),
+      } : null;
+      // An element the server would not take (a box too thin or too wide, no way to find
+      // it again): tie the stroke to the text near it instead.
+      if (ref && validElement(ref)) {
+        anchor.element = ref;
         const alt = (media.getAttribute("alt") || media.getAttribute("aria-label") || media.getAttribute("title") || "").trim();
-        quote = alt ? `(picture) ${alt}`.slice(0, 300) : "";
+        quote = alt ? cut(`(picture) ${alt}`, 0, 300) : "";
         return { anchor, quote };
       }
       const api = marksApi();
@@ -595,15 +665,19 @@
       let end = p + 1;
       while (start > 0 && idx.text[start - 1] !== " " && p - start < 39) start -= 1;
       while (end < idx.text.length && idx.text[end] !== " " && end - p < 40) end += 1;
-      anchor.text = {
-        exact: idx.text.slice(start, end),
+      // Never between the halves of an emoji: the word keeps the character at p.
+      if (splits(idx.text, start)) start += start < p ? 1 : -1;
+      if (splits(idx.text, end)) end += end - 1 === p ? 1 : -1;
+      const word = {
+        exact: wellFormed(idx.text.slice(start, end)),
         at: p - start,
-        prefix: idx.text.slice(Math.max(0, start - 64), start),
-        suffix: idx.text.slice(end, end + 64),
+        prefix: cut(idx.text, start - 64, start),
+        suffix: cut(idx.text, end, end + 64),
         dx: round1(box.left - near.box.left),
         dy: round1(box.top - near.box.top),
         h: Math.max(1, round1(near.box.height)),
       };
+      if (validText(word)) anchor.text = word;
       quote = nearText(idx, p, box);
     } finally {
       ui.root.classList.remove("probing");
@@ -874,7 +948,8 @@
     @media print { :host { display: none !important; } }
     .root { font: 500 13px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #fff; }
     svg.ink { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
-    g.failed { opacity: .45; }
+    g.failed { opacity: .5; }
+    g.failed path { stroke-dasharray: 7 5; fill-opacity: .25; }
     g.flash { filter: drop-shadow(0 0 3px #ff8c00) drop-shadow(0 0 6px #ff8c00); }
     .notes { position: absolute; left: 0; top: 0; width: 0; height: 0; }
     .note-tag { all: unset; position: absolute; left: 0; top: 0; box-sizing: border-box; cursor: pointer;
@@ -907,6 +982,11 @@
       background: #1f2328; color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.3); opacity: .55; pointer-events: auto;
       font: 600 13px/1 system-ui, sans-serif; }
     .toggle:hover, .toggle:focus-visible { opacity: 1; }
+    .unsaved { position: fixed; right: 0; top: calc(62% + 42px); display: flex; align-items: center; gap: 8px;
+      max-width: calc(100vw - 20px); padding: 6px 6px 6px 12px; border-radius: 999px 0 0 999px; background: #c92a2a;
+      color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.3); pointer-events: auto; font: 600 12px/1.2 system-ui, sans-serif; }
+    .unsaved button { padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,.22); }
+    .unsaved button:hover { background: rgba(255,255,255,.35); }
   `;
 
   function el(tag, props = {}, ...children) {
@@ -1001,14 +1081,22 @@
     toggle.setAttribute("aria-label", `Draw on ${where}`);
     toggle.addEventListener("click", () => setMode(true));
 
+    // Strokes the mini PC has not taken: shown whether draw mode is on or off.
+    const warning = el("div", { className: "unsaved", hidden: true });
+    warning.setAttribute("role", "alert");
+    const warningText = el("span");
+    const warningRetry = el("button", { textContent: "Try again", title: "Save the strokes again" });
+    warningRetry.addEventListener("click", retry);
+    warning.append(warningText, warningRetry);
+
     const root = el("div", { className: "root" });
-    root.append(svg, notes, bubble, layer, bar, toggle);
+    root.append(svg, notes, bubble, layer, bar, toggle, warning);
     shadow.append(root);
     document.documentElement.append(host);
     document.addEventListener("click", closeNote);
     return {
       host, root, svg, defs, strokes: strokesGroup, livePath, eraser, notes, bubble, noteTags: new Map(),
-      layer, bar, toggle, message, again, back, pen, rubber, dots, widths,
+      layer, bar, toggle, message, again, back, pen, rubber, dots, widths, warning, warningText,
     };
   }
 
@@ -1156,18 +1244,45 @@
         s: stroke.place ? Math.round(stroke.place.s * 1000) / 1000 : null,
         pressure: stroke.pressure,
       })),
-      unsaved: [...strokes.values()].filter((stroke) => stroke.state === "failed").length,
+      unsaved: unsavedCount(),
+      saving: savingCount(),
+      error: ([...strokes.values()].find((stroke) => stroke.state === "failed") || {}).error || "",
     };
   }
 
   // Tell the side panel when what it shows would change (not when strokes only move).
   function report() {
+    warn();
     const now0 = state();
     now0.strokes = now0.strokes.map((stroke) => `${stroke.id}${stroke.hidden ? "h" : ""}${stroke.approx ? "a" : ""}`);
     const now = JSON.stringify(now0);
     if (now === reported || !alive()) return;
     reported = now;
     chrome.runtime.sendMessage({ type: "marks:painted" }).catch(() => {});
+  }
+
+  // Strokes not saved yet must not go unnoticed: a warning on the page (with draw mode on
+  // or off), and the browser asks before the page is left while any are unsaved or still
+  // being saved. A save under way finishes even if the page closes: the worker makes it.
+  const onBeforeUnload = (event) => {
+    event.preventDefault();
+    event.returnValue = "";
+  };
+  let guarding = false;
+
+  function warn() {
+    const failed = unsavedCount();
+    const busy = failed + savingCount() > 0;
+    if (busy !== guarding) {
+      guarding = busy;
+      if (busy) addEventListener("beforeunload", onBeforeUnload);
+      else removeEventListener("beforeunload", onBeforeUnload);
+    }
+    if (!ui) return;
+    ui.warning.hidden = !failed;
+    if (!failed) return;
+    ui.warningText.textContent = `${failed} stroke${failed === 1 ? "" : "s"} not saved`;
+    ui.warning.title = state().error;
   }
 
   // Scroll to these strokes and make them glow for a moment.
@@ -1209,6 +1324,8 @@
 
   function teardown() {
     watch(false);
+    if (guarding) removeEventListener("beforeunload", onBeforeUnload);
+    guarding = false;
     clearTimeout(layoutTimer);
     document.removeEventListener("click", closeNote);
     if (ui) ui.host.remove();
@@ -1223,7 +1340,7 @@
   }
 
   // What marks.js and the side panel (through chrome.scripting.executeScript) call.
-  const api = { alive, sync, state, reveal, teardown, setMode };
+  const api = { alive, sync, state, reveal, teardown, setMode, retry };
   globalThis[KEY] = api;
   chrome.runtime.onMessage.addListener(onMessage);
   chrome.storage.local.get(["inkColor", "inkWidth"]).then((stored) => {

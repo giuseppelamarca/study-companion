@@ -290,6 +290,15 @@ its position in the document. Checked in headless Chrome: a circle round a word 
 it when the window gets narrow and the word moves to another line; a stroke on a picture
 shrinks with the picture.
 
+A stroke the mini PC did not take is never lost without a word. It stays on the page
+faded and dashed, a red "N strokes not saved" label with "Try again" sits under the ✎ tab
+(with draw mode on or off), the panel says the same under "Marks", with the server's reason
+(for example "anchor.text.h: Input should be less than or equal to 2000"), and Chrome asks
+before you leave the page while a stroke is unsaved or still being saved. A save under
+way finishes even if you close the tab, because the extension's background worker makes
+it. If the mini PC refuses a stroke because of the text or element it is tied to, the
+extension sends it again with only its place in the document, so it is kept (0.6.2).
+
 Where it still drifts:
 
 - A stroke follows one character. Circles round a word, ticks and margin notes follow well.

@@ -772,6 +772,7 @@ function renderMarks() {
   if (textMarks.length) counts.push(String(textMarks.length));
   if (drawings.length) counts.push(`${drawings.length} drawing${drawings.length === 1 ? "" : "s"}`);
   $("marks-count").textContent = counts.length ? `(${counts.join(" · ")})` : "";
+  showUnsaved();
   $("marks-help").hidden = marks.length > 0;
   $("marks-elsewhere").hidden = !marks.length || markStatus.onPage;
   $("ink-label").hidden = !drawings.length;
@@ -791,6 +792,43 @@ function renderMarks() {
     }
   }
 }
+
+// Strokes the page could not save (ink.js keeps them, faded and dashed, and says so on the
+// page too): say so here, with the Marks section open, and offer to try again.
+let unsavedShown = 0;
+function showUnsaved() {
+  const ink = markStatus.ink;
+  const failed = ink?.unsaved || 0;
+  const where = markStatus.surface === "copy" ? "the saved copy" : "the page";
+  $("ink-unsaved").hidden = !failed;
+  if (failed) {
+    const reason = ink.error ? ` ${ink.error}` : "";
+    $("ink-unsaved-text").textContent = `${failed} stroke${failed === 1 ? "" : "s"} on ${where} not saved.${reason}`;
+    const count = document.createElement("span");
+    count.className = "unsaved-count";
+    count.textContent = ` ${failed} not saved`;
+    $("marks-count").append(count);
+    if (failed > unsavedShown) $("marks").open = true;
+  }
+  unsavedShown = failed;
+}
+
+async function retryInk() {
+  const session = current;
+  if (!session) return;
+  const tab = await targetTab().catch(() => null);
+  const surface = surfaceOf(tab, session);
+  if (surface === "copy") {
+    await chrome.runtime.sendMessage({ type: "viewer:retry", sessionId: session.id }).catch(() => null);
+  } else if (surface === "page") {
+    await chrome.scripting.executeScript({
+      target: { tabId: tab.id, frameIds: [0] },
+      func: () => globalThis.__studyCompanionInk?.retry(),
+    }).catch(() => []);
+  }
+  scheduleMarkStatus();
+}
+$("ink-retry").addEventListener("click", retryInk);
 
 function button(label, onClick, className = "") {
   const element = Object.assign(document.createElement("button"), { type: "button", textContent: label, className });

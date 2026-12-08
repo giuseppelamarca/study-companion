@@ -13,6 +13,8 @@ from __future__ import annotations
 import hmac
 import ipaddress
 import json
+import logging
+import math
 import re
 import shutil
 from contextlib import asynccontextmanager
@@ -21,9 +23,20 @@ from importlib import resources
 from typing import Annotated, Any, Literal, Union
 
 from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import FileResponse, RedirectResponse, Response
-from pydantic import BaseModel, Discriminator, Field, Tag, field_validator
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
+from pydantic import (
+    BaseModel,
+    Discriminator,
+    Field,
+    Tag,
+    ValidationError,
+    field_validator,
+    model_validator,
+)
+from pydantic.json_schema import SkipJsonSchema
 
 from . import __version__, costs, db
 from .config import Settings
@@ -32,6 +45,8 @@ from .polish.jobs import GrammarArtJobs, PolishJobs
 from .study import store
 from .study.agent import SdkStudyAgent, StudyAgent
 from .study.service import SessionBusy, SessionNotFound, SourceTooLong, StudyService
+
+log = logging.getLogger(__name__)
 
 
 class NewSession(BaseModel):
@@ -50,6 +65,55 @@ class NewTurn(BaseModel):
 
 
 MarkColor = Literal["yellow", "green", "blue", "pink"]
+LONE_SURROGATE = re.compile("[\ud800-\udfff]")
+
+
+CLEAN_DEPTH = 8  # a mark is at most four levels deep; anything deeper is ignored anyway
+
+
+def _clean_text(value: Any, found: list[bool], depth: int = 0) -> Any:
+    """The value with every lone UTF-16 surrogate dropped from its strings. JavaScript cuts
+    text in the middle of an emoji now and then, and SQLite cannot store half of one.
+    Nesting deeper than any mark is left as it is, so junk cannot exhaust the stack."""
+    if isinstance(value, str):
+        cleaned = LONE_SURROGATE.sub("", value)
+        if cleaned != value:
+            found.append(True)
+        return cleaned
+    if depth >= CLEAN_DEPTH:
+        return value
+    if isinstance(value, dict):
+        deeper = depth + 1
+        return {_clean_text(k, found, deeper): _clean_text(v, found, deeper) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_clean_text(v, found, depth + 1) for v in value]
+    return value
+
+
+class NotAStroke(Exception):
+    """An ink mark with nothing to draw: refused with a sentence the extension can show."""
+
+
+class MarkInput(BaseModel):
+    """A mark (or a change to one) as the extension sends it, repaired before it is checked.
+    What the repairs changed is in `fixes`, for the log; it is never stored."""
+
+    fixes: SkipJsonSchema[list[str]] = []
+
+    @model_validator(mode="before")
+    @classmethod
+    def repair_input(cls, data: Any) -> Any:
+        found: list[bool] = []
+        data = _clean_text(data, found)
+        if isinstance(data, dict):
+            fixes = ["lone surrogates dropped"] if found else []
+            data = cls.repair(dict(data), fixes)
+            data["fixes"] = fixes
+        return data
+
+    @classmethod
+    def repair(cls, data: dict[str, Any], fixes: list[str]) -> dict[str, Any]:
+        return data
 
 
 class TextAnchor(BaseModel):
@@ -59,7 +123,7 @@ class TextAnchor(BaseModel):
     suffix: str = Field(default="", max_length=200)
 
 
-class NewPageMark(BaseModel):
+class NewPageMark(MarkInput):
     kind: Literal["text"] = "text"
     quote: str = Field(max_length=5000)
     anchor: TextAnchor = Field(default_factory=TextAnchor)
@@ -72,7 +136,10 @@ class NewPageMark(BaseModel):
 # stroke follows the text when the page reflows), at a picture or other element (so it
 # follows the element), or, failing both, at the same place in the document.
 InkColor = Literal["red", "blue", "green", "black"]
-Coord = Annotated[float, Field(allow_inf_nan=False, ge=-1_000_000, le=1_000_000)]
+COORD_LIMIT = 1_000_000
+Coord = Annotated[float, Field(allow_inf_nan=False, ge=-COORD_LIMIT, le=COORD_LIMIT)]
+# A very long page can put a stroke more than a million pixels down.
+DocCoord = Annotated[float, Field(allow_inf_nan=False, ge=-1_000_000_000, le=1_000_000_000)]
 MAX_INK_POINTS = 2000  # per stroke; the extension thins longer strokes
 MAX_COPY_BYTES = 60_000_000  # a saved copy of a page, or a studied PDF
 
@@ -104,8 +171,8 @@ class InkElementRef(BaseModel):
 class InkDocRef(BaseModel):
     """The stroke's origin in document coordinates: used when nothing else is found."""
 
-    x: Coord
-    y: Coord
+    x: DocCoord
+    y: DocCoord
     vw: float = Field(default=0, ge=0, le=100_000)  # the width of the window then
 
 
@@ -127,12 +194,92 @@ class InkAnchor(BaseModel):
         return points
 
 
-class NewInkMark(BaseModel):
+def _number(value: Any) -> bool:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    # A JSON integer can be too big for a float, and math.isfinite would raise on it.
+    return isinstance(value, int) or math.isfinite(value)
+
+
+def _cut(data: dict[str, Any], name: str, limit: int, fixes: list[str], label: str) -> None:
+    """Shorten an over-long string. The text before a place keeps its end, the rest their start."""
+    value = data.get(name)
+    if isinstance(value, str) and len(value) > limit:
+        data[name] = value[-limit:] if name == "prefix" else value[:limit]
+        fixes.append(f"{label} cut")
+
+
+def _usable_points(points: Any, fixes: list[str]) -> list[float]:
+    if not isinstance(points, list) or len(points) % 3:
+        raise NotAStroke("The stroke's points are not usable.")
+    if len(points) > 3 * 10 * MAX_INK_POINTS:  # far more than any pen gives: not worth thinning
+        raise NotAStroke("The stroke has too many points.")
+    triples = [points[i : i + 3] for i in range(0, len(points), 3)]
+    good = [t for t in triples if all(_number(v) and abs(v) <= COORD_LIMIT for v in t)]
+    if not good:
+        raise NotAStroke("The stroke has no usable points.")
+    if len(good) < len(triples):
+        fixes.append(f"{len(triples) - len(good)} bad points dropped")
+    if len(good) > MAX_INK_POINTS:
+        # Evenly, keeping the first and the last point.
+        step = (len(good) - 1) / (MAX_INK_POINTS - 1)
+        fixes.append(f"points thinned from {len(good)} to {MAX_INK_POINTS}")
+        good = [good[round(i * step)] for i in range(MAX_INK_POINTS)]
+    return [v for t in good for v in t]
+
+
+INK_HINTS = {
+    "text": (InkTextRef, {"exact": 80, "prefix": 200, "suffix": 200}),
+    "element": (InkElementRef, {"tag": 40, "path": 1000, "src": 2000}),
+}
+
+
+class NewInkMark(MarkInput):
     kind: Literal["ink"]
     quote: str = Field(default="", max_length=1000)  # the text the stroke is drawn on or by
     anchor: InkAnchor
     color: InkColor = "red"
     note: str = Field(default="", max_length=4000)
+
+    @classmethod
+    def repair(cls, data: dict[str, Any], fixes: list[str]) -> dict[str, Any]:
+        # A stroke needs its points and its place in the document. The text and element
+        # parts only help find that place again, so a bad one is dropped, not refused.
+        _cut(data, "quote", 1000, fixes, "quote")
+        anchor = data.get("anchor")
+        if not isinstance(anchor, dict):
+            raise NotAStroke("The stroke has no points and no place on the page.")
+        anchor = data["anchor"] = dict(anchor)
+        anchor["points"] = _usable_points(anchor.get("points"), fixes)
+        doc = anchor.get("doc")
+        if not (isinstance(doc, dict) and _number(doc.get("x")) and _number(doc.get("y"))):
+            raise NotAStroke("The stroke has no place on the page.")
+        doc = anchor["doc"] = dict(doc)
+        if "vw" in doc and not (_number(doc["vw"]) and 0 <= doc["vw"] <= 100_000):
+            doc.pop("vw")
+            fixes.append("anchor.doc.vw dropped")
+        width = anchor.get("width")
+        if width is None:  # JavaScript sends NaN as null
+            anchor["width"] = 2.5
+            fixes.append("anchor.width set")
+        elif _number(width) and not 0.5 <= width <= 40:
+            anchor["width"] = min(max(width, 0.5), 40)
+            fixes.append("anchor.width clamped")
+        for name, (model, limits) in INK_HINTS.items():
+            hint = anchor.get(name)
+            if hint is None:
+                continue
+            if isinstance(hint, dict):
+                hint = anchor[name] = dict(hint)
+                for field, limit in limits.items():
+                    _cut(hint, field, limit, fixes, f"anchor.{name}.{field}")
+            try:
+                model.model_validate(hint)
+            except ValidationError as exc:
+                anchor.pop(name)
+                wrong = ", ".join(".".join(map(str, e["loc"])) or e["type"] for e in exc.errors())
+                fixes.append(f"anchor.{name} dropped ({wrong})")
+        return data
 
 
 def _mark_kind(value: Any) -> str:
@@ -146,10 +293,27 @@ NewMark = Annotated[
 ]
 
 
-class PageMarkChange(BaseModel):
+class PageMarkChange(MarkInput):
     # Highlighter colours for text marks, pen colours for ink: the store checks which.
     color: Literal["yellow", "green", "blue", "pink", "red", "black"] | None = None
     note: str | None = Field(default=None, max_length=4000)
+
+
+MARKS_PATH = re.compile(r"^/api/study/sessions/([^/]+)/marks(?:/[^/]+)?$")
+
+
+def _mark_request(request: Request) -> str | None:
+    """For a POST or PATCH on a session's marks: the session id's end, for the log."""
+    match = MARKS_PATH.match(request.url.path)
+    if match is None or request.method not in ("POST", "PATCH"):
+        return None
+    # The path is the client's: nothing in it may break the log line.
+    return re.sub(r"[^\w-]", "?", match.group(1)[-6:])
+
+
+def _kind_of(body: Any) -> str:
+    kind = body.get("kind", "text") if isinstance(body, dict) else "?"
+    return kind if kind in ("text", "ink") else "?"
 
 
 class Mark(BaseModel):
@@ -356,6 +520,30 @@ def create_app(
     app = FastAPI(title="Study companion", version=__version__, lifespan=lifespan)
     # The grammar course is close to a megabyte of JSON; compressed it is a fifth of that.
     app.add_middleware(GZipMiddleware, minimum_size=20_000)
+
+    # A refused mark used to leave no trace but a status code. Log where and why, never
+    # the values: they are page text and the user's notes.
+    @app.exception_handler(RequestValidationError)
+    async def refused_input(request: Request, exc: RequestValidationError) -> Response:
+        session = _mark_request(request)
+        if session is not None:
+            kind = _kind_of(exc.body) if request.method == "POST" else "change"
+            wrong = "; ".join(
+                f"{'.'.join(map(str, e.get('loc', ())))}: {e.get('type')} ({e.get('msg')})"
+                for e in exc.errors()
+            )
+            log.warning("Mark refused, session ...%s, %s: %s", session, kind, wrong)
+        try:
+            return await request_validation_exception_handler(request, exc)
+        except RecursionError:
+            # The refused input is nested too deeply to be sent back: answer without it.
+            errors = [{k: v for k, v in e.items() if k in ("type", "loc", "msg")} for e in exc.errors()]
+            return JSONResponse({"detail": errors}, status_code=422)
+
+    @app.exception_handler(NotAStroke)
+    async def not_a_stroke(request: Request, exc: NotAStroke) -> Response:
+        log.warning("Mark refused, session ...%s, ink: %s", _mark_request(request), exc)
+        return JSONResponse({"detail": str(exc)}, status_code=422)
 
     def token_matches(supplied: str) -> bool:
         return hmac.compare_digest(supplied.encode(), settings.access_token.encode())
@@ -723,8 +911,12 @@ def create_app(
         session_id: str, body: NewMark, service: StudyService = Depends(study)
     ) -> dict[str, Any]:
         session_or_404(service, session_id)
+        if body.fixes:
+            fixes = "; ".join(body.fixes)
+            log.warning("Mark repaired, session ...%s, %s: %s", session_id[-6:], body.kind, fixes)
         quote = " ".join(body.quote.split()) if body.kind == "ink" else body.quote.strip()
         if body.kind == "text" and not quote:
+            log.warning("Mark refused, session ...%s, text: the quote is empty", session_id[-6:])
             raise HTTPException(422, "The marked text is empty.")
         if store.count_marks(service.conn, session_id) >= store.MAX_MARKS:
             raise HTTPException(422, f"This session already has {store.MAX_MARKS} marks.")
@@ -741,6 +933,8 @@ def create_app(
         session_id: str, mark_id: int, body: PageMarkChange, service: StudyService = Depends(study)
     ) -> dict[str, Any]:
         session_or_404(service, session_id)
+        if body.fixes:
+            log.warning("Mark repaired, session ...%s, change: %s", session_id[-6:], "; ".join(body.fixes))
         note = body.note.strip() if body.note is not None else None
         try:
             changed = store.update_mark(service.conn, session_id, mark_id, note=note, color=body.color)

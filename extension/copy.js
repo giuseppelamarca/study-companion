@@ -182,6 +182,9 @@ chrome.runtime.onMessage.addListener((message, _sender, reply) => {
     if (message.markId != null && marks) ok = marks.reveal(message.markId);
     if (Array.isArray(message.inkIds) && ink) ok = ink.reveal(message.inkIds);
     reply({ ok: Boolean(ok) });
+  } else if (message.type === "viewer:retry") {
+    const ink = globalThis.__studyCompanionInk;
+    reply({ ok: true, count: ink && ink.alive() ? ink.retry() : 0 });
   }
   return false;
 });

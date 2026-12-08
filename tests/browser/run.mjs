@@ -596,8 +596,366 @@ await sleep(5000);
 const otherSession = (await api("/api/study/sessions")).find((x) => x.url.endsWith("other.html"));
 check("studying a page saves a copy of it by itself", otherSession?.copy?.kind === "print" && otherSession.copy.bytes > 500, JSON.stringify(otherSession?.copy));
 
-check("no page or console errors", errors.length === 0, errors.join(" || "));
+// 13. Pages whose strokes the server used to refuse: emoji cut in half in the text around
+// a stroke, a picture whose CSS path is longer than the server keeps, a drawing whose own
+// box is almost nothing wide. Every stroke is saved, and drawn again after a reload.
+const PEN = BASE + "pen.html";
+const penSession = (await api("/api/study/sessions")).find((x) => x.url === PEN);
+// Text and buttons inside the ink layer's closed shadow root, shown or not.
+async function inkFind(p, test) {
+  const cdp = await p.createCDPSession();
+  const { root } = await cdp.send("DOM.getDocument", { depth: -1, pierce: true });
+  const out = [];
+  const textOf = (node) => (node.nodeType === 3 ? node.nodeValue : (node.children || []).map(textOf).join(""));
+  const walk = (node, inside) => {
+    const here = inside || node.localName === "study-companion-ink";
+    if (here && node.nodeType === 1) {
+      const attrs = {};
+      for (let i = 0; i < (node.attributes || []).length; i += 2) attrs[node.attributes[i]] = node.attributes[i + 1];
+      const item = { tag: node.localName, cls: attrs.class || "", hidden: "hidden" in attrs, text: textOf(node), node };
+      if (test(item)) out.push(item);
+    }
+    for (const child of node.children || []) walk(child, here);
+    for (const shadow of node.shadowRoots || []) walk(shadow, here);
+  };
+  walk(root, false);
+  for (const item of out) {
+    item.shown = Boolean(await cdp.send("DOM.getBoxModel", { backendNodeId: item.node.backendNodeId }).catch(() => null));
+    delete item.node;
+  }
+  await cdp.detach();
+  return out;
+}
+async function waitFor(test, wait = 8000) {
+  const until = Date.now() + wait;
+  for (;;) {
+    const value = await test();
+    if (value || Date.now() > until) return value;
+    await sleep(250);
+  }
+}
+const drawOnPage = async (p) => {
+  await waitFor(async () => (await inkButtons(p)).some((b) => b.cls === "toggle"));
+  return clickInk(p, (b) => b.cls === "toggle");
+};
+const zigzag = (x, y) => [[x, y], [x + 15, y + 8], [x + 30, y], [x + 45, y + 8]];
+
+let penPage = await browser.newPage();
+penPage.on("console", (m) => { if (m.type() === "error") errors.push(`pen console: ${m.text()}`); });
+await penPage.setViewport({ width: 1000, height: 800 });
+await penPage.goto(PEN, { waitUntil: "load" });
+check("pen page: draw mode on", await drawOnPage(penPage) && (await inkState(PEN))?.on === true);
+await penPage.evaluate(() => scrollTo(0, 0));
+await sleep(300);
+const emojiBox = await rectOf(penPage, "#emojis");
+const emojiAt = [];
+for (let i = 0; i < 12; i += 1) {
+  const x = emojiBox.left + 20 + (i % 4) * ((emojiBox.width - 90) / 3);
+  const y = Math.min(emojiBox.top + 20 + Math.floor(i / 4) * 70 + (i % 4) * 11, 780);
+  emojiAt.push([x, y]);
+  await draw(penPage, zigzag(x, y));
+  await sleep(150);
+}
+let penInk = await waitFor(async () => { const list = await inkOf(penSession.id); return list.length >= 12 ? list : null; }) || await inkOf(penSession.id);
+const emojiRe = /\p{Extended_Pictographic}/u;
+check("strokes on emoji-dense text are all saved", penInk.length === 12, `${penInk.length} of 12`);
+check("…tied to the text, with emoji kept whole", penInk.filter((m) => m.anchor.text).length >= 10 &&
+  penInk.some((m) => emojiRe.test(m.anchor.text?.prefix + m.anchor.text?.suffix)) &&
+  !penInk.some((m) => JSON.stringify([m.quote, m.anchor.text]).includes("�")),
+  JSON.stringify(penInk.map((m) => m.anchor.text && [m.anchor.text.prefix.slice(-6), m.anchor.text.exact.slice(0, 6), m.anchor.text.suffix.slice(0, 6)])));
+await penPage.evaluate(() => document.querySelector("#deep img").scrollIntoView({ block: "center" }));
+await sleep(300);
+const deepImg = await rectOf(penPage, "#deep img");
+await draw(penPage, zigzag(deepImg.left + 100, deepImg.top + 60));
+await sleep(1200);
+penInk = await inkOf(penSession.id);
+const onDeep = penInk[penInk.length - 1];
+check("a stroke on a picture with a very long CSS path is saved, tied to it by its address", penInk.length === 13 &&
+  onDeep.anchor.element?.tag === "img" && onDeep.anchor.element.path === "" && onDeep.anchor.element.src.endsWith("pic.svg"),
+  JSON.stringify(onDeep?.anchor?.element));
+await penPage.evaluate(() => document.querySelector("#under").scrollIntoView({ block: "center" }));
+await sleep(300);
+const under = await rectOf(penPage, "#under");
+await draw(penPage, zigzag(under.left + 200, under.top + 20));
+await sleep(1200);
+penInk = await inkOf(penSession.id);
+const onThin = penInk[penInk.length - 1];
+check("a stroke over a drawing almost nothing wide is saved, tied to the text", penInk.length === 14 &&
+  !onThin.anchor.element && Boolean(onThin.anchor.text), JSON.stringify({ element: onThin?.anchor?.element, text: onThin?.anchor?.text?.exact }));
+await clickInk(penPage, (b) => b.text === "Done");
+await penPage.reload({ waitUntil: "load" });
+ink = await waitFor(async () => { const st = await inkState(PEN); return st?.strokes.length === 14 ? st : null; }) || await inkState(PEN);
+check("after reload: every stroke of the pen page is drawn in its place", ink?.strokes.length === 14 && ink.strokes.every((st) => !st.approx && !st.hidden),
+  JSON.stringify(ink?.strokes.filter((st) => st.approx || st.hidden)));
+
+// 14. A stroke the server refuses. The worker's fetch is stubbed: first it refuses only a
+// stroke with a text or element part (the worker sends it again without them), then every
+// stroke, until "Try again".
+const stub = (mode) => sw.evaluate((mode) => {
+  if (!globalThis.__realFetch) globalThis.__realFetch = globalThis.fetch;
+  globalThis.__stub = mode;
+  globalThis.__posts = [];
+  globalThis.fetch = async (url, init = {}) => {
+    if (!globalThis.__stub || init.method !== "POST" || !/\/marks$/.test(String(url))) return globalThis.__realFetch(url, init);
+    const body = JSON.parse(init.body);
+    globalThis.__posts.push(body);
+    if (globalThis.__stub === "slow") {
+      await new Promise((resolve) => setTimeout(resolve, 2500));
+      return globalThis.__realFetch(url, init);
+    }
+    const hints = Boolean(body.anchor && (body.anchor.text || body.anchor.element));
+    if (globalThis.__stub === "all" || (globalThis.__stub === "hints" && hints)) {
+      const detail = [{ type: "less_than_equal", loc: ["body", "ink", "anchor", "text", "h"], msg: "Input should be less than or equal to 2000", input: 2400 }];
+      return new Response(JSON.stringify({ detail }), { status: 422, headers: { "Content-Type": "application/json" } });
+    }
+    return globalThis.__realFetch(url, init);
+  };
+}, mode);
+const posts = () => sw.evaluate(() => globalThis.__posts || []);
+
+await home();
+await panel.evaluate((title) => [...document.querySelectorAll("#sessions li")].find((li) => li.textContent.includes(title)).querySelector(".notes-only").click(), "Pen edge cases");
+await panel.waitForSelector("#view-session:not([hidden])", { timeout: 8000 }).catch(() => {});
+await penPage.bringToFront();
+await penPage.evaluate(() => document.querySelector("#tail").scrollIntoView({ block: "center" }));
+await sleep(300);
+const tail = await rectOf(penPage, "#tail");
+await stub("hints");
+await drawOnPage(penPage);
+await draw(penPage, zigzag(tail.left + 20, tail.top + 4));
+await sleep(1500);
+penInk = await inkOf(penSession.id);
+let sent = await posts();
+ink = await inkState(PEN);
+check("a stroke refused for its anchor is sent again without the hints, and saved", penInk.length === 15 && !penInk[14].anchor.text &&
+  sent.length === 2 && Boolean(sent[0].anchor.text) && !sent[1].anchor.text && !sent[1].anchor.element && Boolean(sent[1].anchor.doc) && ink.unsaved === 0,
+  JSON.stringify({ saved: penInk.length, sent: sent.map((b) => Object.keys(b.anchor)), unsaved: ink.unsaved }));
+
+await stub("all");
+await draw(penPage, zigzag(tail.left + 120, tail.top + 4));
+await sleep(1500);
+ink = await inkState(PEN);
+check("a refused stroke is counted as not saved, with the server's reason", ink.unsaved === 1 && ink.error === "anchor.text.h: Input should be less than or equal to 2000",
+  JSON.stringify({ unsaved: ink.unsaved, error: ink.error }));
+check("…drawn faded and dashed", (await inkFind(penPage, (n) => n.tag === "g" && n.cls.split(" ").includes("failed"))).length === 1);
+await clickInk(penPage, (b) => b.text === "Done");
+const warning = (await inkFind(penPage, (n) => n.cls === "unsaved"))[0];
+check("the page says so, also with draw mode off", warning?.shown === true && warning.text.startsWith("1 stroke not saved") && warning.text.includes("Try again"), JSON.stringify(warning));
+await penPage.screenshot({ path: `${OUT}/unsaved.png` });
+const panelWarning = await waitFor(() => panel.evaluate(() => (document.getElementById("ink-unsaved").hidden ? "" : document.getElementById("ink-unsaved").textContent)));
+check("the panel says so in Marks, opened", panelWarning.includes("1 stroke on the page not saved") && panelWarning.includes("anchor.text.h") &&
+  (await panel.$eval("#marks", (e) => e.open)) && (await panel.$eval("#marks-count", (e) => e.textContent)).includes("1 not saved"), panelWarning);
+let dialog = "";
+penPage.once("dialog", (d) => { dialog = d.type(); d.dismiss().catch(() => {}); });
+await penPage.close({ runBeforeUnload: true });
+await sleep(1500);
+check("leaving the page with a stroke not saved asks first", dialog === "beforeunload" && !penPage.isClosed(), `${dialog || "no dialog"}, closed: ${penPage.isClosed()}`);
+await stub(null);
+await clickInk(penPage, (b) => b.text === "Try again");
+await sleep(1500);
+penInk = await inkOf(penSession.id);
+ink = await inkState(PEN);
+check("Try again on the page saves it", penInk.length === 16 && ink.unsaved === 0 && !(await inkFind(penPage, (n) => n.cls === "unsaved"))[0]?.shown,
+  JSON.stringify({ saved: penInk.length, unsaved: ink.unsaved }));
+check("…and the panel's warning goes", await waitFor(() => panel.evaluate(() => document.getElementById("ink-unsaved").hidden)));
+
+await stub("all");
+await drawOnPage(penPage);
+await draw(penPage, zigzag(tail.left + 220, tail.top + 4));
+await clickInk(penPage, (b) => b.text === "Done");
+await waitFor(() => panel.evaluate(() => !document.getElementById("ink-unsaved").hidden));
+await panel.bringToFront();
+await panel.screenshot({ path: `${OUT}/panel-unsaved.png` });
+await penPage.bringToFront();
+await stub(null);
+await panel.evaluate(() => document.getElementById("ink-retry").click());
+await sleep(1500);
+penInk = await inkOf(penSession.id);
+check("Try again in the panel saves it", penInk.length === 17 && (await inkState(PEN)).unsaved === 0, String(penInk.length));
+
+// A refused stroke rubbed out: the warnings go, and the page is left without a question.
+await penPage.bringToFront();
+await stub("all");
+await drawOnPage(penPage);
+const tail2 = await rectOf(penPage, "#tail");
+await draw(penPage, zigzag(tail2.left + 420, tail2.top + 4));
+await sleep(1200);
+const beforeRub = (await inkState(PEN)).unsaved;
+await clickInk(penPage, (b) => b.text === "Eraser");
+await draw(penPage, [[tail2.left + 435, tail2.top - 25], [tail2.left + 435, tail2.top + 35]]);
+await sleep(800);
+ink = await inkState(PEN);
+check("a refused stroke rubbed out is no longer counted, and the page's warning goes", beforeRub === 1 && ink.unsaved === 0 &&
+  !(await inkFind(penPage, (n) => n.cls === "unsaved"))[0]?.shown && (await inkOf(penSession.id)).length === 17,
+  JSON.stringify({ beforeRub, unsaved: ink.unsaved }));
+check("…and the panel's", await waitFor(() => panel.evaluate(() => document.getElementById("ink-unsaved").hidden)));
+await clickInk(penPage, (b) => b.text === "Done");
+await stub(null);
+dialog = "";
+const onDialog = (d) => { dialog = d.type(); d.accept().catch(() => {}); };
+penPage.on("dialog", onDialog);
+await penPage.reload({ waitUntil: "load" });
+penPage.off("dialog", onDialog);
+check("with nothing unsaved the page is left without a question", dialog === "", dialog);
+
+// The saved copy: a refused stroke there gets the same warnings, and "Try again" in the
+// panel goes through the viewer.
+await home();
+await panel.evaluate(() => [...document.querySelectorAll("#sessions li")].find((li) => li.textContent.includes("Photosynthesis")).querySelector(".notes-only").click());
+await panel.waitForSelector("#view-session:not([hidden])", { timeout: 8000 }).catch(() => {});
+await viewer.bringToFront();
+await viewer.evaluate(() => document.getElementById("page-1").scrollIntoView({ block: "start" }));
+await sleep(300);
+const copyBefore = (await inkOf(article.id)).filter((m) => m.anchor.surface === "copy").length;
+await stub("all");
+await viewer.evaluate(() => globalThis.__studyCompanionInk.setMode(true));
+const sheet3 = await rectOf(viewer, "#page-1");
+await draw(viewer, zigzag(sheet3.left + 120, sheet3.top + 260));
+await sleep(1200);
+await viewer.evaluate(() => globalThis.__studyCompanionInk.setMode(false));
+copyInk = await viewer.evaluate(() => globalThis.__studyCompanionInk.state());
+const copyWarning = (await inkFind(viewer, (n) => n.cls === "unsaved"))[0];
+check("a refused stroke on the copy: counted, and the viewer says so with draw mode off", copyInk.unsaved === 1 && copyWarning?.shown === true &&
+  copyWarning.text.startsWith("1 stroke not saved"), JSON.stringify({ unsaved: copyInk.unsaved, warning: copyWarning }));
+const copyPanelWarning = await waitFor(() => panel.evaluate(() => (document.getElementById("ink-unsaved").hidden ? "" : document.getElementById("ink-unsaved").textContent)));
+check("…and the panel, naming the saved copy", copyPanelWarning.includes("1 stroke on the saved copy not saved"), copyPanelWarning);
+await stub(null);
+await panel.evaluate(() => document.getElementById("ink-retry").click());
+await sleep(1500);
+copyInk = await viewer.evaluate(() => globalThis.__studyCompanionInk.state());
+const copyAfter = (await inkOf(article.id)).filter((m) => m.anchor.surface === "copy").length;
+check("Try again in the panel saves the copy's stroke", copyAfter === copyBefore + 1 && copyInk.unsaved === 0 &&
+  !(await inkFind(viewer, (n) => n.cls === "unsaved"))[0]?.shown, JSON.stringify({ copyBefore, copyAfter, unsaved: copyInk.unsaved }));
+
+// A page more than a million pixels long: a stroke at the bottom keeps its true place.
+const TALL = BASE + "tall.html";
+const tallSession = (await api("/api/study/sessions")).find((x) => x.url === TALL);
+const tallPage = await browser.newPage();
+tallPage.on("console", (m) => { if (m.type() === "error") errors.push(`tall console: ${m.text()}`); });
+await tallPage.setViewport({ width: 1000, height: 800 });
+await tallPage.goto(TALL, { waitUntil: "load" });
+await tallPage.evaluate(() => document.getElementById("far").scrollIntoView({ block: "center" }));
+await sleep(300);
+await drawOnPage(tallPage);
+const far = await rectOf(tallPage, "#far");
+await draw(tallPage, zigzag(far.left + 60, far.top + 4));
+await sleep(1200);
+const tallInk = await inkOf(tallSession.id);
+const farY = far.top + far.sy + 4;
+check("a stroke more than a million pixels down is saved at its place", tallInk.length === 1 && farY > 1_000_000 && near(tallInk[0].anchor.doc.y, farY, 3),
+  JSON.stringify({ saved: tallInk.length, y: tallInk[0]?.anchor?.doc, expected: farY }));
+await tallPage.close();
+await penPage.bringToFront();
+
+// 15. A save still under way when the page is closed is finished by the worker.
+await penPage.evaluate(() => document.querySelector("#tail").scrollIntoView({ block: "center" }));
+await sleep(300);
+const tail3 = await rectOf(penPage, "#tail");
+await stub("slow");
+await drawOnPage(penPage);
+await draw(penPage, zigzag(tail3.left + 320, tail3.top + 4));
+await sleep(300);
+const saving = (await inkState(PEN)).saving;
+await penPage.close();
+await sleep(3500);
+penInk = await inkOf(penSession.id);
+check("a stroke still being saved when its page closes is saved", saving === 1 && penInk.length === 18, JSON.stringify({ saving, saved: penInk.length }));
+await stub(null);
 await browser.close();
+
+// 16. What the user does: two sessions for one page; open the older one from the panel,
+// draw two strokes, close the tab and the browser. In a new browser on the same profile
+// (session storage and the worker's memory empty), clicking the older session shows its
+// strokes on the page, and the newer one shows its own.
+const TWICE = BASE + "twice.html";
+const twiceSessions = (await api("/api/study/sessions")).filter((x) => x.url === TWICE);
+const older = twiceSessions.find((x) => x.title === "Older visit");
+const newer = twiceSessions.find((x) => x.title === "Newer visit");
+const PROFILE = `/tmp/scm-profile-${Date.now()}`;
+const launch = () => puppeteer.launch({
+  headless: true,
+  protocolTimeout: 45000,
+  userDataDir: PROFILE,
+  args: ["--no-sandbox", `--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`],
+});
+const watchErrors = (b) => b.on("targetcreated", async (t) => {
+  if (t.type() === "page") (await t.page())?.on("pageerror", (e) => errors.push(`${t.url()}: ${e.message}`));
+});
+const pageOf = (b, url) => waitFor(async () => (await b.pages()).find((p) => p.url() === url) || null);
+// The page's ink, asked from the panel (an extension page can run scripts in tabs).
+const inkVia = (p, url) => p.evaluate(async (url) => {
+  const tab = (await chrome.tabs.query({})).find((t) => t.url === url);
+  if (!tab) return null;
+  const [r] = await chrome.scripting.executeScript({ target: { tabId: tab.id, frameIds: [0] }, func: () => globalThis.__studyCompanionInk?.state() || null });
+  return r ? r.result : null;
+}, url);
+const openFromPanel = async (p, title) => {
+  await p.bringToFront();
+  const atHome = await p.$eval("#view-home", (e) => !e.hidden).catch(() => false);
+  if (!atHome) await p.evaluate(() => document.getElementById("back").click());
+  await p.waitForSelector("#sessions li .open", { timeout: 8000 });
+  await p.evaluate((title) => [...document.querySelectorAll("#sessions li")].find((li) => li.querySelector("strong").textContent === title).querySelector(".open").click(), title);
+};
+
+let b1 = await launch();
+watchErrors(b1);
+const sw1 = await (await b1.waitForTarget((t) => t.type() === "service_worker" && t.url().endsWith("background.js"), { timeout: 20000 })).worker();
+await sw1.evaluate((server, token) => chrome.storage.local.set({ config: { server, token } }), SERVER, TOKEN);
+let panel1 = await b1.newPage();
+await panel1.goto(`chrome-extension://${extId}/panel.html`, { waitUntil: "load" });
+await openFromPanel(panel1, "Older visit");
+let twice = await pageOf(b1, TWICE);
+await twice.setViewport({ width: 1000, height: 800 });
+await drawOnPage(twice);
+for (const sel of ["#t1", "#t3"]) {
+  const box = await rectOf(twice, sel);
+  await draw(twice, zigzag(box.left + 80, box.top + 6));
+  await sleep(300);
+}
+await waitFor(async () => (await inkOf(older.id)).length === 2);
+ink = await inkVia(panel1, TWICE);
+check("strokes drawn after opening the older session go to it", (await inkOf(older.id)).length === 2 && (await inkOf(newer.id)).length === 0 && ink?.sessionId === older.id,
+  JSON.stringify({ older: (await inkOf(older.id)).length, newer: (await inkOf(newer.id)).length, on: ink?.sessionId === older.id }));
+const drawnAt = Object.fromEntries(ink.strokes.map((st) => [st.id, st]));
+// The newer session changes meanwhile (another computer), so it is the most recent again.
+await api(`/api/study/sessions/${newer.id}/marks`, { method: "POST", body: JSON.stringify({ kind: "text", quote: "Ribosomes", anchor: { prefix: "", suffix: " read" }, color: "yellow" }) });
+await twice.close();
+await b1.close();
+
+const b2 = await launch();
+watchErrors(b2);
+const panel2 = await b2.newPage();
+await panel2.goto(`chrome-extension://${extId}/panel.html`, { waitUntil: "load" });
+const remembered = await panel2.evaluate(async () => Object.keys(await chrome.storage.session.get(null)));
+check("a new browser remembers nothing in session storage", !remembered.includes("preferred"), JSON.stringify(remembered));
+await openFromPanel(panel2, "Older visit");
+twice = await pageOf(b2, TWICE);
+if (twice) await twice.setViewport({ width: 1000, height: 800 }); // as in the first browser
+await sleep(500);
+ink = await waitFor(async () => { const st = await inkVia(panel2, TWICE); return st?.strokes.length ? st : null; }, 10000) || await inkVia(panel2, TWICE);
+check("after a browser restart, clicking the older session shows its strokes on the page", ink?.sessionId === older.id && ink.strokes.length === 2 &&
+  ink.strokes.every((st) => drawnAt[st.id] && near(st.x, drawnAt[st.id].x, 1) && near(st.y, drawnAt[st.id].y, 1) && !st.approx),
+  JSON.stringify({ session: ink?.sessionId === older.id ? "older" : ink?.sessionId === newer.id ? "newer" : ink?.sessionId, strokes: ink?.strokes }));
+if (twice) await twice.screenshot({ path: `${OUT}/restart.png` });
+await openFromPanel(panel2, "Newer visit");
+ink = await waitFor(async () => { const st = await inkVia(panel2, TWICE); return st?.sessionId === newer.id ? st : null; }) || await inkVia(panel2, TWICE);
+check("…and the newer session shows its own (none)", ink?.sessionId === newer.id && ink.strokes.length === 0, JSON.stringify({ session: ink?.sessionId, strokes: ink?.strokes?.length }));
+await openFromPanel(panel2, "Older visit");
+ink = await waitFor(async () => { const st = await inkVia(panel2, TWICE); return st?.sessionId === older.id && st.strokes.length === 2 ? st : null; }) || await inkVia(panel2, TWICE);
+check("…and the older one again its two strokes", ink?.sessionId === older.id && ink.strokes.length === 2, JSON.stringify({ strokes: ink?.strokes?.length }));
+// A page with one session, drawn on in the first browser of this run: its session in the
+// panel opens it with every stroke.
+const penStored = (await inkOf(penSession.id)).filter((m) => (m.anchor.surface || "page") === "page").map((m) => m.id).sort();
+await openFromPanel(panel2, "Pen edge cases");
+const pen2 = await pageOf(b2, PEN);
+if (pen2) await pen2.setViewport({ width: 1000, height: 800 });
+ink = await waitFor(async () => { const st = await inkVia(panel2, PEN); return st?.strokes.length === penStored.length ? st : null; }, 10000) || await inkVia(panel2, PEN);
+check("after a browser restart, a page's only session shows all its strokes", ink?.sessionId === penSession.id && penStored.length === 18 &&
+  JSON.stringify(ink.strokes.map((st) => st.id).sort()) === JSON.stringify(penStored) && ink.strokes.every((st) => st.x != null && !st.hidden),
+  JSON.stringify({ stored: penStored.length, shown: ink?.strokes?.length }));
+await b2.close();
+
+check("no page or console errors", errors.length === 0, errors.join(" || "));
 const failed = results.filter((r) => !r.ok).length;
 console.log(`\n${results.length - failed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

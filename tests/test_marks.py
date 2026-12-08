@@ -205,17 +205,13 @@ def test_ink_input_checks(client, session_id):
     assert refused({"color": "yellow"})  # a highlighter colour
     assert refused({"anchor": anchor | {"points": [0, 0]}})  # not whole points
     assert refused({"anchor": anchor | {"points": [0, 0, 0.5, 1]}})
-    assert refused({"anchor": anchor | {"points": [0, 0, 0.5] * 2001}})
-    assert refused({"anchor": anchor | {"width": 0}})
     assert refused({"anchor": {k: v for k, v in anchor.items() if k != "doc"}})
     assert refused({"anchor": anchor | {"surface": "elsewhere"}})
-    assert refused({"anchor": anchor | {"text": anchor["text"] | {"h": 0}}})
-    assert refused({"anchor": anchor | {"text": anchor["text"] | {"exact": ""}}})
-    assert refused({"quote": "q" * 1001})
     assert refused({"kind": "pen"})
     assert refused({"anchor": anchor | {"points": [None, 0, 0.5]}})  # NaN, as JSON.stringify sends it
     assert refused({"anchor": anchor | {"points": [1e7, 0, 0.5]}})
     assert client.get(marks_url(session_id)).json() == []
+    # Over-long or wrong details are repaired, not refused: see test_mark_repairs.py.
     # A stroke near no text is fine: only the document position.
     bare = INK | {"quote": "", "anchor": {"width": 2, "points": [1, 1, 0.5], "doc": {"x": 5, "y": 5}}}
     assert client.post(marks_url(session_id), json=bare).status_code == 201
