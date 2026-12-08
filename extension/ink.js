@@ -14,6 +14,14 @@
 //     a text mark), and the stroke scales with that character's height;
 //   - on a picture, video, canvas or drawing: that element, scaling with its width;
 //   - else, or when neither is found any more: the same place in the document.
+//
+// A stroke belongs to the surface it was drawn on: the live page, or the session's saved
+// copy (a PDF, see copy.js). It is also shown on the other one when it can be tied to text
+// there: drawn at the character it was drawn next to, scaled with that character's height.
+// The two lay their text out differently (font size, line breaks), so a circle round a word
+// or a note beside a line lands on the same words, a long underline may not. A stroke of
+// the other surface that has no text, or whose text is not there, is not drawn; it is only
+// ever saved as it was, on its own surface.
 
 (() => {
   if (window.top !== window) return;
@@ -31,7 +39,6 @@
   const SVG = "http://www.w3.org/2000/svg";
   const MEDIA = "img, video, canvas, svg, picture, iframe, embed, object";
   // The live page, or the session's saved copy (copy.html sets this before loading us).
-  // Ink belongs to the surface it was drawn on and is only shown there.
   const SURFACE = globalThis.__studyCompanionSurface === "copy" ? "copy" : "page";
 
   let session = null; // { id } when the page has a study session
@@ -48,6 +55,7 @@
   let noted = []; // [{ id, note, color, range }] from marks.js
   let index = null; // the page text, from marks.js; rebuilt when the page changes
   let indexDirty = true;
+  let textVersion = 0; // goes up when the page text itself changes, not only its nodes
   let meta = new WeakMap(); // element -> { scroller, fixed }
   let followScroll = false; // some ink sits in a fixed or sticky box
   let layoutQueued = false;
@@ -186,7 +194,7 @@
 
   // A stroke: its points relative to its origin, how to find the origin again, and its
   // place on the page now ({ x, y, s } in document coordinates, s the scale).
-  function makeStroke({ id = null, color: strokeColor, width, points, anchor, quote = "", key }) {
+  function makeStroke({ id = null, color: strokeColor, width, points, anchor, quote = "", key, surface = SURFACE }) {
     const pressures = points.map((p) => p[2]);
     const pressure = Math.max(...pressures) - Math.min(...pressures) > 0.05;
     const reach = halfWidth(width, pressure ? Math.max(...pressures) : 0.5);
@@ -200,6 +208,7 @@
       pressure,
       anchor,
       quote,
+      surface, // where it was drawn: SURFACE, or the other one (a visiting stroke)
       box: { x0: box.x0 - reach, y0: box.y0 - reach, x1: box.x1 + reach, y1: box.y1 + reach },
       place: null,
       range: null, // the character it is tied to
@@ -219,8 +228,16 @@
     const points = [];
     for (let i = 0; i + 2 < flat.length; i += 3) points.push([flat[i], flat[i + 1], flat[i + 2]]);
     if (!points.length || !anchor.doc) return null;
-    return makeStroke({ id: mark.id, color: mark.color, width: anchor.width || WIDTHS.fine, points, anchor, quote: mark.quote });
+    // Only the hints and the document position stay in the anchor: the points, the width
+    // and the surface are the stroke's own.
+    const { surface, width, points: _flat, ...hints } = anchor;
+    return makeStroke({
+      id: mark.id, color: mark.color, width: width || WIDTHS.fine, points, anchor: hints, quote: mark.quote,
+      surface: surface === "copy" ? "copy" : "page",
+    });
   }
+
+  const visiting = (stroke) => stroke.surface !== SURFACE;
 
   function toMark(stroke) {
     const flat = [];
@@ -229,7 +246,7 @@
       kind: "ink",
       quote: stroke.quote,
       color: stroke.color,
-      anchor: { surface: SURFACE, width: stroke.width, points: flat, ...stroke.anchor },
+      anchor: { ...stroke.anchor, surface: stroke.surface, width: stroke.width, points: flat },
     };
   }
 
@@ -362,8 +379,10 @@
     const api = marksApi();
     if (!api) return null;
     if (!index || indexDirty) {
+      const before = index;
       index = api.text.buildIndex();
       indexDirty = false;
+      if (!before || before.text !== index.text) textVersion += 1;
     }
     return index;
   }
@@ -377,10 +396,33 @@
     const api = marksApi();
     const idx = textIndex();
     if (!api || !idx) return null;
+    // Not in this text when last looked for: not searched again until the text changes.
+    // Strokes of the other surface whose text is not here would otherwise search the
+    // whole of a long copy at every scroll and zoom step.
+    if (stroke.missedIn === textVersion) return null;
     const at = api.text.locate(idx, { quote: ref.exact, anchor: { prefix: ref.prefix, suffix: ref.suffix } });
-    if (at < 0) return null;
+    if (at < 0 || (visiting(stroke) && !sameContext(api, idx.text, at, ref))) {
+      stroke.missedIn = textVersion;
+      return null;
+    }
     stroke.range = api.text.rangeFor(idx, at + ref.at, at + ref.at + 1);
     return stroke.range;
+  }
+
+  // The best place for a word is found even where none of the text round it agrees: a
+  // short word of the other surface ("the", "cell") would then be drawn at any one of its
+  // places here. A stroke of the other surface needs some of its text round it too.
+  function sameContext(api, text, at, ref) {
+    const prefix = api.text.normalize(ref.prefix);
+    const suffix = api.text.normalize(ref.suffix);
+    const need = Math.min(16, prefix.length + suffix.length);
+    const before = text.slice(Math.max(0, at - prefix.length), at);
+    const after = text.slice(at + ref.exact.length, at + ref.exact.length + suffix.length);
+    let shared = 0;
+    while (shared < before.length && shared < prefix.length && before[before.length - 1 - shared] === prefix[prefix.length - 1 - shared]) shared += 1;
+    let ahead = 0;
+    while (ahead < after.length && ahead < suffix.length && after[ahead] === suffix[ahead]) ahead += 1;
+    return shared + ahead >= need;
   }
 
   const srcOf = (element) => element.currentSrc || element.getAttribute("src") || element.getAttribute("data") || "";
@@ -428,25 +470,16 @@
 
   function place(stroke, origin, clips) {
     const { anchor } = stroke;
+    const away = visiting(stroke);
     let x;
     let y;
     let s = 1;
     let hidden = false;
     let tiedTo = null;
-    if (anchor.text) {
-      const range = textRange(stroke);
-      if (range) {
-        const box = range.getClientRects()[0];
-        if (box && (box.width || box.height)) {
-          s = clamp(box.height / anchor.text.h, 0.5, 2);
-          x = box.left - origin.left + anchor.text.dx * s;
-          y = box.top - origin.top + anchor.text.dy * s;
-          tiedTo = range.startContainer.parentElement;
-        } else {
-          hidden = true; // its text is hidden now (a closed section, a collapsed menu)
-        }
-      }
-    } else if (anchor.element) {
+    // On the copy a stroke drawn there is tied to its PDF page first: exact at any zoom. A
+    // stroke from the other surface only goes by its text: its element and document
+    // position are of the other surface.
+    if (anchor.element && !away) {
       const element = findElement(stroke);
       if (element) {
         const box = element.getBoundingClientRect();
@@ -460,6 +493,24 @@
         }
       }
     }
+    if (x === undefined && !hidden && anchor.text) {
+      const range = textRange(stroke);
+      if (range) {
+        const box = range.getClientRects()[0];
+        if (box && (box.width || box.height)) {
+          // A stroke of the other surface: its text there has another size (the print's, at
+          // the copy's zoom then and now), so let it scale as far as a sheet does.
+          s = away ? clamp(box.height / anchor.text.h, 0.1, 10) : clamp(box.height / anchor.text.h, 0.5, 2);
+          x = box.left - origin.left + anchor.text.dx * s;
+          y = box.top - origin.top + anchor.text.dy * s;
+          tiedTo = range.startContainer.parentElement;
+        } else {
+          hidden = true; // its text is hidden now (a closed section, a collapsed menu)
+        }
+      }
+    }
+    // Not drawn here: its text is not on this surface.
+    if (away && x === undefined) hidden = true;
     const approx = !hidden && x === undefined && Boolean(anchor.text || anchor.element);
     if (x === undefined) {
       x = anchor.doc.x;
@@ -619,6 +670,37 @@
     return cut(quote, 0, 300);
   }
 
+  // Ties a new stroke to the character nearest to (cx, cy), the middle of its box in the
+  // window: sets anchor.text, and returns the text by it ("" when there is none).
+  function tieToText(anchor, cx, cy, box) {
+    const api = marksApi();
+    const idx = textIndex();
+    if (!api || !idx) return "";
+    const near = nearestChar(idx, cx, cy);
+    if (!near) return "";
+    const p = api.text.offsetOf(idx, near.node, near.at);
+    const quote = nearText(idx, p, box);
+    if (idx.text[p] !== near.node.data[near.at]) return quote;
+    let start = p;
+    let end = p + 1;
+    while (start > 0 && idx.text[start - 1] !== " " && p - start < 39) start -= 1;
+    while (end < idx.text.length && idx.text[end] !== " " && end - p < 40) end += 1;
+    // Never between the halves of an emoji: the word keeps the character at p.
+    if (splits(idx.text, start)) start += start < p ? 1 : -1;
+    if (splits(idx.text, end)) end += end - 1 === p ? 1 : -1;
+    const word = {
+      exact: wellFormed(idx.text.slice(start, end)),
+      at: p - start,
+      prefix: cut(idx.text, start - 64, start),
+      suffix: cut(idx.text, end, end + 64),
+      dx: round1(box.left - near.box.left),
+      dy: round1(box.top - near.box.top),
+      h: Math.max(1, round1(near.box.height)),
+    };
+    if (validText(word)) anchor.text = word;
+    return quote;
+  }
+
   // How to find a new stroke's origin again; `box` is its bounding box in the window.
   function anchorFor(box, origin) {
     const anchor = {
@@ -649,11 +731,8 @@
           w: round1(rect.width),
         };
         if (validElement(ref)) anchor.element = ref;
-        const api = marksApi();
-        const idx = textIndex();
-        const near = api && idx ? nearestChar(idx, cx, cy) : null;
-        if (near) quote = nearText(idx, api.text.offsetOf(idx, near.node, near.at), box);
-        return { anchor, quote };
+        // Also the text next to it, so the stroke can be shown on the live page too.
+        return { anchor, quote: tieToText(anchor, cx, cy, box) };
       }
       let media = hit && hit.closest ? hit.closest(MEDIA) : null;
       while (media && media.parentElement && media.parentElement.closest("svg")) media = media.parentElement.closest("svg");
@@ -676,31 +755,7 @@
         quote = alt ? cut(`(picture) ${alt}`, 0, 300) : "";
         return { anchor, quote };
       }
-      const api = marksApi();
-      const idx = textIndex();
-      if (!api || !idx) return { anchor, quote };
-      const near = nearestChar(idx, cx, cy);
-      if (!near) return { anchor, quote };
-      const p = api.text.offsetOf(idx, near.node, near.at);
-      if (idx.text[p] !== near.node.data[near.at]) return { anchor, quote };
-      let start = p;
-      let end = p + 1;
-      while (start > 0 && idx.text[start - 1] !== " " && p - start < 39) start -= 1;
-      while (end < idx.text.length && idx.text[end] !== " " && end - p < 40) end += 1;
-      // Never between the halves of an emoji: the word keeps the character at p.
-      if (splits(idx.text, start)) start += start < p ? 1 : -1;
-      if (splits(idx.text, end)) end += end - 1 === p ? 1 : -1;
-      const word = {
-        exact: wellFormed(idx.text.slice(start, end)),
-        at: p - start,
-        prefix: cut(idx.text, start - 64, start),
-        suffix: cut(idx.text, end, end + 64),
-        dx: round1(box.left - near.box.left),
-        dy: round1(box.top - near.box.top),
-        h: Math.max(1, round1(near.box.height)),
-      };
-      if (validText(word)) anchor.text = word;
-      quote = nearText(idx, p, box);
+      quote = tieToText(anchor, cx, cy, box);
     } finally {
       ui.root.classList.remove("probing");
     }
@@ -1233,7 +1288,9 @@
       undo.length = 0;
       if (on) setMode(false);
     }
-    const inkMarks = (session ? snap.marks : []).filter((mark) => mark.kind === "ink" && mark.anchor && (mark.anchor.surface || "page") === SURFACE);
+    // This surface's strokes, and the other one's that may be tied to text here.
+    const inkMarks = (session ? snap.marks : []).filter((mark) => mark.kind === "ink" && mark.anchor &&
+      ((mark.anchor.surface || "page") === SURFACE || Boolean(mark.anchor.text)));
     const wanted = new Map(inkMarks.map((mark) => [mark.id, mark]));
     const known = new Set();
     for (const stroke of [...strokes.values()]) {
@@ -1269,6 +1326,7 @@
       on,
       strokes: list.map((stroke) => ({
         id: stroke.id,
+        surface: stroke.surface, // where it was drawn; another than here: shown by its text, or hidden
         hidden: Boolean(stroke.place && stroke.place.hidden),
         approx: Boolean(stroke.place && stroke.place.approx),
         x: stroke.place ? round1(stroke.place.x) : null,

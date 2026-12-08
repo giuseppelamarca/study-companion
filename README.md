@@ -315,6 +315,10 @@ Where it still drifts:
   line, so when the window gets so narrow that the margin is gone, it lands over the text.
 - If the text a stroke is tied to is gone from the page, the stroke is drawn where it was
   in the document, and the panel says so.
+- Ink shown on the other surface (the live page's on the saved copy, or the other way
+  round) follows the same one character, in a layout with other line breaks and font
+  size: the more a stroke reaches beyond the word it was drawn by, the further it can
+  drift.
 - On pages that scroll inside a box rather than as a whole (app-like pages), the ink
   catches up one frame late while scrolling. Ink is only clipped to such a box when the
   box fills a good part of the window, so ink near a small scrolling box (a code block)
@@ -341,11 +345,23 @@ copied into `extension/vendor/pdfjs`, nothing loaded from the internet). Its tex
 the pages, so it can be selected, marked and asked about, and you can draw on it as on the
 live page (the ✎ tab, the panel's Draw button, or Alt+Shift+D). Text marks belong to the
 session, not to a surface: a passage marked on the live page is painted on the copy
-wherever its text is found, and the other way round. Ink belongs to what it was drawn on:
-strokes on the copy are tied to the PDF page they are on and only ever shown on the copy,
-strokes on the live page only on the live page, and the panel's list says "Drawing on the
-page" or "Drawing on the saved copy". The panel's marks, Show and Draw work on whichever of
-the two is in front.
+wherever its text is found, and the other way round. Ink belongs to what it was drawn on,
+and is also shown on the other one when it can be tied to text there (0.6.4). A stroke on
+the copy is tied to the PDF page it is on, so on the copy it stays exactly in place at any
+zoom, and also to the text next to it. A stroke on the live page that was drawn by text is
+drawn on the copy at the same character, scaled with that character's height, and a stroke
+on the copy is drawn on the live page the same way. The print and the live page lay their
+text out differently (font size, line breaks), so a circle round a word or a note beside a
+line lands on the same words there, but a long underline can cover other words where the
+lines break differently (see "Where it still drifts"). A stroke on a picture, one with only
+its place on the page, or one whose text is not on the other surface (the word and some of
+the text round it) is not drawn there; it is kept and listed. Strokes drawn on the copy
+before 0.6.4 were tied only to their PDF page, so they stay on the copy. The panel's list says "Drawing on the page" or "Drawing on the saved
+copy". When the other surface is in front it adds "Shown here too, by its text." or "Only
+on the page." (or "Only on the saved copy."). The eraser rubs out a stroke shown from the
+other surface everywhere, and Undo brings it back as it was. The panel's marks, Show and
+Draw work on whichever of the two is in front. Show goes to a drawing on the surface in
+front when it is shown there.
 
 Why a PDF and not a snapshot of the page (MHTML): Chrome only shows an MHTML file opened
 from the disk, so the extension could not show one without rebuilding the page itself, and
@@ -398,12 +414,15 @@ Add it to the Home Screen from the Share menu if you like.
   Pencil has been used, a finger scrolls instead of drawing, and a hand resting on the
   screen while the Pencil is down does nothing. Use − and + to zoom while drawing.
 - The session page lists your marks and drawings: notes, colours, "Ask" about a passage,
-  delete; "Show" goes to a drawing on the copy.
+  delete; "Show" goes to a drawing on the copy. A drawing made on the live page on the PC
+  says "Also on the copy, by its text." and has Show when it was drawn by text, and
+  "Only on the page, on the PC." otherwise.
 - "Study a PDF" reads a PDF from the iPad (Files), starts a session with its text and keeps
   the PDF as the session's copy.
 - Everything is the same data as on the PC: marks, notes and strokes made on the iPad show
-  in the extension, and the other way round. Ink drawn on a saved copy shows only on that
-  copy, on either device.
+  in the extension, and the other way round. Ink drawn on the live page shows on the copy
+  where its text is found there (circles and notes by a word land on the same word), and ink
+  drawn on the copy next to text shows on the live page.
 
 Limits: a session made on the PC without a saved copy only shows its conversation (save a
 copy from the side panel on the PC); a live web page cannot be studied from the iPad; it

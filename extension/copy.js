@@ -4,7 +4,8 @@
 // selected; then marks.js and ink.js run here as they do on the live page. Text marks are
 // shared with the live page (found wherever their text is); ink drawn here belongs to the
 // copy. It is tied to the sheet it is on, which only changes size with the zoom, so it
-// stays exactly in place.
+// stays exactly in place, and to the text next to it, so the live page shows it too; ink
+// drawn on the live page shows here by its text (see ink.js).
 import * as pdfjs from "./vendor/pdfjs/pdf.min.mjs";
 
 pdfjs.GlobalWorkerOptions.workerSrc = chrome.runtime.getURL("vendor/pdfjs/pdf.worker.min.mjs");

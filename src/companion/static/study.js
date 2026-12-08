@@ -370,10 +370,14 @@ function drawingItem(group) {
   const quote = group.marks.map((mark) => mark.quote).find(Boolean);
   if (quote) item.append(el("p", { className: "near", textContent: `By “${quote}”` }));
   const row = el("div", { className: "row" });
+  const show = () => el("a", { className: "button", href: copyLink(current.id, `#ink=${group.marks.map((mark) => mark.id).join(",")}`), textContent: "Show" });
   if (group.surface === "copy" && current?.copy) {
-    row.append(el("a", { className: "button", href: copyLink(current.id, `#ink=${group.marks.map((mark) => mark.id).join(",")}`), textContent: "Show" }));
+    row.append(show());
   } else if (group.surface === "page") {
-    row.append(el("span", { className: "where", textContent: "Shown on the PC, on the page itself." }));
+    // Drawn on the live page: the copy shows it too where its text is found there.
+    const byText = Boolean(current?.copy) && group.marks.some((mark) => mark.anchor?.text);
+    row.append(el("span", { className: "where", textContent: byText ? "Also on the copy, by its text." : "Only on the page, on the PC." }));
+    if (byText) row.append(show());
   }
   const remove = button("✕", () => deleteDrawing(group), "delete");
   remove.title = "Delete this drawing";

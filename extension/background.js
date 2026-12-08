@@ -120,10 +120,13 @@ function viewerSession(sender) {
 
 async function handle(message, sender) {
   // The session always comes from the sender's own address, never from the message: the
-  // tab's page, or the viewer's ?session=. Ink is stored for the surface it came from.
+  // tab's page, or the viewer's ?session=. Ink is stored for the surface it came from,
+  // unless the stroke names its own: one of the other surface, rubbed out where it was
+  // shown by its text and brought back with undo, stays that surface's.
   const url = sender.tab && sender.tab.url;
   const viewer = viewerSession(sender);
-  const surface = viewer ? "copy" : "page";
+  const named = message.mark && message.mark.anchor && message.mark.anchor.surface;
+  const surface = named === "page" || named === "copy" ? named : viewer ? "copy" : "page";
   if (message.type === "marks:load") {
     const session = viewer || (await sessionFor(url, message.fresh));
     if (!session) return { session: null, marks: [] };
@@ -183,7 +186,7 @@ const HANDLED = new Set(["marks:load", "marks:add", "marks:delete"]);
 // strokes as text marks, and the mini PC refused every one. The version here must be the
 // manifest's (a test checks it); the panel and the page scripts ask for it, and the panel
 // repairs a worker that answers with another version, or not at all.
-const WORKER_VERSION = "0.6.3";
+const WORKER_VERSION = "0.6.4";
 self.addEventListener("install", () => self.skipWaiting()); // a new worker takes over at once
 self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
 

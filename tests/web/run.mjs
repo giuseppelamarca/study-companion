@@ -1,6 +1,6 @@
 // Headless Chrome check of the study page for the iPad (/study and /study/copy.html)
 // against a throwaway server with seeded sessions. Started by run.sh, inside Docker.
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import puppeteer, { KnownDevices } from "puppeteer";
 
 const SERVER = "http://scw-server:8765";
@@ -374,6 +374,65 @@ check("and you are back on the session", page.url() === `${SERVER}/study?session
 await page.waitForSelector("#ink-list li");
 const drawings = await page.$$eval("#ink-list li", (items) => items.map((li) => li.textContent));
 check("the pen strokes appear in the marks list", drawings.some((t) => /Drawing · \d+ strokes/.test(t)), JSON.stringify(drawings));
+
+// ---------- a stroke drawn on the live page, on the PC ----------
+// The session made on the PC gets a saved copy (printed there: here the notes PDF), a
+// circle drawn on the live page round "Ribosomes", and a stroke with only its place on the
+// page. The copy shows the circle round the same word; the other is only listed.
+{
+  const put = await fetch(`${SERVER}/api/study/sessions/${plainSession.id}/copy?kind=print`, {
+    method: "PUT", headers: { Authorization: `Bearer ${TOKEN}`, "Content-Type": "application/pdf" }, body: readFileSync(`${PAGES}/notes.pdf`),
+  });
+  check("the PC's session gets a printed copy", put.ok && (await put.json()).copy?.kind === "print");
+}
+const circle = [];
+for (let i = 0; i <= 24; i += 1) circle.push(Math.round((52 + 52 * Math.cos((i / 24) * 2 * Math.PI)) * 10) / 10, Math.round((12 + 12 * Math.sin((i / 24) * 2 * Math.PI)) * 10) / 10, 0.5);
+const fromPage = await api(`/api/study/sessions/${plainSession.id}/marks`, { method: "POST", body: JSON.stringify({
+  kind: "ink", quote: "Ribosomes read messenger RNA", color: "red",
+  anchor: { surface: "page", width: 2.5, points: circle, doc: { x: 300, y: 2000, vw: 1200 },
+    text: { exact: "Ribosomes", at: 0, prefix: "", suffix: " read messenger RNA", dx: -6, dy: -5, h: 16 } },
+}) });
+const placeOnly = await api(`/api/study/sessions/${plainSession.id}/marks`, { method: "POST", body: JSON.stringify({
+  kind: "ink", quote: "", color: "blue", anchor: { surface: "page", width: 2.5, points: [0, 0, 0.5, 40, 10, 0.5], doc: { x: 50, y: 80, vw: 1200 } },
+}) });
+check("strokes of the live page are kept", fromPage?.anchor?.surface === "page" && fromPage.anchor.text?.exact === "Ribosomes" && placeOnly?.anchor?.surface === "page", JSON.stringify([fromPage?.anchor?.text, placeOnly?.id]));
+await page.goto(`${SERVER}/study?session=${plainSession.id}`, { waitUntil: "load" });
+await page.waitForSelector("#ink-list li");
+{
+  const item = await page.$eval("#ink-list li", (li) => ({ text: li.textContent, show: li.querySelector("a.button")?.getAttribute("href") || "" }));
+  check("the study page lists the live page's drawing, saying where it was made", item.text.includes("Drawing on the page · 2 strokes") && item.text.includes("Also on the copy, by its text.") &&
+    item.show.endsWith(`#ink=${fromPage.id},${placeOnly.id}`), JSON.stringify(item));
+  await page.screenshot({ path: `${OUT}/session-page-drawing.png`, fullPage: true });
+  await Promise.all([page.waitForNavigation({ waitUntil: "load" }), page.tap("#ink-list li a.button")]);
+}
+await page.waitForFunction(() => document.documentElement.dataset.ready === "true", { timeout: 20000 });
+await page.waitForFunction((id) => globalThis.__studyCompanionInk?.state().strokes.some((s) => s.id === id), { timeout: 10000 }, fromPage.id).catch(() => {});
+await sleep(1500); // Show scrolls to it
+{
+  const state = await page.evaluate(() => globalThis.__studyCompanionInk.state());
+  const st = state.strokes.find((x) => x.id === fromPage.id);
+  const char = await page.evaluate(() => {
+    for (const span of document.querySelectorAll(".textLayer span")) {
+      const node = span.firstChild;
+      const at = node?.nodeType === 3 ? node.data.indexOf("Ribosomes read") : -1;
+      if (at < 0) continue;
+      const range = document.createRange();
+      range.setStart(node, at);
+      range.setEnd(node, at + 1);
+      const b = range.getBoundingClientRect();
+      return { left: b.left + scrollX, top: b.top + scrollY, height: b.height, inView: b.top >= 0 && b.bottom <= innerHeight };
+    }
+    return null;
+  });
+  const s = char ? char.height / 16 : 0;
+  check("the copy shows the stroke of the live page next to its text", Boolean(st && char) && st.surface === "page" && !st.hidden &&
+    Math.abs(st.s - s) < 0.01 && Math.abs(st.x - (char.left - 6 * s)) < 1.5 && Math.abs(st.y - (char.top - 5 * s)) < 1.5, JSON.stringify({ st, char, s }));
+  check("…and Show went to it", Boolean(char?.inView), JSON.stringify(char));
+  check("a stroke of the live page with no text is not drawn on the copy", !state.strokes.some((x) => x.id === placeOnly.id && !x.hidden) && state.unsaved === 0 && state.saving === 0,
+    JSON.stringify(state.strokes));
+  await page.screenshot({ path: `${OUT}/viewer-page-drawing.png` });
+}
+check("showing them saved nothing", (await inkMarks(plainSession.id)).length === 2);
 
 // ---------- studying a PDF from the iPad ----------
 await page.goto(`${SERVER}/study`, { waitUntil: "load" });

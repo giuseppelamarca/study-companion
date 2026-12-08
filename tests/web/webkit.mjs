@@ -252,18 +252,54 @@ const placeOnPage = (id) => page.evaluate((strokeId) => {
   const pageBox = [...document.querySelectorAll(".page")].map((p) => p.getBoundingClientRect()).find((r) => y >= r.top - 5 && y <= r.bottom + 5);
   return pageBox ? { x: (x - pageBox.left) / pageBox.width, y: (y - pageBox.top) / pageBox.width, s: stroke.s / pageBox.width, w: pageBox.width } : null;
 }, id);
+// A stroke drawn on the live page on the PC, by "Ribosomes": shown on the copy at that
+// word, scaled with its text, and still there when the iPad turns.
+const circle = [];
+for (let i = 0; i <= 24; i += 1) circle.push(Math.round((52 + 52 * Math.cos((i / 24) * 2 * Math.PI)) * 10) / 10, Math.round((12 + 12 * Math.sin((i / 24) * 2 * Math.PI)) * 10) / 10, 0.5);
+const fromPage = await api(`/api/study/sessions/${pdfSession.id}/marks`, { method: "POST", body: JSON.stringify({
+  kind: "ink", quote: "Ribosomes read messenger RNA", color: "red",
+  anchor: { surface: "page", width: 2.5, points: circle, doc: { x: 300, y: 2000, vw: 1200 },
+    text: { exact: "Ribosomes", at: 0, prefix: "", suffix: " read messenger RNA", dx: -6, dy: -5, h: 16 } },
+}) });
+// The stroke, and where it should be: the R of "Ribosomes read", less dx, dy at its scale.
+const atRibosomes = () => page.evaluate(() => {
+  const st = globalThis.__studyCompanionInk.state().strokes.find((x) => x.surface === "page");
+  for (const span of document.querySelectorAll(".textLayer span")) {
+    const node = span.firstChild;
+    const at = node?.nodeType === 3 ? node.data.indexOf("Ribosomes read") : -1;
+    if (at < 0) continue;
+    const range = document.createRange();
+    range.setStart(node, at);
+    range.setEnd(node, at + 1);
+    const b = range.getBoundingClientRect();
+    const s = b.height / 16;
+    return { st, s, ok: Boolean(st) && !st.hidden && Math.abs(st.s - s) < 0.01 && Math.abs(st.x - (b.left + scrollX - 6 * s)) < 1.5 && Math.abs(st.y - (b.top + scrollY - 5 * s)) < 1.5 };
+  }
+  return { st, ok: false };
+});
+await page.reload();
+await ready();
+await waitFor(() => globalThis.__studyCompanionInk?.state().strokes.some((x) => x.surface === "page"), null, { timeout: 10000 }).catch(() => {});
+const visitBefore = await atRibosomes();
+check("a stroke of the live page is drawn on the copy by its word, scaled with its text", fromPage?.id && visitBefore.ok, JSON.stringify(visitBefore));
 const penId = penned?.id;
 const landscape = devices["iPad Pro 11 landscape"].viewport;
 await page.setViewportSize(landscape);
 await page.evaluate(() => screen.orientation?.dispatchEvent(new Event("change")));
 await sleep(1500);
 const wide = await placeOnPage(penId);
+const visitWide = await atRibosomes();
 await page.setViewportSize(device.viewport);
 await page.evaluate(() => screen.orientation?.dispatchEvent(new Event("change")));
 await sleep(1500);
 const tall = await placeOnPage(penId);
 const same = wide && tall && Math.abs(wide.x - tall.x) < 0.01 && Math.abs(wide.y - tall.y) < 0.01;
 check("turned to landscape and back, the stroke stays at its place on the page", Boolean(same), JSON.stringify({ wide, tall }));
+{
+  const visitAfter = await atRibosomes();
+  check("turned to landscape and back, the live page's stroke follows its word and its size", visitWide.ok && visitWide.s > visitBefore.s * 1.1 && visitAfter.ok,
+    JSON.stringify({ visitBefore, visitWide, visitAfter }));
+}
 check("and the pages fit the width again", tall && wide && tall.w < wide.w && await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), JSON.stringify({ wide: wide?.w, tall: tall?.w }));
 await page.setViewportSize(device.viewport);
 await page.goto(viewerUrl);

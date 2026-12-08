@@ -539,7 +539,8 @@ await live.waitForFunction(() => [...CSS.highlights.values()].some((h) => [...h]
 hl = await painted(live);
 check("…and the live page paints it", Object.values(hl).flat().some((r) => r.text === "chlorophyll"), JSON.stringify(Object.keys(hl)));
 
-// ink on the copy: tied to the sheet, kept apart from the live page's ink
+// ink on the copy: tied to its sheet first, and to the text next to it; ink of the live
+// page shown on the copy by its text, and the other way round
 await viewer.bringToFront();
 await viewer.evaluate(() => document.getElementById("page-1").scrollIntoView({ block: "start" }));
 await sleep(300);
@@ -553,23 +554,350 @@ await sleep(1200);
 inkMarks = await inkOf(article.id);
 const onCopy = inkMarks.find((m) => m.anchor.surface === "copy");
 check("a stroke on the copy is saved as the copy's, tied to its sheet", onCopy?.anchor?.element?.path === "#page-1" && near(onCopy.anchor.element.dx, 100), JSON.stringify(onCopy?.anchor?.element));
-copyInk = await viewer.evaluate(() => globalThis.__studyCompanionInk?.state());
-check("the copy shows only its own ink", copyInk.strokes.length === 1, JSON.stringify(copyInk.strokes.map((st) => st.id)));
+// a circle round a word on the copy
+await viewer.evaluate(() => [...document.querySelectorAll(".textLayer span")].find((e) => e.textContent.includes("rubisco")).scrollIntoView({ block: "center" }));
+await sleep(400);
+const rub = await boxOf(viewer, "#pages", "rubisco");
+{
+  const rcx = (rub.left + rub.right) / 2, rcy = (rub.top + rub.bottom) / 2, rrx = rub.width / 2 + 7, rry = rub.height / 2 + 5;
+  await draw(viewer, Array.from({ length: 25 }, (_, i) => [rcx + rrx * Math.cos((i / 24) * 2 * Math.PI), rcy + rry * Math.sin((i / 24) * 2 * Math.PI)]));
+}
+await sleep(1200);
+inkMarks = await inkOf(article.id);
+const byRubisco = inkMarks.find((m) => m.anchor.surface === "copy" && m.id !== onCopy?.id);
+check("a stroke on the copy next to text is tied to its PDF page and to the word", /^#page-\d+$/.test(byRubisco?.anchor?.element?.path || "") &&
+  byRubisco.anchor.text?.exact.startsWith("rubisco") && byRubisco.quote.includes("rubisco"), JSON.stringify({ element: byRubisco?.anchor?.element, text: byRubisco?.anchor?.text, quote: byRubisco?.quote }));
+
+// From here on, nothing that only shows or lays out a stroke may save one.
+await sw.evaluate(() => {
+  if (!globalThis.__realFetch) globalThis.__realFetch = globalThis.fetch;
+  globalThis.__saves = [];
+  globalThis.fetch = async (url, init = {}) => {
+    if (init.method && init.method !== "GET" && /\/marks(\/\d+)?$/.test(String(url))) globalThis.__saves.push(`${init.method} ${url}`);
+    return globalThis.__realFetch(url, init);
+  };
+});
+const saves = () => sw.evaluate(() => globalThis.__saves || []);
+const inkCount = inkMarks.length;
+
+// Where a stroke is, relative to a word, in heights of that word's characters: the same
+// numbers on both surfaces mean the stroke sits round the same word.
+const strokeBox = (mark, st) => {
+  const flat = mark.anchor.points;
+  const xs = flat.filter((_, i) => i % 3 === 0);
+  const ys = flat.filter((_, i) => i % 3 === 1);
+  return { left: st.x + Math.min(...xs) * st.s, top: st.y + Math.min(...ys) * st.s, right: st.x + Math.max(...xs) * st.s, bottom: st.y + Math.max(...ys) * st.s };
+};
+const relative = (box, w) => [box.left - w.left - w.sx, box.top - w.top - w.sy, box.right - w.right - w.sx, box.bottom - w.bottom - w.sy].map((d) => Math.round((d / w.height) * 100) / 100);
+const sameRel = (a, b, tolerance = 0.35) => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) <= tolerance);
+const pageStrokes = inkMarks.filter((m) => (m.anchor.surface || "page") === "page");
+copyInk = await viewer.evaluate(() => globalThis.__studyCompanionInk.state());
+const onCopyHere = (id) => copyInk.strokes.find((st) => st.id === id);
+check("the copy shows its own ink, placed by its sheet", onCopyHere(onCopy?.id)?.surface === "copy" && !onCopyHere(onCopy?.id).hidden && onCopyHere(byRubisco?.id)?.surface === "copy",
+  JSON.stringify(copyInk.strokes));
+check("…and the live page's strokes that are tied to text on it", [circled, penned, restored].every((m) => onCopyHere(m.id)?.surface === "page" && !onCopyHere(m.id).hidden && !onCopyHere(m.id).approx),
+  JSON.stringify({ page: pageStrokes.map((m) => [m.id, m.anchor.text?.exact]), shown: copyInk.strokes }));
+// The circle round "ribulose" on the live page, and on the copy.
+const liveWord = await boxOf(live, "#p5", "ribulose");
 ink = await inkState(ARTICLE);
-check("the live page does not show the copy's ink", ink?.strokes.length === 4, String(ink?.strokes.length));
+const liveRel = relative(strokeBox(circled, ink.strokes.find((st) => st.id === circled.id)), liveWord);
+await viewer.evaluate(() => [...document.querySelectorAll(".textLayer span")].find((e) => e.textContent.includes("ribulose")).scrollIntoView({ block: "center" }));
+await sleep(400);
+copyInk = await viewer.evaluate(() => globalThis.__studyCompanionInk.state());
+let copyWord = await boxOf(viewer, "#pages", "ribulose");
+let copyRel = relative(strokeBox(circled, onCopyHere(circled.id)), copyWord);
+check("a circle round a word on the live page is round the same word on the copy", sameRel(liveRel, copyRel),
+  JSON.stringify({ liveRel, copyRel, liveH: liveWord.height, copyH: copyWord.height, s: onCopyHere(circled.id)?.s }));
+await viewer.screenshot({ path: `${OUT}/copy-visiting.png` });
+// The circle round "rubisco" on the copy, and on the live page.
+await live.bringToFront();
+await live.reload({ waitUntil: "load" });
+ink = await waitFor(async () => { const st = await inkState(ARTICLE); return st?.strokes.some((x) => x.id === byRubisco?.id) ? st : null; }) || await inkState(ARTICLE);
+const liveHere = (id) => ink.strokes.find((st) => st.id === id);
+const rubCopyRel = relative(strokeBox(byRubisco, onCopyHere(byRubisco.id)), await boxOf(viewer, "#pages", "rubisco"));
+const rubLive = await boxOf(live, "#p5", "rubisco");
+const rubLiveRel = liveHere(byRubisco.id) ? relative(strokeBox(byRubisco, liveHere(byRubisco.id)), rubLive) : [];
+check("a stroke drawn on the copy next to text shows next to it on the live page", liveHere(byRubisco.id)?.surface === "copy" && !liveHere(byRubisco.id).hidden && sameRel(rubCopyRel, rubLiveRel),
+  JSON.stringify({ rubCopyRel, rubLiveRel, live: liveHere(byRubisco.id) }));
+check("the live page still shows all of its own strokes", pageStrokes.every((m) => liveHere(m.id) && !liveHere(m.id).hidden), JSON.stringify(ink.strokes));
+await live.evaluate(() => document.querySelector("#p5").scrollIntoView({ block: "center" }));
+await sleep(300);
+await live.screenshot({ path: `${OUT}/live-visiting.png` });
+
+// zoom: the copy's own strokes grow with their sheet, exactly; a visiting one stays round its word
+await viewer.bringToFront();
 await viewer.keyboard.press("Escape");
 await viewer.click("#zoom-in");
 await viewer.click("#zoom-in");
 await sleep(1200);
 const sheet2 = await rectOf(viewer, "#page-1");
 copyInk = await viewer.evaluate(() => globalThis.__studyCompanionInk?.state());
-placed = copyInk.strokes[0];
+placed = onCopyHere(onCopy.id);
 const grow = sheet2.width / sheet.width;
 check("zoom: the copy's stroke grows with its sheet, in place", grow > 1.1 && placed && near(placed.s, grow, 0.01) && near(placed.x, sheet2.left + sheet2.sx + 100 * grow) && near(placed.y, sheet2.top + sheet2.sy + 150 * grow), JSON.stringify({ grow, placed, sheet2 }));
+{
+  const el = byRubisco.anchor.element;
+  const own = await rectOf(viewer, el.path);
+  const k = own.width / el.w;
+  const st = onCopyHere(byRubisco.id);
+  check("zoom: the copy's stroke next to text still sits exactly on its PDF page", st && near(st.s, k, 0.01) && near(st.x, own.left + own.sx + el.dx * k) && near(st.y, own.top + own.sy + el.dy * k),
+    JSON.stringify({ k, st, own }));
+}
+await viewer.evaluate(() => [...document.querySelectorAll(".textLayer span")].find((e) => e.textContent.includes("ribulose")).scrollIntoView({ block: "center" }));
+await sleep(500);
+copyInk = await viewer.evaluate(() => globalThis.__studyCompanionInk.state());
+copyWord = await boxOf(viewer, "#pages", "ribulose");
+copyRel = relative(strokeBox(circled, onCopyHere(circled.id)), copyWord);
+check("zoom: the live page's circle is still round its word on the copy", sameRel(liveRel, copyRel) && near(onCopyHere(circled.id).s, (copyWord.height / liveWord.height), 0.15),
+  JSON.stringify({ liveRel, copyRel, copyH: copyWord.height }));
 await viewer.screenshot({ path: `${OUT}/copy-ink.png` });
+
+// Show, with the copy in front: a drawing of the live page shown there by its text is shown on the copy
+await panel.waitForFunction(() => [...document.querySelectorAll("#ink-list .drawing")].some((li) => li.textContent.includes("ribulose") && li.textContent.includes("Shown here too")), { timeout: 8000, polling: 200 }).catch(() => {});
+const visitingItem = await panel.$$eval("#ink-list .drawing", (l) => l.map((li) => li.textContent).find((t) => t.includes("ribulose")) || "");
+check("the panel says a drawing of the page is shown on the copy too", visitingItem.includes("on the page") && visitingItem.includes("Shown here too, by its text."), visitingItem);
+await viewer.bringToFront();
+await viewer.evaluate(() => scrollTo(0, document.scrollingElement.scrollHeight));
+await sleep(300);
+await panel.evaluate(() => [...document.querySelectorAll("#ink-list .drawing")].find((li) => li.textContent.includes("ribulose"))?.querySelector(".mark-quote").click());
+await sleep(1500);
+{
+  const front = await activeUrl();
+  const v = await viewer.evaluate(() => ({ top: scrollY, bottom: scrollY + innerHeight }));
+  copyInk = await viewer.evaluate(() => globalThis.__studyCompanionInk.state());
+  const st = onCopyHere(circled.id);
+  check("Show goes to it on the copy in front", front.includes("/copy.html?session=") && st && st.y >= v.top && st.y <= v.bottom, JSON.stringify({ front, v, y: st?.y }));
+}
+check("showing and laying out strokes of the other surface saves nothing", (await saves()).length === 0 && (await inkOf(article.id)).length === inkCount &&
+  copyInk.saving === 0 && copyInk.unsaved === 0, JSON.stringify(await saves()));
+
+// Strokes of the live page tied to a picture, or with only their place, are not on the copy
+const posted = [];
+for (const body of [
+  { kind: "ink", quote: onPic.quote, color: "green", anchor: onPic.anchor },
+  { kind: "ink", quote: "", color: "blue", anchor: { surface: "page", width: 2.5, points: [0, 0, 0.5, 30, 10, 0.5, 60, 0, 0.5], doc: { x: 40, y: 60, vw: 1000 } } },
+]) posted.push(await api(`/api/study/sessions/${article.id}/marks`, { method: "POST", body: JSON.stringify(body) }));
+check("a picture stroke and a position-only stroke of the page are kept", posted[0]?.anchor?.element?.tag === "img" && !posted[0].anchor.text && posted[1]?.id && !posted[1].anchor.text, JSON.stringify(posted.map((m) => m?.anchor && Object.keys(m.anchor))));
+await viewer.reload({ waitUntil: "load" });
+await ready(viewer).catch(() => {});
+copyInk = await waitFor(async () => { const st = await viewer.evaluate(() => globalThis.__studyCompanionInk?.state()); return st?.strokes.some((x) => x.id === circled.id) ? st : null; }) ||
+  await viewer.evaluate(() => globalThis.__studyCompanionInk?.state());
+check("…and not shown on the copy", posted.every((m) => !copyInk.strokes.some((st) => st.id === m.id && !st.hidden)), JSON.stringify(copyInk.strokes));
+await home();
+await panel.evaluate(() => [...document.querySelectorAll("#sessions li")].find((li) => li.textContent.includes("Photosynthesis")).querySelector(".notes-only").click());
+await panel.waitForSelector("#view-session:not([hidden])", { timeout: 8000 }).catch(() => {});
+await viewer.bringToFront();
+await panel.waitForFunction(() => [...document.querySelectorAll("#ink-list .drawing")].some((li) => li.textContent.includes("(picture)") && li.textContent.includes("Only on the page.")), { timeout: 8000, polling: 200 }).catch(() => {});
+{
+  const items = await panel.$$eval("#ink-list .drawing", (l) => l.map((li) => li.textContent));
+  const listed = items.reduce((n, t) => n + Number((/· (\d+) strokes?/.exec(t) || [0, 0])[1]), 0);
+  check("…and still listed, saying where they are", items.some((t) => t.includes("(picture)") && t.includes("on the page") && t.includes("Only on the page.")) &&
+    listed === (await inkOf(article.id)).length, JSON.stringify({ items, listed }));
+}
+
+// Rubbing out a stroke of the live page on the copy deletes it on both; undo brings it back on both
+await viewer.evaluate(() => [...document.querySelectorAll(".textLayer span")].find((e) => e.textContent.includes("ribulose")).scrollIntoView({ block: "center" }));
+await sleep(400);
+copyInk = await viewer.evaluate(() => globalThis.__studyCompanionInk.state());
+const liveBefore = (await inkState(ARTICLE)).strokes.find((st) => st.id === circled.id);
+{
+  const st = onCopyHere(circled.id);
+  const [x0, y0] = circled.anchor.points;
+  const at = await viewer.evaluate((x, y) => [x - scrollX, y - scrollY], st.x + x0 * st.s, st.y + y0 * st.s);
+  await viewer.evaluate(() => globalThis.__studyCompanionInk.setMode(true));
+  await clickInk(viewer, (b) => b.text === "Eraser");
+  await draw(viewer, [[at[0] - 6, at[1]], [at[0] + 6, at[1]]]);
+  await sleep(1200);
+}
+copyInk = await viewer.evaluate(() => globalThis.__studyCompanionInk.state());
+await live.bringToFront();
+await live.reload({ waitUntil: "load" });
+await sleep(1500);
+ink = await inkState(ARTICLE);
+check("the eraser on the copy rubs out a stroke of the live page, on both", !(await inkOf(article.id)).some((m) => m.id === circled.id) &&
+  !copyInk.strokes.some((st) => st.id === circled.id) && ink && !ink.strokes.some((st) => st.id === circled.id), JSON.stringify({ copy: copyInk.strokes.map((st) => st.id), live: ink?.strokes.map((st) => st.id) }));
+await viewer.bringToFront();
+await viewer.keyboard.down("Control");
+await viewer.keyboard.press("z");
+await viewer.keyboard.up("Control");
+await sleep(1500);
+inkMarks = await inkOf(article.id);
+const back = inkMarks[inkMarks.length - 1];
+copyInk = await viewer.evaluate(() => globalThis.__studyCompanionInk.state());
+check("undo brings it back as the live page's stroke, as it was", back && back.id !== circled.id && back.anchor.surface === "page" &&
+  JSON.stringify(back.anchor.text) === JSON.stringify(circled.anchor.text) && JSON.stringify(back.anchor.doc) === JSON.stringify(circled.anchor.doc) &&
+  JSON.stringify(back.anchor.points) === JSON.stringify(circled.anchor.points) && !back.anchor.element, JSON.stringify(back?.anchor && { ...back.anchor, points: back.anchor.points.length }));
+check("…shown on the copy again", copyInk.strokes.some((st) => st.id === back.id && st.surface === "page" && !st.hidden), JSON.stringify(copyInk.strokes));
+await clickInk(viewer, (b) => b.text.includes("Pen"));
+await viewer.evaluate(() => globalThis.__studyCompanionInk.setMode(false));
+await live.bringToFront();
+await live.reload({ waitUntil: "load" });
+ink = await waitFor(async () => { const st = await inkState(ARTICLE); return st?.strokes.some((x) => x.id === back.id) ? st : null; }) || await inkState(ARTICLE);
+{
+  const st = ink.strokes.find((x) => x.id === back.id);
+  check("…and on the live page, in its place", st && !st.hidden && near(st.x, liveBefore.x, 1) && near(st.y, liveBefore.y, 1), JSON.stringify({ st, liveBefore }));
+}
+await sw.evaluate(() => { if (globalThis.__realFetch) globalThis.fetch = globalThis.__realFetch; });
+await viewer.bringToFront();
 await sleep(500);
 const inkTitles = await panel.$$eval("#ink-list .drawing .mark-quote", (l) => l.map((e) => e.textContent));
 check("the panel says which drawing is on the copy", inkTitles.some((t) => t.includes("on the saved copy")) && inkTitles.some((t) => t.includes("on the page")), JSON.stringify(inkTitles));
+
+// 11b. The live page's strokes on the copy at its largest zoom (the scale is not held back
+// to the range a reflowing page needs): a circle, a pen stroke with pressure, a scribble
+// across the lines of a paragraph, a circle round a word that is three times in the text.
+// A stroke whose text is not on the copy is not searched for at every scroll or zoom step.
+// Show from the live page goes to a drawing of the copy shown there.
+const occurrences = (p, sel, word, at = 0) => p.evaluate((sel, word, at) => {
+  const out = [];
+  const walker = document.createTreeWalker(document.querySelector(sel), NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    for (let i = n.data.indexOf(word); i >= 0; i = n.data.indexOf(word, i + 1)) {
+      const r = document.createRange();
+      r.setStart(n, i + at);
+      r.setEnd(n, i + at + 1);
+      const b = r.getBoundingClientRect();
+      out.push({ x: b.left + scrollX, y: b.top + scrollY, h: b.height });
+    }
+  }
+  return out;
+}, sel, word, at);
+// Which occurrence of its word a stroke is drawn at: its origin less dx, dy at its scale.
+const occurrenceOf = (st, hint, list) => list.findIndex((c) => near(st.x - hint.dx * st.s, c.x, 2) && near(st.y - hint.dy * st.s, c.y, 2));
+// The live page's ink runs in the extension's own world there: reach it through the worker.
+const liveMode = (on) => sw.evaluate(async (url, on) => {
+  const tab = (await chrome.tabs.query({})).find((t) => t.url === url);
+  await chrome.scripting.executeScript({ target: { tabId: tab.id, frameIds: [0] }, func: (on) => globalThis.__studyCompanionInk?.setMode(on), args: [on] });
+}, ARTICLE, on);
+await live.bringToFront();
+await live.evaluate(() => document.querySelector("#p4").scrollIntoView({ block: "center" }));
+await sleep(300);
+await liveMode(true);
+{
+  const w = await boxOf(live, "#p3", "leaf");
+  const lx = (w.left + w.right) / 2, ly = (w.top + w.bottom) / 2, lrx = w.width / 2 + 5, lry = w.height / 2 + 4;
+  await draw(live, Array.from({ length: 25 }, (_, i) => [lx + lrx * Math.cos((i / 24) * 2 * Math.PI), ly + lry * Math.sin((i / 24) * 2 * Math.PI)]));
+  await sleep(1200);
+  const para = await rectOf(live, "#p5");
+  await draw(live, Array.from({ length: 13 }, (_, i) => [para.left + 40 + i * 25, i % 2 ? para.bottom - 5 : para.top + 5]));
+  await sleep(1200);
+}
+await liveMode(false);
+inkMarks = await inkOf(article.id);
+const leafMark = inkMarks[inkMarks.length - 2];
+const scribble = inkMarks[inkMarks.length - 1];
+check("a circle round a word that is three times in the text is tied to it", leafMark?.anchor?.text?.exact.startsWith("leaf") && leafMark.anchor.surface === "page", JSON.stringify(leafMark?.anchor?.text));
+check("a scribble across three lines is tied to the text at its middle", scribble?.anchor?.text && scribble.anchor.surface === "page", JSON.stringify(scribble?.anchor?.text));
+ink = await inkState(ARTICLE);
+const liveLeaf = ink.strokes.find((st) => st.id === leafMark.id);
+const liveScribble = ink.strokes.find((st) => st.id === scribble.id);
+const livePenned = ink.strokes.find((st) => st.id === penned.id);
+const leafHint = leafMark.anchor.text;
+const liveLeaves = await occurrences(live, "main", leafHint.exact, leafHint.at);
+const liveChl = await boxOf(live, "#p1", "chlorophyll");
+const livePara = { top: (await boxOf(live, "#p5", "In the", 0)), bottom: (await boxOf(live, "#p5", "burn")) };
+// a stroke whose text is not on the copy, posted for the live page
+const nowhere = await api(`/api/study/sessions/${article.id}/marks`, { method: "POST", body: JSON.stringify({ kind: "ink", quote: "", color: "black", anchor: {
+  surface: "page", width: 2.5, points: [0, 0, 0.5, 20, 5, 0.5], doc: { x: 30, y: 30, vw: 1000 },
+  text: { exact: "zqxwvutsr", at: 2, prefix: "", suffix: "", dx: -3, dy: -2, h: 18 } } }) });
+// and one by a short word that is on the copy, but in text that is not
+const elsewhere = await api(`/api/study/sessions/${article.id}/marks`, { method: "POST", body: JSON.stringify({ kind: "ink", quote: "", color: "black", anchor: {
+  surface: "page", width: 2.5, points: [0, 0, 0.5, 20, 5, 0.5], doc: { x: 30, y: 60, vw: 1000 },
+  text: { exact: "the", at: 1, prefix: "a sentence that was only ever on the live page, after ", suffix: " copy was saved, and is gone now", dx: -3, dy: -2, h: 18 } } }) });
+const inkCount2 = (await inkOf(article.id)).length;
+await sw.evaluate(() => {
+  globalThis.__saves = [];
+  globalThis.fetch = async (url, init = {}) => {
+    if (init.method && init.method !== "GET" && /\/marks(\/\d+)?$/.test(String(url))) globalThis.__saves.push(`${init.method} ${url}`);
+    return globalThis.__realFetch(url, init);
+  };
+});
+await viewer.bringToFront();
+await viewer.reload({ waitUntil: "load" });
+await ready(viewer).catch(() => {});
+await waitFor(async () => (await viewer.evaluate(() => globalThis.__studyCompanionInk?.state()))?.strokes.some((x) => x.id === nowhere.id));
+// Count the searches for the missing stroke's word from here on.
+await viewer.evaluate(() => {
+  const text = globalThis.__studyCompanionMarks.text;
+  const locate = text.locate;
+  globalThis.__missing = 0;
+  text.locate = (index, mark) => {
+    if (mark.quote === "zqxwvutsr") globalThis.__missing += 1;
+    return locate(index, mark);
+  };
+});
+for (let i = 0; i < 11; i += 1) {
+  await viewer.click("#zoom-in");
+  await sleep(150);
+}
+await sleep(1200);
+for (let i = 0; i < 12; i += 1) {
+  await viewer.evaluate(() => scrollBy(0, 300));
+  await sleep(120);
+}
+await sleep(800);
+check("the copy is at its largest zoom", (await viewer.$eval("#zoom", (e) => e.textContent)) === "300%", await viewer.$eval("#zoom", (e) => e.textContent));
+const missingSearches = await viewer.evaluate(() => globalThis.__missing);
+copyInk = await viewer.evaluate(() => globalThis.__studyCompanionInk.state());
+{
+  const st = onCopyHere(nowhere.id);
+  check("a stroke whose text is not on the copy is not drawn, nor searched for at every zoom and scroll step", st && st.hidden && st.surface === "page" && missingSearches <= 1,
+    JSON.stringify({ st, missingSearches }));
+  const other = onCopyHere(elsewhere.id);
+  check("a stroke by a short word whose text round it is not on the copy is not drawn at another place of that word", other && other.hidden, JSON.stringify(other));
+}
+await viewer.evaluate(() => [...document.querySelectorAll(".textLayer span")].find((e) => e.textContent.includes("ribulose")).scrollIntoView({ block: "center" }));
+await sleep(600);
+copyInk = await viewer.evaluate(() => globalThis.__studyCompanionInk.state());
+copyWord = await boxOf(viewer, "#pages", "ribulose");
+{
+  const k = copyWord.height / liveWord.height;
+  const visiting = [back, penned, leafMark, scribble].map((m) => onCopyHere(m.id));
+  check("largest zoom: the live page's strokes on the copy scale with its text, beyond twice", k > 2.2 && visiting.every((st) => st && !st.hidden && Math.abs(st.s / k - 1) < 0.06),
+    JSON.stringify({ k, s: visiting.map((st) => st && st.s) }));
+  copyRel = relative(strokeBox(back, onCopyHere(back.id)), copyWord);
+  check("largest zoom: the circle is round its word", sameRel(liveRel, copyRel), JSON.stringify({ liveRel, copyRel }));
+  const copyChl = await boxOf(viewer, "#pages", "chlorophyll");
+  const pRel = [relative(strokeBox(penned, livePenned), liveChl), relative(strokeBox(penned, onCopyHere(penned.id)), copyChl)];
+  check("largest zoom: the pen stroke with pressure is under its word", onCopyHere(penned.id).pressure && sameRel(pRel[0], pRel[1]), JSON.stringify(pRel));
+  const copyLeaves = await occurrences(viewer, "#pages", leafHint.exact, leafHint.at);
+  const at = [occurrenceOf(liveLeaf, leafHint, liveLeaves), occurrenceOf(onCopyHere(leafMark.id), leafHint, copyLeaves)];
+  check("a word three times in the text: the circle is at the same one on both, and drawn once", liveLeaves.length === 3 && copyLeaves.length === 3 && at[0] === 2 && at[1] === 2 &&
+    copyInk.strokes.filter((st) => st.id === leafMark.id).length === 1, JSON.stringify({ at, live: liveLeaves.length, copy: copyLeaves.length }));
+  const copyPara = { top: await boxOf(viewer, "#pages", "In the", 0), bottom: await boxOf(viewer, "#pages", "burn") };
+  // The scribble's top and bottom against the paragraph's first and last line, in line heights.
+  const span = (mark, st, para) => {
+    const b = strokeBox(mark, st);
+    return [(b.top - para.top.top - para.top.sy) / para.top.height, (b.bottom - para.bottom.bottom - para.bottom.sy) / para.bottom.height].map((v) => Math.round(v * 100) / 100);
+  };
+  const spans = [span(scribble, liveScribble, livePara), span(scribble, onCopyHere(scribble.id), copyPara)];
+  check("a scribble across a paragraph covers the same lines on the copy", sameRel(spans[0], spans[1], 0.6), JSON.stringify(spans));
+}
+await viewer.screenshot({ path: `${OUT}/copy-zoomed-visiting.png` });
+for (let i = 0; i < 12 && (await viewer.$eval("#zoom", (e) => e.textContent)) !== "100%"; i += 1) {
+  await viewer.click("#zoom-out");
+  await sleep(150);
+}
+check("nothing saved while the copy showed, zoomed and scrolled the live page's strokes", (await saves()).length === 0 && (await inkOf(article.id)).length === inkCount2 &&
+  copyInk.unsaved === 0 && copyInk.saving === 0, JSON.stringify(await saves()));
+await sw.evaluate(() => { if (globalThis.__realFetch) globalThis.fetch = globalThis.__realFetch; });
+// Show, with the live page in front: the copy's circle round "rubisco" is shown there
+await live.bringToFront();
+await live.evaluate(() => scrollTo(0, document.scrollingElement.scrollHeight));
+await sleep(300);
+await panel.waitForFunction(() => [...document.querySelectorAll("#ink-list .drawing")].some((li) => li.textContent.includes("on the saved copy") && li.textContent.includes("Shown here too")), { timeout: 8000, polling: 200 }).catch(() => {});
+{
+  const item = await panel.$$eval("#ink-list .drawing", (l) => l.map((li) => li.textContent).find((t) => t.includes("on the saved copy")) || "");
+  check("the panel, with the live page in front, says the copy's drawing is shown here too", item.includes("Shown here too, by its text."), item);
+}
+await panel.evaluate(() => [...document.querySelectorAll("#ink-list .drawing")].find((li) => li.textContent.includes("on the saved copy"))?.querySelector(".mark-quote").click());
+await sleep(1500);
+{
+  const front = await activeUrl();
+  const v = await live.evaluate(() => ({ top: scrollY, bottom: scrollY + innerHeight }));
+  const st = (await inkState(ARTICLE)).strokes.find((x) => x.id === byRubisco.id);
+  check("Show goes to the copy's drawing on the live page in front", front === ARTICLE && st && !st.hidden && st.y >= v.top && st.y <= v.bottom, JSON.stringify({ front, v, st }));
+}
 await panel.bringToFront();
 await panel.screenshot({ path: `${OUT}/panel-copy.png` });
 

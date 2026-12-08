@@ -991,6 +991,9 @@ function groupInk(list) {
     group.y = Math.min(...seen.map((stroke) => (stroke.y == null ? Infinity : stroke.y)), Infinity);
     group.hidden = seen.length > 0 && seen.every((stroke) => stroke.hidden);
     group.approx = seen.some((stroke) => stroke.approx);
+    // Drawn on the other surface than the one in front, and shown on this one by its text.
+    group.visiting = Boolean(markStatus.surface) && group.surface !== markStatus.surface;
+    group.shownHere = group.visiting && seen.some((stroke) => !stroke.hidden);
   }
   const order = (group) => (group.surface === markStatus.surface ? 0 : 1); // the one in front first
   return groups.sort((a, b) => order(a) - order(b) || a.y - b.y || a.marks[0].id - b.marks[0].id);
@@ -1009,7 +1012,7 @@ function drawingItem(group) {
     dot.style.setProperty("--ink", `var(--ink-${["red", "blue", "green", "black"].includes(color) ? color : "red"})`);
     title.append(dot);
   }
-  // Ink belongs to the surface it was drawn on: say which.
+  // Say where it was drawn; the other surface shows it only by its text.
   const where = isPdfSession(current) ? "" : group.surface === "copy" ? " on the saved copy" : " on the page";
   title.append(document.createTextNode(`Drawing${where} · ${count} stroke${count === 1 ? "" : "s"}`));
   item.append(title);
@@ -1026,6 +1029,13 @@ function drawingItem(group) {
     status.textContent = group.hidden
       ? "Hidden on the page now: the text it is by is not shown."
       : "The text it was drawn by has changed: shown where it was on the page.";
+    item.append(status);
+  } else if (group.visiting && !isPdfSession(current)) {
+    const status = document.createElement("p");
+    status.className = "mark-status where";
+    status.textContent = group.shownHere
+      ? "Shown here too, by its text."
+      : `Only on ${SURFACE_NAME[group.surface]}.`;
     item.append(status);
   }
   const actions = document.createElement("div");
@@ -1061,10 +1071,12 @@ async function showThere(found, session, what) {
 async function revealInk(group) {
   const session = current;
   if (!session) return;
-  const found = await sessionTab(session, group.surface);
+  // On the surface in front when it shows the drawing (by its text), else where it was drawn.
+  const surface = group.shownHere ? markStatus.surface : group.surface;
+  const found = await sessionTab(session, surface);
   if (!found || current?.id !== session.id) return;
   if (await showThere(found, session, { inkIds: group.marks.map((mark) => mark.id) })) $("notice").hidden = true;
-  else notify(`This drawing is not shown on ${SURFACE_NAME[group.surface]} now.`);
+  else notify(`This drawing is not shown on ${SURFACE_NAME[surface]} now.`);
 }
 
 async function deleteDrawing(group) {
