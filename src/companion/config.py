@@ -88,6 +88,9 @@ class Settings:
     voice_script_effort: str = "low"
     voice_max_per_day: int = 150  # recordings made per day, in case the key is ever paid
     voice_backfill_per_day: int = 20  # older stories the daily job records
+    # The web service records today's words by itself, before their stories are opened.
+    # Off unless asked for; the environment asks for it by default (VOICE_AHEAD).
+    voice_ahead: bool = False
 
     @property
     def db_path(self) -> Path:
@@ -171,6 +174,7 @@ class Settings:
             voice_script_effort=_effort_from_env("VOICE_SCRIPT_EFFORT", "low"),
             voice_max_per_day=_count_from_env("VOICE_MAX_PER_DAY", 150),
             voice_backfill_per_day=_count_from_env("VOICE_BACKFILL_PER_DAY", 20),
+            voice_ahead=os.environ.get("VOICE_AHEAD", "on").strip().lower() != "off",
         )
 
 

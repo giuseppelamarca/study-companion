@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import sqlite3
 import threading
 import urllib.request
 from dataclasses import replace
@@ -716,3 +717,394 @@ def test_the_limit_memory_without_a_named_wait_and_with_old_or_odd_values(voiced
     assert service._about(50) == "about 1 min" and service._about(59 * 60) == "about 59 min"
     assert service._about(2 * 3600 + 2 * 60) == "about 2 h" and service._about(5305) == "about 1 h 30 min"
     conn.close()
+
+
+# ---------- ahead of time: today's words are recorded before they are opened ----------
+
+
+class Clock:
+    def __init__(self):
+        self.now = 1_800_000_000.0
+
+    def __call__(self):
+        return self.now
+
+
+def keeper_for(settings, google, **kw):
+    jobs = service.VoiceJobs(settings, opener=google, today=lambda: TODAY)
+    clock = Clock()
+    return service.VoiceKeeper(settings, jobs, today=lambda: TODAY, now=clock, **kw), jobs, clock
+
+
+def recorded_words(settings):
+    conn = open_db(settings)
+    try:
+        return set(service.word_urls(conn, settings, conn.execute("SELECT * FROM words").fetchall()))
+    finally:
+        conn.close()
+
+
+def test_todays_words_are_recorded_ahead_one_at_a_time_and_only_todays(voiced):
+    old = seed(voiced, "stary", day=TODAY - timedelta(days=1))
+    ids = seed(voiced, "kot", "pies", "dom")
+    google = FakeGoogle(*[(200, audio_answer())] * 3)
+    keeper, jobs, _ = keeper_for(voiced, google)
+    conn = open_db(voiced)
+    handed = []
+    while (word := keeper.next_word(conn)) is not None:
+        handed.append(word)
+        jobs.wait(10)
+    # In the order of the page, each once; yesterday's word and the lessons are left alone.
+    assert handed == [str(ids[w]) for w in ("kot", "pies", "dom")]
+    assert len(google.requests) == 3
+    assert recorded_words(voiced) == set(ids.values()) and old["stary"] not in recorded_words(voiced)
+    assert keeper.next_word(conn) is None and len(google.requests) == 3
+    conn.close()
+
+
+def test_the_keeper_waits_while_the_page_has_something_recording(voiced):
+    ids = seed(voiced, "kot", "pies")
+    google = GatedGoogle(2)
+    keeper, jobs, _ = keeper_for(voiced, google)
+    conn = open_db(voiced)
+    assert jobs.start("word", str(ids["pies"]))  # the learner opened this story
+    assert google.entered.wait(10)
+    assert jobs.busy() and keeper.next_word(conn) is None
+    google.gate.set()
+    jobs.wait(10)
+    assert not jobs.busy() and keeper.next_word(conn) == str(ids["kot"])
+    jobs.wait(10)
+    assert recorded_words(voiced) == set(ids.values()) and len(google.requests) == 2
+    conn.close()
+
+
+def test_the_keeper_stops_at_googles_limit_and_goes_on_when_it_ends(voiced):
+    ids = seed(voiced, "kot", "pies")
+    google = FakeGoogle((200, audio_answer()), (429, FREE_TIER_LIMIT), (200, audio_answer()))
+    keeper, jobs, _ = keeper_for(voiced, google)
+    conn = open_db(voiced)
+    assert keeper.next_word(conn) == str(ids["kot"])
+    jobs.wait(10)
+    assert keeper.next_word(conn) == str(ids["pies"])
+    jobs.wait(10)
+    assert len(google.requests) == 2
+    for _ in range(3):  # limited: nothing is asked, however often it looks
+        assert keeper.next_word(conn) is None
+    assert len(google.requests) == 2
+    # Google's day starts again: the word the limit stopped is recorded at once, with no
+    # rest and no half-hour wait (the limit was not its fault).
+    db.set_setting(conn, service.GOOGLE_LIMIT_SETTING, (service.clock() - timedelta(minutes=1)).isoformat())
+    conn.commit()
+    assert keeper.next_word(conn) == str(ids["pies"])
+    jobs.wait(10)
+    assert recorded_words(voiced) == set(ids.values()) and len(google.requests) == 3
+    conn.close()
+
+
+def test_the_keeper_stops_at_our_own_daily_cap(voiced):
+    seed(voiced, "kot", "pies")
+    capped = replace(voiced, voice_max_per_day=1)
+    google = FakeGoogle((200, audio_answer()))
+    keeper, jobs, _ = keeper_for(capped, google)
+    conn = open_db(capped)
+    assert keeper.next_word(conn) is not None
+    jobs.wait(10)
+    assert keeper.next_word(conn) is None and len(google.requests) == 1
+    conn.close()
+
+
+def test_a_failed_recording_rests_the_keeper_and_is_tried_once_more_only(voiced, monkeypatch):
+    monkeypatch.setattr(gemini.time, "sleep", lambda s: None)
+    ids = seed(voiced, "kot", "pies")
+    refused = (400, documented_error("invalid_request"))
+    google = FakeGoogle(refused, (200, audio_answer()), refused)
+    keeper, jobs, clock = keeper_for(voiced, google)
+    conn = open_db(voiced)
+    kot, pies = str(ids["kot"]), str(ids["pies"])
+    assert keeper.next_word(conn) == kot
+    jobs.wait(10)
+    asked = len(google.requests)
+    assert asked >= 1 and recorded_words(voiced) == set()
+    # It did not come out: nothing at all is tried for five minutes...
+    assert keeper.next_word(conn) is None
+    clock.now += service.KEEP_REST - 1
+    assert keeper.next_word(conn) is None and len(google.requests) == asked
+    # ... then the next word, while the failed one is left alone for half an hour.
+    clock.now += 2
+    assert keeper.next_word(conn) == pies
+    jobs.wait(10)
+    assert recorded_words(voiced) == {ids["pies"]}
+    assert keeper.next_word(conn) is None
+    clock.now += service.TRY_AGAIN_AFTER
+    assert keeper.next_word(conn) == kot
+    jobs.wait(10)
+    asked = len(google.requests)
+    # Twice is all the keeper tries in a day; the page's own request still can.
+    clock.now += 10 * service.TRY_AGAIN_AFTER
+    assert keeper.next_word(conn) is None
+    clock.now += 10 * service.TRY_AGAIN_AFTER
+    assert keeper.next_word(conn) is None and len(google.requests) == asked
+    conn.close()
+
+
+def test_a_story_google_will_not_read_is_not_asked_for_again_by_the_keeper(voiced):
+    ids = seed(voiced, "kot", "pies")
+    google = FakeGoogle((400, documented_error("safety")), (200, audio_answer()))
+    keeper, jobs, clock = keeper_for(voiced, google)
+    conn = open_db(voiced)
+    assert keeper.next_word(conn) == str(ids["kot"])
+    jobs.wait(10)
+    assert keeper.next_word(conn) is None  # the rest starts when the failure is seen
+    clock.now += service.KEEP_REST + 1
+    assert keeper.next_word(conn) == str(ids["pies"])
+    jobs.wait(10)
+    # Even with nothing remembered, the blocked story is left alone.
+    conn.execute("DELETE FROM settings WHERE key = ?", (service.KEEPER_SETTING,))
+    conn.commit()
+    fresh, jobs2, _ = keeper_for(voiced, FakeGoogle())
+    assert fresh.next_word(conn) is None and not jobs2.busy()
+    conn.close()
+
+
+def test_a_recording_the_page_would_not_use_is_never_asked_for_twice(voiced, monkeypatch):
+    ids = seed(voiced, "kot")
+    google = FakeGoogle((200, audio_answer()))
+    keeper, jobs, clock = keeper_for(voiced, google)
+    conn = open_db(voiced)
+    assert keeper.next_word(conn) == str(ids["kot"])
+    jobs.wait(10)
+    # Saved as ready, yet not fresh for the page (its file is gone, say).
+    for path in service.voice_dir(voiced).iterdir():
+        path.unlink()
+    assert keeper.next_word(conn) is None
+    clock.now += 100 * service.TRY_AGAIN_AFTER
+    assert keeper.next_word(conn) is None and len(google.requests) == 1
+    conn.close()
+
+
+def test_the_keeper_does_nothing_without_a_key_or_with_the_voice_off(voiced, monkeypatch):
+    seed(voiced, "kot")
+    conn = open_db(voiced)
+    off, jobs, _ = keeper_for(replace(voiced, voice=False), FakeGoogle())
+    assert off.next_word(conn) is None and not jobs.busy()
+    monkeypatch.delenv("GEMINI_API_KEY")
+    keyless, jobs, _ = keeper_for(voiced, FakeGoogle())
+    assert keyless.next_word(conn) is None and not jobs.busy()
+    conn.close()
+
+
+def test_a_new_day_forgets_yesterdays_tries(voiced, monkeypatch):
+    monkeypatch.setattr(gemini.time, "sleep", lambda s: None)
+    ids = seed(voiced, "kot")
+    kot, tomorrow = str(ids["kot"]), TODAY + timedelta(days=1)
+    day, clock = [TODAY], Clock()
+    refused = (400, documented_error("invalid_request"))
+    google = FakeGoogle(refused, refused, (200, audio_answer()))
+    jobs = service.VoiceJobs(voiced, opener=google, today=lambda: day[0])
+    keeper = service.VoiceKeeper(voiced, jobs, today=lambda: day[0], now=clock)
+    conn = open_db(voiced)
+    for _ in range(service.TRIES_A_DAY):
+        assert keeper.next_word(conn) == kot
+        jobs.wait(10)
+        assert keeper.next_word(conn) is None
+        clock.now += service.TRY_AGAIN_AFTER + 1
+    assert keeper.next_word(conn) is None  # both tries of the day are used
+    jobs.wait(10)
+    assert keeper.next_word(conn) is None  # ... and that last look started a rest
+    # The same word is on tomorrow's page: a new day starts with no tries and no rest.
+    conn.execute("UPDATE words SET added_on = ? WHERE id = ?", (tomorrow.isoformat(), ids["kot"]))
+    conn.commit()
+    assert keeper.next_word(conn) is None  # still today: nothing of today's is left
+    day[0] = tomorrow
+    assert keeper.next_word(conn) == kot
+    jobs.wait(10)
+    assert recorded_words(voiced) == {ids["kot"]} and len(google.requests) == 3
+    conn.close()
+
+
+def test_a_restart_of_the_service_gives_a_failing_word_no_new_tries(voiced, monkeypatch):
+    monkeypatch.setattr(gemini.time, "sleep", lambda s: None)
+    ids = seed(voiced, "kot", "pies")
+    kot, pies = str(ids["kot"]), str(ids["pies"])
+    refused = (400, documented_error("invalid_request"))
+    google = FakeGoogle(refused, (200, audio_answer()), refused)
+    conn = open_db(voiced)
+
+    def restarted(at):
+        jobs = service.VoiceJobs(voiced, opener=google, today=lambda: TODAY)
+        clock = Clock()
+        clock.now = at
+        return service.VoiceKeeper(voiced, jobs, today=lambda: TODAY, now=clock), jobs, clock
+
+    first, jobs, clock = restarted(Clock().now)
+    assert first.next_word(conn) == kot
+    jobs.wait(10)
+    assert first.next_word(conn) is None  # the failure is seen: a rest begins
+    asked = len(google.requests)
+    # A new process a minute later: still resting, and "kot" keeps its try.
+    second, jobs, clock = restarted(clock.now + 60)
+    assert second.next_word(conn) is None and not jobs.busy()
+    clock.now += service.KEEP_REST
+    assert second.next_word(conn) == pies  # not "kot": its half hour is not over
+    jobs.wait(10)
+    assert second.next_word(conn) is None and len(google.requests) == asked + 1
+    # Another process, after the half hour: the second and last try of the day.
+    third, jobs, clock = restarted(clock.now + service.TRY_AGAIN_AFTER)
+    assert third.next_word(conn) == kot
+    jobs.wait(10)
+    asked = len(google.requests)
+    fourth, jobs, clock = restarted(clock.now + 10 * service.TRY_AGAIN_AFTER)
+    assert fourth.next_word(conn) is None and not jobs.busy() and len(google.requests) == asked
+    # A recording that is ready but not used is remembered the same way.
+    conn.close()
+
+
+def test_a_ready_but_unused_recording_is_remembered_across_a_restart(voiced):
+    ids = seed(voiced, "kot")
+    google = FakeGoogle((200, audio_answer()))
+    keeper, jobs, clock = keeper_for(voiced, google)
+    conn = open_db(voiced)
+    assert keeper.next_word(conn) == str(ids["kot"])
+    jobs.wait(10)
+    for path in service.voice_dir(voiced).iterdir():
+        path.unlink()
+    assert keeper.next_word(conn) is None
+    again, jobs2, clock2 = keeper_for(voiced, google)
+    clock2.now = clock.now + 100 * service.TRY_AGAIN_AFTER
+    assert again.next_word(conn) is None and not jobs2.busy() and len(google.requests) == 1
+    conn.close()
+
+
+def test_what_the_keeper_remembers_survives_odd_values(voiced):
+    ids = seed(voiced, "kot")
+    conn = open_db(voiced)
+    for odd in ("not json", "[]", '{"day": "%s"}' % TODAY, '{"day": "%s", "tries": {"1": "x"}}' % TODAY,
+                '{"day": "%s", "tries": {}, "rest_until": "soon"}' % TODAY):
+        db.set_setting(conn, service.KEEPER_SETTING, odd)
+        keeper, jobs, _ = keeper_for(voiced, GatedGoogle(1))
+        assert keeper.next_word(conn) == str(ids["kot"]), odd
+        jobs.opener.gate.set()
+        jobs.wait(10)
+        conn.execute("DELETE FROM voice_tracks")
+        conn.commit()
+    # A rest saved by a clock that then jumped back never lasts longer than a rest does.
+    db.set_setting(conn, service.KEEPER_SETTING, json.dumps(
+        {"day": TODAY.isoformat(), "tries": {}, "rest_until": Clock().now + 10**7}))
+    keeper, jobs, clock = keeper_for(voiced, FakeGoogle((200, audio_answer())))
+    assert keeper.next_word(conn) is None
+    clock.now += service.KEEP_REST + 1
+    assert keeper.next_word(conn) == str(ids["kot"])
+    jobs.wait(10)
+    conn.close()
+
+
+def test_the_daily_job_leaves_todays_words_to_the_keeper(voiced):
+    old = seed(voiced, "stary", day=TODAY - timedelta(days=1))
+    seed(voiced, "kot", "pies")
+    ahead = replace(voiced, voice_ahead=True, voice_backfill_per_day=1)
+    conn = open_db(ahead)
+    google = FakeGoogle((200, audio_answer()))
+    result = service.record_daily(conn, ahead, TODAY, opener=google)
+    # One request: the older story. Today's two are neither recorded nor taken as backfill.
+    assert [r.item.label for r in result.recorded] == ["stary"] and len(google.requests) == 1
+    assert recorded_words(ahead) == {old["stary"]}
+    conn.close()
+
+
+def test_a_batch_skips_a_story_recorded_meanwhile(voiced):
+    ids = seed(voiced, "kot", "pies")
+    conn = open_db(voiced)
+    todo = service.waiting(conn, voiced, "word")
+    assert len(todo) == 2
+    # Before the batch reaches it, the web service records the first of its list.
+    service.record(conn, voiced, todo[0], TODAY, opener=FakeGoogle((200, audio_answer())))
+    google = FakeGoogle((200, audio_answer()))
+    result = service.record_many(conn, voiced, todo, TODAY, opener=google)
+    assert len(google.requests) == 1 and [r.item.item_id for r in result.recorded] == [todo[1].item_id]
+    assert recorded_words(voiced) == set(ids.values())
+    conn.close()
+
+
+def wait_until(check, seconds=10.0):
+    import time
+
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+        if check():
+            return True
+        time.sleep(0.02)
+    return False
+
+
+def test_the_keepers_thread_records_todays_words_and_stops(voiced):
+    ids = seed(voiced, "kot", "pies")
+    google = FakeGoogle(*[(200, audio_answer())] * 2)
+    jobs = service.VoiceJobs(voiced, opener=google, today=lambda: TODAY)
+    keeper = service.VoiceKeeper(voiced, jobs, today=lambda: TODAY, every=0.02, busy_every=0.01)
+    keeper.start()
+    keeper.start()  # a second start is the same thread
+    try:
+        assert wait_until(lambda: recorded_words(voiced) == set(ids.values()))
+    finally:
+        keeper.stop()
+    assert len(google.requests) == 2
+    assert not any(t.name == "voice-keeper" and t.is_alive() for t in threading.enumerate())
+
+
+def test_the_keepers_thread_survives_a_look_that_fails(voiced, monkeypatch, caplog):
+    ids = seed(voiced, "kot")
+    google = FakeGoogle((200, audio_answer()))
+    jobs = service.VoiceJobs(voiced, opener=google, today=lambda: TODAY)
+    keeper = service.VoiceKeeper(voiced, jobs, today=lambda: TODAY, every=0.02, busy_every=0.01)
+    real, calls = keeper.next_word, []
+
+    def flaky(conn):
+        calls.append(1)
+        if len(calls) == 1:
+            raise sqlite3.OperationalError("database is locked")
+        return real(conn)
+
+    monkeypatch.setattr(keeper, "next_word", flaky)
+    keeper.start()
+    try:
+        assert wait_until(lambda: recorded_words(voiced) == set(ids.values()))
+    finally:
+        keeper.stop()
+    assert "a look failed" in caplog.text
+
+
+def test_the_web_service_records_todays_words_without_being_asked(voiced):
+    ids = seed(voiced, "kot")
+    ahead = replace(voiced, voice_ahead=True)
+    jobs = service.VoiceJobs(ahead, opener=FakeGoogle((200, audio_answer())))
+    app = create_app(ahead, NoAgent(), voice_jobs=jobs)
+    client = TestClient(app, follow_redirects=False)
+    client.headers.update({"Authorization": f"Bearer {TOKEN}"})
+    with client:
+        assert app.state.voice_keeper is not None
+
+        def ready():
+            return client.get("/api/voice", params={"kind": "word", "id": ids["kot"]}).json()["state"] == "ready"
+
+        assert wait_until(ready)  # no POST was ever sent
+        assert client.get(f"/api/polish/day/{TODAY}").json()["cards"][0]["voice_url"]
+    assert not any(t.name == "voice-keeper" and t.is_alive() for t in threading.enumerate())
+
+
+def test_no_keeper_unless_asked_for_and_never_without_a_key(voiced, settings, monkeypatch):
+    client, _ = make_client(voiced)
+    with client:
+        assert client.app.state.voice_keeper is None  # the tests' settings do not ask for it
+    monkeypatch.delenv("GEMINI_API_KEY")
+    app = create_app(replace(settings, voice_ahead=True, access_token=TOKEN), NoAgent())
+    with TestClient(app):
+        assert app.state.voice_keeper is None
+
+
+def test_recording_ahead_is_on_by_default_in_the_environment(monkeypatch):
+    from companion.config import Settings
+
+    monkeypatch.delenv("VOICE_AHEAD", raising=False)
+    assert Settings.from_env().voice_ahead
+    monkeypatch.setenv("VOICE_AHEAD", "off")
+    assert not Settings.from_env().voice_ahead

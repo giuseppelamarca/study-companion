@@ -707,6 +707,12 @@ def create_app(
     jobs = polish_jobs or PolishJobs(settings)
     lesson_art = grammar_jobs or GrammarArtJobs(settings)
     recorder = voice_jobs or voice.VoiceJobs(settings)
+    # Today's words are recorded as soon as they exist, not when their story is opened.
+    keeper = (
+        voice.VoiceKeeper(settings, recorder, today=recorder.today)
+        if settings.voice_ahead and voice.active(settings)
+        else None
+    )
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -717,7 +723,14 @@ def create_app(
         app.state.jobs = jobs
         app.state.lesson_art = lesson_art
         app.state.voice = recorder
-        yield
+        app.state.voice_keeper = keeper
+        if keeper is not None:
+            keeper.start()
+        try:
+            yield
+        finally:
+            if keeper is not None:
+                keeper.stop()
         await app.state.study.wait_idle()
         conn.close()
 

@@ -10,6 +10,9 @@ Each recording begins with the cartoon's keywords and the Polish word, one by on
 the story: one request per card (Google's free tier allows ten a day). Where each part is
 is found once, when the recording is saved (clips.py), and given to the page with its URL.
 
+Today's words do not wait to be asked for: the web service records them one after the
+other as soon as they exist (VoiceKeeper), so opening a story plays it at once.
+
 The natural voice is active only when VOICE is on and a Gemini key is in the environment.
 When it is not, nothing here is offered and the page reads the stories with the device
 voice, as before.
@@ -25,6 +28,7 @@ import os
 import re
 import sqlite3
 import threading
+import time
 import urllib.request
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
@@ -506,6 +510,7 @@ def record_many(
     opener: gemini.Opener | None = None,
     limit: int | None = None,
     stop_when_down: bool = False,
+    again: bool = False,
     progress: Callable[[Recording], None] | None = None,
 ) -> BatchResult:
     """Record these stories in order. No key, a refused key or a daily limit end the
@@ -516,6 +521,11 @@ def record_many(
     for item in items:
         if limit is not None and len(result.recorded) >= limit:
             break
+        # Recorded meanwhile by the web service (its keeper, or someone opening the story):
+        # a second recording would only spend one of the day's requests. `again` is the
+        # learner asking for a new take of a story that has one.
+        if not again and fresh_url(settings, item, get_track(conn, item.kind, item.item_id), current_voice(conn, settings)):
+            continue
         try:
             done = record(conn, settings, item, today, client=client, opener=opener)
         except (gemini.VoiceOff, gemini.VoiceDailyLimit, gemini.VoiceKeyRejected) as exc:
@@ -537,7 +547,11 @@ def record_many(
 def record_daily(
     conn: sqlite3.Connection, settings: Settings, today: date, *, client: Any = None, opener: gemini.Opener | None = None
 ) -> BatchResult:
-    """The daily job's voice step: today's new words, then a few older stories."""
+    """The daily job's voice step: today's new words, then a few older stories.
+
+    With VOICE_AHEAD on, today's words belong to the web service (VoiceKeeper), which
+    records them as soon as they are saved: recording them here too, from another
+    process, would spend two requests on each. Only the older stories are recorded then."""
     voice = current_voice(conn, settings)
     have = tracks(conn, "word")
     new = [
@@ -546,6 +560,8 @@ def record_daily(
         if (item := word_item(row)) and not fresh_url(settings, item, have.get(item.item_id), voice)
     ]
     older = waiting(conn, settings, exclude=[f"word:{i.item_id}" for i in new])
+    if settings.voice_ahead:
+        new = []
     # A story Google would not read stays out of the backfill: asking again each day would
     # only spend one of its places. `voice record --again` still tries it.
     blocked = {
@@ -620,6 +636,13 @@ class VoiceJobs:
             key = (kind, item_id)
             return "recording" if key == self._current or key in self._queue else None
 
+    def busy(self) -> bool:
+        """Whether anything is queued or being recorded."""
+        with self._lock:
+            # Not "something is queued": a worker that ended badly leaves its queue behind,
+            # and only a new start() wakes one up again.
+            return self._thread is not None
+
     def start(self, kind: str, item_id: str) -> bool:
         """Queue a recording. True if it is queued or recording now; False if the queue is full."""
         with self._lock:
@@ -686,6 +709,164 @@ class VoiceJobs:
         thread = self._thread
         if thread is not None:
             thread.join(timeout)
+
+
+# ---------- ahead of time: today's words, as soon as they exist ----------
+
+KEEP_EVERY = 20.0  # seconds between two looks when there is nothing to record
+KEEP_BUSY = 2.0  # ... and while a recording is being made
+KEEP_REST = 5 * 60.0  # after a recording that did not come out, nothing is tried this long
+TRY_AGAIN_AFTER = 30 * 60.0  # ... and that word is left alone this long,
+TRIES_A_DAY = 2  # then tried once more and no more: opening its story still asks again
+KEEPER_SETTING = "voice.ahead"  # {"day", "tries": {word id: [times, when]}, "rest_until"}
+
+
+class VoiceKeeper:
+    """Records today's words before anyone opens them, so a story never waits.
+
+    Every few seconds it looks at today's cards and hands the first one without a fresh
+    recording to the page's own queue: one at a time and only when that queue is empty,
+    so a story the learner asks for waits behind one recording at most. It stops at the
+    daily limits and goes on by itself when they end.
+
+    Only today's words. On Google's free tier (ten recordings a day) the older stories are
+    left to whoever opens them; `companion voice record` records them by hand.
+
+    What it tried today is kept in the database, with the time of day: a restart of the
+    service (every deploy is one) must not give a failing word two more tries.
+    """
+
+    def __init__(
+        self,
+        settings: Settings,
+        jobs: VoiceJobs,
+        today: Callable[[], date] = date.today,
+        *,
+        every: float = KEEP_EVERY,
+        busy_every: float = KEEP_BUSY,
+        now: Callable[[], float] = time.time,
+    ) -> None:
+        self.settings = settings
+        self.jobs = jobs
+        self.today = today
+        self.every = every
+        self.busy_every = busy_every
+        self.now = now
+        self._day: date | None = None
+        self._tried: dict[str, tuple[int, float]] = {}  # word id -> (times, when last)
+        self._last: str | None = None  # the word handed to the queue, until its end is seen
+        self._rest_until = 0.0
+        self._stop = threading.Event()
+        self._thread: threading.Thread | None = None
+
+    def next_word(self, conn: sqlite3.Connection) -> str | None:
+        """Queue the next of today's words that has no recording. Its id, or None when
+        there is nothing to do now (all recorded, the queue at work, a limit, a rest)."""
+        if not active(self.settings) or self.jobs.busy():
+            return None
+        today, now = self.today(), self.now()
+        if today != self._day:
+            self._load(conn, today, now)
+        voice = current_voice(conn, self.settings)
+        last, self._last = self._last, None
+        if limit_message(conn, self.settings, today):
+            # A limit is not the word's fault: its try is not held against it.
+            if last is not None and not self._recorded(conn, last, voice):
+                self._tried.pop(last, None)
+                self._save(conn)
+            return None
+        if last is not None and not self._recorded(conn, last, voice):
+            track = get_track(conn, "word", last)
+            if track is not None and track["state"] == "ready":
+                # Recorded, yet not what the page would play: asking again would spend a
+                # recording each time for nothing.
+                log.warning("Voice keeper: word %s was recorded but its recording is not used", last)
+                self._tried[last] = (TRIES_A_DAY, now)
+            self._rest_until = now + KEEP_REST
+            self._save(conn)
+        if now < self._rest_until:
+            return None
+        have = tracks(conn, "word")
+        for row in db.cards_for_day(conn, today):
+            item = word_item(row)
+            if item is None:
+                continue
+            track = have.get(item.item_id)
+            if fresh_url(self.settings, item, track, voice):
+                continue
+            if track is not None and track["state"] == "error" and track["error"] == gemini.BLOCKED:
+                continue  # Google will not read it: asking again only spends a recording
+            times, when = self._tried.get(item.item_id, (0, 0.0))
+            if times >= TRIES_A_DAY or (times and now - when < TRY_AGAIN_AFTER):
+                continue
+            if not self.jobs.start("word", item.item_id):
+                return None
+            self._tried[item.item_id] = (times + 1, now)
+            self._last = item.item_id
+            self._save(conn)
+            return item.item_id
+        return None
+
+    def _load(self, conn: sqlite3.Connection, today: date, now: float) -> None:
+        """A new day (or a new process): what was tried today, if anything was."""
+        self._day, self._tried, self._last, self._rest_until = today, {}, None, 0.0
+        try:
+            saved = json.loads(db.get_setting(conn, KEEPER_SETTING) or "{}")
+            if saved.get("day") != today.isoformat():
+                return
+            tried = {str(k): (int(v[0]), float(v[1])) for k, v in saved["tries"].items()}
+            # Never longer than a rest lasts, whatever the clock did meanwhile.
+            rest_until = min(float(saved.get("rest_until") or 0.0), now + KEEP_REST)
+        except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+            return  # not something we wrote: as if nothing had been tried
+        self._tried, self._rest_until = tried, rest_until
+
+    def _save(self, conn: sqlite3.Connection) -> None:
+        db.set_setting(conn, KEEPER_SETTING, json.dumps({
+            "day": self._day.isoformat() if self._day else "",
+            "tries": {k: list(v) for k, v in self._tried.items()},
+            "rest_until": self._rest_until,
+        }))
+
+    def _recorded(self, conn: sqlite3.Connection, item_id: str, voice: str) -> bool:
+        item = load_item(conn, "word", item_id)
+        # A word that is gone (or lost its story) has nothing left to record.
+        return item is None or bool(fresh_url(self.settings, item, get_track(conn, "word", item_id), voice))
+
+    def start(self) -> None:
+        if self._thread is None:
+            self._stop.clear()
+            self._thread = threading.Thread(target=self._run, daemon=True, name="voice-keeper")
+            self._thread.start()
+
+    def stop(self, timeout: float | None = 5.0) -> None:
+        self._stop.set()
+        thread, self._thread = self._thread, None
+        if thread is not None:
+            thread.join(timeout)
+
+    def _run(self) -> None:
+        conn = None
+        try:
+            while not self._stop.is_set():
+                wait = self.every
+                try:
+                    if conn is None:
+                        conn = db.connect(self.settings.db_path)
+                    if self.next_word(conn) or self.jobs.busy():
+                        wait = self.busy_every
+                except Exception:  # noqa: BLE001 - a locked database, say: the next look tries again
+                    log.exception("Voice keeper: a look failed")
+                    if conn is not None:
+                        try:
+                            conn.close()
+                        except Exception:  # noqa: BLE001
+                            pass
+                        conn = None
+                self._stop.wait(wait)
+        finally:
+            if conn is not None:
+                conn.close()
 
 
 def answer(

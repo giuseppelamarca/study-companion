@@ -367,7 +367,7 @@ def cmd_voice_record(conn: sqlite3.Connection, settings: Settings, args: argpars
             return 0
     result = voice.record_many(
         conn, settings, items, date.today(), client=_client(settings), limit=args.limit,
-        progress=_print_recording,
+        again=bool(args.again), progress=_print_recording,
     )
     for label, reason in result.failed.items():
         print(f"  {label}: not recorded ({reason})", file=sys.stderr)

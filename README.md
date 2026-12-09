@@ -102,12 +102,20 @@ How it works:
   warning with the card's id. `companion voice status` counts such recordings; `companion
   voice record --again ID` tries one again. With `VOICE_KEYWORDS=off` only the story is
   recorded, as before.
-- **On the page.** The round button plays the recording. A story without one is recorded
-  the first time you open it (or tap its cartoon with sound) ("Recording the voice… (first time only)", a few seconds);
-  meanwhile, or whenever something goes wrong, the phone's voice reads it as before.
-- **Each morning** `companion polish run` records the stories of the new words, then up to
-  20 older ones, so the page rarely has to wait. A problem with the voice never makes the
-  words job fail.
+- **Ahead of time.** The web service records today's words by itself, one after the other,
+  as soon as they are saved (while their cartoons are still being drawn), so opening a
+  story plays it at once. It records only today's words, stops at the daily limit and goes
+  on by itself when the limit ends; a word that fails is tried once more half an hour
+  later, then left to you (also across restarts of the service). `VOICE_AHEAD=off` turns
+  this off.
+- **On the page.** The round button plays the recording. A story without one (an older
+  word, a grammar lesson) is recorded the first time you open it or tap its cartoon with
+  sound ("Recording the voice… (first time only)", about twenty seconds); meanwhile, or
+  whenever something goes wrong, the phone's voice reads it as before.
+- **The daily job** (`companion polish run`, if you run one) records up to 20 older stories
+  after its words; today's words it leaves to the web service, so that no word is recorded
+  twice (with `VOICE_AHEAD=off` it records them itself). A problem with the voice never
+  makes the words job fail.
 
 **Free tier, and what Google does with the text.** On Google's free tier the voice costs
 nothing, within daily limits (it starts again each day at midnight Pacific time). In
@@ -120,7 +128,8 @@ on a paid plan.
 The free tier allows **10 recordings a day** for this voice (seen in December 2026; the
 number is shown at aistudio.google.com/rate-limit). When it is used up the page says when
 the voice is back, the phone's voice reads the other stories meanwhile, and the daily job
-simply records fewer: the new words first. A key on Google's paid tier has no such limit
+simply records fewer: the new words first. Ten new words a day therefore use the whole
+free allowance; with fewer, what is left records the older stories you open. A key on Google's paid tier has no such limit
 (about one cent a story in 2026, about two from January 2027) and Google does not use its text.
 
 **Set it up.**
@@ -652,6 +661,8 @@ All in `.env`; see `.env.example` for the full list.
 - `VOICE_SCRIPT` (default `ai`): `plain` never asks Claude for a voice script and reads each
   story as it is, in one lively voice. `VOICE_SCRIPT_MODEL` (default empty: `POLISH_MODEL`)
   and `VOICE_SCRIPT_EFFORT` (default `low`) choose who writes the scripts.
+- `VOICE_AHEAD` (default `on`): the web service records today's words before you open
+  them. `off`: a story is recorded only when it is opened.
 - `VOICE_MAX_PER_DAY` (default `150`): recordings made per day at most.
   `VOICE_BACKFILL_PER_DAY` (default `20`): older stories the daily job records after the
   new words.
