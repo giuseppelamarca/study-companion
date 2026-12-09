@@ -101,6 +101,12 @@ nothing personal. Your learner note, your settings and anything else never leave
 PC. The server also stops at `VOICE_MAX_PER_DAY` recordings a day, in case the key is ever
 on a paid plan.
 
+The free tier allows **10 recordings a day** for this voice (seen in December 2026; the
+number is shown at aistudio.google.com/rate-limit). When it is used up the page says when
+the voice is back, the phone's voice reads the other stories meanwhile, and the daily job
+simply records fewer: the new words first. A key on Google's paid tier has no such limit
+(about one cent a story in 2026, about two from January 2027) and Google does not use its text.
+
 **Set it up.**
 
 1. Sign in at [Google AI Studio](https://aistudio.google.com) with a Google account and
