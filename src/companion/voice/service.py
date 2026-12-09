@@ -6,6 +6,10 @@ gets a new file, and the page may cache a file for good. The page asks for a rec
 when a story has none; the request waits in a small queue and a worker thread with its
 own database connection records one story at a time, like the cartoon jobs.
 
+Each recording begins with the cartoon's keywords and the Polish word, one by one, then
+the story: one request per card (Google's free tier allows ten a day). Where each part is
+is found once, when the recording is saved (clips.py), and given to the page with its URL.
+
 The natural voice is active only when VOICE is on and a Gemini key is in the environment.
 When it is not, nothing here is offered and the page reads the stories with the device
 voice, as before.
@@ -30,6 +34,7 @@ from typing import Any, Callable, Iterable
 from .. import db
 from ..config import Settings
 from ..polish import content, grammar
+from . import clips as cutter
 from . import director, gemini, script
 
 log = logging.getLogger(__name__)
@@ -66,6 +71,21 @@ class Item:
     example_translation: str = ""
     language: str = ""
     keywords: list[str] = field(default_factory=list)
+    # What the cartoon says on its beats: each keyword of its chain, then the Polish word.
+    # None when the chain cannot be matched one to one (a link without a keyword).
+    cartoon_keywords: list[str] | None = None
+    cartoon_word: str = ""
+
+
+def _sayable(word: Any) -> bool:
+    """Whether a keyword leaves something to say once written as the cartoon says it:
+    "(drool)", "..." or "<laugh>" alone would be an item with no speech in it, and the
+    recording would hold one region fewer than the clips expect."""
+    return isinstance(word, str) and any(c.isalnum() for c in script.speakable(word))
+
+
+def _all_said(words: list[Any]) -> list[str] | None:
+    return [str(w) for w in words] if words and all(_sayable(w) for w in words) else None
 
 
 def word_item(row: sqlite3.Row) -> Item | None:
@@ -80,6 +100,11 @@ def word_item(row: sqlite3.Row) -> Item | None:
         keywords = [str(p["keyword"]) for p in chain if isinstance(p, dict) and p.get("keyword")]
     if not keywords and row["sound_alike"]:
         keywords = [row["sound_alike"]]
+    # As the page does: the chain's keywords when there is a chain, else the one sound-alike.
+    if isinstance(chain, list):
+        said = _all_said([p.get("keyword") if isinstance(p, dict) else None for p in chain])
+    else:
+        said = _all_said([row["sound_alike"]])
     return Item(
         kind="word",
         item_id=str(row["id"]),
@@ -89,6 +114,8 @@ def word_item(row: sqlite3.Row) -> Item | None:
         example_translation=row["example_translation"] or "",
         language=row["story_language"] or "",
         keywords=keywords,
+        cartoon_keywords=said,
+        cartoon_word=row["polish"] or "",
     )
 
 
@@ -105,6 +132,8 @@ def lesson_item(lesson: dict[str, Any]) -> Item | None:
         example_translation=examples[0].get("it", ""),
         language=content.LANGUAGE,
         keywords=[link["keyword"] for link in lesson.get("chain") or [] if link.get("keyword")],
+        cartoon_keywords=_all_said([link.get("keyword") for link in lesson.get("chain") or []]),
+        cartoon_word=examples[0].get("pl", ""),  # what grammar.js asCard puts in card.polish
     )
 
 
@@ -135,8 +164,18 @@ def current_voice(conn: sqlite3.Connection, settings: Settings) -> str:
     )
 
 
-def text_hash(item: Item, model: str, voice: str) -> str:
-    parts = [item.story, item.example_pl, item.example_translation, model, voice, script.SCRIPT_VERSION]
+def lead_of(item: Item, settings: Settings) -> tuple[list[str], str] | None:
+    """(keywords, Polish word) recorded before the story, or None: the story alone
+    (VOICE_KEYWORDS=off, or nothing the cartoon could say)."""
+    if not settings.voice_keywords or not item.cartoon_keywords or not _sayable(item.cartoon_word):
+        return None
+    return item.cartoon_keywords, item.cartoon_word
+
+
+def text_hash(item: Item, model: str, voice: str, lead: tuple[list[str], str] | None = None) -> str:
+    parts: list[Any] = [item.story, item.example_pl, item.example_translation, model, voice, script.SCRIPT_VERSION]
+    if lead:
+        parts += [list(lead[0]), lead[1]]
     return hashlib.sha256(json.dumps(parts, ensure_ascii=False).encode()).hexdigest()
 
 
@@ -159,38 +198,70 @@ def tracks(conn: sqlite3.Connection, kind: str) -> dict[str, sqlite3.Row]:
 
 
 def fresh_url(settings: Settings, item: Item, track: sqlite3.Row | None, voice: str) -> str | None:
-    """The recording's URL if it was made from this very text, model and voice."""
-    if track is None or not track["path"] or track["text_hash"] != text_hash(item, settings.voice_model, voice):
+    """The recording's URL if it was made from this very text, chain, model and voice."""
+    lead = lead_of(item, settings)
+    if track is None or not track["path"] or track["text_hash"] != text_hash(item, settings.voice_model, voice, lead):
         return None
     if not FILE_NAME.match(track["path"]) or not (voice_dir(settings) / track["path"]).is_file():
         return None
     return URL_PREFIX + track["path"]
 
 
-def word_urls(conn: sqlite3.Connection, settings: Settings, rows: Iterable[sqlite3.Row]) -> dict[int, str]:
-    """{word id: URL} of the cards' fresh recordings; empty when the voice is not active."""
+def stored_clips(item: Item, settings: Settings, track: sqlite3.Row | None) -> dict[str, Any] | None:
+    """Where the keywords, the word and the story are in the recording, as the page gets
+    them; None when the cut failed or the recording holds the story alone."""
+    lead = lead_of(item, settings)
+    if lead is None or track is None or not track["clips"]:
+        return None
+    try:
+        value = json.loads(track["clips"])
+    except ValueError:
+        return None
+    return cutter.from_json(value, len(lead[0]))
+
+
+Voice = tuple[str, dict[str, Any] | None]  # (URL, clips)
+
+
+def fresh_voice(settings: Settings, item: Item, track: sqlite3.Row | None, voice: str) -> Voice | None:
+    url = fresh_url(settings, item, track, voice)
+    return (url, stored_clips(item, settings, track)) if url else None
+
+
+def word_voices(conn: sqlite3.Connection, settings: Settings, rows: Iterable[sqlite3.Row]) -> dict[int, Voice]:
+    """{word id: (URL, clips)} of the cards' fresh recordings; empty when the voice is not active."""
     if not active(settings):
         return {}
-    have, voice, urls = tracks(conn, "word"), current_voice(conn, settings), {}
+    have, voice, found = tracks(conn, "word"), current_voice(conn, settings), {}
     for row in rows:
         item = word_item(row)
-        url = item and fresh_url(settings, item, have.get(item.item_id), voice)
-        if url:
-            urls[row["id"]] = url
-    return urls
+        fresh = item and fresh_voice(settings, item, have.get(item.item_id), voice)
+        if fresh:
+            found[row["id"]] = fresh
+    return found
+
+
+def lesson_voices(conn: sqlite3.Connection, settings: Settings) -> dict[str, Voice]:
+    """{lesson id: (URL, clips)} of every lesson's fresh recording."""
+    if not active(settings):
+        return {}
+    have, voice, found = tracks(conn, "grammar"), current_voice(conn, settings), {}
+    for lesson in grammar.all_lessons():
+        item = lesson_item(lesson)
+        fresh = item and fresh_voice(settings, item, have.get(item.item_id), voice)
+        if fresh:
+            found[lesson["id"]] = fresh
+    return found
+
+
+def word_urls(conn: sqlite3.Connection, settings: Settings, rows: Iterable[sqlite3.Row]) -> dict[int, str]:
+    """{word id: URL} of the cards' fresh recordings."""
+    return {k: v[0] for k, v in word_voices(conn, settings, rows).items()}
 
 
 def lesson_urls(conn: sqlite3.Connection, settings: Settings) -> dict[str, str]:
     """{lesson id: URL} of every lesson's fresh recording."""
-    if not active(settings):
-        return {}
-    have, voice, urls = tracks(conn, "grammar"), current_voice(conn, settings), {}
-    for lesson in grammar.all_lessons():
-        item = lesson_item(lesson)
-        url = item and fresh_url(settings, item, have.get(item.item_id), voice)
-        if url:
-            urls[lesson["id"]] = url
-    return urls
+    return {k: v[0] for k, v in lesson_voices(conn, settings).items()}
 
 
 # ---------- the daily limits ----------
@@ -274,6 +345,8 @@ class Recording:
     script_by: str  # "ai" or "plain"
     path: Path
     url: str
+    keywords: int = 0  # keywords recorded before the story (0: the story alone)
+    clips: dict[str, Any] | None = None  # where they are; None when they could not be cut
 
 
 def _now() -> str:
@@ -327,9 +400,13 @@ def record(
         segments, script_by = director.write_script(
             conn, settings, today, item.story, item.language, item.keywords, client
         )
-        full = script.full_script(segments, item.example_pl, item.example_translation)
+        story = script.full_script(segments, item.example_pl, item.example_translation)
+        lead = lead_of(item, settings)
+        # The clips are cut from the PCM, so a recording with the keywords is always WAV.
+        full = (script.lead_segments(*lead) if lead else []) + story
         audio = gemini.synthesize(
-            full, voice=voice, model=settings.voice_model, fmt=settings.voice_format, key=key, opener=opener
+            full, voice=voice, model=settings.voice_model, fmt="wav" if lead else settings.voice_format,
+            key=key, opener=opener,
         )
     except gemini.VoiceDailyLimit as exc:
         note_google_limit(conn, exc.retry_after)
@@ -340,7 +417,19 @@ def record(
         save_error(conn, item, str(exc))
         raise
 
-    hash_ = text_hash(item, settings.voice_model, voice)
+    found = None
+    if lead:
+        cut = cutter.cut(audio.data, len(lead[0])) if audio.mime == "audio/wav" else None
+        if cut is None:
+            # Still kept: the story is then read from the start (keywords first, harmless)
+            # and the cartoon keeps the device voice for this card.
+            log.warning(
+                "Voice %s %s: the keywords could not be cut (%d speech regions)",
+                item.kind, item.item_id, len(cutter.speech_regions(audio.data)) if audio.mime == "audio/wav" else 0,
+            )
+        else:
+            found = cut.to_json()
+    hash_ = text_hash(item, settings.voice_model, voice, lead)
     name = file_name(item, hash_, audio.extension, audio.data)
     path = voice_dir(settings) / name
     write_atomic(path, audio.data)
@@ -348,15 +437,17 @@ def record(
     now = _now()
     conn.execute(
         "INSERT INTO voice_tracks (kind, item_id, text_hash, script, script_by, path, mime, seconds, "
-        "voice, model, state, error, created_at, updated_at) "
-        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ready', NULL, ?, ?) ON CONFLICT (kind, item_id) DO UPDATE SET "
+        "voice, model, state, error, created_at, updated_at, clips) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ready', NULL, ?, ?, ?) ON CONFLICT (kind, item_id) DO UPDATE SET "
         "text_hash = excluded.text_hash, script = excluded.script, script_by = excluded.script_by, "
         "path = excluded.path, mime = excluded.mime, seconds = excluded.seconds, voice = excluded.voice, "
+        "clips = excluded.clips, "
         "model = excluded.model, state = 'ready', error = NULL, created_at = excluded.created_at, "
         "updated_at = excluded.updated_at",
         (
             item.kind, item.item_id, hash_, json.dumps(full, ensure_ascii=False), script_by, name,
             audio.mime, audio.seconds, voice, settings.voice_model, now, now,
+            json.dumps(found) if found else None,
         ),
     )
     conn.commit()
@@ -364,7 +455,10 @@ def record(
     if old is not None and old["path"] and old["path"] != name and FILE_NAME.match(old["path"]):
         (voice_dir(settings) / old["path"]).unlink(missing_ok=True)
     count_one(conn, today)
-    return Recording(item, audio.seconds, script.count_tags(full), script_by, path, URL_PREFIX + name)
+    return Recording(
+        item, audio.seconds, script.count_tags(story), script_by, path, URL_PREFIX + name,
+        keywords=len(lead[0]) if lead else 0, clips=found,
+    )
 
 
 # ---------- many at once: the daily job and the command line ----------
@@ -466,7 +560,7 @@ def record_daily(
 def summary(conn: sqlite3.Connection, settings: Settings, today: date) -> dict[str, Any]:
     """The counts `companion voice status` prints."""
     voice = current_voice(conn, settings)
-    recorded = waiting_count = 0
+    recorded = waiting_count = without_clips = 0
     for kind, items in (
         ("word", [word_item(r) for r in conn.execute("SELECT * FROM words WHERE source = 'daily'")]),
         ("grammar", [lesson_item(lesson) for lesson in grammar.all_lessons()]),
@@ -475,13 +569,17 @@ def summary(conn: sqlite3.Connection, settings: Settings, today: date) -> dict[s
         for item in items:
             if item is None:
                 continue
-            if fresh_url(settings, item, have.get(item.item_id), voice):
+            track = have.get(item.item_id)
+            if fresh_url(settings, item, track, voice):
                 recorded += 1
+                if lead_of(item, settings) and stored_clips(item, settings, track) is None:
+                    without_clips += 1
             else:
                 waiting_count += 1
     failed = conn.execute("SELECT COUNT(*) FROM voice_tracks WHERE state = 'error'").fetchone()[0]
     return {
         "recorded": recorded,
+        "without_clips": without_clips,  # recordings whose keywords could not be cut
         "waiting": waiting_count,
         "failed": failed,
         "today": made_on(conn, today),
@@ -590,8 +688,12 @@ class VoiceJobs:
             thread.join(timeout)
 
 
-def answer(state: str, url: str | None = None, message: str = "") -> dict[str, Any]:
-    return {"state": state, "url": url, "message": message}
+def answer(
+    state: str, url: str | None = None, message: str = "", clips: dict[str, Any] | None = None
+) -> dict[str, Any]:
+    """`clips`: where the keywords, the word and the story are in the recording; null when
+    there is none or they could not be cut (the story then starts at 0)."""
+    return {"state": state, "url": url, "message": message, "clips": clips}
 
 
 def page_state(
@@ -616,7 +718,7 @@ def page_state(
     track = get_track(conn, item.kind, item.item_id)
     url = fresh_url(settings, item, track, current_voice(conn, settings))
     if url:
-        return answer("ready", url)
+        return answer("ready", url, clips=stored_clips(item, settings, track))
     if busy:
         return answer("recording")
     reason = limit_message(conn, settings, today)

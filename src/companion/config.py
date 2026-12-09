@@ -81,7 +81,8 @@ class Settings:
     voice_model: str = "gemini-3.8-flash-tts"
     voice_name: str = "Puck"
     voice_fallback_name: str = "Puck"  # used when voice_name cannot be found
-    voice_format: str = "mp3"
+    voice_format: str = "wav"  # only when voice_keywords is off: the keywords need WAV
+    voice_keywords: bool = True  # each recording begins with the cartoon's keywords and word
     voice_script: str = "ai"
     voice_script_model: str = ""  # empty: the Polish model
     voice_script_effort: str = "low"
@@ -122,7 +123,7 @@ class Settings:
         map_labels = os.environ.get("STUDY_MAP_LABELS", "ai").strip().lower() or "ai"
         if map_labels not in MAP_LABELS:
             raise ValueError(f"STUDY_MAP_LABELS must be one of {MAP_LABELS}, got {map_labels!r}")
-        voice_format = os.environ.get("VOICE_FORMAT", "mp3").strip().lower() or "mp3"
+        voice_format = os.environ.get("VOICE_FORMAT", "wav").strip().lower() or "wav"
         if voice_format not in VOICE_FORMATS:
             raise ValueError(f"VOICE_FORMAT must be one of {VOICE_FORMATS}, got {voice_format!r}")
         voice_script = os.environ.get("VOICE_SCRIPT", "ai").strip().lower() or "ai"
@@ -164,6 +165,7 @@ class Settings:
             voice_name=os.environ.get("VOICE_NAME", "").strip() or "Puck",
             voice_fallback_name=os.environ.get("VOICE_FALLBACK_NAME", "").strip() or "Puck",
             voice_format=voice_format,
+            voice_keywords=os.environ.get("VOICE_KEYWORDS", "on").strip().lower() != "off",
             voice_script=voice_script,
             voice_script_model=os.environ.get("VOICE_SCRIPT_MODEL", "").strip(),
             voice_script_effort=_effort_from_env("VOICE_SCRIPT_EFFORT", "low"),

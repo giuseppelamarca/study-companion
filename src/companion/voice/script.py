@@ -13,7 +13,8 @@ import re
 from typing import Any
 
 # Bump when the way scripts are written changes, so every story is recorded again.
-SCRIPT_VERSION = "1"
+# "2": each recording now begins with the cartoon's keywords and the Polish word.
+SCRIPT_VERSION = "2"
 
 # The vocal tags Google documents for Gemini TTS. What another tag does is not documented
 # (it may be read aloud), so any other is removed before sending.
@@ -32,6 +33,15 @@ PLAIN_STYLE = "lively, playful storyteller"
 EXAMPLE_STYLE = "clear, a little slower"
 
 TAG = re.compile(r"<([^<>]*)>")
+
+# The cartoon's keywords and the Polish word, recorded before the story in the same request
+# (one request per card: the free tier allows ten a day). Each is a one-word sentence and a
+# long pause, so voice/clips.py can find it by the silence after it. Tune these after
+# listening to a real recording.
+KEYWORD_TEXT = "{word}. <long pause>"
+KEYWORD_STYLE = "clear and bright, unhurried"
+POLISH_TEXT = KEYWORD_TEXT
+POLISH_STYLE = "clear, a little slower"
 
 
 class ScriptRefused(ValueError):
@@ -148,3 +158,28 @@ def full_script(
 
 def count_tags(segments: list[dict[str, str]]) -> int:
     return sum(len(tags_in(s["text"])) for s in segments)
+
+
+def speakable(text: str) -> str:
+    """A keyword as the cartoon says it (sound.js speakable): "bava (drool)" -> "bava",
+    "POLLO" -> "Pollo" (some voices spell out a word written in capitals)."""
+    t = collapse(strip_tags(re.sub(r"\s*\(.*?\)\s*", " ", str(text))).replace("<", "").replace(">", ""))
+    if any(c.islower() for c in t):
+        return t
+    return t[:1] + t[1:].lower()
+
+
+def _one_word_sentence(template: str, word: str) -> str:
+    word = word.rstrip(" .")
+    if word.endswith(("!", "?", "…")):  # it ends its own sentence
+        template = template.replace("{word}.", "{word}")
+    return template.replace("{word}", word)
+
+
+def lead_segments(keywords: list[str], word: str) -> list[dict[str, str]]:
+    """The items read before the story: each keyword alone, then the Polish word."""
+    lead = [
+        {"text": _one_word_sentence(KEYWORD_TEXT, speakable(k)), "style": KEYWORD_STYLE} for k in keywords
+    ]
+    lead.append({"text": _one_word_sentence(POLISH_TEXT, speakable(word)), "style": POLISH_STYLE})
+    return lead

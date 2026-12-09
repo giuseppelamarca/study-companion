@@ -74,13 +74,20 @@ def test_a_recording_is_saved_with_its_row_and_replayed(voiced):
     assert done.path.parent == voiced.data_dir / "media" / "voice"
     assert service.FILE_NAME.match(done.path.name) and done.path.name.startswith(f"word-{ids['kot']}-")
     sent = fake.requests[0]["body"]["input"][0]["content"]
+    # The cartoon's keyword and the Polish word first, then the story (one request a card).
     assert [c["text"] for c in sent] == [
+        "kot-ish. <long pause>", "kot. <long pause>",
         "Un KOT enorme balla sul tavolo!", "<short pause> To jest kot.", "<short pause> This is a kot-en.",
     ]
+    assert "mime_type" not in fake.requests[0]["body"]["response_format"]  # always WAV
     assert done.tags == 2
     row = service.get_track(conn, "word", str(ids["kot"]))
     assert row["state"] == "ready" and row["mime"] == "audio/wav" and row["voice"] == "Kore"
-    assert json.loads(row["script"])[0]["style"] == script.PLAIN_STYLE
+    assert [s["style"] for s in json.loads(row["script"])[:3]] == [
+        script.KEYWORD_STYLE, script.POLISH_STYLE, script.PLAIN_STYLE,
+    ]
+    # A silent stand-in cannot be cut: the recording is kept, without clips.
+    assert done.keywords == 1 and done.clips is None and row["clips"] is None
     assert service.word_urls(conn, voiced, db.cards_for_day(conn, TODAY)) == {ids["kot"]: done.url}
     assert service.made_on(conn, TODAY) == 1
     # No temporary file is left behind.
@@ -274,7 +281,7 @@ def test_a_word_goes_from_none_to_recording_to_ready(voiced):
         card_json = client.get(f"/api/polish/day/{TODAY}").json()["cards"][0]
         assert card_json["voice_url"] is None
         assert client.get("/api/voice", params={"kind": "word", "id": ids["kot"]}).json() == {
-            "state": "none", "url": None, "message": "",
+            "state": "none", "url": None, "message": "", "clips": None,
         }
         started = client.post("/api/voice", json={"kind": "word", "id": ids["kot"]})
         assert started.status_code == 200
@@ -312,7 +319,7 @@ def test_off_without_a_key(settings, course):
     guarded = replace(settings, access_token=TOKEN)
     client, _ = make_client(guarded)
     with client:
-        off = {"state": "off", "url": None, "message": ""}
+        off = {"state": "off", "url": None, "message": "", "clips": None}
         assert client.post("/api/voice", json={"kind": "word", "id": ids["kot"]}).json() == off
         assert client.get("/api/voice", params={"kind": "grammar", "id": "narzednik-singolare"}).json() == off
         assert client.get(f"/api/polish/day/{TODAY}").json()["cards"][0]["voice_url"] is None
@@ -358,7 +365,7 @@ def test_limit_is_reported_with_a_sentence(voiced):
     client, _ = make_client(voiced)
     with client:
         state = client.get("/api/voice", params={"kind": "word", "id": ids["kot"]}).json()
-        assert state == {"state": "limit", "url": None,
+        assert state == {"state": "limit", "url": None, "clips": None,
                          "message": gemini.DAILY_LIMIT + " It starts again in about 1 h 30 min."}
 
 
@@ -442,7 +449,7 @@ def test_the_daily_run_records_new_words_then_older_stories(voiced, monkeypatch,
     google = FakeGoogle(*[(200, audio_answer())] * 3)
     monkeypatch.setattr(urllib.request, "urlopen", google)
     assert cli.cmd_polish_run(conn, plan, run_args()) == 0
-    texts = [r["body"]["input"][0]["content"][0]["text"] for r in google.requests]
+    texts = [r["body"]["input"][0]["content"][2]["text"] for r in google.requests]  # after keyword + word
     assert texts == ["Un KOT balla!", "Un DOM enorme balla sul tavolo!", "Un PIES enorme balla sul tavolo!"]
     assert "Voice: recorded 3 story(ies)." in capsys.readouterr().out
     conn.close()

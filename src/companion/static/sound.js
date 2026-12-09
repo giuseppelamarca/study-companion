@@ -2,8 +2,9 @@
 // the Polish word spoken aloud. Everything is synthesised here with the Web Audio API and
 // the device's own voices: no audio files. The soundtrack only names sounds from the fixed
 // lists below (the server drops anything else), so it cannot make the page do anything but
-// play these. The one thing fetched is a story's recorded voice, from the mini PC
-// (/api/voice and /media/voice/...), when it has one.
+// play these. The one thing fetched is a card's recorded voice, from the mini PC
+// (/api/voice and /media/voice/...), when it has one: its keywords, its Polish word, then
+// its story, in one file whose parts the server measured (card.voice_clips).
 "use strict";
 window.SlowkaSound = (() => {
   const KEY = "slowka.sound";
@@ -12,6 +13,8 @@ window.SlowkaSound = (() => {
   const VOICE_WAIT_MS = 75000; // the longest wait for a first recording
   const REQUEST_MS = 20000; // one request to the mini PC
   const RECORDING_TEXT = "Recording the voice… (first time only)";
+  const CLIP_WAIT_MS = 1500; // the longest a tap waits for a recording before using the device voice
+  const CACHED = 4; // decoded recordings kept: one of 40 s is several MB
   let ctx = null;
   let master = null;
   let noise = null;
@@ -21,7 +24,11 @@ window.SlowkaSound = (() => {
   let reading = null; // the story being read: { gen, done, ui }
   let generation = 0; // goes up on every stop(), so late answers know they are too late
   let voiceOff = false; // the server said the recorded voice is off: ask no more this page load
+  let voiceLimit = false; // the server said today's limit is reached: no quiet requests from cartoons
   const told = new Set(); // "limit" / "error": their message is shown once per page load
+  const buffers = new Map(); // recording URL -> { promise, buffer }, oldest first (see loadBuffer)
+  const quiet = new Map(); // "kind:id" -> { waiting, looks, at }: a cartoon's quiet request (see prepare)
+  let wordTaps = 0; // only the latest tap on a word's button plays its clip
 
   const enabled = () => localStorage.getItem(KEY) !== "off";
 
@@ -411,6 +418,84 @@ window.SlowkaSound = (() => {
     return card.id != null ? { kind: "word", id: card.id } : null;
   }
 
+  // The recording's parts, as the server found them when it recorded:
+  // { keywords: [[start, end], ...], word: [start, end], story_at } in seconds, or null when
+  // it could not tell them apart (then the story is the whole file and the cartoon keeps
+  // the device voice).
+  const span = (p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite) && p[0] >= 0 && p[1] > p[0];
+  function clipsOf(card) {
+    const c = card.voice_url ? card.voice_clips : null;
+    if (!c || typeof c !== "object" || !Array.isArray(c.keywords) || !c.keywords.every(span) || !span(c.word)) return null;
+    return c;
+  }
+
+  // What the cartoon says on its beats: the chain's keywords (older cards: one keyword).
+  const cartoonKeywords = (card) => (card.sound_parts ? card.sound_parts.map((p) => p.keyword) : [card.sound_alike]);
+
+  // The clips the cartoon can use: one per keyword it says, or null (then the device voice).
+  function cartoonClips(card) {
+    const clips = clipsOf(card);
+    return clips && clips.keywords.length === cartoonKeywords(card).length ? clips : null;
+  }
+
+  function storyAt(card) {
+    const c = card.voice_url ? card.voice_clips : null;
+    return c && Number.isFinite(c.story_at) && c.story_at > 0 ? c.story_at : 0;
+  }
+
+  // An answer `ready` from /api/voice, written onto the card for every later use.
+  function keep(card, answer) {
+    card.voice_url = answer.url;
+    card.voice_clips = answer.clips && typeof answer.clips === "object" ? answer.clips : null;
+  }
+
+  // Called on a tap on a cartoon, before it starts: resolves (true when the keyword clips
+  // are ready) within CLIP_WAIT_MS, so picture and sound still start together. A card with
+  // a soundtrack but no recording yet asks for one, quietly, once per page load; later
+  // taps look (one GET each, not more often than every 5 s) whether it is done.
+  async function prepare(card) {
+    if (!ctx || !enabled() || !("fetch" in window)) return false;
+    const work = (async () => {
+      if (!card.voice_url) {
+        const target = voiceTarget(card);
+        if (!target || voiceOff || voiceLimit) return false;
+        const key = `${target.kind}:${target.id}`;
+        // The POST asks for the recording; while the server still answers "recording", the
+        // next tap looks (one GET), and later taps look again at most every 5 s: a recording
+        // takes about 20 s, and a card must not stay on the device voice until a reload.
+        const before = quiet.get(key);
+        if (before && !(before.waiting && (before.looks === 0 || Date.now() - before.at >= 5000))) return false;
+        quiet.set(key, { waiting: false, looks: 0, at: Date.now() }); // asking: taps meanwhile do nothing
+        const answer = await askServer(target, before ? "GET" : "POST");
+        const state = answer ? answer.state : "error";
+        const waiting = state === "recording" || state === "none";
+        quiet.set(key, { waiting, looks: before ? before.looks + 1 : 0, at: Date.now() });
+        if (state === "off") voiceOff = true;
+        if (state === "limit") voiceLimit = true;
+        if (state !== "ready" || typeof answer.url !== "string" || !answer.url) return false;
+        keep(card, answer);
+      }
+      if (!cartoonClips(card)) return false; // the cartoon would use the device voice anyway
+      return Boolean(await loadBuffer(card.voice_url));
+    })();
+    return Boolean(await within(work, CLIP_WAIT_MS));
+  }
+
+  // The word's own button: its Polish clip from the recording. Resolves false when the
+  // device voice must say it instead (no clips, or the recording not at hand in time).
+  async function sayWord(card) {
+    const clips = clipsOf(card);
+    if (!clips || !ctx || !enabled()) return false;
+    const tap = ++wordTaps;
+    const gen = generation;
+    const buffer = await within(loadBuffer(card.voice_url), CLIP_WAIT_MS);
+    if (buffer && ctx.state !== "running") await within(Promise.resolve(ctx.resume()).catch(() => {}), 500);
+    if (tap !== wordTaps || gen !== generation) return true; // another tap, or everything stopped
+    if (!buffer || ctx.state !== "running") return false;
+    slice(buffer, ctx.currentTime + 0.02, clips.word);
+    return true;
+  }
+
   const pause = (ms) => new Promise((resolve) => timers.push(setTimeout(resolve, ms)));
 
   // fetch with a time limit; `read` turns the response into what is wanted (its JSON, its
@@ -450,7 +535,7 @@ window.SlowkaSound = (() => {
       if (!current(gen)) return; // closed, or another story was opened, while we waited
       const state = answer ? answer.state : "";
       if (state === "ready" && typeof answer.url === "string" && answer.url) {
-        card.voice_url = answer.url; // the next time is instant
+        keep(card, answer); // the next time is instant
         return playRecording(card, answer.url, gen);
       }
       if (state !== "recording" || Date.now() >= deadline) break;
@@ -461,6 +546,7 @@ window.SlowkaSound = (() => {
     }
     const state = answer ? answer.state : "";
     if (state === "off") voiceOff = true; // no key on the mini PC: the device voice, as before
+    if (state === "limit") voiceLimit = true;
     if ((state === "limit" || state === "error") && answer.message && !told.has(state)) {
       told.add(state);
       if (reading.ui.notify) reading.ui.notify(String(answer.message));
@@ -482,8 +568,9 @@ window.SlowkaSound = (() => {
     }
     if (!current(gen)) return;
     let started = false;
+    const at = storyAt(card);
     try {
-      started = running ? await playBuffer(url, gen) : await playElement(url, gen);
+      started = running ? await playBuffer(url, gen, at) : await playElement(url, gen, at);
     } catch {}
     if (!started && current(gen)) deviceVoice(card, gen);
   }
@@ -496,18 +583,74 @@ window.SlowkaSound = (() => {
     });
   }
 
-  async function playBuffer(url, gen) {
+  // The decoded recording, or null. Kept for the cartoon, the word's button and the story,
+  // which all play parts of the same file; at most CACHED of them, the least used dropped.
+  function loadBuffer(url) {
+    const entry = buffers.get(url);
+    if (entry) {
+      buffers.delete(url); // to the end: used most recently
+      buffers.set(url, entry);
+      return entry.promise;
+    }
+    const fresh = {};
+    fresh.promise = (async () => {
+      try {
+        const bytes = await fetchQuietly(url, {}, (response) => response.arrayBuffer());
+        fresh.buffer = bytes ? await decode(bytes) : null;
+      } catch {
+        fresh.buffer = null;
+      }
+      if (!fresh.buffer && buffers.get(url) === fresh) buffers.delete(url); // the next tap tries again
+      trim();
+      return fresh.buffer;
+    })();
+    buffers.set(url, fresh);
+    trim();
+    return fresh.promise;
+  }
+
+  // The least used decoded recordings dropped beyond CACHED. One still downloading is kept,
+  // or a tap meanwhile would fetch the same file again.
+  function trim() {
+    for (const [url, entry] of buffers) {
+      if (buffers.size <= CACHED) break;
+      if (entry.buffer) buffers.delete(url);
+    }
+  }
+
+  // A decoded recording already at hand, without waiting.
+  function cachedBuffer(url) {
+    const entry = buffers.get(url);
+    return entry && entry.buffer ? entry.buffer : null;
+  }
+
+  // `promise`'s value, or null when it takes longer than `ms`.
+  const within = (promise, ms) =>
+    Promise.race([promise, new Promise((resolve) => setTimeout(() => resolve(null), ms))]);
+
+  // One part of a recording, at `when` on the context's clock; stop() silences it.
+  function slice(buffer, when, [from, to]) {
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.connect(master);
+    source.start(when, from, to - from);
+    live.push(source);
+    // Off the list once it has played, so a finished clip does not keep its whole
+    // decoded recording alive after the cache has dropped it.
+    source.onended = () => { live = live.filter((s) => s !== source); };
+    return source;
+  }
+
+  async function playBuffer(url, gen, at = 0) {
     try {
-      const bytes = await fetchQuietly(url, {}, (response) => response.arrayBuffer());
-      if (!bytes || !current(gen)) return false;
-      const buffer = await decode(bytes);
-      if (!current(gen)) return false; // too late: the story was closed meanwhile
+      const buffer = await loadBuffer(url);
+      if (!buffer || !current(gen)) return false; // too late: the story was closed meanwhile
       const source = ctx.createBufferSource();
       source.buffer = buffer;
       source.connect(master);
       source.onended = () => finish(gen);
       showStatus(gen, "");
-      source.start();
+      source.start(0, at < buffer.duration ? at : 0);
       live.push(source);
       reading.source = source; // for stopStory()
       return true;
@@ -517,10 +660,10 @@ window.SlowkaSound = (() => {
   }
 
   // The last try before the device voice: a plain <audio>, when the context cannot run.
-  function playElement(url, gen) {
+  function playElement(url, gen, at = 0) {
     return new Promise((resolve) => {
       let started = false;
-      const audio = new Audio(url);
+      const audio = new Audio(at > 0 ? `${url}#t=${at}` : url); // a media fragment: start at the story
       const fail = () => {
         clearTimeout(timer);
         if (media === audio) media = null;
@@ -596,9 +739,19 @@ window.SlowkaSound = (() => {
     for (const effect of track.effects || []) {
       if (EFFECTS[effect.sound] && typeof effect.at === "number") EFFECTS[effect.sound](t0 + effect.at);
     }
-    // Each keyword of the chain is spoken when its bubble appears (older cards: one keyword).
-    const keywords = card.sound_parts ? card.sound_parts.map((p) => p.keyword) : [card.sound_alike];
+    // Each keyword of the chain is spoken when its bubble appears (older cards: one keyword),
+    // in the recorded voice when the recording is decoded already (prepare()), else by the
+    // device. A clip that runs past the next one's beat is not cut: speech is never chopped.
+    const keywords = cartoonKeywords(card);
     const times = Array.isArray(track.keywords_at) ? track.keywords_at : [track.keyword_at];
+    const clips = cartoonClips(card);
+    const buffer = clips ? cachedBuffer(card.voice_url) : null;
+    if (buffer) {
+      loadBuffer(card.voice_url); // marks it as used most recently
+      keywords.forEach((word, i) => { if (typeof times[i] === "number") slice(buffer, t0 + times[i], clips.keywords[i]); });
+      if (typeof track.word_at === "number") slice(buffer, t0 + track.word_at, clips.word);
+      return;
+    }
     keywords.forEach((word, i) => say(word, card.sound_alike_language, times[i], 0.95));
     say(card.polish, "Polish", track.word_at, 0.8);
   }
@@ -608,5 +761,5 @@ window.SlowkaSound = (() => {
     if (!on) stop();
   }
 
-  return { enabled, setEnabled, unlock, play, stop, stopStory, readStory };
+  return { enabled, setEnabled, unlock, play, prepare, stop, stopStory, readStory, sayWord };
 })();

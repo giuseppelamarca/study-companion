@@ -46,6 +46,7 @@
       // The story's recorded voice: played when there is one, asked for when there is not.
       voice: { kind: "grammar", id: lesson.id },
       voice_url: lesson.voice_url || null,
+      voice_clips: lesson.voice_clips || null, // where its keywords and first example are in it
     };
   }
 

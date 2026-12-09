@@ -149,6 +149,7 @@ CREATE TABLE IF NOT EXISTS voice_tracks (
     error      TEXT,                         -- one sentence for the page
     created_at TEXT,
     updated_at TEXT,
+    clips      TEXT,                         -- JSON: where the keywords, the word and the story are
     PRIMARY KEY (kind, item_id)
 );
 """
@@ -190,6 +191,9 @@ def _migrate(conn: sqlite3.Connection) -> None:
     for column, kind in (("copy_kind", "TEXT"), ("copy_bytes", "INTEGER"), ("copy_at", "TEXT")):
         if column not in have:
             conn.execute(f"ALTER TABLE study_sessions ADD COLUMN {column} {kind}")
+    have = {row["name"] for row in conn.execute("PRAGMA table_info(voice_tracks)")}
+    if "clips" not in have:
+        conn.execute("ALTER TABLE voice_tracks ADD COLUMN clips TEXT")
 
 
 def normalize_word(word: str) -> str:

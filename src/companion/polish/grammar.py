@@ -42,10 +42,14 @@ def states(conn: sqlite3.Connection) -> dict[str, sqlite3.Row]:
 
 
 def lesson_json(
-    lesson: dict[str, Any], state: sqlite3.Row | None, voice_url: str | None = None
+    lesson: dict[str, Any],
+    state: sqlite3.Row | None,
+    voice_url: str | None = None,
+    voice_clips: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """A lesson as the page gets it: the content plus this learner's cartoon, reviews and
-    the recording of its story (voice_url: None when there is no fresh one)."""
+    the recording of its story (voice_url: None when there is no fresh one; voice_clips:
+    where the keywords, the first example and the story are in it, None when not cut)."""
     return lesson | {
         "image_url": f"/media/{state['image_path']}" if state and state["image_path"] else None,
         "image_alt": (state["image_alt"] if state else "") or "",
@@ -53,17 +57,22 @@ def lesson_json(
         "last_mark": state["last_mark"] if state else None,
         "due_on": state["due_on"] if state else None,
         "voice_url": voice_url,
+        "voice_clips": voice_clips if voice_url else None,
     }
 
 
-def overview(conn: sqlite3.Connection, voice_urls: dict[str, str] | None = None) -> list[dict[str, Any]]:
+def overview(
+    conn: sqlite3.Connection, voices: dict[str, tuple[str, dict[str, Any] | None]] | None = None
+) -> list[dict[str, Any]]:
+    """Every section and lesson; `voices`: {lesson id: (recording URL, clips)}."""
     state = states(conn)
-    voice_urls = voice_urls or {}
+    voices = voices or {}
     return [
         section
         | {
             "lessons": [
-                lesson_json(l, state.get(l["id"]), voice_urls.get(l["id"])) for l in section["lessons"]
+                lesson_json(l, state.get(l["id"]), *voices.get(l["id"], (None, None)))
+                for l in section["lessons"]
             ]
         }
         for section in sections()

@@ -40,6 +40,22 @@ function wav(seconds = 0.3, rate = 24000) {
 }
 const WAV = wav();
 
+// A recording like the server's: each keyword, the Polish word, then the story, as tone
+// bursts between silences (the page does not measure it: the server's clips say where).
+function bursts(parts, total, rate = 24000) {
+  const b = wav(total, rate);
+  for (let i = 0; i < Math.round(total * rate); i++) {
+    const t = i / rate;
+    const on = parts.some(([from, to]) => t >= from && t < to);
+    b.writeInt16LE(on ? Math.round(Math.sin((2 * Math.PI * 330 * i) / rate) * 9000) : 0, 44 + i * 2);
+  }
+  return b;
+}
+const RECORDING = bursts([[0.2, 0.6], [1.2, 1.7], [2.4, 3.0], [3.8, 6.0]], 6);
+const CLIPS = { keywords: [[0.17, 0.68], [1.17, 1.78]], word: [2.37, 3.08], story_at: 3.77 };
+const SOUNDTRACK = { ambience: "none", effects: [], keywords_at: [0.8, 1.6], word_at: 2.6 };
+const SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#fc0"/></svg>';
+
 // ---------- the seeded data ----------
 const d = new Date();
 const TODAY = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -65,9 +81,11 @@ function lesson(extra = {}) {
 
 // What the stub server answers; each check sets these.
 let card = wordCard();
+let moreCards = []; // further word cards after `card`
 let grammarLesson = lesson();
 let voice = () => ({ state: "off", url: null, message: "" }); // (method, body|query) -> answer | "fail" | { delay, answer }
 let audioBody = () => WAV;
+let audioDelay = 0;
 const voiceCalls = [];
 const mediaCalls = [];
 
@@ -89,7 +107,7 @@ async function answer(request) {
       return request.respond({ status: 404, body: "" });
     }
   }
-  if (path.startsWith("/api/polish/day/")) return json({ today: TODAY, day: TODAY, previous: null, next: null, cards: [card] });
+  if (path.startsWith("/api/polish/day/")) return json({ today: TODAY, day: TODAY, previous: null, next: null, cards: [card, ...moreCards] });
   if (path === "/api/polish/review") return json([]);
   if (path === "/api/polish/settings") return json({ min: 1, max: 20, words_per_day: 3, level: "A1", levels: [{ code: "A1", description: "Beginner" }] });
   if (path === "/api/health") return json({ spent_today_usd: 0, daily_budget_usd: 1, token_required: true });
@@ -108,8 +126,10 @@ async function answer(request) {
     if (reply === "fail") return json({ detail: "boom" }, 500);
     return json(reply);
   }
+  if (path.startsWith("/media/word/")) return request.respond({ status: 200, contentType: TYPES.svg, body: SVG });
   if (path.startsWith("/media/voice/")) {
     mediaCalls.push(path);
+    if (audioDelay) await sleep(audioDelay);
     return request.respond({ status: 200, contentType: "audio/wav", headers: { "Cache-Control": "private, max-age=31536000, immutable" }, body: audioBody() });
   }
   return request.respond({ status: 404, contentType: "application/json", body: '{"detail":"Not Found"}' });
@@ -192,10 +212,12 @@ await page.evaluateOnNewDocument(() => {
   // What the Web Audio context played: the recording is the only buffer source longer
   // than the noise of the cartoons, and the cartoons do not play in these checks.
   window.__played = [];
+  window.__starts = []; // every start's arguments, and `when` as seconds from now
   window.__stopped = 0;
   const start = AudioBufferSourceNode.prototype.start;
   AudioBufferSourceNode.prototype.start = function (...args) {
     window.__played.push(this.buffer ? Math.round(this.buffer.duration * 100) / 100 : null);
+    window.__starts.push({ args, lead: args.length ? args[0] - this.context.currentTime : null });
     return start.apply(this, args);
   };
   const stopSource = AudioBufferSourceNode.prototype.stop;
@@ -214,9 +236,11 @@ await page.evaluateOnNewDocument(() => {
   const resume = AudioContext.prototype.resume;
   AudioContext.prototype.resume = function () { return window.__suspend ? new Promise(() => {}) : resume.call(this); };
   window.__audioElements = 0;
+  window.__audioSources = [];
   const RealAudio = window.Audio;
   window.Audio = function (...args) {
     window.__audioElements += 1;
+    window.__audioSources.push(String(args[0]));
     return new RealAudio(...args);
   };
 });
@@ -241,8 +265,10 @@ async function until(fn, ms = 5000) {
 }
 async function openWords(setup = {}) {
   card = wordCard(setup.card);
+  moreCards = (setup.more || []).map((extra) => wordCard(extra));
   voice = setup.voice || (() => ({ state: "off", url: null, message: "" }));
   audioBody = setup.audio || (() => WAV);
+  audioDelay = setup.audioDelay || 0;
   voiceCalls.length = 0;
   mediaCalls.length = 0;
   await page.goto("about:blank");
@@ -442,7 +468,7 @@ await page.waitForSelector("#g-lessons .lesson .story-toggle");
 }
 
 // ---------- 9. the context cannot run: an <audio> element, else the device voice ----------
-await openWords({ card: { voice_url: "/media/voice/word-7-abc.wav" } });
+await openWords({ card: { voice_url: "/media/voice/word-7-abc.wav", voice_clips: CLIPS }, audio: () => RECORDING });
 {
   elementCheck = true;
   await page.evaluate(() => { window.__suspend = true; });
@@ -453,6 +479,8 @@ await openWords({ card: { voice_url: "/media/voice/word-7-abc.wav" } });
   const how = mediaCalls.length && !t.spoken.length ? "played by <audio>" : spokeTheStory(t) ? "device voice" : "nothing";
   check("suspended context: an <audio> element is tried, then the device voice if it fails", t.audioElements === 1 && t.played.length === 0 && how !== "nothing",
     `${how}; ${JSON.stringify(s)}`);
+  const sources = await page.evaluate(() => window.__audioSources);
+  check("suspended context: the <audio> element starts at the story (story_at)", sources.length === 1 && sources[0].endsWith("#t=3.77"), JSON.stringify(sources));
   check("suspended context: the page policy lets the <audio> element load the recording", mediaRefused.length === 0 && mediaCalls.length >= 1,
     JSON.stringify({ mediaRefused, mediaCalls }));
   await page.evaluate(() => { window.__suspend = false; });
@@ -493,6 +521,214 @@ await openWords({
   const s = await state();
   check("pronunciation during the wait: no more polls, the recording never starts", voiceCalls.length === 1 && s.played.length === 0 &&
     (await statusOf("#cards .card")).text === "" && !(await readingOf("#cards .card")), JSON.stringify({ calls: voiceCalls.length, s }));
+}
+
+
+// ---------- 12. the cartoon with sound: the recorded keywords and word, one file for all ----------
+const cartoonCard = (extra = {}) => ({
+  image_url: "/media/word/7.svg", image_alt: "A dog and a fish", soundtrack: SOUNDTRACK,
+  sound_parts: [{ part: "pi", keyword: "PESCE" }, { part: "es", keyword: "ESSE" }], ...extra,
+});
+const starts = () => page.evaluate(() => window.__starts);
+const near = (a, b, eps = 1e-6) => typeof a === "number" && Math.abs(a - b) < eps;
+const tapCartoon = () => page.tap("#cards .card .replay");
+const startsAtLeast = async (n, ms = 4000) => (await until(async () => { const x = await starts(); return x.length >= n ? x : null; }, ms)) || (await starts());
+const reset = () => page.evaluate(() => { window.__starts = []; window.__spoken = []; });
+const DEVICE_WORDS = ["Pesce", "Esse", "pies"];
+const saidByDevice = (s) => DEVICE_WORDS.every((w) => s.spoken.includes(w));
+// The last three starts are the two keywords and the word, each at its beat (keywords_at,
+// word_at: their distances are exact on the context's clock) with its offset and duration.
+function scheduled(list) {
+  if (list.length < 3) return false;
+  const [k1, k2, w] = list.slice(-3);
+  const part = (s, [from, to]) => near(s.args[1], from) && near(s.args[2], to - from);
+  return part(k1, CLIPS.keywords[0]) && part(k2, CLIPS.keywords[1]) && part(w, CLIPS.word) &&
+    near(k1.args[0] - w.args[0], SOUNDTRACK.keywords_at[0] - SOUNDTRACK.word_at) &&
+    near(k2.args[0] - w.args[0], SOUNDTRACK.keywords_at[1] - SOUNDTRACK.word_at) &&
+    k1.lead > SOUNDTRACK.keywords_at[0] && k1.lead < SOUNDTRACK.keywords_at[0] + 0.2;
+}
+
+await openWords({ card: cartoonCard({ voice_url: "/media/voice/word-7-clips.wav", voice_clips: CLIPS }), audio: () => RECORDING });
+{
+  await page.waitForSelector("#cards .card .replay img");
+  await sleep(300);
+  await tapCartoon();
+  const list = await startsAtLeast(3);
+  check("cartoon with clips: each keyword and the word scheduled at its beat, with its offset and duration", list.length === 3 && scheduled(list), JSON.stringify(list));
+  await sleep(3200);
+  const s = await state();
+  check("cartoon with clips: the device voice says nothing, nothing asked", s.spoken.length === 0 && voiceCalls.length === 0, JSON.stringify({ spoken: s.spoken, calls: voiceCalls.length }));
+
+  await reset();
+  await tapCartoon();
+  await startsAtLeast(3);
+  const stopped = await page.evaluate(() => { window.__stopped = 0; window.SlowkaSound.stop(); return window.__stopped; });
+  check("stop() silences every scheduled clip", stopped === 3, `${stopped} stopped`);
+
+  await reset();
+  await page.tap("#cards .card .speak");
+  const word = await startsAtLeast(1, 3000);
+  await sleep(300);
+  const w = await state();
+  check("the word's button plays the Polish clip, not the device voice", word.length === 1 && near(word[0].args[1], CLIPS.word[0]) &&
+    near(word[0].args[2], CLIPS.word[1] - CLIPS.word[0]) && !w.spoken.includes("pies"), JSON.stringify({ word, spoken: w.spoken }));
+  await sleep(900); // the word's clip has ended
+  const held = await page.evaluate(() => { window.__stopped = 0; window.SlowkaSound.stop(); return window.__stopped; });
+  check("a finished word clip is let go (stop() finds nothing left to stop)", held === 0, `${held} stopped`);
+
+  await reset();
+  await toggle();
+  const story = await startsAtLeast(1, 3000);
+  check("the story starts at story_at", story.length === 1 && near(story[0].args[1], CLIPS.story_at), JSON.stringify(story));
+  check("one download for the cartoon, the word and the story", mediaCalls.length === 1, JSON.stringify(mediaCalls));
+  await toggle();
+}
+
+await openWords({ card: cartoonCard({ voice_url: "/media/voice/word-7-noclips.wav", voice_clips: null }), audio: () => RECORDING });
+{
+  await page.waitForSelector("#cards .card .replay img");
+  await tapCartoon();
+  await sleep(3300);
+  const s = await state();
+  const list = await starts();
+  check("voice_clips null: the cartoon uses the device voice, nothing fetched", saidByDevice(s) && list.length === 0 && mediaCalls.length === 0 && voiceCalls.length === 0,
+    JSON.stringify({ spoken: s.spoken, list, mediaCalls }));
+  await reset();
+  await toggle();
+  const story = await startsAtLeast(1, 3000);
+  check("voice_clips null: the story starts at 0", story.length === 1 && story[0].args[1] === 0, JSON.stringify(story));
+  await toggle();
+}
+
+await openWords({ card: cartoonCard({ voice_url: "/media/voice/word-7-slow.wav", voice_clips: CLIPS }), audio: () => RECORDING, audioDelay: 2500 });
+{
+  await page.waitForSelector("#cards .card .replay img");
+  await page.evaluate(() => {
+    window.__cartoons = 0;
+    const sound = window.SlowkaSound;
+    const play = sound.play;
+    sound.play = (...args) => { window.__cartoons += 1; return play(...args); };
+  });
+  const tapped = Date.now();
+  await tapCartoon();
+  await sleep(150);
+  await tapCartoon(); // during the wait
+  await until(() => page.evaluate(() => window.__cartoons >= 1), 4000);
+  const waited = Date.now() - tapped;
+  check("slow recording: the cartoon starts after the 1.5 s wait", waited >= 1300 && waited < 2600, `${waited} ms`);
+  await sleep(3300);
+  const s = await state();
+  const cartoons = await page.evaluate(() => window.__cartoons);
+  check("slow recording: the device voice, and one cartoon for two taps", cartoons === 1 && saidByDevice(s) && (await starts()).length === 0,
+    JSON.stringify({ cartoons, spoken: s.spoken }));
+  await reset();
+  await tapCartoon(); // the recording arrived meanwhile and was kept
+  const list = await startsAtLeast(3);
+  await sleep(3200);
+  const t = await state();
+  check("slow recording: the next tap plays the clips", scheduled(list) && t.spoken.length === 0 && mediaCalls.length === 1, JSON.stringify({ list, spoken: t.spoken, mediaCalls }));
+}
+
+{
+  const recording = { state: "recording", url: null, message: "" };
+  await openWords({
+    card: cartoonCard(),
+    audio: () => RECORDING,
+    voice: (method) => (method === "POST" ? recording : { state: "ready", url: "/media/voice/word-7-made.wav", message: "", clips: CLIPS }),
+  });
+  await page.waitForSelector("#cards .card .replay img");
+  await tapCartoon();
+  await sleep(3300);
+  const s = await state();
+  check("no recording yet: the device voice now and one quiet POST", voiceCalls.length === 1 && voiceCalls[0].method === "POST" && voiceCalls[0].input.kind === "word" &&
+    voiceCalls[0].input.id === 7 && saidByDevice(s) && (await starts()).length === 0, JSON.stringify({ calls: voiceCalls, spoken: s.spoken }));
+  check("no recording yet: no status line, no notice", s.notice === "" && (await statusOf("#cards .card")).text === "", s.notice);
+  await reset();
+  await tapCartoon();
+  const list = await startsAtLeast(3);
+  check("the next tap looks once with GET, then plays the clips", voiceCalls.length === 2 && voiceCalls[1].method === "GET" && scheduled(list),
+    JSON.stringify({ calls: voiceCalls.map((c) => c.method), list }));
+  await sleep(3200);
+  await tapCartoon();
+  await startsAtLeast(6);
+  check("then nothing more is asked", voiceCalls.length === 2, JSON.stringify(voiceCalls.map((c) => c.method)));
+}
+
+await openWords({ card: cartoonCard(), voice: () => ({ state: "off", url: null, message: "" }) });
+{
+  await page.waitForSelector("#cards .card .replay img");
+  await tapCartoon();
+  await sleep(3300);
+  await tapCartoon();
+  await sleep(3300);
+  const s = await state();
+  check("off: one quiet POST in all, the device voice each time", voiceCalls.length === 1 && s.spoken.filter((w) => w === "Pesce").length === 2 &&
+    (await starts()).length === 0, JSON.stringify({ calls: voiceCalls.length, spoken: s.spoken }));
+}
+
+{
+  const recording = { state: "recording", url: null, message: "" };
+  await openWords({ card: cartoonCard(), audio: () => RECORDING, voice: () => recording });
+  await page.waitForSelector("#cards .card .replay img");
+  for (let i = 0; i < 3; i++) {
+    await tapCartoon();
+    await sleep(3300);
+  }
+  check("still recording: one quiet POST, then a single GET on the next tap, then nothing", voiceCalls.map((c) => c.method).join(",") === "POST,GET",
+    JSON.stringify(voiceCalls.map((c) => c.method)));
+  // More than 5 s after that look, a tap looks again: the card is not stuck on the device
+  // voice until the page is reloaded.
+  await sleep(2000);
+  await tapCartoon();
+  await sleep(3300);
+  check("still recording, later: a tap more than 5 s after the last look asks once more", voiceCalls.map((c) => c.method).join(",") === "POST,GET,GET",
+    JSON.stringify(voiceCalls.map((c) => c.method)));
+}
+
+await openWords({
+  card: cartoonCard({ sound_parts: [{ part: "p", keyword: "PESCE" }, { part: "i", keyword: "ESSE" }, { part: "es", keyword: "ISOLA" }],
+    voice_url: "/media/voice/word-7-other.wav", voice_clips: CLIPS }),
+  audio: () => RECORDING, audioDelay: 2500,
+});
+{
+  await page.waitForSelector("#cards .card .replay img");
+  await page.evaluate(() => {
+    window.__cartoonAt = 0;
+    const sound = window.SlowkaSound;
+    const play = sound.play;
+    sound.play = (...args) => { window.__cartoonAt = Date.now(); return play(...args); };
+  });
+  const tapped = await page.evaluate(() => Date.now());
+  await tapCartoon();
+  const at = await until(() => page.evaluate(() => window.__cartoonAt), 4000);
+  check("clips for another number of keywords: no wait, nothing downloaded", at && at - tapped < 700 && mediaCalls.length === 0,
+    JSON.stringify({ waited: at - tapped, mediaCalls }));
+  await sleep(3000);
+}
+
+await openWords({
+  card: cartoonCard({ voice_url: "/media/voice/word-7-a.wav", voice_clips: CLIPS }),
+  more: [cartoonCard({ id: 8, polish: "kot", voice_url: "/media/voice/word-8-b.wav", voice_clips: CLIPS })],
+  audio: () => RECORDING, audioDelay: 2500,
+});
+{
+  await until(async () => (await page.$$("#cards .card .replay img")).length === 2);
+  await page.evaluate(() => {
+    window.__cartoonIds = [];
+    const sound = window.SlowkaSound;
+    const play = sound.play;
+    sound.play = (track, c) => { window.__cartoonIds.push(c && c.id); return play(track, c); };
+  });
+  const [a, b] = await page.$$("#cards .card .replay");
+  await a.tap();
+  await sleep(150);
+  await b.tap();
+  await sleep(150);
+  await a.tap(); // back to the first, still waiting: it is the latest tap
+  await sleep(2500);
+  const ids = await page.evaluate(() => window.__cartoonIds);
+  check("A, then B, then A again during the wait: A plays, once", JSON.stringify(ids) === "[7]", JSON.stringify(ids));
+  await sleep(2500);
 }
 
 check("no page errors and no policy violations", errors.length === 0, errors.join(" | "));

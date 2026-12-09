@@ -11,7 +11,8 @@ work, but the client still adapts if that changes):
 - the speech settings field: `speech_config` (the guide) or `structured_speech_config`
   (the API reference). A 400 that names an unknown parameter is retried once with the
   other name;
-- MP3 (the default, VOICE_FORMAT=mp3): if the server refuses it, WAV from then on.
+- MP3 (VOICE_FORMAT=mp3, used only for a story recorded without the keywords: the
+  keywords are cut from WAV): if the server refuses it, WAV from then on.
 
 Errors come in two shapes, both handled: the documented
 `{"error": {"code": "quota_exceeded", "message": ...}}` and the classic Google one
@@ -463,7 +464,8 @@ def wav_seconds(audio: bytes) -> float:
     try:
         with wave.open(io.BytesIO(audio)) as w:
             return round(w.getnframes() / float(w.getframerate()), 2)
-    except (wave.Error, EOFError, ZeroDivisionError) as exc:
+    except (wave.Error, EOFError, ZeroDivisionError, RuntimeError, ValueError) as exc:
+        # RuntimeError: Python's wave on a RIFF whose chunk sizes are corrupt.
         raise VoiceError(BAD_AUDIO) from exc
 
 

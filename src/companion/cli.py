@@ -327,7 +327,16 @@ def cmd_polish_import_known(
 def _print_recording(done: voice.Recording) -> None:
     seconds = f"{done.seconds:.1f} s" if done.seconds is not None else "? s"
     plain = ", plain script" if done.script_by == "plain" else ""
-    print(f"  {done.item.kind} {done.item.item_id} ({done.item.label}): {seconds}, {done.tags} tag(s){plain}", flush=True)
+    if not done.keywords:
+        cut = ", story only"
+    elif done.clips:
+        cut = f", {done.keywords} keyword{'' if done.keywords == 1 else 's'} + word"
+    else:
+        cut = ", keywords not cut"
+    print(
+        f"  {done.item.kind} {done.item.item_id} ({done.item.label}): {seconds}, {done.tags} tag(s){plain}{cut}",
+        flush=True,
+    )
 
 
 def cmd_voice_record(conn: sqlite3.Connection, settings: Settings, args: argparse.Namespace) -> int:
@@ -413,6 +422,7 @@ def cmd_voice_status(conn: sqlite3.Connection, settings: Settings, args: argpars
     counts = voice.summary(conn, settings, date.today())
     print(f"Natural voice: {state}")
     print(f"Recorded: {counts['recorded']}   waiting: {counts['waiting']}   failed: {counts['failed']}")
+    print(f"Keywords not cut (the cartoon uses the device voice): {counts['without_clips']}")
     print(f"Today: {counts['today']} of {counts['max_per_day']} recordings")
     if counts["limit"]:
         print(counts["limit"])

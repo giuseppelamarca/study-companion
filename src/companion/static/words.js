@@ -57,6 +57,18 @@
     speechSynthesis.speak(u);
   }
 
+  // The word's button: the Polish word as the recorded voice says it, when the card's
+  // recording has it, else the device voice.
+  function sayWord(card) {
+    if (!sound || !card.voice_url || !card.voice_clips || !sound.enabled() || !sound.unlock()) {
+      if (canSpeak) speak(card.polish);
+      return;
+    }
+    sound.stopStory();
+    if (canSpeak) speechSynthesis.cancel();
+    sound.sayWord(card).catch(() => false).then((played) => { if (!played && canSpeak) speak(card.polish); });
+  }
+
   // ---------- cards ----------
   // Each picture is a cartoon of a few seconds that plays once. It starts silently when its
   // card scrolls into view, and a tap plays it again with its soundtrack (sound.js). A new
@@ -64,6 +76,8 @@
   // the sound starts when that copy has loaded, so picture and sound share one clock.
   const sound = window.SlowkaSound;
   let plays = 0;
+  let soundTaps = 0;
+  const waiting = new Map(); // cartoon waiting for its recording before it starts -> its latest tap
   function playCartoon(img, withSoundFor = null) {
     plays += 1;
     img.onload = withSoundFor ? () => sound.play(withSoundFor.soundtrack, withSoundFor) : null;
@@ -105,7 +119,19 @@
       button.append(img);
       button.addEventListener("click", () => {
         // unlock() must run inside the tap; it says no when sound is switched off.
-        playCartoon(img, hasSound && sound.unlock() ? card : null);
+        if (!(hasSound && sound.unlock())) return playCartoon(img, null);
+        // The recorded keywords must be decoded before the cartoon starts, so picture and
+        // sound keep one clock: a short wait (at most 1.5 s, then the device voice).
+        // Tapped again during the wait: still one cartoon, but this one is now the latest
+        // tap, so it starts even if another cartoon was tapped in between.
+        const again = waiting.has(img);
+        waiting.set(img, ++soundTaps);
+        if (again) return;
+        sound.prepare(card).catch(() => false).then(() => {
+          const tap = waiting.get(img);
+          waiting.delete(img);
+          if (tap === soundTaps) playCartoon(img, card); // else another cartoon was tapped meanwhile
+        });
       });
       return button;
     }
@@ -153,7 +179,8 @@
     node.querySelector(".art").append(picture(card));
     node.querySelector(".word").textContent = card.polish;
     const speakButton = node.querySelector(".speak");
-    if (canSpeak) speakButton.addEventListener("click", () => speak(card.polish));
+    // Without a device voice, only a recorded Polish clip can be played.
+    if (canSpeak || (sound && card.voice_url && card.voice_clips)) speakButton.addEventListener("click", () => sayWord(card));
     else speakButton.remove();
     node.querySelector(".pos").textContent = card.part_of_speech || "";
     node.querySelector(".translation").textContent = card.translation || "";

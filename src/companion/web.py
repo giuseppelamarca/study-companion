@@ -560,7 +560,7 @@ def extension_file(path: str) -> str | None:
     return listed[1][name[name.rindex(".") :]]
 
 
-def card_json(row: Any, voice_url: str | None = None) -> dict[str, Any]:
+def card_json(row: Any, voice_url: str | None = None, voice_clips: dict[str, Any] | None = None) -> dict[str, Any]:
     return {
         "id": row["id"],
         "polish": row["polish"],
@@ -580,8 +580,11 @@ def card_json(row: Any, voice_url: str | None = None) -> dict[str, Any]:
         "due_on": row["due_on"],
         "last_mark": row["last_mark"],
         "box": row["box"],
-        # The story's recording by the natural voice, when there is a fresh one.
+        # The story's recording by the natural voice, when there is a fresh one, and where
+        # the cartoon's keywords, the word and the story are in it (null: not cut; the
+        # story then starts at 0).
         "voice_url": voice_url,
+        "voice_clips": voice_clips if voice_url else None,
     }
 
 
@@ -943,8 +946,8 @@ def create_app(
         return cards_json(conn, review.due_words(conn, date.today()))
 
     def cards_json(conn: Any, rows: list[Any]) -> list[dict[str, Any]]:
-        urls = voice.word_urls(conn, settings, rows)
-        return [card_json(row, urls.get(row["id"])) for row in rows]
+        voices = voice.word_voices(conn, settings, rows)
+        return [card_json(row, *voices.get(row["id"], (None, None))) for row in rows]
 
     @app.post("/api/polish/mark", dependencies=[Depends(authorize)])
     async def polish_mark(body: Mark, request: Request) -> dict[str, Any]:
@@ -962,7 +965,7 @@ def create_app(
             "language": content.LANGUAGE,
             "today": date.today().isoformat(),
             "sections": grammar.overview(
-                request.app.state.conn, voice.lesson_urls(request.app.state.conn, settings)
+                request.app.state.conn, voice.lesson_voices(request.app.state.conn, settings)
             ),
         }
 

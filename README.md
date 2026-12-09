@@ -63,7 +63,8 @@ The sound needs no audio files either. Claude writes a short soundtrack with eac
 naming sounds from a fixed list (`AMBIENCES` and `EFFECTS` in `polish/art.py`), and the
 page synthesises them in the browser (`static/sound.js`); the spoken words use your
 phone's own voices, so install the Polish and Italian voices in its settings if they are
-missing. The server drops any sound name that is not on the list.
+missing. The server drops any sound name that is not on the list. With the natural voice
+(below), the keywords and the Polish word come from the same recording as the story.
 
 ### The natural voice for the stories
 
@@ -82,12 +83,27 @@ How it works:
   from the list Google documents. The server then checks that the script, without its tags,
   is the story word for word, capitals and punctuation included. If it is not, or Claude
   fails, the story is read as it is in one lively voice. The code is in
-  `src/companion/voice/` (`script.py`, `director.py`, `gemini.py`, `service.py`).
-- **The recording.** Each story is recorded once and saved as a file next to the cartoons
-  (`media/voice/` in the data folder); after that it is replayed from the file. Rewrite a
-  story or change the voice, and it is recorded again the next time.
+  `src/companion/voice/` (`script.py`, `director.py`, `gemini.py`, `clips.py`, `service.py`).
+- **One recording per card.** The free tier allows only ten requests a day, so one request
+  records everything a card needs, in this order: each keyword of the cartoon's chain on
+  its own ("Pollo." and a long pause), the Polish word (for a grammar lesson, its first
+  example), then the story, the Polish example and its translation. It is saved once as a
+  WAV file next to the cartoons (`media/voice/` in the data folder, about 2 MB for 40
+  seconds) and replayed from the file after that. Rewrite a story, change the keyword chain
+  or the voice, and it is recorded again the next time.
+- **Cutting it.** When the recording is saved, the server finds where each part is from the
+  silences between them (`clips.py`: the pause after a keyword is longer than the one
+  between two sentences) and gives the page the times with the recording's URL. The story
+  button plays from where the story starts; a cartoon tapped with sound plays each keyword
+  and the word on its beat, in the same voice, instead of the phone's. If the recording
+  does not have the expected shape (too few pauses, a part too short or too long), nothing
+  is cut: the recording is still kept, the story button plays it from the very start
+  (keywords first), the cartoon of that card keeps the phone's voice, and the log has one
+  warning with the card's id. `companion voice status` counts such recordings; `companion
+  voice record --again ID` tries one again. With `VOICE_KEYWORDS=off` only the story is
+  recorded, as before.
 - **On the page.** The round button plays the recording. A story without one is recorded
-  the first time you open it ("Recording the voice… (first time only)", a few seconds);
+  the first time you open it (or tap its cartoon with sound) ("Recording the voice… (first time only)", a few seconds);
   meanwhile, or whenever something goes wrong, the phone's voice reads it as before.
 - **Each morning** `companion polish run` records the stories of the new words, then up to
   20 older ones, so the page rarely has to wait. A problem with the voice never makes the
@@ -96,8 +112,8 @@ How it works:
 **Free tier, and what Google does with the text.** On Google's free tier the voice costs
 nothing, within daily limits (it starts again each day at midnight Pacific time). In
 exchange, Google may use what you send to improve its products, and people at Google may
-read it. Only the stories, their Polish example and its translation are sent: they hold
-nothing personal. Your learner note, your settings and anything else never leave the mini
+read it. Only the stories, their keywords, the Polish word, the Polish example and its
+translation are sent: they hold nothing personal. Your learner note, your settings and anything else never leave the mini
 PC. The server also stops at `VOICE_MAX_PER_DAY` recordings a day, in case the key is ever
 on a paid plan.
 
@@ -592,8 +608,8 @@ systemd, run `sudo -u companion env COMPANION_DATA_DIR=/var/lib/study-companion
 | `companion polish import-known words.txt` | Load words you already know, one per line, so they are skipped |
 | `companion costs` | Estimated API spend per day against the cap, and the Claude plan requests beside it |
 | `companion voice check` | Check the natural voice: key present (yes/no), the voice found, one short test recording (`--text "..."` to say something else) |
-| `companion voice record` | Record the stories that have no recording yet, newest words first, then the grammar lessons (`--limit N`, `--kind word` or `grammar`; `--again ID` records a word id or lesson id again) |
-| `companion voice status` | How many stories are recorded, waiting and failed, and today's recordings against the limit |
+| `companion voice record` | Record the stories that have no recording yet, newest words first, then the grammar lessons (`--limit N`, `--kind word` or `grammar`; `--again ID` records a word id or lesson id again). Each line says whether the keywords were cut ("3 keywords + word") or not ("keywords not cut") |
+| `companion voice status` | How many stories are recorded, waiting and failed, how many recordings have keywords that could not be cut, and today's recordings against the limit |
 
 Add `-v` before the subcommand to log every tool call.
 
@@ -628,8 +644,11 @@ All in `.env`; see `.env.example` for the full list.
 - `VOICE_NAME` (default `Puck`) and `VOICE_FALLBACK_NAME` (default `Puck`): the voice, and
   the standard voice used when the name cannot be found.
 - `VOICE_MODEL` (default `gemini-3.8-flash-tts`).
-- `VOICE_FORMAT` (default `mp3`, about half a megabyte a story): if Google refuses MP3, WAV
-  is used instead; `wav` asks for WAV from the start (three times the size).
+- `VOICE_KEYWORDS` (default `on`): each recording begins with the cartoon's keywords and the
+  Polish word, cut out for the cartoon (always WAV, since the cut needs the raw sound).
+  `off` records the story alone.
+- `VOICE_FORMAT` (default `wav`): only used with `VOICE_KEYWORDS=off`. `mp3` makes files a
+  third of the size; if Google refuses MP3, WAV is used instead.
 - `VOICE_SCRIPT` (default `ai`): `plain` never asks Claude for a voice script and reads each
   story as it is, in one lively voice. `VOICE_SCRIPT_MODEL` (default empty: `POLISH_MODEL`)
   and `VOICE_SCRIPT_EFFORT` (default `low`) choose who writes the scripts.
