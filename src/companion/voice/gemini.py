@@ -73,7 +73,11 @@ class VoiceKeyRejected(VoiceError):
 
 
 class VoiceDailyLimit(VoiceError):
-    pass
+    """The day's quota is used. `retry_after`: the seconds Google said to wait, if it did."""
+
+    def __init__(self, message: str, retry_after: float | None = None) -> None:
+        super().__init__(message)
+        self.retry_after = retry_after
 
 
 class VoiceBusy(VoiceError):
@@ -90,7 +94,7 @@ class VoiceUnreachable(VoiceError):
 
 NO_KEY = "The natural voice is not set up (no GEMINI_API_KEY on the mini PC)."
 KEY_REJECTED = "Google refused the voice key. Check GEMINI_API_KEY on the mini PC."
-DAILY_LIMIT = "Google's daily limit for the voice is reached. It starts again tomorrow."
+DAILY_LIMIT = "Google's daily limit for the voice is reached."
 BUSY = "Google's voice is busy right now. Try again in a minute."
 BLOCKED = "Google would not read this story aloud."
 UNREACHABLE = "The mini PC could not reach Google's voice service."
@@ -214,11 +218,24 @@ def _log_failure(what: str, failure: _Failure) -> None:
 
 
 def _is_daily(failure: _Failure) -> bool:
+    """The day's quota, whatever the code. Seen with a free key in December 2026: HTTP 429
+    `too_many_requests`, "limit: 10 requests per day on Free Tier. Please retry in 1h28m25s".
+    Trying again a moment later cannot work, and every try would count as a request."""
     if failure.code == "quota_exceeded":
         return True
-    if failure.code == "resource_exhausted":
-        return bool(re.search(r"per ?day|daily|PerDay", failure.raw, re.IGNORECASE))
+    if failure.status == 429 or failure.code in ("resource_exhausted", "too_many_requests", "rate_limit_exceeded"):
+        return bool(re.search(r"per ?day|daily", failure.raw, re.IGNORECASE))
     return False
+
+
+def _retry_after(failure: _Failure) -> float | None:
+    """The wait Google names ("retry in 1h28m25s", or a retryDelay of "3600s"), in seconds."""
+    said = re.search(r"retry in\s+((?:\d+h)?(?:\d+m(?!s))?(?:\d+(?:\.\d+)?s)?)", failure.raw, re.IGNORECASE)
+    if said and said.group(1):
+        parts = re.findall(r"(\d+(?:\.\d+)?)([hms])", said.group(1))
+        return sum(float(n) * {"h": 3600, "m": 60, "s": 1}[unit] for n, unit in parts) or None
+    delay = re.search(r'"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"', failure.raw)
+    return float(delay.group(1)) if delay else None
 
 
 def _unknown_parameter(failure: _Failure) -> bool:
@@ -245,7 +262,7 @@ def _raise_for(failure: _Failure) -> None:
     if code in BLOCKED_CODES:
         raise VoiceBlocked(BLOCKED)
     if _is_daily(failure):
-        raise VoiceDailyLimit(DAILY_LIMIT)
+        raise VoiceDailyLimit(DAILY_LIMIT, _retry_after(failure))
     if (
         status == 401
         or code in ("authentication", "unauthenticated", "permission_denied")

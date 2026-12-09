@@ -391,7 +391,7 @@ def cmd_voice_check(conn: sqlite3.Connection, settings: Settings, args: argparse
         )
     except gemini.VoiceError as exc:
         if isinstance(exc, gemini.VoiceDailyLimit):
-            db.set_setting(conn, voice.GOOGLE_LIMIT_SETTING, date.today().isoformat())
+            voice.note_google_limit(conn, exc.retry_after)
         print(f"Check failed: {exc}", file=sys.stderr)
         return 1
     voice.count_one(conn, date.today())

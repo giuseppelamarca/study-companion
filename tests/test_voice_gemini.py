@@ -321,3 +321,27 @@ def test_the_length_of_an_mp3_is_estimated_from_its_first_frame():
     assert gemini.mp3_seconds(b"ID3" + b"\x00" * 40) is None
     assert gemini.mp3_seconds(b"ID3\x03\x00\x00\xff\xff\xff\xff" + b"\x00" * 40) is None
     assert gemini.mp3_seconds(b"") is None
+
+
+def test_a_daily_limit_is_recognised_whatever_its_code_and_never_retried():
+    said = ("Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). "
+            "Please retry in 1h28m25s or upgrade your tier at https://ai.dev/rate-limit.")
+    fake = FakeGoogle((429, json.dumps({"error": {"code": "too_many_requests", "message": said}}).encode()))
+    with pytest.raises(gemini.VoiceDailyLimit) as caught:
+        say(fake)
+    assert len(fake.requests) == 1 and caught.value.retry_after == 3600 + 28 * 60 + 25
+    classic = [{"error": {"code": 429, "status": "RESOURCE_EXHAUSTED", "message": "Daily quota used.",
+                          "details": [{"@type": "x/RetryInfo", "retryDelay": "3600s"}]}}]
+    with pytest.raises(gemini.VoiceDailyLimit) as caught:
+        say(FakeGoogle((429, json.dumps(classic).encode())))
+    assert caught.value.retry_after == 3600
+    with pytest.raises(gemini.VoiceDailyLimit) as caught:
+        say(FakeGoogle((429, json.dumps({"error": {"code": "quota_exceeded", "message": "x"}}).encode())))
+    assert caught.value.retry_after is None
+    # A per-minute limit is not the day's: it is retried, then reported as busy.
+    minute = json.dumps({"error": {"code": "too_many_requests", "message":
+                                   "limit: 3 requests per minute. Please retry in 31.5s."}}).encode()
+    fake = FakeGoogle((429, minute), (429, minute), (429, minute))
+    with pytest.raises(gemini.VoiceBusy):
+        say(fake)
+    assert len(fake.requests) == 3

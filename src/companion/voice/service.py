@@ -23,7 +23,7 @@ import sqlite3
 import threading
 import urllib.request
 from dataclasses import dataclass, field
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable
 
@@ -39,7 +39,7 @@ URL_PREFIX = "/media/voice/"
 FILE_NAME = re.compile(r"^(?:word|grammar)-[a-z0-9]+(?:-[a-z0-9]+)*-[0-9a-f]{12}(?:-[0-9a-f]{8})?\.(?:wav|mp3)$")
 MIME = {"wav": "audio/wav", "mp3": "audio/mpeg"}
 COUNT_SETTING = "voice.count"  # {"day": ISO date, "count": recordings made that day}
-GOOGLE_LIMIT_SETTING = "voice.google_limit"  # the day Google said its daily quota was used
+GOOGLE_LIMIT_SETTING = "voice.google_limit"  # until when Google's daily quota is used up (UTC)
 MAX_WAITING = 5
 QUEUE_FULL = "Several stories are being recorded already. Try again in a minute."
 FAILED = "Something went wrong while recording. See the service log."
@@ -208,10 +208,53 @@ def count_one(conn: sqlite3.Connection, day: date) -> None:
     db.set_setting(conn, COUNT_SETTING, json.dumps({"day": day.isoformat(), "count": made_on(conn, day) + 1}))
 
 
-def limit_message(conn: sqlite3.Connection, settings: Settings, day: date) -> str | None:
-    """Why nothing more is recorded today, or None."""
-    if db.get_setting(conn, GOOGLE_LIMIT_SETTING) == day.isoformat():
-        return gemini.DAILY_LIMIT
+def clock() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def note_google_limit(conn: sqlite3.Connection, retry_after: float | None = None, now: datetime | None = None) -> None:
+    """Google's daily quota is used: remember until when, so nothing more is tried before.
+
+    Google usually says how long to wait. Otherwise: its day starts at midnight Pacific
+    time, 08:00 UTC in winter (an hour earlier in summer; waiting that hour costs little).
+    """
+    now = now or clock()
+    if retry_after and retry_after > 0:
+        until = now + timedelta(seconds=min(retry_after, 26 * 3600) + 60)
+    else:
+        until = now.replace(hour=8, minute=5, second=0, microsecond=0)
+        if until <= now:
+            until += timedelta(days=1)
+    db.set_setting(conn, GOOGLE_LIMIT_SETTING, until.isoformat(timespec="seconds"))
+
+
+def google_limited_until(conn: sqlite3.Connection, now: datetime | None = None) -> datetime | None:
+    """When Google's quota starts again, if it is used up now."""
+    try:
+        until = datetime.fromisoformat(db.get_setting(conn, GOOGLE_LIMIT_SETTING) or "")
+    except ValueError:
+        return None
+    if until.tzinfo is None:  # not a moment we wrote
+        return None
+    return until if (now or clock()) < until else None
+
+
+def _about(seconds: float) -> str:
+    minutes = max(1, round(seconds / 60))
+    if minutes < 60:
+        return f"about {minutes} min"
+    hours, rest = divmod(round(minutes / 5) * 5, 60)
+    return f"about {hours} h {rest} min" if rest else f"about {hours} h"
+
+
+def limit_message(
+    conn: sqlite3.Connection, settings: Settings, day: date, now: datetime | None = None
+) -> str | None:
+    """Why nothing more is recorded for now, or None."""
+    now = now or clock()
+    until = google_limited_until(conn, now)
+    if until:
+        return f"{gemini.DAILY_LIMIT} It starts again in {_about((until - now).total_seconds())}."
     if made_on(conn, day) >= settings.voice_max_per_day:
         return (
             f"Today's {settings.voice_max_per_day} recordings are made (VOICE_MAX_PER_DAY); "
@@ -288,9 +331,9 @@ def record(
         audio = gemini.synthesize(
             full, voice=voice, model=settings.voice_model, fmt=settings.voice_format, key=key, opener=opener
         )
-    except gemini.VoiceDailyLimit:
-        db.set_setting(conn, GOOGLE_LIMIT_SETTING, today.isoformat())
-        raise
+    except gemini.VoiceDailyLimit as exc:
+        note_google_limit(conn, exc.retry_after)
+        raise gemini.VoiceDailyLimit(limit_message(conn, settings, today) or str(exc), exc.retry_after) from exc
     except gemini.VoiceOff:
         raise
     except gemini.VoiceError as exc:

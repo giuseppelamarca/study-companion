@@ -9,7 +9,7 @@ import json
 import threading
 import urllib.request
 from dataclasses import replace
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 import pytest
 from fastapi.testclient import TestClient
@@ -132,10 +132,10 @@ def test_our_daily_cap_and_googles_daily_limit_are_respected(voiced):
     with pytest.raises(gemini.VoiceDailyLimit):
         service.record(conn, voiced, service.load_item(conn, "word", ids["pies"]), TODAY,
                        opener=FakeGoogle((429, documented_error("quota_exceeded"))))
-    # Remembered for the rest of the day: nothing more is even tried.
-    with pytest.raises(gemini.VoiceDailyLimit, match="Google"):
+    # Remembered until Google's day starts again: nothing more is even tried.
+    with pytest.raises(gemini.VoiceDailyLimit, match="Google.*starts again in about"):
         service.record(conn, voiced, service.load_item(conn, "word", ids["pies"]), TODAY, opener=FakeGoogle())
-    assert service.limit_message(conn, voiced, TODAY + timedelta(days=1)) is None
+    assert service.limit_message(conn, voiced, TODAY, now=service.clock() + timedelta(days=2)) is None
     conn.close()
 
 
@@ -354,11 +354,12 @@ def test_limit_is_reported_with_a_sentence(voiced):
         state = client.post("/api/voice", json={"kind": "word", "id": ids["kot"]}).json()
         assert state["state"] == "limit" and state["url"] is None and state["message"].endswith(".")
         conn = client.app.state.conn
-        db.set_setting(conn, service.GOOGLE_LIMIT_SETTING, TODAY.isoformat())
+        service.note_google_limit(conn, 90 * 60)
     client, _ = make_client(voiced)
     with client:
         state = client.get("/api/voice", params={"kind": "word", "id": ids["kot"]}).json()
-        assert state == {"state": "limit", "url": None, "message": gemini.DAILY_LIMIT}
+        assert state == {"state": "limit", "url": None,
+                         "message": gemini.DAILY_LIMIT + " It starts again in about 1 h 30 min."}
 
 
 def test_a_crash_in_the_recorder_is_an_error_not_a_5xx(voiced):
@@ -667,3 +668,44 @@ def test_the_page_policy_lets_the_audio_element_load_recordings():
     from companion.web import PAGE_CSP
 
     assert "media-src 'self'" in PAGE_CSP
+
+
+# What a free key really answers once its 10 requests of the day are used (December 2026).
+FREE_TIER_LIMIT = json.dumps({"error": {"code": "too_many_requests", "message": (
+    "Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). "
+    "Please retry in 1h28m25s or upgrade your tier at https://ai.dev/rate-limit.")}}).encode()
+
+
+def test_the_free_tiers_daily_limit_stops_the_batch_at_once_and_is_not_held_against_the_stories(voiced):
+    ids = seed(voiced, "kot", "pies", "dom")
+    conn = open_db(voiced)
+    google = FakeGoogle((429, FREE_TIER_LIMIT))
+    result = service.record_many(conn, voiced, service.waiting(conn, voiced, "word"), TODAY, opener=google)
+    # One request in all: no second try for the first story, none for the others.
+    assert len(google.requests) == 1
+    assert result.limited and not result.recorded and not result.failed
+    assert "starts again in about 1 h 30 min" in result.stopped
+    assert conn.execute("SELECT COUNT(*) FROM voice_tracks WHERE state = 'error'").fetchone()[0] == 0
+    # Until Google's day starts again nothing is tried; after it, recording goes on.
+    now = service.clock()
+    assert service.limit_message(conn, voiced, TODAY, now=now + timedelta(hours=1)) is not None
+    assert service.limit_message(conn, voiced, TODAY, now=now + timedelta(hours=1, minutes=31)) is None
+    assert len(ids) == 3
+    conn.close()
+
+
+def test_the_limit_memory_without_a_named_wait_and_with_old_or_odd_values(voiced):
+    conn = open_db(voiced)
+    evening = datetime(2026, 12, 9, 21, 0, tzinfo=timezone.utc)
+    service.note_google_limit(conn, None, now=evening)  # until midnight Pacific time
+    assert service.google_limited_until(conn, evening) == datetime(2026, 12, 10, 8, 5, tzinfo=timezone.utc)
+    assert service.google_limited_until(conn, datetime(2026, 12, 10, 8, 6, tzinfo=timezone.utc)) is None
+    early = datetime(2026, 12, 9, 6, 30, tzinfo=timezone.utc)
+    service.note_google_limit(conn, None, now=early)
+    assert service.google_limited_until(conn, early) == datetime(2026, 12, 9, 8, 5, tzinfo=timezone.utc)
+    for odd in ("2026-12-09", "", "soon", "2026-12-09T10:00:00"):
+        db.set_setting(conn, service.GOOGLE_LIMIT_SETTING, odd)
+        assert service.google_limited_until(conn, early) is None
+    assert service._about(50) == "about 1 min" and service._about(59 * 60) == "about 59 min"
+    assert service._about(2 * 3600 + 2 * 60) == "about 2 h" and service._about(5305) == "about 1 h 30 min"
+    conn.close()
