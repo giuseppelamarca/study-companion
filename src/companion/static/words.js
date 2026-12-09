@@ -51,6 +51,8 @@
     u.rate = 0.85;
     const voice = speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith("pl"));
     if (voice) u.voice = voice;
+    // A story being read stops, as it always did: a recorded one too, which cancel() misses.
+    if (sound) sound.stopStory();
     speechSynthesis.cancel();
     speechSynthesis.speak(u);
   }
@@ -183,10 +185,13 @@
 
   // The story and the example start hidden, so you can first try to remember them. The
   // button in the "Sounds like" box shows them and reads them aloud (sound on), or hides
-  // them and stops the voice.
+  // them and stops the voice. The first time a story is read its recorded voice may still be
+  // in the making: a line in the story box says so (sound.js).
   function storyToggle(node, card) {
     const story = node.querySelector(".story");
     const button = node.querySelector(".story-toggle");
+    const status = story.querySelector(".voice-status");
+    const voiceUi = { status: (text) => { if (status) status.textContent = text; }, notify };
     if (!button) {
       story.hidden = false; // no "Sounds like" box to hold the button
       return;
@@ -202,7 +207,7 @@
       if (!sound) return;
       if (open && sound.unlock()) {
         story.classList.add("reading");
-        sound.readStory(card, () => story.classList.remove("reading"));
+        sound.readStory(card, () => story.classList.remove("reading"), voiceUi);
       } else {
         sound.stop();
       }

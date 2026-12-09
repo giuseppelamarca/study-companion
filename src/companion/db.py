@@ -129,6 +129,28 @@ CREATE TABLE IF NOT EXISTS study_maps (
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL
 );
+
+-- A story read aloud by the Gemini voice (voice/): one recording per word card ('word',
+-- item_id = the word's id) or grammar lesson ('grammar', item_id = the lesson id). The
+-- file is under data_dir/media/voice; text_hash says which text, voice and model it was
+-- made from, so a rewritten story is recorded again.
+CREATE TABLE IF NOT EXISTS voice_tracks (
+    kind       TEXT NOT NULL,
+    item_id    TEXT NOT NULL,
+    text_hash  TEXT,
+    script     TEXT,                         -- JSON: the segments sent, with their tags
+    script_by  TEXT,                         -- 'ai' | 'plain'
+    path       TEXT,                         -- file name under media/voice; NULL = none yet
+    mime       TEXT,
+    seconds    REAL,
+    voice      TEXT,
+    model      TEXT,
+    state      TEXT,                         -- 'ready' | 'error'
+    error      TEXT,                         -- one sentence for the page
+    created_at TEXT,
+    updated_at TEXT,
+    PRIMARY KEY (kind, item_id)
+);
 """
 
 DEFAULT_WORDS_PER_DAY = 5

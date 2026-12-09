@@ -43,6 +43,9 @@
       story_language: data.language,
       example_pl: first.pl,
       example_translation: first.it,
+      // The story's recorded voice: played when there is one, asked for when there is not.
+      voice: { kind: "grammar", id: lesson.id },
+      voice_url: lesson.voice_url || null,
     };
   }
 

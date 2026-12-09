@@ -65,6 +65,62 @@ page synthesises them in the browser (`static/sound.js`); the spoken words use y
 phone's own voices, so install the Polish and Italian voices in its settings if they are
 missing. The server drops any sound name that is not on the list.
 
+### The natural voice for the stories
+
+The stories can be read by a natural voice instead of your phone's: Google's Gemini 3.8
+Flash TTS, the voice you can try in AI Studio. It reads the story with expression, small
+gasps and laughs where the joke needs them, then the Polish example and its translation.
+The text on the page stays exactly as it is: the gasps and laughs live only in a hidden
+**voice script** the voice reads.
+
+How it works:
+
+- **The voice script.** Claude (the same backend as the Polish job, logged as
+  `voice-script` in `companion costs`) cuts the story into one to four parts where the mood
+  changes, gives each a short delivery style ("solemn documentary voice", "breathless
+  panic") and adds a few vocal tags such as `<gasp>`, `<short pause>` or `<laugh>`, only
+  from the list Google documents. The server then checks that the script, without its tags,
+  is the story word for word, capitals and punctuation included. If it is not, or Claude
+  fails, the story is read as it is in one lively voice. The code is in
+  `src/companion/voice/` (`script.py`, `director.py`, `gemini.py`, `service.py`).
+- **The recording.** Each story is recorded once and saved as a file next to the cartoons
+  (`media/voice/` in the data folder); after that it is replayed from the file. Rewrite a
+  story or change the voice, and it is recorded again the next time.
+- **On the page.** The round button plays the recording. A story without one is recorded
+  the first time you open it ("Recording the voice… (first time only)", a few seconds);
+  meanwhile, or whenever something goes wrong, the phone's voice reads it as before.
+- **Each morning** `companion polish run` records the stories of the new words, then up to
+  20 older ones, so the page rarely has to wait. A problem with the voice never makes the
+  words job fail.
+
+**Free tier, and what Google does with the text.** On Google's free tier the voice costs
+nothing, within daily limits (it starts again each day at midnight Pacific time). In
+exchange, Google may use what you send to improve its products, and people at Google may
+read it. Only the stories, their Polish example and its translation are sent: they hold
+nothing personal. Your learner note, your settings and anything else never leave the mini
+PC. The server also stops at `VOICE_MAX_PER_DAY` recordings a day, in case the key is ever
+on a paid plan.
+
+**Set it up.**
+
+1. Sign in at [Google AI Studio](https://aistudio.google.com) with a Google account and
+   choose **Get API key**, then **Create API key**. Leave billing off to stay on the free
+   tier.
+2. Put the key in `.env` on the mini PC: `GEMINI_API_KEY=...` (like the other keys, it
+   lives only there: never in git, the page or a log).
+3. Restart the service (`docker compose up -d web`) and check it:
+   `docker compose run --rm companion voice check`. It says whether the key is there (never
+   the key itself), which voice the name in `VOICE_NAME` turned into, which request form and audio
+   format Google accepted, and records one short test sentence into the data folder.
+
+Without a key, or with `VOICE=off`, nothing changes: the phone's voice reads the stories as
+before and nothing is sent to Google.
+
+The voice is chosen by name (`VOICE_NAME`, default `Puck`). One of the 30 standard voices
+(Kore, Puck, Charon...) is used as it is; another name, such as `Fola`, is looked up in
+Google's voice library once and remembered. If it cannot be found, `VOICE_FALLBACK_NAME`
+(default `Puck`) is used and the log says so.
+
 ### Where the daily words come from
 
 The app ships with a pool of several hundred words chosen in advance, with their level
@@ -516,7 +572,7 @@ systemd, run `sudo -u companion env COMPANION_DATA_DIR=/var/lib/study-companion
 
 | Command | What it does |
 | --- | --- |
-| `companion polish run` | Generate today's words and draw their pictures, plus up to five grammar cartoons. Safe to repeat: a complete day is skipped, a half-finished day is topped up |
+| `companion polish run` | Generate today's words and draw their pictures, plus up to five grammar cartoons, then (with a Gemini key) records the new stories and up to 20 older ones. Safe to repeat: a complete day is skipped, a half-finished day is topped up |
 | `companion polish draw` | Draw pictures for any cards that have none (for example after a failed run) |
 | `companion polish draw --word uparty` | Draw a word's cartoon again, even if it has one (repeat `--word` for more) |
 | `companion polish remake` | Write again, with a keyword chain, every card that has none, and draw its new cartoon; the review progress stays. `--word uparty` remakes one card |
@@ -529,6 +585,9 @@ systemd, run `sudo -u companion env COMPANION_DATA_DIR=/var/lib/study-companion
 | `companion polish words-per-day 8` | The slider: new words per day, 1 to 20 (default 5) |
 | `companion polish import-known words.txt` | Load words you already know, one per line, so they are skipped |
 | `companion costs` | Estimated API spend per day against the cap, and the Claude plan requests beside it |
+| `companion voice check` | Check the natural voice: key present (yes/no), the voice found, one short test recording (`--text "..."` to say something else) |
+| `companion voice record` | Record the stories that have no recording yet, newest words first, then the grammar lessons (`--limit N`, `--kind word` or `grammar`; `--again ID` records a word id or lesson id again) |
+| `companion voice status` | How many stories are recorded, waiting and failed, and today's recordings against the limit |
 
 Add `-v` before the subcommand to log every tool call.
 
@@ -557,6 +616,20 @@ All in `.env`; see `.env.example` for the full list.
 - `STUDY_MAP_MODEL` (default empty: the study model chosen in Settings) and
   `STUDY_MAP_EFFORT` (default `low`): the model and effort that write the mind map's
   keywords.
+- `GEMINI_API_KEY` (default empty; `GOOGLE_API_KEY` also works): the key for the natural
+  voice. Empty: no natural voice.
+- `VOICE` (default `on`): `off` switches the natural voice off even with a key.
+- `VOICE_NAME` (default `Puck`) and `VOICE_FALLBACK_NAME` (default `Puck`): the voice, and
+  the standard voice used when the name cannot be found.
+- `VOICE_MODEL` (default `gemini-3.8-flash-tts`).
+- `VOICE_FORMAT` (default `mp3`, about half a megabyte a story): if Google refuses MP3, WAV
+  is used instead; `wav` asks for WAV from the start (three times the size).
+- `VOICE_SCRIPT` (default `ai`): `plain` never asks Claude for a voice script and reads each
+  story as it is, in one lively voice. `VOICE_SCRIPT_MODEL` (default empty: `POLISH_MODEL`)
+  and `VOICE_SCRIPT_EFFORT` (default `low`) choose who writes the scripts.
+- `VOICE_MAX_PER_DAY` (default `150`): recordings made per day at most.
+  `VOICE_BACKFILL_PER_DAY` (default `20`): older stories the daily job records after the
+  new words.
 - `CLAUDE_FALLBACKS` (default `on`). If the model declines a request for policy reasons,
   the API retries it on Anthropic's recommended fallback model. This is a beta feature;
   set it to `off` to use only the stable Messages endpoint.

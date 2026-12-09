@@ -12,6 +12,9 @@ from pathlib import Path
 from . import costs, db
 from .config import Settings, load_env_file
 from .polish import art, content, grammar, pipeline, review, subscription
+from .voice import gemini
+from .voice import script as voice_script
+from .voice import service as voice
 
 
 def _print_card(row: sqlite3.Row) -> None:
@@ -68,13 +71,31 @@ def cmd_polish_run(conn: sqlite3.Connection, settings: Settings, args: argparse.
             f"Saved {len(result.saved)} word(s) in {result.api_calls} API call(s), "
             f"about ${result.cost_usd:.4f}: {', '.join(result.saved)}"
         )
-    if args.no_pictures or not settings.art:
-        return 0
-    # Every card still without a picture, including any left over from earlier days.
-    code = _draw(conn, client, settings, today, day=None)
-    # And a few grammar cartoons a day, until every lesson has one.
-    _draw_grammar(conn, client, settings, today, limit=GRAMMAR_CARTOONS_PER_RUN, quiet=True)
+    code = 0
+    if not args.no_pictures and settings.art:
+        # Every card still without a picture, including any left over from earlier days.
+        code = _draw(conn, client, settings, today, day=None)
+        # And a few grammar cartoons a day, until every lesson has one.
+        _draw_grammar(conn, client, settings, today, limit=GRAMMAR_CARTOONS_PER_RUN, quiet=True)
+    _record_voices(conn, client, settings, today)
     return code
+
+
+def _record_voices(conn: sqlite3.Connection, client, settings: Settings, today: date) -> None:
+    """The stories of today's words, then a few older ones, read by the natural voice.
+    Whatever happens here never fails the words job: one line says how it ended."""
+    if not voice.active(settings):
+        return
+    try:
+        result = voice.record_daily(conn, settings, today, client=client)
+    except Exception as exc:  # noqa: BLE001 - the words are what this job is for
+        logging.getLogger(__name__).warning("Voice step failed", exc_info=True)
+        print(f"Voice: stopped ({type(exc).__name__}).")
+        return
+    line = f"Voice: recorded {len(result.recorded)} story(ies)."
+    if result.stopped:
+        line += f" Stopped: {result.stopped}"
+    print(line)
 
 
 GRAMMAR_CARTOONS_PER_RUN = 5
@@ -303,6 +324,101 @@ def cmd_polish_import_known(
     return 0
 
 
+def _print_recording(done: voice.Recording) -> None:
+    seconds = f"{done.seconds:.1f} s" if done.seconds is not None else "? s"
+    plain = ", plain script" if done.script_by == "plain" else ""
+    print(f"  {done.item.kind} {done.item.item_id} ({done.item.label}): {seconds}, {done.tags} tag(s){plain}", flush=True)
+
+
+def cmd_voice_record(conn: sqlite3.Connection, settings: Settings, args: argparse.Namespace) -> int:
+    if not settings.voice:
+        print("The natural voice is off (VOICE=off).", file=sys.stderr)
+        return 1
+    if not gemini.api_key():
+        print(gemini.NO_KEY, file=sys.stderr)
+        return 1
+    if args.limit is not None and args.limit < 1:
+        print("--limit must be 1 or more", file=sys.stderr)
+        return 2
+    missing = 0
+    if args.again:
+        items = []
+        for item_id in args.again:
+            kind = args.kind or ("word" if item_id.isdigit() else "grammar")
+            item = voice.load_item(conn, kind, item_id)
+            if item is None:
+                print(f"No {kind} story '{item_id}'.", file=sys.stderr)
+                missing += 1
+            else:
+                items.append(item)
+    else:
+        items = voice.waiting(conn, settings, kind=args.kind)
+        if not items:
+            print("Every story already has a fresh recording.")
+            return 0
+    result = voice.record_many(
+        conn, settings, items, date.today(), client=_client(settings), limit=args.limit,
+        progress=_print_recording,
+    )
+    for label, reason in result.failed.items():
+        print(f"  {label}: not recorded ({reason})", file=sys.stderr)
+    print(f"Recorded {len(result.recorded)} story(ies).")
+    if result.stopped:
+        print(("Paused: " if result.limited else "Stopped: ") + result.stopped, file=sys.stderr)
+        return 0 if result.limited else 1
+    return 1 if missing or (result.failed and not result.recorded) else 0
+
+
+CHECK_TEXT = "Ciao! <gasp> Questa è una prova. <laugh>"
+
+
+def cmd_voice_check(conn: sqlite3.Connection, settings: Settings, args: argparse.Namespace) -> int:
+    key = gemini.api_key()
+    print(f"Key present: {'yes' if key else 'no'}")  # never the key itself
+    print(f"VOICE: {'on' if settings.voice else 'off'}")
+    if not key:
+        print("Put GEMINI_API_KEY=... in .env (see the README) and run this again.", file=sys.stderr)
+        return 1
+    segments = [{"text": voice_script.collapse(voice_script.remove_unknown_tags(args.text)),
+                 "style": voice_script.PLAIN_STYLE}]
+    try:
+        voice_id = gemini.resolve_voice(
+            settings.voice_name, key, fallback=settings.voice_fallback_name, conn=conn
+        )
+        print(f"Voice: {settings.voice_name} -> {voice_id}")
+        audio = gemini.synthesize(
+            segments, voice=voice_id, model=settings.voice_model, fmt=settings.voice_format, key=key
+        )
+    except gemini.VoiceError as exc:
+        if isinstance(exc, gemini.VoiceDailyLimit):
+            db.set_setting(conn, voice.GOOGLE_LIMIT_SETTING, date.today().isoformat())
+        print(f"Check failed: {exc}", file=sys.stderr)
+        return 1
+    voice.count_one(conn, date.today())
+    seen = gemini.accepted()
+    print(f"Request form: generation_config.{seen['field']}")
+    refused = " (the server refused MP3)" if seen["mp3_refused"] else ""
+    print(f"Format: {audio.mime}{refused}")
+    path = settings.data_dir / "tmp" / f"voice-check.{audio.extension}"
+    voice.write_atomic(path, audio.data)
+    seconds = f"{audio.seconds:.2f} s" if audio.seconds is not None else "unknown length"
+    print(f"Recorded {seconds}: {path}")
+    return 0
+
+
+def cmd_voice_status(conn: sqlite3.Connection, settings: Settings, args: argparse.Namespace) -> int:
+    state = "on" if voice.active(settings) else (
+        "off (VOICE=off)" if not settings.voice else "off (no GEMINI_API_KEY)"
+    )
+    counts = voice.summary(conn, settings, date.today())
+    print(f"Natural voice: {state}")
+    print(f"Recorded: {counts['recorded']}   waiting: {counts['waiting']}   failed: {counts['failed']}")
+    print(f"Today: {counts['today']} of {counts['max_per_day']} recordings")
+    if counts["limit"]:
+        print(counts["limit"])
+    return 0
+
+
 def cmd_costs(conn: sqlite3.Connection, settings: Settings, args: argparse.Namespace) -> int:
     rows = costs.daily_totals(conn, args.days)
     print(f"Daily cap on the API key: ${settings.daily_budget_usd:.2f} (Claude plan requests are not capped)")
@@ -422,6 +538,24 @@ def build_parser() -> argparse.ArgumentParser:
     g_draw.add_argument("--lesson", action="append", metavar="ID", help="draw this lesson again (repeatable)")
     g_draw.add_argument("--limit", type=int, metavar="N", help="at most N cartoons")
     g_draw.set_defaults(func=cmd_grammar_draw)
+
+    voice_cmd = sub.add_parser("voice", help="the natural voice that reads the stories").add_subparsers(
+        dest="voice_command", required=True
+    )
+    v_record = voice_cmd.add_parser("record", help="record the stories that have no fresh recording")
+    v_record.add_argument("--limit", type=int, metavar="N", help="at most N recordings")
+    v_record.add_argument("--kind", choices=voice.KINDS, help="only word cards or only grammar lessons")
+    v_record.add_argument(
+        "--again", action="append", metavar="ID",
+        help="record this word id or lesson id again, even if it has a recording (repeatable)",
+    )
+    v_record.set_defaults(func=cmd_voice_record)
+    v_check = voice_cmd.add_parser("check", help="check the key and the voice with one short test")
+    v_check.add_argument("--text", default=CHECK_TEXT, help=f"what to say (default: {CHECK_TEXT})")
+    v_check.set_defaults(func=cmd_voice_check)
+    voice_cmd.add_parser("status", help="how many stories are recorded, waiting or failed").set_defaults(
+        func=cmd_voice_status
+    )
 
     return parser
 

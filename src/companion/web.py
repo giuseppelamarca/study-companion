@@ -24,7 +24,7 @@ from importlib import resources
 from pathlib import Path
 from typing import Annotated, Any, Literal, Union
 
-from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.exception_handlers import request_validation_exception_handler
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.gzip import GZipMiddleware
@@ -33,6 +33,7 @@ from pydantic import (
     BaseModel,
     Discriminator,
     Field,
+    StrictInt,
     Tag,
     ValidationError,
     field_validator,
@@ -46,6 +47,7 @@ from .polish import art, content, grammar, review
 from .polish.jobs import GrammarArtJobs, PolishJobs
 from .study import store
 from .study.agent import SdkStudyAgent, StudyAgent
+from .voice import service as voice
 from .study.service import (
     MapBusy,
     NoMarks,
@@ -438,6 +440,13 @@ class LessonDraw(BaseModel):
     lesson: str = Field(max_length=60)
 
 
+class VoiceAsk(BaseModel):
+    # An unknown kind is a 404 (checked in the route), not a malformed body.
+    kind: str = Field(max_length=40)
+    # A word's id (a number, or the number as text) or a lesson id.
+    id: StrictInt | Annotated[str, Field(max_length=100)]
+
+
 class PolishSettings(BaseModel):
     words_per_day: int | None = Field(default=None, ge=db.MIN_WORDS_PER_DAY, le=db.MAX_WORDS_PER_DAY)
     level: Literal["A1", "A2", "B1", "B2", "C1"] | None = None
@@ -462,7 +471,7 @@ COOKIE = "companion_token"
 CSRF_HEADER = "x-companion"
 PAGE_CSP = (
     "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
-    "connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    "connect-src 'self'; media-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
 )
 SVG_CSP = "default-src 'none'; style-src 'unsafe-inline'"
 STATIC_FILES = {
@@ -551,7 +560,7 @@ def extension_file(path: str) -> str | None:
     return listed[1][name[name.rindex(".") :]]
 
 
-def card_json(row: Any) -> dict[str, Any]:
+def card_json(row: Any, voice_url: str | None = None) -> dict[str, Any]:
     return {
         "id": row["id"],
         "polish": row["polish"],
@@ -571,6 +580,8 @@ def card_json(row: Any) -> dict[str, Any]:
         "due_on": row["due_on"],
         "last_mark": row["last_mark"],
         "box": row["box"],
+        # The story's recording by the natural voice, when there is a fresh one.
+        "voice_url": voice_url,
     }
 
 
@@ -684,6 +695,7 @@ def create_app(
     agent: StudyAgent | None = None,
     polish_jobs: PolishJobs | None = None,
     grammar_jobs: GrammarArtJobs | None = None,
+    voice_jobs: voice.VoiceJobs | None = None,
 ) -> FastAPI:
     check_exposure(settings)
     extension = extension_root(settings)
@@ -691,6 +703,7 @@ def create_app(
         log.warning("The study page needs the extension folder (COMPANION_EXTENSION_DIR).")
     jobs = polish_jobs or PolishJobs(settings)
     lesson_art = grammar_jobs or GrammarArtJobs(settings)
+    recorder = voice_jobs or voice.VoiceJobs(settings)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -700,6 +713,7 @@ def create_app(
         app.state.study = StudyService(conn, settings, agent or SdkStudyAgent(settings))
         app.state.jobs = jobs
         app.state.lesson_art = lesson_art
+        app.state.voice = recorder
         yield
         await app.state.study.wait_idle()
         conn.close()
@@ -857,6 +871,8 @@ def create_app(
 
     @app.get("/media/{kind}/{name}", dependencies=[Depends(authorize)], include_in_schema=False)
     async def picture(kind: str, name: str) -> Response:
+        if kind == "voice":
+            return recording(name)
         # Word cartoons are named by card number, lesson cartoons by lesson id.
         pattern = {"polish": PICTURE_NAME, "grammar": LESSON_PICTURE_NAME}.get(kind)
         if pattern is None or len(name) > 60 or not pattern.match(name):
@@ -873,6 +889,23 @@ def create_app(
                 # A word can be drawn again under the same name, so always check for a
                 # newer file (a cheap 304 when nothing changed).
                 "Cache-Control": "private, no-cache",
+            },
+        )
+
+    def recording(name: str) -> Response:
+        # A story's recording. Its name changes whenever its text or voice does, so the
+        # browser may keep it for good.
+        if len(name) > 120 or not voice.FILE_NAME.match(name):
+            raise HTTPException(404)
+        path = voice.voice_dir(settings) / name
+        if not path.is_file():
+            raise HTTPException(404)
+        return FileResponse(
+            path,
+            media_type=voice.MIME[name.rsplit(".", 1)[1]],
+            headers={
+                "X-Content-Type-Options": "nosniff",
+                "Cache-Control": "private, max-age=31536000, immutable",
             },
         )
 
@@ -901,12 +934,17 @@ def create_app(
             "today": date.today().isoformat(),
             "previous": before,
             "next": after,
-            "cards": [card_json(row) for row in db.cards_for_day(conn, day)],
+            "cards": cards_json(conn, db.cards_for_day(conn, day)),
         }
 
     @app.get("/api/polish/review", dependencies=[Depends(authorize)])
     async def polish_review(request: Request) -> list[dict[str, Any]]:
-        return [card_json(row) for row in review.due_words(request.app.state.conn, date.today())]
+        conn = request.app.state.conn
+        return cards_json(conn, review.due_words(conn, date.today()))
+
+    def cards_json(conn: Any, rows: list[Any]) -> list[dict[str, Any]]:
+        urls = voice.word_urls(conn, settings, rows)
+        return [card_json(row, urls.get(row["id"])) for row in rows]
 
     @app.post("/api/polish/mark", dependencies=[Depends(authorize)])
     async def polish_mark(body: Mark, request: Request) -> dict[str, Any]:
@@ -923,7 +961,9 @@ def create_app(
         return {
             "language": content.LANGUAGE,
             "today": date.today().isoformat(),
-            "sections": grammar.overview(request.app.state.conn),
+            "sections": grammar.overview(
+                request.app.state.conn, voice.lesson_urls(request.app.state.conn, settings)
+            ),
         }
 
     @app.post("/api/grammar/mark", dependencies=[Depends(authorize)])
@@ -988,6 +1028,32 @@ def create_app(
         if not request.app.state.jobs.start(body.extra):
             raise HTTPException(409, "Already working on it.")
         return request.app.state.jobs.status()
+
+    # ---------- the natural voice for the stories ----------
+
+    def voice_answer(request: Request, kind: str, item_id: Any, start: bool) -> dict[str, Any]:
+        try:
+            return voice.page_state(
+                request.app.state.conn, settings, request.app.state.voice, kind, item_id,
+                date.today(), start=start,
+            )
+        except LookupError as exc:
+            raise HTTPException(404, str(exc)) from exc
+
+    @app.get("/api/voice", dependencies=[Depends(authorize)])
+    async def voice_status(
+        request: Request,
+        kind: Annotated[str, Query(max_length=40)],
+        id: Annotated[str, Query(max_length=100)],
+    ) -> dict[str, Any]:
+        """The story's recording: never starts one."""
+        return voice_answer(request, kind, id, start=False)
+
+    @app.post("/api/voice", dependencies=[Depends(authorize)])
+    async def voice_record(body: VoiceAsk, request: Request) -> dict[str, Any]:
+        """The story's recording, queued if it has none. Always 200 for a known story:
+        what went wrong at Google is in `state` and `message`, never a 5xx."""
+        return voice_answer(request, body.kind, body.id, start=True)
 
     # ---------- shared ----------
 

@@ -1,17 +1,27 @@
 // Sound for the cartoons: a background ambience, timed sound effects, and the keyword and
 // the Polish word spoken aloud. Everything is synthesised here with the Web Audio API and
-// the device's own voices: no audio files, nothing fetched. The soundtrack only names
-// sounds from the fixed lists below (the server drops anything else), so it cannot make
-// the page do anything but play these.
+// the device's own voices: no audio files. The soundtrack only names sounds from the fixed
+// lists below (the server drops anything else), so it cannot make the page do anything but
+// play these. The one thing fetched is a story's recorded voice, from the mini PC
+// (/api/voice and /media/voice/...), when it has one.
 "use strict";
 window.SlowkaSound = (() => {
   const KEY = "slowka.sound";
   const DURATION = 6.8; // seconds of ambience under a cartoon
+  const VOICE_POLL_MS = 2000;
+  const VOICE_WAIT_MS = 75000; // the longest wait for a first recording
+  const REQUEST_MS = 20000; // one request to the mini PC
+  const RECORDING_TEXT = "Recording the voice… (first time only)";
   let ctx = null;
   let master = null;
   let noise = null;
   let live = []; // sources to stop when another cartoon starts
   let timers = [];
+  let media = null; // the <audio> fallback for a recording, while it plays
+  let reading = null; // the story being read: { gen, done, ui }
+  let generation = 0; // goes up on every stop(), so late answers know they are too late
+  let voiceOff = false; // the server said the recorded voice is off: ask no more this page load
+  const told = new Set(); // "limit" / "error": their message is shown once per page load
 
   const enabled = () => localStorage.getItem(KEY) !== "off";
 
@@ -345,24 +355,202 @@ window.SlowkaSound = (() => {
     return lines;
   }
 
-  function readStory(card, onDone = () => {}) {
+  // `ui` (optional) is how the story box talks: status(text) for the line under the story,
+  // notify(text) for the page's notice. onDone is called once, when the reading ends or is
+  // stopped (the device voice did the same through cancel()'s onerror).
+  function readStory(card, onDone = () => {}, ui = {}) {
     stop();
-    if (!("speechSynthesis" in window) || !enabled() || !card.scene) return onDone();
+    if (!enabled() || !card.scene) return onDone();
+    let called = false;
+    const gen = generation;
+    reading = { gen, ui, done: () => { if (!called) { called = true; onDone(); } } };
+    const target = voiceTarget(card);
+    if (card.voice_url) playRecording(card, card.voice_url, gen);
+    else if (target && !voiceOff && "fetch" in window) askForVoice(card, target, gen);
+    else deviceVoice(card, gen);
+  }
+
+  const current = (gen) => reading !== null && reading.gen === gen;
+
+  function finish(gen) {
+    if (!current(gen)) return; // a reading that was stopped already said it was done
+    const r = reading;
+    reading = null;
+    if (r.ui.status) r.ui.status("");
+    r.done();
+  }
+
+  function showStatus(gen, text) {
+    if (current(gen) && reading.ui.status) reading.ui.status(text);
+  }
+
+  // Today's reading with the device's voices: the story, then the example and its translation.
+  function deviceVoice(card, gen) {
+    if (!current(gen)) return;
+    showStatus(gen, "");
+    if (!("speechSynthesis" in window)) return finish(gen);
     const language = card.story_language || guessLanguage(card.scene);
     const lines = storyLines(card.scene, language);
     if (card.example_pl) lines.push({ text: card.example_pl, language: "Polish", rate: 0.85, pitch: 1 });
     if (card.example_translation) lines.push({ text: card.example_translation, language, rate: 1, pitch: 1 });
     const utterances = lines.map((l) => utterance(l.text, l.language, l.rate, l.pitch)).filter(Boolean);
-    if (!utterances.length) return onDone();
+    if (!utterances.length) return finish(gen);
     const last = utterances[utterances.length - 1];
-    last.onend = onDone;
-    last.onerror = onDone;
+    last.onend = () => finish(gen);
+    last.onerror = () => finish(gen);
     // A short pause first: some browsers drop an utterance spoken right after cancel().
-    timers.push(setTimeout(() => utterances.forEach((u) => speechSynthesis.speak(u)), 80));
+    timers.push(setTimeout(() => {
+      if (current(gen)) utterances.forEach((u) => speechSynthesis.speak(u));
+    }, 80));
+  }
+
+  // ---------- the recorded voice (made once on the mini PC, then replayed) ----------
+  // Word cards are asked for by their id; a grammar lesson passes { kind, id } as card.voice.
+  function voiceTarget(card) {
+    if (card.voice && card.voice.kind && card.voice.id != null) return card.voice;
+    return card.id != null ? { kind: "word", id: card.id } : null;
+  }
+
+  const pause = (ms) => new Promise((resolve) => timers.push(setTimeout(resolve, ms)));
+
+  // fetch with a time limit; `read` turns the response into what is wanted (its JSON, its
+  // bytes) under the same limit, since a body can stall after its headers came. null
+  // instead of an error.
+  async function fetchQuietly(path, init, read) {
+    const controller = "AbortController" in window ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), REQUEST_MS) : 0;
+    try {
+      const response = await fetch(path, { credentials: "same-origin", ...init, signal: controller ? controller.signal : undefined });
+      return response.ok ? await read(response) : null;
+    } catch {
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // The server's answer { state, url, message }, or null when it could not be had.
+  async function askServer(target, method) {
+    const json = (response) => response.json();
+    const answer =
+      method === "POST"
+        ? await fetchQuietly("/api/voice", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-Companion": "1" },
+            body: JSON.stringify({ kind: target.kind, id: target.id }),
+          }, json)
+        : await fetchQuietly(`/api/voice?kind=${encodeURIComponent(target.kind)}&id=${encodeURIComponent(target.id)}`, {}, json);
+    return answer && typeof answer.state === "string" ? answer : null;
+  }
+
+  async function askForVoice(card, target, gen) {
+    const deadline = Date.now() + VOICE_WAIT_MS;
+    let answer = await askServer(target, "POST");
+    for (;;) {
+      if (!current(gen)) return; // closed, or another story was opened, while we waited
+      const state = answer ? answer.state : "";
+      if (state === "ready" && typeof answer.url === "string" && answer.url) {
+        card.voice_url = answer.url; // the next time is instant
+        return playRecording(card, answer.url, gen);
+      }
+      if (state !== "recording" || Date.now() >= deadline) break;
+      showStatus(gen, RECORDING_TEXT);
+      await pause(VOICE_POLL_MS); // never resolves if stop() clears it: then nothing follows
+      if (!current(gen)) return;
+      answer = await askServer(target, "GET");
+    }
+    const state = answer ? answer.state : "";
+    if (state === "off") voiceOff = true; // no key on the mini PC: the device voice, as before
+    if ((state === "limit" || state === "error") && answer.message && !told.has(state)) {
+      told.add(state);
+      if (reading.ui.notify) reading.ui.notify(String(answer.message));
+    }
+    deviceVoice(card, gen);
+  }
+
+  // Through the Web Audio context the first tap unlocked: on the iPad only that context may
+  // start sound long after the tap, as when a first recording took a minute.
+  async function playRecording(card, url, gen) {
+    let running = false;
+    if (ctx) {
+      if (ctx.state !== "running") {
+        try {
+          await Promise.race([ctx.resume(), new Promise((resolve) => setTimeout(resolve, 1000))]);
+        } catch {}
+      }
+      running = ctx.state === "running";
+    }
+    if (!current(gen)) return;
+    let started = false;
+    try {
+      started = running ? await playBuffer(url, gen) : await playElement(url, gen);
+    } catch {}
+    if (!started && current(gen)) deviceVoice(card, gen);
+  }
+
+  function decode(bytes) {
+    // The callback form too: older Safari has no promise from decodeAudioData.
+    return new Promise((resolve, reject) => {
+      const promise = ctx.decodeAudioData(bytes, resolve, reject);
+      if (promise && promise.catch) promise.catch(reject);
+    });
+  }
+
+  async function playBuffer(url, gen) {
+    try {
+      const bytes = await fetchQuietly(url, {}, (response) => response.arrayBuffer());
+      if (!bytes || !current(gen)) return false;
+      const buffer = await decode(bytes);
+      if (!current(gen)) return false; // too late: the story was closed meanwhile
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(master);
+      source.onended = () => finish(gen);
+      showStatus(gen, "");
+      source.start();
+      live.push(source);
+      reading.source = source; // for stopStory()
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  // The last try before the device voice: a plain <audio>, when the context cannot run.
+  function playElement(url, gen) {
+    return new Promise((resolve) => {
+      let started = false;
+      const audio = new Audio(url);
+      const fail = () => {
+        clearTimeout(timer);
+        if (media === audio) media = null;
+        audio.pause();
+        if (started) finish(gen);
+        else resolve(false);
+      };
+      const timer = setTimeout(fail, REQUEST_MS);
+      media = audio;
+      audio.onended = () => {
+        if (media === audio) media = null;
+        finish(gen);
+      };
+      audio.onerror = fail;
+      Promise.resolve(audio.play()).then(() => {
+        clearTimeout(timer);
+        if (!current(gen)) {
+          audio.pause();
+          return resolve(true);
+        }
+        started = true;
+        showStatus(gen, "");
+        resolve(true);
+      }, fail);
+    });
   }
 
   // ---------- playing ----------
   function stop() {
+    generation += 1;
     timers.forEach(clearTimeout);
     timers = [];
     for (const source of live) {
@@ -371,7 +559,31 @@ window.SlowkaSound = (() => {
       } catch {}
     }
     live = [];
+    if (media) {
+      media.pause();
+      media = null;
+    }
     if ("speechSynthesis" in window) speechSynthesis.cancel();
+    if (reading) finish(reading.gen);
+  }
+
+  // Only the story being read, for a word spoken on its own (words.js speak()). The device
+  // voice's cancel() used to end the story by itself; a recording plays through Web Audio,
+  // which cancel() does not reach. The cartoon's own sound goes on, as before.
+  function stopStory() {
+    if (!reading) return;
+    const r = reading;
+    if (r.source) {
+      try {
+        r.source.stop();
+      } catch {}
+      live = live.filter((s) => s !== r.source);
+    }
+    if (media) {
+      media.pause();
+      media = null;
+    }
+    finish(r.gen); // a wait, a poll or a late file for it now finds it gone and does nothing
   }
 
   // Call when the cartoon's picture has (re)started, so both run on the same clock.
@@ -396,5 +608,5 @@ window.SlowkaSound = (() => {
     if (!on) stop();
   }
 
-  return { enabled, setEnabled, unlock, play, stop, readStory };
+  return { enabled, setEnabled, unlock, play, stop, stopStory, readStory };
 })();

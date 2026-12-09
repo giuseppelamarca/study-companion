@@ -76,6 +76,13 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .sounds .chunk { white-space: nowrap; }
 .sounds .chunk span { color: var(--red); font-weight: 650; }
 .scene { margin: 2px 0 0; }
+/* "Recording the voice…": one small line while a story's first recording is made. Empty, it
+   takes no room but stays in the page, so the screen reader still hears it when it fills.
+   Filled, it gives back most of the story's 10px gap, so the page below moves by about one
+   small line (17px) and back. */
+.voice-status { margin: -8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.3; }
+.voice-status:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.story { position: relative; }
 .example { margin: 2px 0 0; color: var(--muted); font-size: 15px; display: flex; flex-direction: column; }
 .example .pl { color: var(--ink); font-weight: 550; }
 .example .en { font-style: italic; }

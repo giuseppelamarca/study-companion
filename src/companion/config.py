@@ -17,6 +17,11 @@ POLISH_BACKENDS = ("subscription", "api")
 # Who writes the keywords of the mind map made from the marks: "ai" = the study model, in a
 # short request of its own; "off" = the first words of each heading and passage.
 MAP_LABELS = ("ai", "off")
+# The stories read aloud by Google's Gemini voice (voice/): the audio file asked for, and
+# who writes the hidden voice script ("ai" = Claude, like the Polish job; "plain" = the
+# story as it is, in one lively voice).
+VOICE_FORMATS = ("wav", "mp3")
+VOICE_SCRIPTS = ("ai", "plain")
 
 
 def load_env_file(path: str | os.PathLike[str] | None = None) -> None:
@@ -70,6 +75,18 @@ class Settings:
     # The extension's folder: the study page for the iPad serves its viewer, pen and PDF.js
     # from there. None: the checkout's own extension/ next to src/, if there is one.
     extension_dir: Path | None = None
+    # The natural voice for the stories. It works only when this is on AND GEMINI_API_KEY
+    # (or GOOGLE_API_KEY) is set; the key itself is never kept here, it is read when needed.
+    voice: bool = True
+    voice_model: str = "gemini-3.8-flash-tts"
+    voice_name: str = "Puck"
+    voice_fallback_name: str = "Puck"  # used when voice_name cannot be found
+    voice_format: str = "mp3"
+    voice_script: str = "ai"
+    voice_script_model: str = ""  # empty: the Polish model
+    voice_script_effort: str = "low"
+    voice_max_per_day: int = 150  # recordings made per day, in case the key is ever paid
+    voice_backfill_per_day: int = 20  # older stories the daily job records
 
     @property
     def db_path(self) -> Path:
@@ -105,6 +122,12 @@ class Settings:
         map_labels = os.environ.get("STUDY_MAP_LABELS", "ai").strip().lower() or "ai"
         if map_labels not in MAP_LABELS:
             raise ValueError(f"STUDY_MAP_LABELS must be one of {MAP_LABELS}, got {map_labels!r}")
+        voice_format = os.environ.get("VOICE_FORMAT", "mp3").strip().lower() or "mp3"
+        if voice_format not in VOICE_FORMATS:
+            raise ValueError(f"VOICE_FORMAT must be one of {VOICE_FORMATS}, got {voice_format!r}")
+        voice_script = os.environ.get("VOICE_SCRIPT", "ai").strip().lower() or "ai"
+        if voice_script not in VOICE_SCRIPTS:
+            raise ValueError(f"VOICE_SCRIPT must be one of {VOICE_SCRIPTS}, got {voice_script!r}")
         return cls(
             data_dir=Path(os.environ.get("COMPANION_DATA_DIR", "./data")),
             daily_budget_usd=budget,
@@ -136,6 +159,16 @@ class Settings:
             .lower()
             in ("yes", "on", "true", "1"),
             extension_dir=Path(v) if (v := os.environ.get("COMPANION_EXTENSION_DIR", "").strip()) else None,
+            voice=os.environ.get("VOICE", "on").strip().lower() != "off",
+            voice_model=os.environ.get("VOICE_MODEL", "").strip() or "gemini-3.8-flash-tts",
+            voice_name=os.environ.get("VOICE_NAME", "").strip() or "Puck",
+            voice_fallback_name=os.environ.get("VOICE_FALLBACK_NAME", "").strip() or "Puck",
+            voice_format=voice_format,
+            voice_script=voice_script,
+            voice_script_model=os.environ.get("VOICE_SCRIPT_MODEL", "").strip(),
+            voice_script_effort=_effort_from_env("VOICE_SCRIPT_EFFORT", "low"),
+            voice_max_per_day=_count_from_env("VOICE_MAX_PER_DAY", 150),
+            voice_backfill_per_day=_count_from_env("VOICE_BACKFILL_PER_DAY", 20),
         )
 
 
@@ -144,3 +177,14 @@ def _effort_from_env(name: str, default: str = "medium") -> str:
     if effort not in EFFORT_LEVELS:
         raise ValueError(f"{name} must be one of {EFFORT_LEVELS}, got {effort!r}")
     return effort
+
+
+def _count_from_env(name: str, default: int) -> int:
+    raw = os.environ.get(name, "").strip()
+    try:
+        value = int(raw) if raw else default
+    except ValueError:
+        raise ValueError(f"{name} must be a whole number, got {raw!r}") from None
+    if value < 0:
+        raise ValueError(f"{name} must be 0 or more, got {value}")
+    return value

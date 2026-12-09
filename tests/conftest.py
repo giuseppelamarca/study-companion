@@ -23,6 +23,19 @@ def no_shipped_pool(tmp_path, monkeypatch):
     monkeypatch.setattr(content, "POOL_DIR", tmp_path / "no-pool")
 
 
+@pytest.fixture(autouse=True)
+def no_voice_key(monkeypatch):
+    """The natural voice is off in every test unless a test sets a key: no test may reach
+    Google, and none may see a key from the machine it runs on."""
+    from companion.voice import gemini
+
+    for name in gemini.KEY_ENVS:
+        monkeypatch.delenv(name, raising=False)
+    gemini.reset()
+    yield
+    gemini.reset()
+
+
 @pytest.fixture
 def conn():
     connection = db.connect(":memory:")
